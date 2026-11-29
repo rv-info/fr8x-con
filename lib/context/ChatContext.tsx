@@ -97,10 +97,10 @@ function formatMessageTime(iso?: string): string {
 
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
 
-function safeSaveLocalStorage(key: string, data: any) {
+function safeSaveLocalStorage(key: string, data: any, uid?: string) {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.setItem(key, JSON.stringify(data));
+    localStorage.setItem(scopedKey(key, uid), JSON.stringify(data));
   } catch (err: any) {
     if (err.name === 'QuotaExceededError') {
       console.warn(`[ChatContext] LocalStorage quota exceeded writing ${key}. Pruning old records.`);
@@ -212,7 +212,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         }
 
         if (changed) {
-          safeSaveLocalStorage(scopedKey(CHAT_MESSAGES_KEY, currentUid), nextMap);
+          safeSaveLocalStorage(CHAT_MESSAGES_KEY, nextMap, currentUid);
           return nextMap;
         }
         return prev;
@@ -225,7 +225,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             const inc = newUnreadByPeer.get(cleanCid) || 0;
             return inc > 0 ? { ...c, unreadCount: (c.unreadCount || 0) + inc } : c;
           });
-          safeSaveLocalStorage(scopedKey(CHAT_CONTACTS_KEY, currentUid), updated);
+          safeSaveLocalStorage(CHAT_CONTACTS_KEY, updated, currentUid);
           return updated;
         });
       }
@@ -349,7 +349,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           }
 
           const merged = Array.from(map.values());
-          safeSaveLocalStorage(scopedKey(CHAT_CONTACTS_KEY, user?.uid), merged);
+          safeSaveLocalStorage(CHAT_CONTACTS_KEY, merged, user?.uid);
           return merged;
         });
       } catch (err) {
@@ -475,7 +475,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       const publishPresence = (status: 'active' | 'idle' | 'away') =>
         client.executeGraphQL(MUTATION_UPSERT_PRESENCE, {
           sessionId: sessionIdRef.current,
-          userId: user.uid,
           status,
           lastSeenAt: new Date().toISOString(),
           typingConversationId: null,
@@ -594,7 +593,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     }
 
     setContacts(nextContacts);
-    safeSaveLocalStorage(CHAT_CONTACTS_KEY, nextContacts);
+    safeSaveLocalStorage(CHAT_CONTACTS_KEY, nextContacts, user?.uid);
 
     // Open or restore window immediately
     setActiveWindows((prev) => {
@@ -657,6 +656,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   const toggleMinimizeWindow = (contactId: string) => {
     const cleanId = contactId.replace(/^c-/, '').toLowerCase();
+    const currentWin = activeWindows.find(
+      (w) => w.contactId === contactId || w.contactId.toLowerCase().replace(/^c-/, '') === cleanId
+    );
+    const willRestore = Boolean(currentWin?.isMinimized);
+
     setActiveWindows((prev) =>
       prev.map((w) =>
         w.contactId === contactId || w.contactId.toLowerCase().replace(/^c-/, '') === cleanId
@@ -664,16 +668,36 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           : w
       )
     );
+
+    if (willRestore && user?.uid && user.uid !== 'guest') {
+      setContacts((prev) => {
+        const updated = prev.map((c) =>
+          c.id === contactId || c.id.toLowerCase().replace(/^c-/, '') === cleanId
+            ? { ...c, unreadCount: 0 }
+            : c
+        );
+        safeSaveLocalStorage(CHAT_CONTACTS_KEY, updated, user.uid);
+        return updated;
+      });
+      const convId = conversationIdByPeerRef.current.get(cleanId);
+      if (convId && clientRef.current) {
+        void clientRef.current.executeGraphQL(MUTATION_MARK_MESSAGES_READ, {
+          conversationId: convId,
+          recipientId: user.uid,
+          readAt: new Date().toISOString(),
+        });
+      }
+    }
   };
 
   const persistMessageToNhost = useCallback(
-    async (cleanPeerId: string, tempId: string, clientMessageId: string, text: string) => {
+    async (cleanPeerId: string, canonicalPeerId: string, tempId: string, clientMessageId: string, text: string) => {
       const client = clientRef.current;
       if (!client || !user?.uid) {
         setAllMessages((prev) => {
           const list = prev[cleanPeerId] || [];
           const updated = list.map((m) => (m.id === tempId ? { ...m, status: 'failed' as const } : m));
-          safeSaveLocalStorage(CHAT_MESSAGES_KEY, { ...prev, [cleanPeerId]: updated });
+          safeSaveLocalStorage(CHAT_MESSAGES_KEY, { ...prev, [cleanPeerId]: updated }, user?.uid);
           return { ...prev, [cleanPeerId]: updated };
         });
         return;
@@ -682,7 +706,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       try {
         let convId = conversationIdByPeerRef.current.get(cleanPeerId);
         if (!convId) {
-          const directKey = buildDirectKey(user.uid, cleanPeerId);
+          const directKey = buildDirectKey(user.uid, canonicalPeerId);
           const contact = getContact(cleanPeerId);
           const convRes = await client.executeGraphQL<{ insert_chat_conversations_one: { id: string } }>(
             MUTATION_UPSERT_CONVERSATION,
@@ -691,7 +715,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
               contextType: contact?.contextRecord?.type || null,
               contextId: contact?.contextRecord?.id || null,
               contextTitle: contact?.contextRecord?.title || null,
-              members: [{ user_id: user.uid }, { user_id: cleanPeerId }],
+              members: [{ user_id: user.uid }, { user_id: canonicalPeerId }],
             }
           );
           convId = convRes.data?.insert_chat_conversations_one?.id;
@@ -704,7 +728,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           MUTATION_INSERT_MESSAGE,
           {
             conversationId: convId,
-            recipientId: cleanPeerId,
+            recipientId: canonicalPeerId,
             clientMessageId,
             content: text,
             messageType: 'text',
@@ -719,7 +743,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         setAllMessages((prev) => {
           const list = prev[cleanPeerId] || [];
           const updated = list.map((m) => (m.id === tempId ? { ...m, status: 'failed' as const } : m));
-          safeSaveLocalStorage(CHAT_MESSAGES_KEY, { ...prev, [cleanPeerId]: updated });
+          safeSaveLocalStorage(CHAT_MESSAGES_KEY, { ...prev, [cleanPeerId]: updated }, user?.uid);
           return { ...prev, [cleanPeerId]: updated };
         });
       }
@@ -732,7 +756,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     const trimmed = text.trim();
     if (!trimmed || !contactId || !user?.uid || user.uid === 'guest') return;
 
-    const cleanPeerId = contactId.replace(/^c-/, '').toLowerCase();
+    const contact = getContact(contactId);
+    const canonicalPeerId = (contact?.id || contactId).replace(/^c-/, '').trim();
+    const cleanPeerId = canonicalPeerId.toLowerCase();
     const tempId = `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const clientMessageId = `cmsg_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const nowIso = new Date().toISOString();
@@ -753,15 +779,17 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       const existing = prev[cleanPeerId] || [];
       const updatedList = [...existing, optimistic];
       const nextMap = { ...prev, [cleanPeerId]: updatedList };
-      safeSaveLocalStorage(scopedKey(CHAT_MESSAGES_KEY, user.uid), nextMap);
+      safeSaveLocalStorage(CHAT_MESSAGES_KEY, nextMap, user.uid);
       return nextMap;
     });
 
-    await persistMessageToNhost(cleanPeerId, tempId, clientMessageId, trimmed);
+    await persistMessageToNhost(cleanPeerId, canonicalPeerId, tempId, clientMessageId, trimmed);
   };
 
   const retryMessage = async (contactId: string, messageId: string) => {
-    const cleanPeerId = contactId.replace(/^c-/, '').toLowerCase();
+    const contact = getContact(contactId);
+    const canonicalPeerId = (contact?.id || contactId).replace(/^c-/, '').trim();
+    const cleanPeerId = canonicalPeerId.toLowerCase();
     const list = allMessages[cleanPeerId] || [];
     const target = list.find((m) => m.id === messageId && m.status === 'failed');
     if (!target) return;
@@ -774,7 +802,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       return { ...prev, [cleanPeerId]: updated };
     });
 
-    await persistMessageToNhost(cleanPeerId, messageId, clientMessageId, target.text);
+    await persistMessageToNhost(cleanPeerId, canonicalPeerId, messageId, clientMessageId, target.text);
   };
 
   const setTyping = (contactId: string, isTyping: boolean) => {
@@ -787,7 +815,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     client
       .executeGraphQL(MUTATION_UPSERT_PRESENCE, {
         sessionId: sessionIdRef.current,
-        userId: user.uid,
         status: 'active',
         lastSeenAt: new Date().toISOString(),
         typingConversationId: isTyping ? convId : null,

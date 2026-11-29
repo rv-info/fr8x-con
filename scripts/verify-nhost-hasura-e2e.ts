@@ -186,7 +186,6 @@ async function main() {
 
   const presRes = await gql(gqlUrl, tokA, MUTATION_UPSERT_PRESENCE, {
     sessionId: `e2e_sess_${Date.now()}`,
-    userId: userA,
     status: 'active',
     lastSeenAt: new Date().toISOString(),
   });

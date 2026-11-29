@@ -5386,18 +5386,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     max-height: calc(100vh - 20px) !important;
     border-radius: 8px !important;
   }
-
-  .global-search-trigger {
-    min-width: 36px !important;
-    width: 36px !important;
-    padding: 0 8px !important;
-    justify-content: center !important;
-  }
-
-  .global-search-trigger .search-text,
-  .global-search-trigger .search-kbd {
-    display: none !important;
-  }
 }
 
 .global-search-trigger {
@@ -5444,6 +5432,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   padding: 2px 5px !important;
   color: var(--text-secondary, #64748B) !important;
   letter-spacing: 0.3px !important;
+}
+
+@media (max-width: 768px) {
+  .global-search-trigger {
+    min-width: 36px !important;
+    width: 36px !important;
+    padding: 0 8px !important;
+    justify-content: center !important;
+  }
+
+  .global-search-trigger .search-text,
+  .global-search-trigger .search-kbd {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================
