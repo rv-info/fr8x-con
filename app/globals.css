@@ -541,21 +541,21 @@ html {
 /* Mobile */
 @media (max-width: 767px) {
   html {
-    font-size: 12px !important;
+    font-size: 14px !important;
   }
 }
 
 /* Tablet */
 @media (min-width: 768px) and (max-width: 1023px) {
   html {
-    font-size: 12px !important;
+    font-size: 13px !important;
   }
 }
 
 body {
   background: var(--app-bg, #FFFFFF) !important;
   background-color: var(--app-bg, #FFFFFF) !important;
-  font: 400 12px/1.4 'Calibri Light', Calibri, sans-serif !important;
+  font: 400 14px/1.45 'Calibri Light', Calibri, sans-serif !important;
   font-family: 'Calibri Light', Calibri, sans-serif !important;
   color: var(--text-primary, #1F2937) !important;
   min-height: 100vh;
@@ -934,16 +934,16 @@ a {
 .gfl-runtime-health span { white-space:nowrap; }
 .gfl-runtime-health i { display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:4px; background:#22c55e; box-shadow:0 0 0 3px #dcfce7; }
 @media (max-width: 760px) {
-  .view { padding: 8px 8px 82px; }
-  .cardhead { padding: 8px; font-size: 13px !important; }
-  .cardbody { padding: 9px; }
-  .btn { min-height: 34px; font-size: 13px !important; }
+  .view { padding: 10px 10px 88px; }
+  .cardhead { padding: 10px; font-size: 14px !important; }
+  .cardbody { padding: 10px; }
+  .btn { min-height: 38px; font-size: 14px !important; }
   .table { font-size: 13px !important; }
-  .table th, .table td { padding: 5px 4px; }
-  .head h1 { font-size: 13px !important; }
-  .dashboard-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .dashboard-kpi-card { padding: 9px; min-width: 0; }
-  .dashboard-kpi-value { font-size: 13px !important; }
+  .table th, .table td { padding: 6px 5px; }
+  .head h1 { font-size: 18px !important; }
+  .dashboard-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dashboard-kpi-card { padding: 10px; min-width: 0; }
+  .dashboard-kpi-value { font-size: 18px !important; }
   .gfl-runtime-health { display:none; }
 }
 
@@ -3173,7 +3173,18 @@ table, th, td,
 .notif-item, .feed-card, .auction-card, .rate-card, .job-card,
 [class], [id], [style] {
   font-family: Calibri, sans-serif !important;
-  font-size: 13px !important;
+}
+
+@media (min-width: 901px) {
+  html, body,
+  p, span, div, li, ul, ol,
+  button, input, select, textarea, optgroup, option,
+  label, td, th, b, strong, em, small, a,
+  .card, .panel, .badge, .chip, .tag, .pill,
+  .nav a, .nav button, .sidelink,
+  table, th, td {
+    font-size: 13px !important;
+  }
 }
 
 /* Visual Hierarchy via Standardised Font Weights */
@@ -5112,7 +5123,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   opacity: 1 !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .multichattray {
     bottom: 0 !important;
     right: 0 !important;
@@ -5126,7 +5137,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     max-width: 100% !important;
     height: 100vh !important;
     height: 100dvh !important;
-    max-height: 100vh !important;
+    max-height: 100dvh !important;
     border-radius: 0 !important;
     border: none !important;
   }
@@ -5135,8 +5146,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     left: 8px !important;
     right: 8px !important;
     width: auto !important;
-    bottom: 80px !important;
-    max-height: calc(100vh - 98px) !important;
+    bottom: calc(64px + env(safe-area-inset-bottom, 12px)) !important;
+    max-height: calc(100dvh - 98px) !important;
   }
 }
 
@@ -5377,7 +5388,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   }
 
   .global-search-trigger {
-    padding: 0 6px !important;
+    min-width: 36px !important;
+    width: 36px !important;
+    padding: 0 8px !important;
+    justify-content: center !important;
   }
 
   .global-search-trigger .search-text,

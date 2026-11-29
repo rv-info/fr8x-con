@@ -90,6 +90,12 @@ function SingleChatBox({
   const chatBodyRef = useRef<HTMLDivElement>(null);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
+    };
+  }, []);
+
   const cleanKey = contactId.replace(/^c-/, '').toLowerCase();
   const isLoadingHistory = Boolean(loadingHistoryByContact[cleanKey]);
   const isPeerTyping = Boolean(typingByContact[cleanKey]);
@@ -295,7 +301,7 @@ function SingleChatBox({
             <ShieldCheck size={12} color="var(--accent-primary, #006B68)" />
             <span>Trade Context</span>
           </span>
-          <span className="conttitle" style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '240px', fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+          <span className="conttitle" style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 'min(240px, 55vw)', fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
             {contact.contextRecord.title || 'Direct Freight Discussion'}
           </span>
         </div>
@@ -395,7 +401,7 @@ function SingleChatBox({
             }
           }}
         />
-        <button type="button" onClick={handleSend} title="Send message" className="sendbtn" style={{ padding: 0 }}>
+        <button type="button" onClick={handleSend} disabled={!inputText.trim()} title="Send message" className="sendbtn" style={{ padding: 0, opacity: inputText.trim() ? 1 : 0.6 }}>
           <Send size={15} style={{ stroke: '#FFFFFF', display: 'block' }} />
         </button>
       </div>
@@ -436,7 +442,8 @@ export function TradeChat() {
       });
     }
     prevPathRef.current = pathname;
-  }, [pathname, isLauncherOpen, activeWindows, setIsLauncherOpen, toggleMinimizeWindow]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   const filteredContacts = contacts.filter((c) => {
     const cleanName = c.name && !isRawUUIDOrId(c.name) ? c.name : 'Verified Freight Partner';

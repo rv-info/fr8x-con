@@ -21,6 +21,7 @@ const INITIAL_CONTACTS: ChatContact[] = [];
 const INITIAL_MESSAGES: Record<string, ChatMessage[]> = {};
 const CHAT_CONTACTS_KEY = 'fr8x_chat_contacts';
 const CHAT_MESSAGES_KEY = 'fr8x_chat_messages';
+const scopedKey = (base: string, uid?: string) => (uid && uid !== 'guest' ? `${base}_${uid}` : base);
 
 interface ChatContextType {
   isLauncherOpen: boolean;
@@ -199,13 +200,19 @@ export function ChatProvider({ children }: { children: ReactNode }) {
               );
               if (!isOpenAndVisible) {
                 newUnreadByPeer.set(peerKey, (newUnreadByPeer.get(peerKey) || 0) + 1);
+              } else if (row.conversation_id && clientRef.current) {
+                void clientRef.current.executeGraphQL(MUTATION_MARK_MESSAGES_READ, {
+                  conversationId: row.conversation_id,
+                  recipientId: currentUid,
+                  readAt: new Date().toISOString(),
+                });
               }
             }
           }
         }
 
         if (changed) {
-          safeSaveLocalStorage(CHAT_MESSAGES_KEY, nextMap);
+          safeSaveLocalStorage(scopedKey(CHAT_MESSAGES_KEY, currentUid), nextMap);
           return nextMap;
         }
         return prev;
@@ -218,7 +225,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             const inc = newUnreadByPeer.get(cleanCid) || 0;
             return inc > 0 ? { ...c, unreadCount: (c.unreadCount || 0) + inc } : c;
           });
-          safeSaveLocalStorage(CHAT_CONTACTS_KEY, updated);
+          safeSaveLocalStorage(scopedKey(CHAT_CONTACTS_KEY, currentUid), updated);
           return updated;
         });
       }
@@ -229,8 +236,20 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   // Client hydration from localStorage after mount & remote directory integration
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (!user?.uid || user.uid === 'guest') {
+      setContacts(INITIAL_CONTACTS);
+      setAllMessages(INITIAL_MESSAGES);
+      setActiveWindows([]);
+      setIsLauncherOpen(false);
+      conversationIdByPeerRef.current.clear();
+      return;
+    }
+
+    const cKey = scopedKey(CHAT_CONTACTS_KEY, user.uid);
+    const mKey = scopedKey(CHAT_MESSAGES_KEY, user.uid);
+
     try {
-      const savedContacts = localStorage.getItem(CHAT_CONTACTS_KEY);
+      const savedContacts = localStorage.getItem(cKey);
       if (savedContacts) {
         const parsed = JSON.parse(savedContacts);
         if (Array.isArray(parsed)) {
@@ -246,9 +265,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             });
           setContacts(sanitized);
         }
+      } else {
+        setContacts(INITIAL_CONTACTS);
       }
 
-      const savedMessages = localStorage.getItem(CHAT_MESSAGES_KEY);
+      const savedMessages = localStorage.getItem(mKey);
       if (savedMessages) {
         const parsed = JSON.parse(savedMessages);
         if (parsed && typeof parsed === 'object') {
@@ -259,6 +280,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           });
           setAllMessages(clean);
         }
+      } else {
+        setAllMessages(INITIAL_MESSAGES);
       }
     } catch {}
 
@@ -326,7 +349,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           }
 
           const merged = Array.from(map.values());
-          safeSaveLocalStorage(CHAT_CONTACTS_KEY, merged);
+          safeSaveLocalStorage(scopedKey(CHAT_CONTACTS_KEY, user?.uid), merged);
           return merged;
         });
       } catch (err) {
@@ -422,7 +445,13 @@ export function ChatProvider({ children }: { children: ReactNode }) {
                   const st = p.status === 'active' || p.status === 'idle' || p.status === 'away' ? p.status : 'offline';
                   statusByUser.set(uidKey, st);
                 }
-                if (p.typing_conversation_id && p.typing_expires_at && new Date(p.typing_expires_at).getTime() > nowMs) {
+                const expectedConvId = conversationIdByPeerRef.current.get(uidKey);
+                if (
+                  expectedConvId &&
+                  p.typing_conversation_id === expectedConvId &&
+                  p.typing_expires_at &&
+                  new Date(p.typing_expires_at).getTime() > nowMs
+                ) {
                   typingMap[uidKey] = true;
                 }
               }
@@ -442,14 +471,32 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         )
       );
 
-      // Publish own initial presence session
-      await client.executeGraphQL(MUTATION_UPSERT_PRESENCE, {
-        sessionId: sessionIdRef.current,
-        userId: user.uid,
-        status: 'active',
-        lastSeenAt: new Date().toISOString(),
-        typingConversationId: null,
-        typingExpiresAt: null,
+      // Publish own initial presence session + 60s heartbeat
+      const publishPresence = (status: 'active' | 'idle' | 'away') =>
+        client.executeGraphQL(MUTATION_UPSERT_PRESENCE, {
+          sessionId: sessionIdRef.current,
+          userId: user.uid,
+          status,
+          lastSeenAt: new Date().toISOString(),
+          typingConversationId: null,
+          typingExpiresAt: null,
+        });
+
+      await publishPresence('active');
+      const heartbeatTimer = setInterval(() => {
+        if (!cancelled && document.visibilityState === 'visible') {
+          void publishPresence('active');
+        }
+      }, 60_000);
+      const onVisibility = () => {
+        if (!cancelled) {
+          void publishPresence(document.visibilityState === 'visible' ? 'active' : 'idle');
+        }
+      };
+      document.addEventListener('visibilitychange', onVisibility);
+      unsubs.push(() => {
+        clearInterval(heartbeatTimer);
+        document.removeEventListener('visibilitychange', onVisibility);
       });
     })();
 
@@ -565,7 +612,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
     // Fetch bounded initial conversation history via HTTPS GraphQL & mark unread messages read
     const client = clientRef.current;
-    if (client && user?.uid) {
+    if (client && user?.uid && user.uid !== 'guest') {
       setLoadingHistoryByContact((prev) => ({ ...prev, [cleanId]: true }));
       try {
         let convId = conversationIdByPeerRef.current.get(cleanId);
@@ -683,10 +730,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   const sendMessageTo = async (contactId: string, text: string) => {
     const trimmed = text.trim();
-    if (!trimmed || !contactId || !user?.uid) return;
+    if (!trimmed || !contactId || !user?.uid || user.uid === 'guest') return;
 
     const cleanPeerId = contactId.replace(/^c-/, '').toLowerCase();
-    const tempId = `msg-${Date.now()}`;
+    const tempId = `msg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
     const clientMessageId = `cmsg_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const nowIso = new Date().toISOString();
 
@@ -706,7 +753,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       const existing = prev[cleanPeerId] || [];
       const updatedList = [...existing, optimistic];
       const nextMap = { ...prev, [cleanPeerId]: updatedList };
-      safeSaveLocalStorage(CHAT_MESSAGES_KEY, nextMap);
+      safeSaveLocalStorage(scopedKey(CHAT_MESSAGES_KEY, user.uid), nextMap);
       return nextMap;
     });
 

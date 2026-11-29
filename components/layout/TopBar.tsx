@@ -1337,7 +1337,6 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
             title="Global Search (Ctrl+K)"
             style={{
               height: '30px',
-              minWidth: '180px',
               padding: '0 10px',
               display: 'inline-flex',
               alignItems: 'center',

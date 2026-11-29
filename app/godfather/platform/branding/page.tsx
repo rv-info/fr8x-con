@@ -312,7 +312,7 @@ export default function BrandingManagementPage() {
                         objectFit: 'contain',
                       }}
                       onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).src = '/logo.png';
+                        (e.currentTarget as HTMLImageElement).src = '/ART/LOGOS/logo_primary.svg';
                       }}
                     />
                   </div>
