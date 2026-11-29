@@ -1,18 +1,17 @@
 import assert from 'node:assert';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { SignJWT, jwtVerify } from 'jose';
+import { generateKeyPair, SignJWT, jwtVerify } from 'jose';
 
 const root = process.cwd();
 const NHOST_WSS_URL =
   process.env.NEXT_PUBLIC_NHOST_WS_URL ||
   'wss://rqkhnmhhbethgegaowhs.graphql.ap-south-1.nhost.run/v1';
 
-async function testHs256JwtClaims() {
-  const secretBytes = new TextEncoder().encode(crypto.randomBytes(64).toString('hex'));
-  const subdomain = process.env.NEXT_PUBLIC_NHOST_SUBDOMAIN || 'rqkhnmhhbethgegaowhs';
+async function testRs256JwtClaims() {
+  const { publicKey, privateKey } = await generateKeyPair('RS256');
+  const kid = 'test-nhost-kid';
 
   const token = await new SignJWT({
     sub: 'user-123',
@@ -22,21 +21,17 @@ async function testHs256JwtClaims() {
       'x-hasura-user-id': 'user-123',
     },
   })
-    .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
-    .setIssuer('fr8x-chat-bridge')
-    .setAudience(subdomain)
+    .setProtectedHeader({ alg: 'RS256', typ: 'JWT', kid })
+    .setSubject('user-123')
     .setIssuedAt()
     .setExpirationTime('15m')
-    .sign(secretBytes);
+    .sign(privateKey);
 
-  const verified = await jwtVerify(token, secretBytes, {
-    issuer: 'fr8x-chat-bridge',
-    audience: subdomain,
-  });
-  assert.strictEqual(verified.protectedHeader.alg, 'HS256');
-  assert.strictEqual(verified.protectedHeader.kid, undefined);
+  const verified = await jwtVerify(token, publicKey);
+  assert.strictEqual(verified.protectedHeader.alg, 'RS256');
+  assert.strictEqual(verified.protectedHeader.kid, kid);
   assert.strictEqual((verified.payload as any)['https://hasura.io/jwt/claims']['x-hasura-user-id'], 'user-123');
-  console.log('✓ HS256 JWT signing & Hasura claims verification passed');
+  console.log('✓ RS256 JWT signing & Hasura claims verification passed');
 }
 
 async function testLiveNhostWssHandshake() {
@@ -91,7 +86,7 @@ function testSourceContracts() {
 
 async function main() {
   testSourceContracts();
-  await testHs256JwtClaims();
+  await testRs256JwtClaims();
   await testLiveNhostWssHandshake();
 }
 

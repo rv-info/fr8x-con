@@ -1,10 +1,10 @@
 /**
- * Authenticated Nhost Hasura GraphQL + WebSocket E2E Verification Script (HS256)
+ * Authenticated Nhost Hasura GraphQL + WebSocket E2E Verification Script (RS256)
  */
 import assert from 'node:assert';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { SignJWT } from 'jose';
+import { generateKeyPair, importPKCS8, SignJWT } from 'jose';
 import { createClient } from 'graphql-ws';
 import {
   MUTATION_INSERT_MESSAGE,
@@ -36,10 +36,13 @@ function loadEnvLocal() {
 }
 
 async function mintUserJwt(userId: string, expiresIn = '15m'): Promise<string> {
-  const rawSecret = (process.env.NHOST_CHAT_JWT_SECRET || '').trim();
-  const subdomain = process.env.NEXT_PUBLIC_NHOST_SUBDOMAIN || 'rqkhnmhhbethgegaowhs';
-  assert(rawSecret, 'NHOST_CHAT_JWT_SECRET is required in .env.local');
-  const key = new TextEncoder().encode(rawSecret);
+  const privateKeyPem = (process.env.NHOST_JWT_PRIVATE_KEY || '')
+    .replace(/\\n/g, '\n')
+    .replace(/^["']|["']$/g, '')
+    .trim();
+  const kid = (process.env.NHOST_JWT_KID || '').trim();
+  assert(privateKeyPem && kid, 'NHOST_JWT_PRIVATE_KEY and NHOST_JWT_KID are required in .env.local');
+  const privateKey = await importPKCS8(privateKeyPem, 'RS256');
 
   return new SignJWT({
     sub: userId,
@@ -49,13 +52,11 @@ async function mintUserJwt(userId: string, expiresIn = '15m'): Promise<string> {
       'x-hasura-user-id': userId,
     },
   })
-    .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
+    .setProtectedHeader({ alg: 'RS256', typ: 'JWT', kid })
     .setSubject(userId)
-    .setIssuer('fr8x-chat-bridge')
-    .setAudience(subdomain)
     .setIssuedAt()
     .setExpirationTime(expiresIn)
-    .sign(key);
+    .sign(privateKey);
 }
 
 async function gql(gqlUrl: string, token: string, query: string, variables?: Record<string, any>) {
@@ -93,6 +94,7 @@ async function main() {
   }).then((r) => r.json());
   assert(Array.isArray(unauthRes.errors) && unauthRes.errors.length > 0, `Unauthenticated request must be rejected, got: ${JSON.stringify(unauthRes)}`);
 
+  const { privateKey: wrongKey } = await generateKeyPair('RS256');
   const badSigTok = await new SignJWT({
     sub: userA,
     'https://hasura.io/jwt/claims': {
@@ -101,12 +103,11 @@ async function main() {
       'x-hasura-user-id': userA,
     },
   })
-    .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
-    .setIssuer('fr8x-chat-bridge')
-    .setAudience(process.env.NEXT_PUBLIC_NHOST_SUBDOMAIN || 'rqkhnmhhbethgegaowhs')
+    .setProtectedHeader({ alg: 'RS256', typ: 'JWT', kid: process.env.NHOST_JWT_KID || 'wrong-kid' })
+    .setSubject(userA)
     .setIssuedAt()
     .setExpirationTime('15m')
-    .sign(new TextEncoder().encode('wrong-secret-0000000000000000000000000000000000000000000000000000'));
+    .sign(wrongKey);
   const badSigRes = await gql(gqlUrl, badSigTok, QUERY_CONVERSATION_MESSAGES, {
     conversationId: '00000000-0000-0000-0000-000000000000',
     limit: 1,
