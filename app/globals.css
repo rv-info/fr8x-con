@@ -651,7 +651,6 @@ textarea,
 select,
 .input,
 .reg-input,
-.login-card input,
 .gfl-clean-input,
 .gf-input,
 .gf-select {
@@ -664,12 +663,34 @@ select,
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
+/* Dedicated Enterprise Login Inputs — mobile-optimized to eliminate iOS viewport auto-zoom */
+.login-input-field {
+  font-size: 13.5px !important;
+  height: 46px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border-default, #CBD5E1) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+@media (max-width: 640px) {
+  .login-input-field {
+    font-size: 16px !important;
+    height: 48px !important;
+  }
+}
+
+.login-input-field:focus {
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18) !important;
+  outline: none !important;
+}
+
 input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="color"]):not([type="range"]):focus,
 textarea:focus,
 select:focus,
 .input:focus,
 .reg-input:focus,
-.login-card input:focus,
 .gfl-clean-input:focus,
 .gf-input:focus,
 .gf-select:focus {
@@ -4546,7 +4567,7 @@ label, .label, .form-label, .field-label {
   display: block;
 }
 
-input, select, textarea, .input, .select, .reg-input, .login-card input {
+input, select, textarea, .input, .select, .reg-input {
   background-color: var(--surface-primary, #FFFFFF) !important;
   border: 1px solid var(--border-default, #D9DEE5) !important;
   border-radius: 6px !important;
@@ -4557,7 +4578,7 @@ input, select, textarea, .input, .select, .reg-input, .login-card input {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-input:focus, select:focus, textarea:focus, .input:focus, .select:focus, .reg-input:focus, .login-card input:focus {
+input:focus, select:focus, textarea:focus, .input:focus, .select:focus, .reg-input:focus {
   border-color: var(--accent-primary, #006B68) !important;
   box-shadow: 0 0 0 2px var(--focus-ring, rgba(0, 107, 104, 0.25)) !important;
 }

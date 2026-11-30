@@ -1,11 +1,51 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Globe2, Activity, Box, Radio } from 'lucide-react';
+import { ShieldCheck, Activity, Gavel, TrendingUp, Users, ArrowUpRight, CheckCircle2, Lock } from 'lucide-react';
 
 export default function LogisticsHero3D() {
   const [mounted, setMounted] = useState(false);
   const [utcTime, setUtcTime] = useState('');
+  const [activeLaneIndex, setActiveLaneIndex] = useState(0);
+
+  const corridors = [
+    {
+      route: 'INNSA → AEJEA',
+      origin: 'Nhava Sheva, IN',
+      dest: 'Jebel Ali, UAE',
+      mode: 'Ocean FCL 20DV',
+      carrier: 'Maersk Line',
+      rate: '$780',
+      change: '-4.8%',
+      trend: 'down',
+      status: 'Live Bidding',
+      tagColor: '#10B981',
+    },
+    {
+      route: 'INMAA → SGSIN',
+      origin: 'Chennai, IN',
+      dest: 'Singapore, SG',
+      mode: 'Ocean FCL 40HC',
+      carrier: 'ONE Network',
+      rate: '$1,240',
+      change: '-3.2%',
+      trend: 'down',
+      status: 'Verified Best',
+      tagColor: '#0EA5E9',
+    },
+    {
+      route: 'INBOM → DEFRA',
+      origin: 'Mumbai, IN',
+      dest: 'Frankfurt, DE',
+      mode: 'Air Cargo Priority',
+      carrier: 'Lufthansa Cargo',
+      rate: '$1.95/kg',
+      change: 'Spot Locked',
+      trend: 'neutral',
+      status: 'Direct Route',
+      tagColor: '#F59E0B',
+    },
+  ];
 
   useEffect(() => {
     setMounted(true);
@@ -22,201 +62,319 @@ export default function LogisticsHero3D() {
       );
     };
     updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
+    const timer = setInterval(updateTime, 1000);
+    const laneTimer = setInterval(() => {
+      setActiveLaneIndex((prev) => (prev + 1) % corridors.length);
+    }, 4000);
+
+    return () => {
+      clearInterval(timer);
+      clearInterval(laneTimer);
+    };
   }, []);
 
   return (
     <div
-      className="logistics-hero-card"
+      className="logistics-hero-showcase"
       style={{
         width: '100%',
         height: '100%',
-        minHeight: '560px',
-        background: 'linear-gradient(145deg, #FFFFFF 0%, #F4F8FC 60%, #EAF3FB 100%)',
-        border: '1px solid var(--border-default, #E5EAF0)',
+        minHeight: '620px',
+        background: 'linear-gradient(165deg, #0B132B 0%, #1C2541 45%, #0B132B 100%)',
+        border: '1px solid rgba(255, 255, 255, 0.1)',
         borderRadius: '16px',
-        boxShadow: '0 20px 45px -15px rgba(23, 105, 170, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03)',
+        boxShadow: '0 25px 50px -12px rgba(11, 19, 43, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '32px 28px',
         position: 'relative',
         overflow: 'hidden',
+        color: '#FFFFFF',
       }}
     >
-      {/* Background Ambient Radial Glow */}
+      {/* Ambient background glow effects */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
-          top: '-10%',
+          top: '-20%',
           right: '-10%',
           width: '320px',
           height: '320px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(23, 105, 170, 0.08) 0%, rgba(23, 105, 170, 0) 70%)',
+          background: 'radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, rgba(14, 165, 233, 0) 70%)',
+          pointerEvents: 'none',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          bottom: '-15%',
+          left: '-10%',
+          width: '300px',
+          height: '300px',
+          borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0) 70%)',
           pointerEvents: 'none',
         }}
       />
 
-      {/* Top Header Section */}
-      <div>
+      {/* TOP HEADER */}
+      <div style={{ position: 'relative', zIndex: 1 }}>
         <div
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '6px',
-            padding: '4px 10px',
-            borderRadius: '20px',
-            background: 'var(--accent-pale, #EAF3FB)',
-            border: '1px solid rgba(23, 105, 170, 0.2)',
+            gap: '8px',
+            padding: '5px 12px',
+            borderRadius: '24px',
+            background: 'rgba(16, 185, 129, 0.12)',
+            border: '1px solid rgba(16, 185, 129, 0.3)',
             marginBottom: '16px',
           }}
         >
           <span
             style={{
-              width: '6px',
-              height: '6px',
+              width: '7px',
+              height: '7px',
               borderRadius: '50%',
-              backgroundColor: '#16a34a',
+              backgroundColor: '#10B981',
               display: 'inline-block',
-              boxShadow: '0 0 8px #16a34a',
+              boxShadow: '0 0 10px #10B981',
             }}
           />
           <span
             style={{
-              fontSize: '10px',
+              fontSize: '10.5px',
               fontWeight: 700,
-              letterSpacing: '0.06em',
+              letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              color: 'var(--accent-primary, #1769AA)',
+              color: '#34D399',
             }}
           >
-            Realtime Freight Clearinghouse
+            REALTIME FREIGHT CLEARINGHOUSE
           </span>
         </div>
 
         <h2
           style={{
-            fontSize: '20px',
-            fontWeight: 700,
-            color: 'var(--text-primary, #243447)',
+            fontSize: '22px',
+            fontWeight: 800,
+            color: '#F8FAFC',
             lineHeight: 1.25,
-            margin: '0 0 8px 0',
-            fontFamily: 'Inter, Segoe UI, sans-serif',
+            margin: '0 0 10px 0',
+            letterSpacing: '-0.02em',
           }}
         >
-          Autonomous Logistics &amp; Dynamic Spot Auctions
+          The Modern Operating System for Global Freight
         </h2>
         <p
           style={{
-            fontSize: '11px',
-            color: 'var(--text-secondary, #68778A)',
-            lineHeight: 1.5,
+            fontSize: '12px',
+            color: '#94A3B8',
+            lineHeight: 1.55,
             margin: 0,
-            maxWidth: '320px',
+            maxWidth: '380px',
           }}
         >
-          Sub-second rate matching, cryptographically sealed carrier bids, and multi-currency global settlement.
+          Sub-second container rate discovery, dynamic reverse spot auctions, and direct verified counterparty settlement.
         </p>
       </div>
 
-      {/* Center 3D Isometric Viewport */}
-      <div
-        className="isometric-3d-scene"
-        style={{
-          width: '100%',
-          height: '240px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          perspective: '1200px',
-          perspectiveOrigin: '50% 40%',
-          position: 'relative',
-          margin: '12px 0',
-        }}
-      >
-        {/* Isometric Grid Floor Plane */}
+      {/* CENTER: LIVE CORRIDOR BENCHMARKS & PLATFORM PULSE */}
+      <div style={{ position: 'relative', zIndex: 1, margin: '20px 0' }}>
         <div
-          className="isometric-grid-plane"
           style={{
-            position: 'absolute',
-            width: '280px',
-            height: '280px',
-            transform: 'rotateX(60deg) rotateZ(-45deg)',
-            backgroundImage:
-              'linear-gradient(to right, rgba(23, 105, 170, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(23, 105, 170, 0.1) 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
-            borderRadius: '24px',
-            pointerEvents: 'none',
+            background: 'rgba(15, 23, 42, 0.75)',
+            border: '1px solid rgba(255, 255, 255, 0.12)',
+            borderRadius: '12px',
+            padding: '16px',
+            backdropFilter: 'blur(12px)',
+            boxShadow: '0 12px 30px rgba(0, 0, 0, 0.35)',
           }}
-        />
-
-        {/* 3D Floating Container Assembly */}
-        <div className="isometric-container-assembly">
-          {/* Top Face */}
-          <div className="face face-top">
-            <div className="container-roof-ridge" />
-            <div className="roof-accent-corner corner-tl" />
-            <div className="roof-accent-corner corner-tr" />
-            <div className="roof-accent-corner corner-bl" />
-            <div className="roof-accent-corner corner-br" />
-          </div>
-
-          {/* Front Face */}
-          <div className="face face-front">
-            <div className="container-door-split">
-              <div className="door-panel">
-                <div className="lock-rod" />
-                <span className="door-label">FR8X</span>
-              </div>
-              <div className="door-panel">
-                <div className="lock-rod" />
-                <span className="door-label">40HC</span>
-              </div>
+        >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: '12px',
+              paddingBottom: '10px',
+              borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Activity size={13} style={{ color: '#38BDF8' }} />
+              <span style={{ fontSize: '11px', fontWeight: 700, color: '#E2E8F0', letterSpacing: '0.04em' }}>
+                LIVE CORRIDOR INTELLIGENCE
+              </span>
             </div>
-            <div className="container-status-led" />
+            <span
+              style={{
+                fontSize: '10px',
+                fontWeight: 700,
+                color: '#34D399',
+                background: 'rgba(16, 185, 129, 0.12)',
+                padding: '2px 8px',
+                borderRadius: '10px',
+                border: '1px solid rgba(16, 185, 129, 0.25)',
+              }}
+            >
+              LIVE FEED
+            </span>
           </div>
 
-          {/* Left/Side Face */}
-          <div className="face face-left">
-            <div className="container-corrugation" />
-            <div className="side-badge">
-              <span>ISO 6346</span>
-              <span className="speed-dot" />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            {corridors.map((c, i) => {
+              const isActive = activeLaneIndex === i;
+              return (
+                <div
+                  key={c.route}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '8px 12px',
+                    borderRadius: '8px',
+                    background: isActive ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.02)',
+                    border: isActive ? '1px solid rgba(56, 189, 248, 0.4)' : '1px solid rgba(255, 255, 255, 0.04)',
+                    transition: 'all 0.3s ease',
+                  }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <span style={{ fontSize: '12px', fontWeight: 700, color: '#F1F5F9', fontFamily: 'monospace' }}>
+                        {c.route}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: '9.5px',
+                          color: c.tagColor,
+                          fontWeight: 600,
+                          background: 'rgba(255, 255, 255, 0.06)',
+                          padding: '1px 5px',
+                          borderRadius: '4px',
+                        }}
+                      >
+                        {c.mode}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '10px', color: '#94A3B8', marginTop: '2px' }}>
+                      {c.origin} → {c.dest} · <span style={{ color: '#CBD5E1' }}>{c.carrier}</span>
+                    </div>
+                  </div>
+
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: '13px', fontWeight: 800, color: '#38BDF8', fontFamily: 'monospace' }}>
+                      {c.rate}
+                    </div>
+                    <div style={{ fontSize: '9.5px', fontWeight: 600, color: '#34D399', marginTop: '2px' }}>
+                      {c.change}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 3 CORE ENTERPRISE VALUE PILLARS */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+            <div
+              style={{
+                width: '28px',
+                height: '28px',
+                borderRadius: '6px',
+                background: 'rgba(14, 165, 233, 0.15)',
+                border: '1px solid rgba(14, 165, 233, 0.3)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                marginTop: '1px',
+              }}
+            >
+              <Gavel size={14} style={{ color: '#38BDF8' }} />
+            </div>
+            <div>
+              <b style={{ fontSize: '12px', color: '#F1F5F9', display: 'block', fontWeight: 700 }}>
+                Dynamic Reverse Spot Auctions
+              </b>
+              <span style={{ fontSize: '11px', color: '#94A3B8', lineHeight: 1.4, display: 'block' }}>
+                Verified carriers bid downward in sealed real-time rounds, cutting freight procurement costs.
+              </span>
             </div>
           </div>
 
-          {/* Container Ambient Drop Shadow */}
-          <div className="container-shadow" />
-        </div>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+            <div
+              style={{
+                width: '28px',
+                height: '28px',
+                borderRadius: '6px',
+                background: 'rgba(16, 185, 129, 0.15)',
+                border: '1px solid rgba(16, 185, 129, 0.3)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                marginTop: '1px',
+              }}
+            >
+              <TrendingUp size={14} style={{ color: '#34D399' }} />
+            </div>
+            <div>
+              <b style={{ fontSize: '12px', color: '#F1F5F9', display: 'block', fontWeight: 700 }}>
+                Global i-Rate Tariff Matrix
+              </b>
+              <span style={{ fontSize: '11px', color: '#94A3B8', lineHeight: 1.4, display: 'block' }}>
+                Benchmark ocean and air rates with live multi-currency interbank forex conversion.
+              </span>
+            </div>
+          </div>
 
-        {/* Floating Data Nodes orbiting the 3D Container */}
-        <div className="floating-tag tag-ocean">
-          <Globe2 size={11} className="tag-icon" />
-          <span>FCL / LCL Spot Ocean</span>
-        </div>
-
-        <div className="floating-tag tag-air">
-          <Activity size={11} className="tag-icon" />
-          <span>Air Freight Priority</span>
-        </div>
-
-        <div className="floating-tag tag-ground">
-          <Radio size={11} className="tag-icon" />
-          <span>FTL / PTL Linehaul</span>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+            <div
+              style={{
+                width: '28px',
+                height: '28px',
+                borderRadius: '6px',
+                background: 'rgba(168, 85, 247, 0.15)',
+                border: '1px solid rgba(168, 85, 247, 0.3)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                marginTop: '1px',
+              }}
+            >
+              <Users size={14} style={{ color: '#C084FC' }} />
+            </div>
+            <div>
+              <b style={{ fontSize: '12px', color: '#F1F5F9', display: 'block', fontWeight: 700 }}>
+                100% KYC &amp; DGFT Verified Network
+              </b>
+              <span style={{ fontSize: '11px', color: '#94A3B8', lineHeight: 1.4, display: 'block' }}>
+                Direct trade communication (Nexus) exclusively between legally audited freight organizations.
+              </span>
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Bottom Live Metrics & Security Footer */}
+      {/* FOOTER: SYSTEM HEALTH & SECURITY ASSURANCE */}
       <div
         style={{
-          borderTop: '1px solid var(--border-default, #E5EAF0)',
+          borderTop: '1px solid rgba(255, 255, 255, 0.1)',
           paddingTop: '16px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '10px',
+          gap: '8px',
+          position: 'relative',
+          zIndex: 1,
         }}
       >
         <div
@@ -227,20 +385,28 @@ export default function LogisticsHero3D() {
             fontSize: '11px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-secondary, #68778A)' }}>
-            <Activity size={12} color="var(--accent-primary, #1769AA)" />
-            <span>Exchange Engine</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#94A3B8' }}>
+            <span
+              style={{
+                width: '6px',
+                height: '6px',
+                borderRadius: '50%',
+                backgroundColor: '#10B981',
+                display: 'inline-block',
+              }}
+            />
+            <span>Exchange Engine SLA 99.98%</span>
           </div>
           <span
-            className="ui-tabular"
             style={{
               fontFamily: 'monospace',
               fontSize: '11px',
-              fontWeight: 600,
-              color: 'var(--accent-primary, #1769AA)',
-              background: 'var(--accent-pale, #EAF3FB)',
+              fontWeight: 700,
+              color: '#38BDF8',
+              background: 'rgba(56, 189, 248, 0.1)',
               padding: '2px 8px',
               borderRadius: '4px',
+              border: '1px solid rgba(56, 189, 248, 0.2)',
             }}
           >
             {mounted && utcTime ? utcTime : '--:--:-- UTC'}
@@ -253,262 +419,13 @@ export default function LogisticsHero3D() {
             alignItems: 'center',
             gap: '6px',
             fontSize: '10.5px',
-            color: 'var(--text-secondary, #68778A)',
+            color: '#94A3B8',
           }}
         >
-          <ShieldCheck size={13} style={{ color: '#16a34a', flexShrink: 0 }} />
-          <span>Continuous RLS Partitioning &amp; Zero-Trust Authorization</span>
+          <ShieldCheck size={13} style={{ color: '#34D399', flexShrink: 0 }} />
+          <span>Continuous RLS Partitioning · 256-Bit TLS Bank-Grade Encryption</span>
         </div>
       </div>
-
-      {/* Embedded High-Fidelity 3D Styles */}
-      <style jsx>{`
-        .isometric-container-assembly {
-          position: relative;
-          width: 140px;
-          height: 100px;
-          transform-style: preserve-3d;
-          transform: rotateX(24deg) rotateY(-32deg) translateY(-8px);
-          animation: float3D 6s ease-in-out infinite alternate;
-          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .isometric-3d-scene:hover .isometric-container-assembly {
-          transform: rotateX(20deg) rotateY(-26deg) translateY(-14px) scale(1.04);
-        }
-
-        @keyframes float3D {
-          0% {
-            transform: rotateX(24deg) rotateY(-32deg) translateY(0px);
-          }
-          100% {
-            transform: rotateX(22deg) rotateY(-35deg) translateY(-12px);
-          }
-        }
-
-        .face {
-          position: absolute;
-          box-sizing: border-box;
-          transform-style: preserve-3d;
-        }
-
-        /* Top Roof Face */
-        .face-top {
-          width: 140px;
-          height: 80px;
-          background: linear-gradient(135deg, #2575B8 0%, #1769AA 100%);
-          transform: rotateX(90deg) translateZ(50px);
-          border: 1px solid rgba(255, 255, 255, 0.4);
-          box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.2);
-        }
-
-        .container-roof-ridge {
-          position: absolute;
-          inset: 4px;
-          background: repeating-linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.1) 0px,
-            rgba(255, 255, 255, 0.1) 4px,
-            transparent 4px,
-            transparent 12px
-          );
-        }
-
-        .roof-accent-corner {
-          position: absolute;
-          width: 10px;
-          height: 10px;
-          background: #EAF3FB;
-          border: 1px solid #1769AA;
-        }
-        .corner-tl { top: 2px; left: 2px; }
-        .corner-tr { top: 2px; right: 2px; }
-        .corner-bl { bottom: 2px; left: 2px; }
-        .corner-br { bottom: 2px; right: 2px; }
-
-        /* Front Door Face */
-        .face-front {
-          width: 140px;
-          height: 100px;
-          background: linear-gradient(180deg, #1769AA 0%, #0F4C7E 100%);
-          transform: translateZ(40px);
-          border: 1px solid rgba(255, 255, 255, 0.25);
-          display: flex;
-          align-items: center;
-          justifyContent: space-between;
-          padding: 8px;
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-        }
-
-        .container-door-split {
-          display: flex;
-          width: 100%;
-          height: 100%;
-          gap: 4px;
-        }
-
-        .door-panel {
-          flex: 1;
-          background: linear-gradient(180deg, #135A94 0%, #0D3E68 100%);
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          position: relative;
-          display: flex;
-          align-items: center;
-          justifyContent: center;
-        }
-
-        .lock-rod {
-          position: absolute;
-          top: 6px;
-          bottom: 6px;
-          width: 3px;
-          background: #C3D5E8;
-          box-shadow: 0 0 3px rgba(0, 0, 0, 0.4);
-        }
-        .door-panel:first-child .lock-rod { right: 8px; }
-        .door-panel:last-child .lock-rod { left: 8px; }
-
-        .door-label {
-          font-family: monospace;
-          font-size: 9px;
-          font-weight: 700;
-          color: rgba(255, 255, 255, 0.85);
-          letter-spacing: 1px;
-        }
-
-        .container-status-led {
-          position: absolute;
-          bottom: 6px;
-          right: 6px;
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #22c55e;
-          box-shadow: 0 0 6px #22c55e;
-          animation: pulseLed 2s infinite ease-in-out;
-        }
-
-        @keyframes pulseLed {
-          0%, 100% { opacity: 0.6; transform: scale(0.9); }
-          50% { opacity: 1; transform: scale(1.2); }
-        }
-
-        /* Left Face */
-        .face-left {
-          width: 80px;
-          height: 100px;
-          background: linear-gradient(180deg, #0E426E 0%, #092B48 100%);
-          transform: rotateY(-90deg) translateZ(40px);
-          border: 1px solid rgba(255, 255, 255, 0.15);
-          padding: 6px;
-          overflow: hidden;
-          position: relative;
-        }
-
-        .container-corrugation {
-          position: absolute;
-          inset: 0;
-          background: repeating-linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.25) 0px,
-            rgba(0, 0, 0, 0.25) 5px,
-            rgba(255, 255, 255, 0.08) 5px,
-            rgba(255, 255, 255, 0.08) 10px
-          );
-        }
-
-        .side-badge {
-          position: relative;
-          z-index: 2;
-          display: inline-flex;
-          align-items: center;
-          gap: 4px;
-          padding: 2px 5px;
-          background: rgba(0, 0, 0, 0.4);
-          border-radius: 3px;
-          color: #EAF3FB;
-          font-family: monospace;
-          font-size: 8px;
-          letter-spacing: 0.5px;
-        }
-
-        .speed-dot {
-          width: 4px;
-          height: 4px;
-          border-radius: 50%;
-          background: #60A5FA;
-        }
-
-        /* Ambient Ground Shadow */
-        .container-shadow {
-          position: absolute;
-          width: 150px;
-          height: 90px;
-          background: radial-gradient(ellipse, rgba(15, 42, 68, 0.35) 0%, transparent 70%);
-          transform: rotateX(90deg) translateZ(-65px);
-          filter: blur(8px);
-          border-radius: 50%;
-        }
-
-        /* Orbiting Badges */
-        .floating-tag {
-          position: absolute;
-          display: flex;
-          align-items: center;
-          gap: 5px;
-          padding: 5px 9px;
-          border-radius: 20px;
-          background: rgba(255, 255, 255, 0.95);
-          border: 1px solid var(--border-default, #E5EAF0);
-          box-shadow: 0 8px 18px -4px rgba(23, 105, 170, 0.12), 0 2px 4px rgba(0, 0, 0, 0.04);
-          font-size: 10px;
-          font-weight: 600;
-          color: var(--text-primary, #243447);
-          backdrop-filter: blur(8px);
-          pointer-events: none;
-          white-space: nowrap;
-          transition: transform 0.3s ease;
-        }
-
-        .tag-ocean {
-          top: 15px;
-          left: 10px;
-          animation: bobOcean 5s ease-in-out infinite alternate;
-        }
-
-        .tag-air {
-          bottom: 25px;
-          right: 8px;
-          animation: bobAir 4.5s ease-in-out infinite alternate;
-        }
-
-        .tag-ground {
-          top: 35px;
-          right: 15px;
-          animation: bobGround 6s ease-in-out infinite alternate;
-        }
-
-        @keyframes bobOcean {
-          0% { transform: translateY(0px); }
-          100% { transform: translateY(-7px); }
-        }
-        @keyframes bobAir {
-          0% { transform: translateY(0px); }
-          100% { transform: translateY(-9px); }
-        }
-        @keyframes bobGround {
-          0% { transform: translateY(0px); }
-          100% { transform: translateY(-5px); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .isometric-container-assembly,
-          .floating-tag,
-          .container-status-led {
-            animation: none !important;
-          }
-        }
-      `}</style>
     </div>
   );
 }

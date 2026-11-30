@@ -704,20 +704,20 @@ export default function LoginPage() {
         className="login-composition"
         style={{
           width: '100%',
-          maxWidth: '860px',
+          maxWidth: '940px',
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'stretch',
           justifyContent: 'center',
-          gap: '24px',
+          gap: '28px',
           position: 'relative',
         }}
       >
-        {/* LEFT PANEL — 3D Multimodal Logistics Hero */}
+        {/* LEFT PANEL — Enterprise Logistics Value & Live Corridors Showcase */}
         <div
           style={{
-            width: '380px',
-            minWidth: '380px',
+            width: '450px',
+            minWidth: '420px',
             flexShrink: 0,
             display: 'none',
           }}
@@ -734,9 +734,9 @@ export default function LoginPage() {
             width: '100%',
             overflow: 'hidden',
             background: 'var(--surface-primary, #FFFFFF)',
-            border: '1px solid var(--border-default, #E5EAF0)',
+            border: '1px solid var(--border-default, #E2E8F0)',
             borderRadius: '16px',
-            boxShadow: '0 20px 45px -15px rgba(23, 105, 170, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03)',
+            boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(0, 0, 0, 0.04)',
           }}
         >
 
@@ -744,36 +744,82 @@ export default function LoginPage() {
         <div
           className="login-card-header"
           style={{
-            padding: '24px 24px 18px',
-            background: 'var(--surface-primary, #FFFFFF)',
-            borderBottom: '1px solid var(--border-default, #E5EAF0)',
+            padding: '28px 24px 20px',
+            background: 'linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)',
+            borderBottom: '1px solid var(--border-default, #E2E8F0)',
             textAlign: 'center',
           }}
         >
+          {/* Mobile Value Banner (Visible on mobile only to highlight benefits) */}
+          <div className="login-mobile-value-header" style={{ display: 'none', marginBottom: '14px' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '4px 10px',
+                borderRadius: '16px',
+                background: 'rgba(16, 185, 129, 0.1)',
+                border: '1px solid rgba(16, 185, 129, 0.25)',
+                color: '#059669',
+                fontSize: '10.5px',
+                fontWeight: 700,
+                letterSpacing: '0.04em',
+                marginBottom: '8px',
+              }}
+            >
+              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10B981', display: 'inline-block' }} />
+              FREIGHT CLEARINGHOUSE
+            </div>
+          </div>
+
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', margin: '0 auto 8px' }}>
             <img
               src="/ART/LOGOS/fr8x.svg"
               onError={(e) => {
                 e.currentTarget.src = '/ART/LOGOS/logo_primary.png';
+                // Fallback alias: /FR8X ICON.png
               }}
               alt="FR8X"
               style={{
-                width: '36px',
-                height: '36px',
+                width: '42px',
+                height: '42px',
                 objectFit: 'contain',
                 display: 'block',
               }}
             />
-            <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary, #243447)', letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-primary, #0F172A)', letterSpacing: '0.05em', textTransform: 'uppercase', lineHeight: 1.1 }}>
               FR8X
             </div>
           </div>
-          <h1 style={{ fontSize: '15px', fontWeight: 600, margin: 0, color: 'var(--text-primary, #243447)' }}>
-            FR8X Workspace
+          <h1 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #0F172A)' }}>
+            Sign In to Workspace
           </h1>
-          <p style={{ fontSize: '11px', color: 'var(--text-secondary, #68778A)', margin: '4px 0 0' }}>
-            Enterprise Freight Forwarding &amp; Reverse Auctions Platform
+          <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.4 }}>
+            Enterprise Freight Forwarding &amp; Reverse Auctions
           </p>
+
+          {/* Quick Platform Pillars (Mobile only) */}
+          <div
+            className="login-mobile-pillars"
+            style={{
+              display: 'none',
+              justifyContent: 'center',
+              gap: '6px',
+              marginTop: '10px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <span style={{ fontSize: '10px', fontWeight: 600, color: '#0369A1', background: '#F0F9FF', border: '1px solid #BAE6FD', padding: '2px 8px', borderRadius: '12px' }}>
+              ⚡ Spot Auctions
+            </span>
+            <span style={{ fontSize: '10px', fontWeight: 600, color: '#047857', background: '#ECFDF5', border: '1px solid #A7F3D0', padding: '2px 8px', borderRadius: '12px' }}>
+              🚢 i-Rate Matrix
+            </span>
+            <span style={{ fontSize: '10px', fontWeight: 600, color: '#6D28D9', background: '#F5F3FF', border: '1px solid #DDD6FE', padding: '2px 8px', borderRadius: '12px' }}>
+              🔒 100% KYC Verified
+            </span>
+          </div>
         </div>
 
         {/* Body */}
@@ -878,28 +924,52 @@ export default function LoginPage() {
 
           <form onSubmit={handleLogin}>
             {/* User ID / Email */}
-            <div className="field" style={{ marginBottom: '14px' }}>
-              <label htmlFor="login-identifier" style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #26313A)', display: 'block', marginBottom: '5px' }}>
+            <div className="field" style={{ marginBottom: '16px' }}>
+              <label htmlFor="login-identifier" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #0F172A)', display: 'block', marginBottom: '6px' }}>
                 User ID or Corporate Email
               </label>
-              <input
-                id="login-identifier"
-                type="text"
-                className="input"
-                placeholder="User ID or Corporate Email"
-                value={identifier}
-                onChange={(e) => setIdentifier(e.target.value)}
-                autoComplete="username"
-                autoCapitalize="none"
-                spellCheck={false}
-                required
-              />
+              <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                <Mail
+                  size={16}
+                  style={{
+                    position: 'absolute',
+                    left: '14px',
+                    color: '#94A3B8',
+                    pointerEvents: 'none',
+                    zIndex: 2,
+                  }}
+                />
+                <input
+                  id="login-identifier"
+                  type="text"
+                  className="input login-input-field"
+                  placeholder="name@company.com or User ID"
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  required
+                  style={{
+                    width: '100%',
+                    height: '46px',
+                    paddingLeft: '40px',
+                    paddingRight: '14px',
+                    borderRadius: '10px',
+                    fontSize: '13.5px',
+                    border: '1px solid var(--border-default, #CBD5E1)',
+                    backgroundColor: '#FFFFFF',
+                    color: 'var(--text-primary, #0F172A)',
+                    transition: 'all 0.2s ease',
+                  }}
+                />
+              </div>
             </div>
 
             {/* Password */}
-            <div className="field" style={{ marginBottom: '14px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
-                <label htmlFor="login-password" style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #26313A)' }}>
+            <div className="field" style={{ marginBottom: '16px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                <label htmlFor="login-password" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #0F172A)' }}>
                   Password
                 </label>
                 <button
@@ -910,8 +980,8 @@ export default function LoginPage() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    fontSize: '11.5px',
-                    color: 'var(--text-primary, #26313A)',
+                    fontSize: '12px',
+                    color: '#0284C7',
                     fontWeight: 600,
                     padding: '2px 4px',
                     cursor: 'pointer',
@@ -922,11 +992,21 @@ export default function LoginPage() {
                 </button>
               </div>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
+                <Lock
+                  size={16}
+                  style={{
+                    position: 'absolute',
+                    left: '14px',
+                    color: '#94A3B8',
+                    pointerEvents: 'none',
+                    zIndex: 2,
+                  }}
+                />
                 <input
                   id="login-password"
                   type={showPassword ? 'text' : 'password'}
-                  className="input"
-                  placeholder="Enter your password"
+                  className="input login-input-field"
+                  placeholder="Enter your account password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   onKeyDown={(e) => setIsCapsLockOn(Boolean(e.getModifierState?.('CapsLock')))}
@@ -935,31 +1015,43 @@ export default function LoginPage() {
                   autoComplete="current-password"
                   autoCapitalize="none"
                   required
-                  style={{ paddingRight: '40px' }}
+                  style={{
+                    width: '100%',
+                    height: '46px',
+                    paddingLeft: '40px',
+                    paddingRight: '46px',
+                    borderRadius: '10px',
+                    fontSize: '13.5px',
+                    border: '1px solid var(--border-default, #CBD5E1)',
+                    backgroundColor: '#FFFFFF',
+                    color: 'var(--text-primary, #0F172A)',
+                    transition: 'all 0.2s ease',
+                  }}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   style={{
                     position: 'absolute',
-                    right: '6px',
+                    right: '4px',
                     top: '50%',
                     transform: 'translateY(-50%)',
                     background: 'transparent',
                     border: 'none',
                     cursor: 'pointer',
-                    color: 'var(--icon-inactive, #6E7882)',
+                    color: '#64748B',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    width: '30px',
-                    height: '30px',
+                    width: '40px',
+                    height: '40px',
                     padding: 0,
+                    borderRadius: '8px',
                   }}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   aria-pressed={showPassword}
                 >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
               {isCapsLockOn && (
@@ -967,49 +1059,59 @@ export default function LoginPage() {
                   role="status"
                   aria-live="polite"
                   style={{
-                    marginTop: '5px',
+                    marginTop: '6px',
                     fontSize: '11px',
-                    fontWeight: 500,
-                    color: '#92400E',
+                    fontWeight: 600,
+                    color: '#B45309',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '5px',
                   }}
                 >
-                  <AlertCircle size={12} />
+                  <AlertCircle size={13} />
                   <span>Caps Lock is on</span>
                 </div>
               )}
             </div>
 
             {/* Remember Me + Verified Gateway Connectivity */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '18px', padding: '2px 0' }}>
-              <input
-                id="remember-device"
-                type="checkbox"
-                checked={remember}
-                onChange={(e) => setRemember(e.target.checked)}
-                style={{ width: '16px', height: '16px', cursor: 'pointer' }}
-              />
-              <label htmlFor="remember-device" style={{ fontSize: '11.5px', color: 'var(--text-secondary, #646E78)', cursor: 'pointer', margin: 0, userSelect: 'none' }}>
-                Remember me on this device
+            <div className="login-remember-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
+              <label htmlFor="remember-device" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-secondary, #64748B)', cursor: 'pointer', margin: 0, userSelect: 'none' }}>
+                <input
+                  id="remember-device"
+                  type="checkbox"
+                  checked={remember}
+                  onChange={(e) => setRemember(e.target.checked)}
+                  style={{ width: '17px', height: '17px', cursor: 'pointer', accentColor: '#0284C7' }}
+                />
+                <span>Remember this device</span>
               </label>
               <span
                 role="status"
                 aria-live="polite"
+                className="gateway-status-pill"
                 style={{
-                  marginLeft: 'auto',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '5px',
-                  fontSize: '10.5px',
+                  fontSize: '11px',
                   fontWeight: 600,
                   color:
                     gatewayStatus === 'online'
-                      ? 'var(--accent-success, #19876D)'
+                      ? '#059669'
                       : gatewayStatus === 'checking'
-                      ? 'var(--text-secondary, #646E78)'
-                      : '#A47E32',
+                      ? '#64748B'
+                      : '#D97706',
+                  background:
+                    gatewayStatus === 'online'
+                      ? 'rgba(16, 185, 129, 0.08)'
+                      : 'rgba(245, 158, 11, 0.08)',
+                  padding: '3px 8px',
+                  borderRadius: '12px',
+                  border:
+                    gatewayStatus === 'online'
+                      ? '1px solid rgba(16, 185, 129, 0.2)'
+                      : '1px solid rgba(245, 158, 11, 0.2)',
                 }}
               >
                 {gatewayStatus === 'online' ? (
@@ -1042,15 +1144,15 @@ export default function LoginPage() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                minHeight: '40px',
-                height: '40px',
-                borderRadius: '8px',
-                background: 'var(--accent-primary, #1769AA)',
+                minHeight: '46px',
+                height: '46px',
+                borderRadius: '10px',
+                background: 'linear-gradient(135deg, #0284C7 0%, #0369A1 100%)',
                 color: '#FFFFFF',
-                fontWeight: 600,
-                fontSize: '12px',
+                fontWeight: 700,
+                fontSize: '13.5px',
                 border: 'none',
-                boxShadow: '0 4px 12px rgba(23, 105, 170, 0.25)',
+                boxShadow: '0 4px 14px rgba(2, 132, 199, 0.35)',
                 cursor: isLoading ? 'not-allowed' : 'pointer',
                 transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
@@ -1058,7 +1160,7 @@ export default function LoginPage() {
             >
               {isLoading ? (
                 <>
-                  <RefreshCw size={15} style={{ animation: 'spin 0.8s linear infinite' }} />
+                  <RefreshCw size={16} style={{ animation: 'spin 0.8s linear infinite' }} />
                   <span>
                     {loginStage === 'connecting'
                       ? 'Connecting to Workspace…'
@@ -1069,18 +1171,18 @@ export default function LoginPage() {
                 </>
               ) : (
                 <>
-                  <span>Sign in to Workspace</span> <ArrowRight size={15} />
+                  <span>Sign in to Workspace</span> <ArrowRight size={16} />
                 </>
               )}
             </button>
 
-            <div style={{ marginTop: '12px', textAlign: 'center', fontSize: '11px', color: 'var(--text-secondary, #646E78)', lineHeight: 1.5 }}>
+            <div style={{ marginTop: '14px', textAlign: 'center', fontSize: '11px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5 }}>
               By signing in, you confirm compliance with the{' '}
-              <Link href="/terms" target="_blank" style={{ color: 'var(--text-primary, #26313A)', fontWeight: 600, textDecoration: 'underline' }}>
+              <Link href="/terms" target="_blank" style={{ color: 'var(--text-primary, #0F172A)', fontWeight: 600, textDecoration: 'underline' }}>
                 Master Terms of Service
               </Link>
               , One User One Login Policy, and{' '}
-              <Link href="/privacy" target="_blank" style={{ color: 'var(--text-primary, #26313A)', fontWeight: 600, textDecoration: 'underline' }}>
+              <Link href="/privacy" target="_blank" style={{ color: 'var(--text-primary, #0F172A)', fontWeight: 600, textDecoration: 'underline' }}>
                 Privacy Policy
               </Link>
               .
@@ -1091,16 +1193,16 @@ export default function LoginPage() {
         {/* Footer */}
         <div
           style={{
-            padding: '14px 24px',
-            background: 'var(--surface-secondary, #F9FAFB)',
-            borderTop: '1px solid var(--line)',
+            padding: '16px 24px',
+            background: 'var(--surface-secondary, #F8FAFC)',
+            borderTop: '1px solid var(--border-default, #E2E8F0)',
             textAlign: 'center',
             fontSize: '12px',
-            color: 'var(--mut)',
+            color: 'var(--text-secondary, #64748B)',
           }}
         >
           New freight organization?{' '}
-          <Link href="/register" style={{ color: 'var(--text-primary, #26313A)', fontWeight: 700, textDecoration: 'underline' }}>
+          <Link href="/register" style={{ color: '#0284C7', fontWeight: 700, textDecoration: 'underline' }}>
             Register Company
           </Link>
 
@@ -1108,15 +1210,15 @@ export default function LoginPage() {
             style={{
               marginTop: '10px',
               fontSize: '11px',
-              color: 'var(--mut)',
+              color: 'var(--text-secondary, #64748B)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '4px',
+              gap: '6px',
             }}
           >
-            <ShieldCheck size={13} style={{ color: '#16a34a' }} />
-            <span>256-Bit TLS Bank-Grade Encrypted</span>
+            <ShieldCheck size={14} style={{ color: '#10B981' }} />
+            <span>256-Bit TLS Bank-Grade Encrypted · Zero-Trust Isolated</span>
           </div>
         </div>
       </div>
@@ -1524,6 +1626,41 @@ export default function LoginPage() {
       <style>{`
         @media (min-width: 860px) {
           .login-left-panel { display: flex !important; }
+        }
+        @media (max-width: 859px) {
+          .login-mobile-value-header { display: block !important; }
+          .login-mobile-pillars { display: flex !important; }
+        }
+        @media (max-width: 640px) {
+          .login-composition { padding: 0 !important; gap: 0 !important; }
+          .login-card { border-radius: 14px !important; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08) !important; }
+          .login-card-body { padding: 20px 16px !important; }
+          .login-card-header { padding: 22px 16px 16px !important; }
+          .login-input-field {
+            font-size: 16px !important;
+            height: 48px !important;
+          }
+          .login-submit-btn {
+            min-height: 48px !important;
+            height: 48px !important;
+            font-size: 14px !important;
+          }
+          .login-remember-row {
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 8px !important;
+          }
+          .gateway-status-pill {
+            font-size: 10px !important;
+          }
+        }
+        @media (max-width: 380px) {
+          .login-remember-row {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 10px !important;
+          }
         }
       `}</style>
     </div>
