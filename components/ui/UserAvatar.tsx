@@ -190,7 +190,7 @@ export function UserAvatar({
 
   return (
     <div
-      className={`fr8x-user-avatar ${className}`}
+      className={`fr8x-user-avatar avatar ${className}`}
       onClick={onClick}
       title={tooltipTitle}
       style={{
@@ -199,10 +199,15 @@ export function UserAvatar({
         height: `${diameter}px`,
         minWidth: `${diameter}px`,
         minHeight: `${diameter}px`,
+        maxWidth: `${diameter}px`,
+        maxHeight: `${diameter}px`,
+        aspectRatio: '1 / 1',
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
+        flexGrow: 0,
+        flex: '0 0 auto',
         overflow: 'visible', // Ensures bottom-right overlapping company logo is never clipped
         cursor: onClick ? 'pointer' : 'default',
         userSelect: 'none',

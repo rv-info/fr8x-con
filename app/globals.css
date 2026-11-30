@@ -1223,10 +1223,19 @@ a.gf-nav-link[aria-current="page"] {
 }
 
 .user .user-meta,
-.user > div:not(.avatar) {
+.user > div.user-meta,
+.user > div:not(.avatar):not(.fr8x-user-avatar) {
   min-width: 0;
   flex: 1;
   overflow: hidden;
+}
+
+.fr8x-user-avatar,
+.fr8x-avatar-circle,
+.avatar {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  aspect-ratio: 1 / 1 !important;
 }
 
 .user b {

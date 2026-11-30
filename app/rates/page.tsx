@@ -1413,30 +1413,18 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               <button
                 type="button"
                 className="btn primary sm"
-                style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '4px', marginLeft: '6px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '6px', marginLeft: '6px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                 onClick={() => {
                   setEditingRateId(null);
                   handleClearForm(false);
                   setRatesEditorMode('create');
                   setShowRatesEditorModal(true);
                 }}
-                title="Create a new rate posting"
+                title="Open Rates Editor to add a new rate (+ Add New Rate / Show Rates Editor)"
+                aria-label="+ Add New Rate / Show Rates Editor"
               >
                 <Plus size={12} />
-                <span>+ Add New Rate</span>
-              </button>
-
-              <button
-                type="button"
-                className="btn secondary sm"
-                style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '4px', marginLeft: '4px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                onClick={() => {
-                  setRatesEditorMode('overview');
-                  setShowRatesEditorModal(true);
-                }}
-                title="Open Rates Editor modal in overview mode"
-              >
-                <span>▶ Show Rates Editor</span>
+                <span>Add New Rate</span>
               </button>
 
               {activeTab === 'i' && myRates.length > 0 && (

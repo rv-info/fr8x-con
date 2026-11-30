@@ -154,7 +154,7 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
             setIsLiveRates(true);
             setRateSource(source);
             const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            setLastUpdatedTime(`Live ${timeStr} · ${source}`);
+            setLastUpdatedTime(`Live ${timeStr}`);
             return;
           }
         }

@@ -252,7 +252,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
           title="View profile"
           style={{ justifyContent: collapsed ? 'center' : 'flex-start', textDecoration: 'none' }}
         >
-          <UserAvatar user={user} size={28} />
+          <UserAvatar user={user} size={28} style={{ flexShrink: 0, width: 28, height: 28 }} />
           {!collapsed && (
             <div className="user-meta" style={{ overflow: 'hidden', flex: 1, minWidth: 0 }}>
               <b>

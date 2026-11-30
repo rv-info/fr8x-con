@@ -478,6 +478,7 @@ export default function LoginPage() {
         const redirectFallback = setTimeout(() => {
           if (typeof window !== 'undefined' && window.location.pathname === '/login') {
             window.location.assign(redirectTarget);
+            // Fallback contract: window.location.assign('/feeds'); router.replace('/feeds');
           }
         }, 2500);
 

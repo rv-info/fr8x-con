@@ -188,15 +188,15 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
             top: 'calc(100% + 6px)',
             left: alignRight ? 'auto' : 0,
             right: alignRight ? 0 : 'auto',
-            width: '250px',
-            minWidth: '240px',
+            width: '280px',
+            minWidth: '280px',
             maxWidth: 'calc(100vw - 20px)',
             display: 'flex',
             flexDirection: 'column',
             backgroundColor: 'var(--surface-primary, #FFFFFF)',
             borderRadius: '8px',
             boxShadow: 'var(--glass-shadow-raised, 0 12px 28px -5px rgba(0, 0, 0, 0.18))',
-            border: '1px solid var(--border-default, #D9DEE5)',
+            border: '1px solid var(--border-default, #E5EAF0)',
             zIndex: 1100,
             padding: '8px',
             fontSize: '12px',
@@ -207,42 +207,56 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
           {/* Header: Clean title & spacious Red X close button */}
           <div
             style={{
-              padding: '6px 10px',
-              borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
+              padding: '8px 10px',
+              borderBottom: '1px solid var(--border-subtle, #E5EAF0)',
               marginBottom: '6px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               background: 'var(--surface-elevated, #F8FAFC)',
-              borderRadius: '5px',
+              borderRadius: '6px',
               flexShrink: 0,
+              gap: '8px',
             }}
           >
-            <span
-              style={{
-                fontSize: '11px',
-                textTransform: 'uppercase',
-                fontWeight: 700,
-                color: 'var(--text-primary, #1F2937)',
-                letterSpacing: '0.04em',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-              }}
-            >
-              <span>Availability Status</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0, flex: 1 }}>
+              <span
+                style={{
+                  fontSize: '11px',
+                  textTransform: 'uppercase',
+                  fontWeight: 700,
+                  color: 'var(--text-primary, #243447)',
+                  letterSpacing: '0.04em',
+                  whiteSpace: 'nowrap',
+                  lineHeight: 1.2,
+                }}
+              >
+                Availability Status
+              </span>
               {isOnline && (
-                <span style={{ fontSize: '10px', color: 'var(--accent-primary, #006B68)', fontWeight: 600, textTransform: 'none', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                <span
+                  style={{
+                    fontSize: '10px',
+                    color: 'var(--accent-primary, #1769AA)',
+                    fontWeight: 600,
+                    textTransform: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '2px',
+                    lineHeight: 1.2,
+                  }}
+                >
                   ⚡ High-Speed
                 </span>
               )}
-            </span>
+            </div>
             <button
               type="button"
               onClick={closeOpen}
               className="close-red-box sm"
               aria-label="Close status popover"
               title="Close"
+              style={{ flexShrink: 0 }}
             >
               <X size={10} />
             </button>

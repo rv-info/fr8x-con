@@ -1727,7 +1727,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     position: 'absolute',
                     top: 'calc(100% + 6px)',
                     right: 0,
-                    width: '340px',
+                    width: '350px',
                     maxWidth: 'calc(100vw - 20px)',
                     backgroundColor: 'var(--surface-primary, #FFFFFF)',
                     border: '1px solid var(--border-default, #E5EAF0)',
@@ -1750,12 +1750,12 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
 
                 <div className="conv-body" style={{ padding: '12px' }}>
                   {/* Live Feed Status Bar & Sync Control */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', background: 'var(--surface-elevated, #F8FAFC)', padding: '6px 8px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <span className="badge green" style={{ fontSize: '10.5px', fontWeight: 700, padding: '2px 6px' }}>
-                        🟢 {isLiveRates ? 'LIVE INTERBANK FEED' : 'FOREX SYNCED'}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', background: 'var(--surface-elevated, #F8FAFC)', padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5EAF0)', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, flex: 1, overflow: 'hidden' }}>
+                      <span className="badge green" style={{ fontSize: '10px', fontWeight: 700, padding: '2px 6px', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                        🟢 {isLiveRates ? 'LIVE FEED' : 'FOREX SYNCED'}
                       </span>
-                      <span style={{ fontSize: '10.5px', color: 'var(--text-secondary, #68778A)' }}>{lastUpdatedTime}</span>
+                      <span style={{ fontSize: '10.5px', color: 'var(--text-secondary, #68778A)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lastUpdatedTime}</span>
                     </div>
                     <button
                       type="button"
@@ -1766,12 +1766,13 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                         fontWeight: 700,
                         cursor: 'pointer',
                         background: 'var(--surface-primary, #FFFFFF)',
-                        border: '1px solid var(--border-subtle, #E5E7EB)',
+                        border: '1px solid var(--border-subtle, #E5EAF0)',
                         borderRadius: '4px',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '3px',
-                        padding: '2px 6px',
+                        padding: '2px 7px',
+                        flexShrink: 0,
                       }}
                       title="Refresh interbank exchange rates"
                     >

@@ -465,7 +465,8 @@ export function TradeChat() {
       <div
         className="multichattray"
         style={{
-          right: isLauncherOpen ? '348px' : '76px',
+          right: isLauncherOpen ? '425px' : '76px',
+          transition: 'right 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
         {activeWindows.map((win) => (
@@ -547,6 +548,7 @@ export function TradeChat() {
                     className="chatcontact"
                     onClick={() => {
                       openChatWith(c.id);
+                      setIsLauncherOpen(false);
                     }}
                   >
                     <UserAvatar
