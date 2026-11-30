@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getRates, getRateById, saveRate, deleteRate } from '@/lib/db/rates';
+import { getRateDirectoryPage, getRateById, mapRateRowToItem, saveRate, deleteRate } from '@/lib/db/rates';
 import { authenticateUserSession, authenticateGodfatherOperator } from '@/lib/auth-guard';
 import { redis } from '@/lib/redis';
 
@@ -16,10 +16,15 @@ export async function GET(req: NextRequest) {
     const pol = searchParams.get('pol') || undefined;
     const pod = searchParams.get('pod') || undefined;
     const sp = searchParams.get('sp') || undefined;
-    const ownerUid = searchParams.get('ownerUid') || undefined;
+    const requestedLimit = Number(searchParams.get('limit') || 50);
+    const requestedOffset = Number(searchParams.get('offset') || 0);
+    const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(Math.trunc(requestedLimit), 1), 100) : 50;
+    const offset = Number.isFinite(requestedOffset) ? Math.min(Math.max(Math.trunc(requestedOffset), 0), 100000) : 0;
 
-    const rates = await getRates({ pol, pod, sp, ownerUid });
-    return NextResponse.json({ success: true, rates }, { status: 200 });
+    const rows = await getRateDirectoryPage({ pol, pod, sp, offset, limit });
+    const hasMore = rows.length > limit;
+    const rates = rows.slice(0, limit).map((row) => mapRateRowToItem(row, userAuth.user?.uid));
+    return NextResponse.json({ success: true, rates, limit, offset, nextOffset: offset + rates.length, hasMore }, { status: 200 });
   } catch (err: any) {
     console.error('[API/rates] GET error:', err);
     return NextResponse.json(

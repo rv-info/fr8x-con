@@ -531,7 +531,8 @@ export const rateDbService = {
     const { data, error } = await supabase
       .from('rates')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .range(0, 49);
 
     if (error) {
       console.warn('[rateDbService] getRates error:', error.message);

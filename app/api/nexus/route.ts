@@ -21,14 +21,14 @@ export async function GET(req: NextRequest) {
     const isOperator = gfAuth.authenticated;
 
     if (type === 'topics' || type === 'topic') {
-      const posts = await getPosts();
+      const posts = await getPosts({ limit: 50, tag: 'topic' });
       const topics = posts.filter((p) => p.tags && p.tags.includes('topic'));
       return NextResponse.json({ success: true, topics }, { status: 200 });
     }
 
     if (type === 'reviews' || type === 'review') {
-      const companyId = searchParams.get('companyId') || '';
-      const reviews = await getReviews(companyId);
+      const companyId = searchParams.get('companyId') || undefined;
+      const reviews = await getReviews(companyId, 50);
       return NextResponse.json({ success: true, reviews }, { status: 200 });
     }
 
@@ -46,11 +46,11 @@ export async function GET(req: NextRequest) {
       : getCases({ userId: callerUid });
 
     const [posts, cases] = await Promise.all([
-      getPosts(),
+      getPosts({ limit: 50, tag: 'topic' }),
       casesPromise,
     ]);
     const topics = posts.filter((p) => p.tags && p.tags.includes('topic'));
-    const reviews = await getReviews('');
+    const reviews = await getReviews(undefined, 50);
 
     return NextResponse.json({ success: true, topics, reviews, cases }, { status: 200 });
   } catch (err: any) {

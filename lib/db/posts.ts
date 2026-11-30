@@ -9,13 +9,14 @@
 import { getDbClient } from '@/lib/supabase/server';
 import { PostRow } from '@/lib/supabase/types';
 
-export async function getPosts(options?: { limit?: number; cursor?: string }): Promise<PostRow[]> {
+export async function getPosts(options?: { limit?: number; cursor?: string; tag?: string }): Promise<PostRow[]> {
   const supabase = getDbClient();
   const buildQuery = (withPublishedFilter: boolean) => {
     let q = supabase.from('posts').select('*');
     if (withPublishedFilter) {
       q = q.or('is_published.eq.true,is_published.is.null');
     }
+    if (options?.tag) q = q.contains('tags', [options.tag]);
     q = q.order('created_at', { ascending: false });
     if (options?.cursor) {
       q = q.lt('created_at', options.cursor);

@@ -29,6 +29,7 @@ import {
   Layers,
   ArrowRightLeft,
   Clock,
+  RefreshCw,
   Eye,
   CheckCircle2,
   Calendar,
@@ -87,9 +88,46 @@ const RATE_TYPE_OPTIONS = [
   { value: "Coloader", label: "Coloader" },
 ];
 
+const RATE_TABLE_DEFAULT_WIDTHS = [72, 68, 150, 72, 118, 125, 125, 118, 100, 88, 100, 88, 78, 92, 88, 76, 118, 180, 140];
+
+function parseCsvDocument(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = '';
+  let inQuotes = false;
+
+  for (let index = 0; index < text.length; index += 1) {
+    const character = text[index];
+    if (character === '"') {
+      if (inQuotes && text[index + 1] === '"') {
+        field += '"';
+        index += 1;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (character === ',' && !inQuotes) {
+      row.push(field.trim());
+      field = '';
+    } else if ((character === '\n' || character === '\r') && !inQuotes) {
+      if (character === '\r' && text[index + 1] === '\n') index += 1;
+      row.push(field.trim());
+      if (row.some((value) => value.length > 0)) rows.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += character;
+    }
+  }
+
+  if (inQuotes) throw new Error('CSV contains an unclosed quoted field.');
+  row.push(field.trim());
+  if (row.some((value) => value.length > 0)) rows.push(row);
+  return rows;
+}
+
 export default function RatesPage() {
 
-  const { rates, myRates, addMyRate, updateMyRate, deleteMyRate, clearAllMyRates, bulkImportRates, bulkUpdateRates, masterCarriers, masterLocations, masterEquipment, masterTaxCodes, recordRecentAction, isHydrated } = useData();
+  const { rates, myRates, addMyRate, updateMyRate, deleteMyRate, clearAllMyRates, bulkImportRates, bulkUpdateRates, hasMoreRates, isLoadingMoreRates, loadMoreRates, masterCarriers, masterLocations, masterEquipment, masterTaxCodes, recordRecentAction, isHydrated } = useData();
   const { isLowBandwidth } = useNetwork();
   const { format } = useCurrency();
   const { user } = useAuth();
@@ -143,9 +181,23 @@ export default function RatesPage() {
 
   // Bulk Operations State
   const [selectedRateIdsForBulk, setSelectedRateIdsForBulk] = useState<string[]>([]);
+  const [rateColumnWidths, setRateColumnWidths] = useState<number[]>(RATE_TABLE_DEFAULT_WIDTHS);
+  const rateColumnResizeRef = React.useRef<{ index: number; startX: number; startWidth: number } | null>(null);
+  React.useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('fr8x_rate_table_column_widths') || 'null');
+      if (Array.isArray(saved) && saved.length === RATE_TABLE_DEFAULT_WIDTHS.length && saved.every((width) => Number.isFinite(width) && width >= 56 && width <= 440)) {
+        setRateColumnWidths(saved);
+      }
+    } catch {}
+  }, []);
+  React.useEffect(() => {
+    try { localStorage.setItem('fr8x_rate_table_column_widths', JSON.stringify(rateColumnWidths)); } catch {}
+  }, [rateColumnWidths]);
   const [showBulkAdjustModal, setShowBulkAdjustModal] = useState(false);
   const [bulkPercentAdjustment, setBulkPercentAdjustment] = useState<number>(0);
   const [bulkValidityExtension, setBulkValidityExtension] = useState<string>('');
+  const [bulkFieldEdits, setBulkFieldEdits] = useState({ carrier: '', pol: '', pod: '', d20: '', h40: '', route: '', remark: '' });
   const [viewingRevisionRate, setViewingRevisionRate] = useState<RateItem | null>(null);
 
   // i-Rate Editor Form State — starts completely clean without dummy values
@@ -261,6 +313,9 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
   const [showBulkModal, setShowBulkModal] = useState(false);
   const [bulkStep, setBulkStep] = useState<'upload' | 'map' | 'preview' | 'result'>('upload');
   const [bulkCsvFile, setBulkCsvFile] = useState<File | null>(null);
+  const [isBulkImporting, setIsBulkImporting] = useState(false);
+  const [bulkImportError, setBulkImportError] = useState('');
+  const [bulkImportCount, setBulkImportCount] = useState(0);
   const [parsedRows, setParsedRows] = useState<Partial<RateItem>[]>([]);
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
 
@@ -354,7 +409,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
       if (remarksQ && !r.remark?.toLowerCase().includes(remarksQ)) return false;
 
       if (activeTab === 'i') {
-        return myRateIdSet.has(r.id) || r.isOwner || r.ownerUid === user.uid || r.isSelfPosted;
+        return myRateIdSet.has(r.id) || Boolean(user.uid && r.ownerUid === user.uid);
       }
       if (activeTab === 'expiring') {
         return isExpiringSoon(r.valid) || expiredRateIdSet.has(r.id);
@@ -368,6 +423,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
     podSearch,
     colSearch,
     activeTab,
+    user.uid,
     myRateIdSet,
     expiredRateIdSet,
     rateIndexMap,
@@ -388,6 +444,52 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
   const paginatedRates = React.useMemo(() => {
     return filteredRates.slice(startIndex, endIndex);
   }, [filteredRates, startIndex, endIndex]);
+
+  const isRateOwnedByViewer = (rate: RateItem) => Boolean((user.uid && rate.ownerUid === user.uid) || myRateIdSet.has(rate.id));
+  const visibleOwnedRateIds = paginatedRates.filter(isRateOwnedByViewer).map((rate) => rate.id);
+  const allVisibleOwnedRatesSelected = visibleOwnedRateIds.length > 0 && visibleOwnedRateIds.every((id) => selectedRateIdsForBulk.includes(id));
+
+  const toggleVisibleOwnedRates = () => {
+    setSelectedRateIdsForBulk((previous) => allVisibleOwnedRatesSelected
+      ? previous.filter((id) => !visibleOwnedRateIds.includes(id))
+      : Array.from(new Set([...previous, ...visibleOwnedRateIds])));
+  };
+
+  const beginRateColumnResize = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!(event.target instanceof Element)) return;
+    const header = event.target.closest('th[data-rate-column]');
+    if (!header) return;
+    const bounds = header.getBoundingClientRect();
+    if (bounds.right - event.clientX > 12) return;
+    const index = Number(header.getAttribute('data-rate-column'));
+    if (!Number.isInteger(index) || index < 0) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    rateColumnResizeRef.current = { index, startX: event.clientX, startWidth: rateColumnWidths[index] };
+  };
+
+  const moveRateColumnResize = (event: React.PointerEvent<HTMLDivElement>) => {
+    const resize = rateColumnResizeRef.current;
+    if (!resize) return;
+    const width = Math.min(440, Math.max(56, resize.startWidth + event.clientX - resize.startX));
+    setRateColumnWidths((previous) => previous.map((value, index) => index === resize.index ? width : value));
+  };
+
+  const endRateColumnResize = () => { rateColumnResizeRef.current = null; };
+
+  const handleRateColumnResizeKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (!(event.target instanceof Element)) return;
+    const header = event.target.closest('th[data-rate-column]');
+    if (!header) return;
+    const index = Number(header.getAttribute('data-rate-column'));
+    if (!Number.isInteger(index) || index < 0) return;
+    event.preventDefault();
+    const delta = event.key === 'ArrowRight' ? 16 : -16;
+    setRateColumnWidths((previous) => previous.map((value, columnIndex) => columnIndex === index
+      ? Math.min(440, Math.max(56, value + delta))
+      : value));
+  };
 
   const handleToggleCompare = (rateId: string) => {
     if (comparedRateIds.includes(rateId)) {
@@ -527,12 +629,29 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
   const handleCsvFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    setBulkImportError('');
+    if (file.size > 5 * 1024 * 1024) {
+      toast('CSV files must be 5 MB or smaller.');
+      e.target.value = '';
+      return;
+    }
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+      toast('Please choose a .csv file.');
+      e.target.value = '';
+      return;
+    }
     setBulkCsvFile(file);
 
     const reader = new FileReader();
     reader.onload = (event) => {
-      const text = event.target?.result as string;
-      const lines = text.split('\n').filter((l) => l.trim().length > 0);
+      const text = typeof event.target?.result === 'string' ? event.target.result : '';
+      let lines: string[][];
+      try {
+        lines = parseCsvDocument(text);
+      } catch (error) {
+        toast(error instanceof Error ? error.message : 'Could not parse this CSV file.');
+        return;
+      }
       if (lines.length <= 1) {
         toast('Uploaded file is empty or missing data rows.');
         return;
@@ -542,7 +661,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
       const errors: string[] = [];
 
       for (let i = 1; i < lines.length; i++) {
-        const cols = lines[i].split(',').map((c) => c.trim());
+        const cols = lines[i];
         if (cols.length < 8) {
           errors.push(`Row ${i + 1}: Insufficient column fields.`);
           continue;
@@ -555,6 +674,13 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           continue;
         }
 
+        const parsedD20 = Number(cD20);
+        const parsedH40 = Number(cH40);
+        if (!Number.isFinite(parsedD20) || parsedD20 <= 0 || !Number.isFinite(parsedH40) || parsedH40 <= 0) {
+          errors.push(`Row ${i + 1}: 20DV and 40HC rates must be positive numbers.`);
+          continue;
+        }
+
         rows.push({
           sp: sp || user.company,
           carrier: cCarrier || 'Maersk',
@@ -562,9 +688,9 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           pol: cPol.trim(),
           pod: cPod.trim(),
           fpod: cFpod ? cFpod.trim() : '',
-          d20: Number(cD20) || 1500,
+          d20: parsedD20,
           d20Type: cD20Type || 'Dry Standard',
-          h40: Number(cH40) || 2300,
+          h40: parsedH40,
           h40Type: cH40Type || 'High Cube',
           ft: cFt || '14 days',
           valid: cValid || '2026-09-30',
@@ -583,10 +709,30 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
     reader.readAsText(file);
   };
 
-  const handleConfirmBulkImport = () => {
-    const res = bulkImportRates(parsedRows);
-    setBulkStep('result');
-    toast(`Successfully imported ${res.count} freight rate cards.`);
+  const handleConfirmBulkImport = async () => {
+    if (!bulkCsvFile) {
+      setBulkImportError('Select the original CSV file again so the server can scan it before import.');
+      return;
+    }
+    setIsBulkImporting(true);
+    setBulkImportError('');
+    try {
+      const res = await bulkImportRates(parsedRows, bulkCsvFile);
+      if (res.count > 0) {
+        setBulkImportCount(res.count);
+        setBulkStep('result');
+      } else {
+        const message = res.errors.join(' ');
+        setBulkImportError(message || 'No rates were imported.');
+        toast(message || 'No rates were imported.');
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Rate import failed.';
+      setBulkImportError(message);
+      toast(message);
+    } finally {
+      setIsBulkImporting(false);
+    }
   };
 
   const comparedRatesList = allAvailableRates.filter((r) => comparedRateIds.includes(r.id));
@@ -969,7 +1115,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   Select Freight Rate Matrix (.CSV)
                 </b>
                 <p style={{ fontSize: '11.5px', color: 'var(--mut)', marginBottom: '14px' }}>
-                  Supports container spot sheets, contract renewals, and port-pair tariff tables.
+                  CSVs are inspected on the server before any rate rows are written. Maximum file size: 5 MB.
                 </p>
                 <input
                   type="file"
@@ -999,9 +1145,15 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     Valid Rate Rows Detected: <span style={{ color: 'var(--green)' }}>{parsedRows.length}</span>
                   </b>
                   {validationErrors.length > 0 && (
-                    <span className="badge amber">{validationErrors.length} Warnings Resolved</span>
+                    <span className="badge amber">{validationErrors.length} invalid rows skipped</span>
                   )}
                 </div>
+
+                {bulkImportError && (
+                  <div role="alert" style={{ marginBottom: '10px', padding: '9px 11px', borderRadius: '6px', border: '1px solid #fca5a5', background: '#fef2f2', color: '#991b1b', fontSize: '12px' }}>
+                    {bulkImportError}
+                  </div>
+                )}
 
                 <div className="tablewrap flush" style={{ maxHeight: '220px', overflowY: 'auto' }}>
                   <table className="table sub-table">
@@ -1036,8 +1188,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   <button className="btn secondary" onClick={() => setBulkStep('upload')}>
                     Back
                   </button>
-                  <button className="btn primary" onClick={handleConfirmBulkImport}>
-                    <Check size={13} /> Confirm & Import {parsedRows.length} Rates
+                  <button className="btn primary" disabled={isBulkImporting || parsedRows.length === 0} onClick={handleConfirmBulkImport}>
+                    {isBulkImporting ? <RefreshCw size={13} /> : <Check size={13} />} {isBulkImporting ? 'Scanning & importing…' : `Confirm & Import ${parsedRows.length} Rates`}
                   </button>
                 </div>
               </div>
@@ -1048,7 +1200,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <CheckCircle2 size={44} color="var(--green)" style={{ margin: '0 auto 10px' }} />
                 <h3 style={{ margin: '0 0 6px', fontSize: '16px' }}>Rate Matrix Ingested Successfully!</h3>
                 <p style={{ fontSize: '12px', color: 'var(--mut)' }}>
-                  All validated carrier spot lines are now queryable in your rate intelligence tables.
+                  {bulkImportCount} scanned rate rows are now in your rate intelligence directory.
                 </p>
                 <button
                   className="btn primary"
@@ -1076,8 +1228,32 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <p style={{ fontSize: '12px', color: 'var(--mut)', margin: 0 }}>
-              Apply batch pricing adjustments and validity updates across all selected freight routes simultaneously. An immutable revision entry will be appended to each rate.
+              Update common fields across selected rates, adjust prices, or change validity. Only rates owned by your account are selectable.
             </p>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
+              {([
+                ['carrier', 'Carrier / Line', 'Keep unchanged'],
+                ['pol', 'Port of Loading', 'Keep unchanged'],
+                ['pod', 'Port of Discharge', 'Keep unchanged'],
+                ['d20', '20DV USD', 'Keep unchanged'],
+                ['h40', '40HC USD', 'Keep unchanged'],
+                ['route', 'Routing', 'Keep unchanged'],
+                ['remark', 'Remarks', 'Keep unchanged'],
+              ] as const).map(([key, label, placeholder]) => (
+                <label key={key} className="field" style={{ margin: 0 }}>
+                  <span style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '4px' }}>{label}</span>
+                  <input
+                    className="input"
+                    type={key === 'd20' || key === 'h40' ? 'number' : 'text'}
+                    min={key === 'd20' || key === 'h40' ? 0 : undefined}
+                    placeholder={placeholder}
+                    value={bulkFieldEdits[key]}
+                    onChange={(event) => setBulkFieldEdits((previous) => ({ ...previous, [key]: event.target.value }))}
+                  />
+                </label>
+              ))}
+            </div>
 
             {/* Percentage adjustment */}
             <div className="field">
@@ -1124,6 +1300,13 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 className="btn primary"
                 onClick={async () => {
                   const updates: Partial<RateItem> = {};
+                  if (bulkFieldEdits.carrier.trim()) updates.carrier = bulkFieldEdits.carrier.trim();
+                  if (bulkFieldEdits.pol.trim()) updates.pol = bulkFieldEdits.pol.trim();
+                  if (bulkFieldEdits.pod.trim()) updates.pod = bulkFieldEdits.pod.trim();
+                  if (bulkFieldEdits.d20 && Number(bulkFieldEdits.d20) > 0) updates.d20 = Number(bulkFieldEdits.d20);
+                  if (bulkFieldEdits.h40 && Number(bulkFieldEdits.h40) > 0) updates.h40 = Number(bulkFieldEdits.h40);
+                  if (bulkFieldEdits.route.trim()) updates.route = bulkFieldEdits.route.trim();
+                  if (bulkFieldEdits.remark.trim()) updates.remark = bulkFieldEdits.remark.trim();
                   if (bulkValidityExtension) updates.valid = bulkValidityExtension;
                   await bulkUpdateRates(
                     selectedRateIdsForBulk,
@@ -1134,6 +1317,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   setSelectedRateIdsForBulk([]);
                   setBulkPercentAdjustment(0);
                   setBulkValidityExtension('');
+                  setBulkFieldEdits({ carrier: '', pol: '', pod: '', d20: '', h40: '', route: '', remark: '' });
                 }}
               >
                 Apply Modifications
@@ -1445,16 +1629,15 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </button>
               )}
 
-              {comparedRateIds.length > 0 && (
+              {selectedRateIdsForBulk.length > 0 && (
                 <button
                   className="btn primary sm"
-                  style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '4px', marginLeft: myRates.length > 0 ? '6px' : 'auto' }}
+                  style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '4px', marginLeft: 'auto' }}
                   onClick={() => {
-                    setSelectedRateIdsForBulk(comparedRateIds);
                     setShowBulkAdjustModal(true);
                   }}
                 >
-                  ⚡ Bulk Modify Selected ({comparedRateIds.length})
+                  <Pencil size={12} /> Bulk Edit Selected ({selectedRateIdsForBulk.length})
                 </button>
               )}
             </div>
@@ -1485,17 +1668,21 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <span>Expiring</span>
                 <span className="rates-mobile-tab-badge">{allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length}</span>
               </button>
-              {comparedRateIds.length > 0 && (
+              {visibleOwnedRateIds.length > 0 && (
+                <button type="button" className="rates-mobile-tab-btn" onClick={toggleVisibleOwnedRates}>
+                  <span>{allVisibleOwnedRatesSelected ? 'Clear page selection' : `Select my rates (${visibleOwnedRateIds.length})`}</span>
+                </button>
+              )}
+              {selectedRateIdsForBulk.length > 0 && (
                 <button
                   type="button"
                   className="rates-mobile-tab-btn"
                   style={{ background: '#0284c7', color: '#fff', borderColor: '#0284c7' }}
                   onClick={() => {
-                    setSelectedRateIdsForBulk(comparedRateIds);
                     setShowBulkAdjustModal(true);
                   }}
                 >
-                  <span>⚡ Modify ({comparedRateIds.length})</span>
+                  <span>Bulk edit ({selectedRateIdsForBulk.length})</span>
                 </button>
               )}
             </div>
@@ -1706,51 +1893,46 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           <div className="rates-desktop-table-container">
 
           {/* Full-width rates table fitting screen wide without text wrap */}
-          <div className="tablewrap flush" style={{ overflowX: 'auto', width: '100%' }}>
-            <table className="table rates-compact-table" style={{ fontSize: '11.5px', tableLayout: 'fixed', width: '100%', borderCollapse: 'collapse', minWidth: '1200px' }}>
+          <div
+            className="tablewrap flush rates-table-resize-wrapper"
+            style={{ overflowX: 'auto', width: '100%' }}
+            onPointerDown={beginRateColumnResize}
+            onPointerMove={moveRateColumnResize}
+            onPointerUp={endRateColumnResize}
+            onPointerCancel={endRateColumnResize}
+            onKeyDown={handleRateColumnResizeKey}
+          >
+            <table className="table rates-compact-table" style={{ fontSize: '11.5px', tableLayout: 'fixed', width: '100%', borderCollapse: 'collapse', minWidth: `${rateColumnWidths.reduce((sum, width) => sum + width, 0)}px` }}>
               <colgroup>
-                <col style={{ width: '36px' }} />
-                <col style={{ width: '68px' }} />
-                <col style={{ width: '120px' }} />
-                <col style={{ width: '50px' }} />
-                <col style={{ width: '70px' }} />
-                <col style={{ width: '75px' }} />
-                <col style={{ width: '75px' }} />
-                <col style={{ width: '70px' }} />
-                <col style={{ width: '85px' }} />
-                <col style={{ width: '60px' }} />
-                <col style={{ width: '85px' }} />
-                <col style={{ width: '60px' }} />
-                <col style={{ width: '55px' }} />
-                <col style={{ width: '75px' }} />
-                <col style={{ width: '65px' }} />
-                <col style={{ width: '45px' }} />
-                <col style={{ width: '70px' }} />
-                <col style={{ width: '110px' }} />
-                <col style={{ width: '85px' }} />
+                {rateColumnWidths.map((width, index) => <col key={index} style={{ width: `${width}px` }} />)}
               </colgroup>
               <thead>
                 {/* Header row — clean, high-contrast, zero-curve, 1px outline */}
                 <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)' }}>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 4px', textAlign: 'center', fontWeight: 800, whiteSpace: 'nowrap' }}>CMP</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'center', fontWeight: 800, whiteSpace: 'nowrap' }}>SEQ</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>SERVICE PROVIDER</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 4px', textAlign: 'center', fontWeight: 800, whiteSpace: 'nowrap' }}>LINE</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>POR</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>POL</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>POD</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>FPOD</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'right', fontWeight: 800, whiteSpace: 'nowrap' }}>20DV (USD)</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>20TYPE</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'right', fontWeight: 800, whiteSpace: 'nowrap' }}>40HC (USD)</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>40TYPE</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>F/T</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>DATE</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>TYPE</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'right', fontWeight: 800, whiteSpace: 'nowrap' }}>TT</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>ROUTING</th>
-                  <th style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 14px 8px 6px', fontWeight: 700, whiteSpace: 'nowrap', minWidth: '140px' }}>REMARKS</th>
-                  <th className="rates-sticky-action-col" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 10px', textAlign: 'center', fontWeight: 700, whiteSpace: 'nowrap', minWidth: '115px' }}>ACTIONS</th>
+                  <th data-rate-column={0} tabIndex={0} title="Select rates and resize this column" style={{ color: 'var(--fr8x-text)', fontSize: '10px', padding: '8px 4px', textAlign: 'center', fontWeight: 800, whiteSpace: 'nowrap' }}>
+                    <label style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <input type="checkbox" checked={allVisibleOwnedRatesSelected} onChange={toggleVisibleOwnedRates} aria-label="Select all rates on this page that you own" />
+                      SEL / CMP
+                    </label>
+                  </th>
+                  <th data-rate-column={1} tabIndex={0} title="Resize SEQ column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'center', fontWeight: 800, whiteSpace: 'nowrap' }}>SEQ</th>
+                  <th data-rate-column={2} tabIndex={0} title="Resize service provider column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>SERVICE PROVIDER</th>
+                  <th data-rate-column={3} tabIndex={0} title="Resize line column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 4px', textAlign: 'center', fontWeight: 800, whiteSpace: 'nowrap' }}>LINE</th>
+                  <th data-rate-column={4} tabIndex={0} title="Resize POR column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>POR</th>
+                  <th data-rate-column={5} tabIndex={0} title="Resize POL column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>POL</th>
+                  <th data-rate-column={6} tabIndex={0} title="Resize POD column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>POD</th>
+                  <th data-rate-column={7} tabIndex={0} title="Resize FPOD column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>FPOD</th>
+                  <th data-rate-column={8} tabIndex={0} title="Resize 20DV price column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'right', fontWeight: 800, whiteSpace: 'nowrap' }}>20DV (USD)</th>
+                  <th data-rate-column={9} tabIndex={0} title="Resize 20DV type column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>20TYPE</th>
+                  <th data-rate-column={10} tabIndex={0} title="Resize 40HC price column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'right', fontWeight: 800, whiteSpace: 'nowrap' }}>40HC (USD)</th>
+                  <th data-rate-column={11} tabIndex={0} title="Resize 40HC type column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>40TYPE</th>
+                  <th data-rate-column={12} tabIndex={0} title="Resize free time column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>F/T</th>
+                  <th data-rate-column={13} tabIndex={0} title="Resize date column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>DATE</th>
+                  <th data-rate-column={14} tabIndex={0} title="Resize type column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>TYPE</th>
+                  <th data-rate-column={15} tabIndex={0} title="Resize transit time column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'right', fontWeight: 800, whiteSpace: 'nowrap' }}>TT</th>
+                  <th data-rate-column={16} tabIndex={0} title="Resize routing column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>ROUTING</th>
+                  <th data-rate-column={17} tabIndex={0} title="Resize remarks column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 14px 8px 6px', fontWeight: 700, whiteSpace: 'nowrap', minWidth: '140px' }}>REMARKS</th>
+                  <th data-rate-column={18} tabIndex={0} title="Resize actions column" className="rates-sticky-action-col" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 10px', textAlign: 'center', fontWeight: 700, whiteSpace: 'nowrap', minWidth: '115px' }}>ACTIONS</th>
                 </tr>
                 {/* Per-column search row */}
                 <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)' }}>
@@ -1855,13 +2037,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     const idx = startIndex + pageIdx;
                     const isCompared = comparedRateIds.includes(rate.id);
                     const isExpiring = isExpiringSoon(rate.valid);
-                    const isOwner =
-                      rate.isOwner === true ||
-                      rate.isSelfPosted === true ||
-                      (user?.uid && rate.ownerUid === user.uid) ||
-                      (user?.company && rate.sp?.toLowerCase() === user.company?.toLowerCase()) ||
-                      myRates.some((mr) => mr.id === rate.id) ||
-                      activeTab === 'i';
+                    const isOwner = isRateOwnedByViewer(rate);
 
                     return (
                       <tr
@@ -1869,6 +2045,10 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                         className={isCompared ? 'compared-row' : ''}
                         style={{ background: isCompared ? 'rgba(0, 107, 104, 0.08)' : idx % 2 === 0 ? 'var(--surface-primary, #FFFFFF)' : 'var(--surface-secondary, #F8FAFC)', cursor: 'pointer' }}
                         onClick={() => {
+                          if (!isOwner) {
+                            setSelectedRateDetail(rate);
+                            return;
+                          }
                           setRatesEditorMode('edit');
                           setShowRatesEditorModal(true);
                           setCarrier(rate.carrier);
@@ -1891,6 +2071,21 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                       >
                         <td style={{ textAlign: 'center', padding: '6px 4px', whiteSpace: 'nowrap' }}>
                           <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '3px' }}>
+                            <input
+                              type="checkbox"
+                              checked={selectedRateIdsForBulk.includes(rate.id)}
+                              disabled={!isOwner}
+                              onChange={(e) => {
+                                e.stopPropagation();
+                                setSelectedRateIdsForBulk((previous) => e.target.checked
+                                  ? Array.from(new Set([...previous, rate.id]))
+                                  : previous.filter((id) => id !== rate.id));
+                              }}
+                              onClick={(e) => e.stopPropagation()}
+                              aria-label={`Select ${rate.carrier} rate ${rate.pol} to ${rate.pod} for bulk editing`}
+                              title={isOwner ? 'Select for bulk editing' : 'Only the rate owner can edit this rate'}
+                              style={{ cursor: isOwner ? 'pointer' : 'not-allowed' }}
+                            />
                             <input
                               type="checkbox"
                               checked={isCompared}
@@ -2190,6 +2385,17 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </span>
               </div>
             ) : null}
+            {hasMoreRates && (
+              <button
+                type="button"
+                className="btn secondary sm"
+                disabled={isLoadingMoreRates}
+                onClick={() => void loadMoreRates()}
+                style={{ fontSize: '11px', padding: '5px 10px' }}
+              >
+                {isLoadingMoreRates ? 'Loading directory…' : 'Load 50 more global rates'}
+              </button>
+            )}
           </div>
         </div>
         {/* End of Desktop Table Container */}
@@ -2255,13 +2461,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 const isExpiring = isExpiringSoon(rate.valid);
                 const seqCode = getRateSeq(rate, allAvailableRates.indexOf(rate));
 
-                const isOwner =
-                  rate.isOwner === true ||
-                  rate.isSelfPosted === true ||
-                  (user?.uid && rate.ownerUid === user.uid) ||
-                  (user?.company && rate.sp?.toLowerCase() === user.company?.toLowerCase()) ||
-                  myRates.some((mr) => mr.id === rate.id) ||
-                  activeTab === 'i';
+                const isOwner = isRateOwnedByViewer(rate);
 
                 return (
                   <div
@@ -2270,6 +2470,16 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   >
                     {/* Card Header: Carrier + SP + Type + Status */}
                     <div className="mobile-rate-card-header">
+                      <input
+                        type="checkbox"
+                        checked={selectedRateIdsForBulk.includes(rate.id)}
+                        disabled={!isOwner}
+                        onChange={(event) => setSelectedRateIdsForBulk((previous) => event.target.checked
+                          ? Array.from(new Set([...previous, rate.id]))
+                          : previous.filter((id) => id !== rate.id))}
+                        aria-label={`Select ${rate.carrier} rate ${rate.pol} to ${rate.pod} for bulk editing`}
+                        title={isOwner ? 'Select for bulk editing' : 'Only the rate owner can edit this rate'}
+                      />
                       <div className="mobile-rate-carrier-wrap">
                         <div className="mobile-rate-carrier-icon">
                           {rate.carrier.substring(0, 2).toUpperCase()}
@@ -2378,6 +2588,36 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
 
                     {/* Action Bar */}
                     <div className="mobile-rate-actions-bar">
+                      {isOwner && (
+                        <button
+                          type="button"
+                          className="mobile-rate-action-btn"
+                          onClick={() => {
+                            setCarrier(rate.carrier);
+                            setPor(rate.por || '');
+                            setPol(rate.pol);
+                            setPod(rate.pod);
+                            setFpod(rate.fpod || '');
+                            setD20(rate.d20);
+                            setD20Type(rate.d20Type || '20DV');
+                            setH40(rate.h40);
+                            setH40Type(rate.h40Type || '40HC');
+                            setFreeTime(rate.ft || '');
+                            setValidDate(rate.valid || '');
+                            setTransitTime(rate.tt || '');
+                            setRouting(rate.route || '');
+                            setRateType(rate.rateType || 'Direct Spot');
+                            setRemarks(rate.remark || '');
+                            setEditingRateId(rate.id);
+                            setRatesEditorMode('edit');
+                            setShowRatesEditorModal(true);
+                          }}
+                          title="Edit this rate"
+                        >
+                          <Pencil size={12} />
+                          <span>Edit</span>
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="mobile-rate-action-btn primary"
@@ -2486,6 +2726,17 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   Next ›
                 </button>
               </div>
+            )}
+            {hasMoreRates && (
+              <button
+                type="button"
+                className="btn secondary sm"
+                disabled={isLoadingMoreRates}
+                onClick={() => void loadMoreRates()}
+                style={{ marginTop: '10px', fontSize: '12px', padding: '8px 12px' }}
+              >
+                {isLoadingMoreRates ? 'Loading directory…' : 'Load 50 more global rates'}
+              </button>
             )}
           </div>
         </div>

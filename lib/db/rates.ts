@@ -70,7 +70,11 @@ function mapToDbRate(r: any): any {
 
 export async function getRates(filter?: { pol?: string; pod?: string; sp?: string; ownerUid?: string }): Promise<RateRow[]> {
   const supabase = getDbClient();
-  let query = supabase.from('rates').select('*').order('created_at', { ascending: false });
+  let query = supabase
+    .from('rates')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false });
 
   if (filter?.pol) {
     query = query.ilike('pol', `%${filter.pol}%`);
@@ -85,12 +89,77 @@ export async function getRates(filter?: { pol?: string; pod?: string; sp?: strin
     query = query.eq('owner_uid', filter.ownerUid);
   }
 
-  const { data, error } = await query;
+  const { data, error } = await query.limit(50);
   if (error) {
     console.error('[lib/db/rates] getRates error:', error.message);
     throw new Error(`Failed to get rates: ${error.message}`);
   }
   return data || [];
+}
+
+export async function getRateDirectoryPage(options: {
+  offset: number;
+  limit: number;
+  pol?: string;
+  pod?: string;
+  sp?: string;
+}): Promise<RateRow[]> {
+  const supabase = getDbClient();
+  let query = supabase
+    .from('rates')
+    .select('*')
+    .or('status.eq.active,status.is.null')
+    .order('created_at', { ascending: false })
+    .order('id', { ascending: false });
+
+  if (options.pol) query = query.ilike('pol', `%${options.pol}%`);
+  if (options.pod) query = query.ilike('pod', `%${options.pod}%`);
+  if (options.sp) query = query.ilike('sp', `%${options.sp}%`);
+
+  const { data, error } = await query.range(options.offset, options.offset + options.limit);
+  if (error) {
+    console.error('[lib/db/rates] getRateDirectoryPage error:', error.message);
+    throw new Error(`Failed to get rate directory page: ${error.message}`);
+  }
+  return data || [];
+}
+
+export function mapRateRowToItem(row: RateRow, viewerUid?: string): import('@/lib/types').RateItem {
+  const ownerUid = row.owner_uid || row.created_by || undefined;
+  const isViewerOwner = Boolean(viewerUid && ownerUid === viewerUid);
+  const freeTime = row.ft ?? 14;
+  const route = '';
+
+  return {
+    id: row.id,
+    sp: row.sp,
+    carrier: row.line,
+    por: row.por || '',
+    pol: row.pol || '',
+    pod: row.pod || '',
+    fpod: row.fpod || '',
+    d20: Number(row.rate20) || 0,
+    d20Type: '20DV',
+    h40: Number(row.rate40hc || row.rate40) || 0,
+    h40Type: '40HC',
+    ft: `${freeTime} days`,
+    tt: row.transit_time || '',
+    valid: row.validity,
+    validityTo: row.validity,
+    rateType: row.type || 'Direct Spot',
+    route,
+    remark: row.remarks || row.remark || '',
+    remarks: row.remarks || row.remark || '',
+    ownerUid,
+    createdBy: row.created_by || undefined,
+    isOwner: isViewerOwner,
+    isSelfPosted: isViewerOwner,
+    status: row.status === 'expired' || row.status === 'suspended' ? row.status : 'active',
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+    schemaVersion: 2,
+    source: 'global-rate-directory',
+  };
 }
 
 export async function getRateById(id: string): Promise<RateRow | null> {
@@ -106,6 +175,22 @@ export async function getRateById(id: string): Promise<RateRow | null> {
     throw new Error(`Failed to get rate by id: ${error.message}`);
   }
   return data;
+}
+
+export async function getRatesByIds(ids: string[]): Promise<RateRow[]> {
+  if (ids.length === 0) return [];
+  const supabase = getDbClient();
+  const { data, error } = await supabase
+    .from('rates')
+    .select('*')
+    .in('id', ids.slice(0, 500))
+    .limit(500);
+
+  if (error) {
+    console.error('[lib/db/rates] getRatesByIds error:', error.message);
+    throw new Error(`Failed to get rates by ids: ${error.message}`);
+  }
+  return data || [];
 }
 
 export async function saveRate(rate: any): Promise<RateRow> {

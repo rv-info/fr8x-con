@@ -8,13 +8,15 @@
 import { getDbClient } from '@/lib/supabase/server';
 import { ReviewRow } from '@/lib/supabase/types';
 
-export async function getReviews(companyId: string): Promise<ReviewRow[]> {
+export async function getReviews(companyId?: string, limit = 50): Promise<ReviewRow[]> {
   const supabase = getDbClient();
-  const { data, error } = await supabase
+  let query = supabase
     .from('reviews')
     .select('*')
-    .eq('target_company_id', companyId)
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .limit(Math.min(Math.max(Math.trunc(limit), 1), 100));
+  if (companyId) query = query.eq('target_company_id', companyId);
+  const { data, error } = await query;
 
   if (error) {
     console.error('[lib/db/reviews] getReviews error:', error.message);

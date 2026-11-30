@@ -76,14 +76,15 @@ export class DomainQueries {
   /**
    * Fetches rate cards.
    */
-  static async getRates(limit = 100): Promise<RateRow[]> {
+  static async getRates(limit = 50): Promise<RateRow[]> {
     try {
       const client = getSupabaseBrowserClient();
+      const boundedLimit = Math.min(Math.max(Math.trunc(limit), 1), 100);
       const { data, error } = await (client.from('rates') as any)
         .select('*')
         .eq('is_active', true)
         .order('created_at', { ascending: false })
-        .limit(limit);
+        .limit(boundedLimit);
 
       if (error) {
         throw handleSupabaseError(error, 'DomainQueries.getRates');

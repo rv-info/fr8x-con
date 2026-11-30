@@ -283,11 +283,14 @@ interface DataContextType {
   // Rates
   rates: RateItem[];
   myRates: RateItem[];
+  hasMoreRates: boolean;
+  isLoadingMoreRates: boolean;
+  loadMoreRates: () => Promise<void>;
   addMyRate: (rateData: Omit<RateItem, 'id' | 'isOwner' | 'sp'>) => string;
   updateMyRate: (rateId: string, updates: Partial<RateItem>) => void;
   deleteMyRate: (rateId: string) => void;
   clearAllMyRates: () => void;
-  bulkImportRates: (importedRates: Partial<RateItem>[]) => { count: number; errors: string[] };
+  bulkImportRates: (importedRates: Partial<RateItem>[], sourceFile?: File | null) => Promise<{ count: number; errors: string[] }>;
   bulkUpdateRates: (rateIds: string[], updates: Partial<RateItem>, adjustmentPercentage?: number) => Promise<void>;
   // Notifications
   notifications: AppNotification[];
@@ -330,6 +333,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [reports, setReports] = useState<PostReport[]>([]);
   const [rates, setRates] = useState<RateItem[]>([]);
   const [myRates, setMyRates] = useState<RateItem[]>([]);
+  const [hasMoreRates, setHasMoreRates] = useState(false);
+  const [isLoadingMoreRates, setIsLoadingMoreRates] = useState(false);
+  const [nextRateOffset, setNextRateOffset] = useState(0);
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isHydrated, setIsHydrated] = useState<boolean>(false);
@@ -598,11 +604,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
             })
             .catch(() => {});
 
-          fetch('/api/rates', { headers: authHeaders })
+          fetch('/api/rates?limit=50&offset=0', { headers: authHeaders })
             .then((res) => res.json())
             .then((data) => {
               if (data?.success && Array.isArray(data.rates)) {
                 const apiRates = data.rates.filter((r: RateItem) => !isDummyRate(r));
+                setHasMoreRates(Boolean(data.hasMore));
+                setNextRateOffset(Number(data.nextOffset) || apiRates.length);
                 setRates((prev) => {
                   const merged = new Map<string, RateItem>();
                   prev.filter((r) => !isDummyRate(r)).forEach((r) => merged.set(r.id, r));
@@ -612,7 +620,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
                   return result;
                 });
                 setMyRates((prev) => {
-                  const myFromApi = apiRates.filter((r: RateItem) => r.ownerUid === user?.uid || r.isOwner || r.isSelfPosted);
+                  const myFromApi = apiRates.filter((r: RateItem) => r.ownerUid === user?.uid);
                   const merged = new Map<string, RateItem>();
                   prev.filter((r) => !isDummyRate(r)).forEach((r) => merged.set(r.id, r));
                   myFromApi.forEach((r: RateItem) => merged.set(r.id, r));
@@ -2538,23 +2546,26 @@ export function DataProvider({ children }: { children: ReactNode }) {
       return newRate;
     });
 
+    // Persist only the selected rows through the ownership-checked server API.
+    const response = await fetch('/api/rates/bulk', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rates: updateBatch.map(({ id, updates: rateUpdates }) => ({ ...rateUpdates, id })) }),
+    }).catch(() => null);
+
+    if (!response?.ok) {
+      const result = await response?.json().catch(() => null);
+      toast(result?.error || 'Could not save the selected rates. Refresh and try again.');
+      return;
+    }
+
     setRates(updatedRates);
     try { localStorage.setItem('fr8x_rates', JSON.stringify(updatedRates)); } catch {}
-    setMyRates((prev) => {
-      const next = prev.map((r) => {
-        const match = updatedRates.find((ur) => ur.id === r.id);
-        return match || r;
-      });
+    setMyRates((previous) => {
+      const next = previous.map((rate) => updatedRates.find((updated) => updated.id === rate.id) || rate);
       try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
       return next;
     });
-
-    // Server DBMS bulk update
-    fetch('/api/rates/bulk', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ rates: updatedRates }),
-    }).catch(() => {});
 
     try {
       await batchUpdateRatesInDB(updateBatch);
@@ -2563,7 +2574,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     toast(`Successfully updated ${rateIds.length} rates with revision history.`);
   };
 
-  const bulkImportRates = (importedRates: Partial<RateItem>[]) => {
+  const bulkImportRates = async (importedRates: Partial<RateItem>[], sourceFile?: File | null) => {
     const validRows: RateItem[] = [];
     const errors: string[] = [];
 
@@ -2573,11 +2584,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
         errors.push(`Row ${lineNum}: Missing POL or POD.`);
         return;
       }
-      if (!row.d20 || isNaN(Number(row.d20))) {
+      if (!Number.isFinite(Number(row.d20)) || Number(row.d20) <= 0) {
         errors.push(`Row ${lineNum}: Invalid 20DV rate.`);
         return;
       }
-      if (!row.h40 || isNaN(Number(row.h40))) {
+      if (!Number.isFinite(Number(row.h40)) || Number(row.h40) <= 0) {
         errors.push(`Row ${lineNum}: Invalid 40HC rate.`);
         return;
       }
@@ -2586,7 +2597,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       validRows.push({
         id,
         sp: user.company,
-        carrier: row.carrier || 'Maersk',
+        carrier: row.carrier || 'Unknown carrier',
         por: (row.por || '').trim(),
         pol: (row.pol || '').trim(),
         pod: (row.pod || '').trim(),
@@ -2595,7 +2606,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         h40: Number(row.h40),
         ft: row.ft || '14 days',
         tt: row.tt || '28 days',
-        valid: row.valid || '2026-09-30',
+        valid: row.valid || new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
         rateType: row.rateType || 'Direct',
         route: row.route || 'Direct',
         remark: (row.remarks || row.remark || '').trim(),
@@ -2610,6 +2621,22 @@ export function DataProvider({ children }: { children: ReactNode }) {
     });
 
     if (validRows.length > 0) {
+      if (!sourceFile) {
+        return { count: 0, errors: [...errors, 'The original CSV file is required so the server can inspect it before import.'] };
+      }
+
+      const formData = new FormData();
+      formData.append('rates', JSON.stringify(validRows));
+      formData.append('sourceFile', sourceFile, sourceFile.name);
+      const response = await fetch('/api/rates/bulk', { method: 'POST', body: formData }).catch(() => null);
+      const serverResult = await response?.json().catch(() => null);
+      if (!response?.ok || !serverResult?.success) {
+        return {
+          count: 0,
+          errors: [...errors, serverResult?.error || 'Rate import failed. The uploaded file was not saved.'],
+        };
+      }
+
       setMyRates((prev) => {
         const next = [...validRows, ...prev];
         try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
@@ -2621,21 +2648,48 @@ export function DataProvider({ children }: { children: ReactNode }) {
         return next;
       });
 
-      // Server DBMS persistence
-      fetch('/api/rates/bulk', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rates: validRows }),
-      }).catch(() => {});
-
-      // Cloud Firestore batch upsert
-      batchUpsertRatesInDB(validRows).catch(() => {});
-
-      toast(`Successfully imported ${validRows.length} valid rates into i-Rates inventory.`);
+      toast(`Successfully imported ${serverResult.count} scanned rates into i-Rates inventory.`);
     }
 
     return { count: validRows.length, errors };
   };
+
+  const loadMoreRates = useCallback(async () => {
+    if (!hasMoreRates || isLoadingMoreRates) return;
+    setIsLoadingMoreRates(true);
+    try {
+      const response = await fetch(`/api/rates?limit=50&offset=${nextRateOffset}`);
+      const data = await response.json();
+      if (!response.ok || !data?.success || !Array.isArray(data.rates)) {
+        throw new Error(data?.error || 'Could not load more rates.');
+      }
+
+      const pageRates = data.rates.filter((rate: RateItem) => !isDummyRate(rate));
+      setRates((previous) => {
+        const merged = new Map(previous.filter((rate) => !isDummyRate(rate)).map((rate) => [rate.id, rate]));
+        pageRates.forEach((rate: RateItem) => merged.set(rate.id, rate));
+        const result = Array.from(merged.values());
+        try { localStorage.setItem('fr8x_rates', JSON.stringify(result)); } catch {}
+        return result;
+      });
+      const ownPageRates = pageRates.filter((rate: RateItem) => rate.ownerUid === user?.uid);
+      if (ownPageRates.length > 0) {
+        setMyRates((previous) => {
+          const merged = new Map(previous.filter((rate) => !isDummyRate(rate)).map((rate) => [rate.id, rate]));
+          ownPageRates.forEach((rate: RateItem) => merged.set(rate.id, rate));
+          const result = Array.from(merged.values());
+          try { localStorage.setItem('fr8x_my_rates', JSON.stringify(result)); } catch {}
+          return result;
+        });
+      }
+      setNextRateOffset(Number(data.nextOffset) || nextRateOffset + pageRates.length);
+      setHasMoreRates(Boolean(data.hasMore));
+    } catch (error) {
+      toast(error instanceof Error ? error.message : 'Could not load more rates.');
+    } finally {
+      setIsLoadingMoreRates(false);
+    }
+  }, [hasMoreRates, isLoadingMoreRates, nextRateOffset, toast, user?.uid]);
 
   const dataContextValue = useMemo<DataContextType>(
     () => ({
@@ -2685,6 +2739,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
       mySubmittedBids,
       rates,
       myRates,
+      hasMoreRates,
+      isLoadingMoreRates,
+      loadMoreRates,
       addMyRate,
       updateMyRate,
       deleteMyRate,
@@ -2734,6 +2791,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
       mySubmittedBids,
       rates,
       myRates,
+      hasMoreRates,
+      isLoadingMoreRates,
+      loadMoreRates,
       notifications,
       masterLocations,
       masterCarriers,
