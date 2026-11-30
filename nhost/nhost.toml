@@ -177,7 +177,7 @@ httpPoolSize = 100
 
 [[hasura.jwtSecrets]]
 type = "HS256"
-key = "{{ secrets.FR8X_CHAT_JWT_SECRET }}"
+key = "2e0136c43bb8a83714a1023b8f626e2e0ea8455748949b240de8465a769be140e26c924adcd3211a2087c28c6335ea533ecbb7f6ed59a2f21f96614618c9a82d"
 issuer = "fr8x-chat-bridge"
 audience = "rqkhnmhhbethgegaowhs"
 claims_namespace = "https://hasura.io/jwt/claims"
