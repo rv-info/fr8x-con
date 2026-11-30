@@ -310,7 +310,7 @@ export default function JobsPage() {
         >
           <form onSubmit={handleApplySubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <UserAvatar name={applyingJob.postedBy} companyName={applyingJob.company} size={36} showCompanyLogo={true} />
+              <UserAvatar name={applyingJob.postedBy} companyName={applyingJob.company} size={36} />
               <div>
                 <b style={{ fontSize: '13px', color: 'var(--ink)', display: 'block' }}>{applyingJob.title}</b>
                 <small style={{ fontSize: '11px', color: 'var(--mut)' }}>{applyingJob.company} · {applyingJob.location}</small>
@@ -449,7 +449,7 @@ export default function JobsPage() {
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '6px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <UserAvatar name={app.candidateName} size={34} showCompanyLogo={false} />
+                        <UserAvatar name={app.candidateName} size={34} />
                         <div>
                           <b style={{ fontSize: '13px', color: 'var(--ink)', display: 'block' }}>{app.candidateName}</b>
                           <small style={{ fontSize: '11px', color: 'var(--mut)' }}>{app.currentRole || 'Logistics Candidate'} · Exp: {app.experience}</small>
@@ -600,7 +600,6 @@ export default function JobsPage() {
                   name={job.postedBy}
                   companyName={job.company}
                   size={42}
-                  showCompanyLogo={true}
                 />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <b className="job-card-title">{job.title}</b>

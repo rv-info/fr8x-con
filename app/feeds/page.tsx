@@ -980,7 +980,7 @@ export default function FeedsPage() {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-            <UserAvatar name={ad.businessName} companyName={ad.businessName} size={30} showCompanyLogo={true} />
+            <UserAvatar name={ad.businessName} companyName={ad.businessName} size={30} />
             <b style={{ fontSize: '12px', color: 'var(--brand)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {ad.businessName}
             </b>
@@ -1268,7 +1268,7 @@ export default function FeedsPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <UserAvatar name={fullAdPreviewModal.businessName} companyName={fullAdPreviewModal.businessName} size={44} showCompanyLogo={true} />
+                <UserAvatar name={fullAdPreviewModal.businessName} companyName={fullAdPreviewModal.businessName} size={44} />
                 <div>
                   <b style={{ fontSize: '14px', color: 'var(--brand)', display: 'block' }}>{fullAdPreviewModal.businessName}</b>
                   <span className="badge green" style={{ fontSize: '9px', padding: '1px 5px' }}>VERIFIED B2B SPONSOR</span>
@@ -2857,7 +2857,7 @@ export default function FeedsPage() {
                   style={{ cursor: 'pointer', padding: '10px 12px', borderBottom: '1px solid var(--line-light)' }}
                 >
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                    <UserAvatar name={job.postedBy} companyName={job.company} size={30} showCompanyLogo={true} />
+                    <UserAvatar name={job.postedBy} companyName={job.company} size={30} />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <b className="job-title" style={{ fontSize: '12px', color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>{job.title}</b>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '1px' }}>

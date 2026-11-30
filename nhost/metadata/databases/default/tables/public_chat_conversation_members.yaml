@@ -31,6 +31,7 @@ select_permissions:
         - user_id
         - joined_at
         - last_read_at
+        - cleared_at
       filter: 
         chat_conversation: 
           chat_conversation_members: 
@@ -41,6 +42,7 @@ update_permissions:
     permission: 
       columns: 
         - last_read_at
+        - cleared_at
       filter: 
         user_id: 
           _eq: X-Hasura-User-Id

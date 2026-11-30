@@ -12,9 +12,9 @@ import {
   X,
   Minus,
   Maximize2,
+  Trash2,
   Send,
   Search,
-  ExternalLink,
   ShieldCheck,
   RefreshCw,
 } from 'lucide-react';
@@ -84,9 +84,14 @@ function SingleChatBox({
     setTyping,
     loadingHistoryByContact,
     typingByContact,
+    clearHistoryFor,
   } = useChat();
   const [inputText, setInputText] = useState('');
   const [isMaximized, setIsMaximized] = useState(false);
+  const [confirmClearHistory, setConfirmClearHistory] = useState(false);
+  const [isClearingHistory, setIsClearingHistory] = useState(false);
+  const [clearHistoryError, setClearHistoryError] = useState('');
+  const cancelClearButtonRef = useRef<HTMLButtonElement>(null);
   const chatBodyRef = useRef<HTMLDivElement>(null);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -95,6 +100,19 @@ function SingleChatBox({
       if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!confirmClearHistory) return;
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !isClearingHistory) setConfirmClearHistory(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+    const focusTimer = window.setTimeout(() => cancelClearButtonRef.current?.focus(), 0);
+    return () => {
+      window.removeEventListener('keydown', handleEscape);
+      window.clearTimeout(focusTimer);
+    };
+  }, [confirmClearHistory, isClearingHistory]);
 
   const cleanKey = contactId.replace(/^c-/, '').toLowerCase();
   const isLoadingHistory = Boolean(loadingHistoryByContact[cleanKey]);
@@ -128,6 +146,21 @@ function SingleChatBox({
 
   const handleQuick = (txt: string) => {
     sendMessageTo(contactId, txt);
+  };
+
+  const handleClearHistory = async () => {
+    setIsClearingHistory(true);
+    setClearHistoryError('');
+    try {
+      const cleared = await clearHistoryFor(contactId);
+      if (!cleared) {
+        setClearHistoryError('Chat history could not be cleared. Please try again.');
+        return;
+      }
+      setConfirmClearHistory(false);
+    } finally {
+      setIsClearingHistory(false);
+    }
   };
 
   const initials = cleanName
@@ -261,8 +294,9 @@ function SingleChatBox({
           </button>
           <button
             type="button"
-            onClick={() => onOpenProfile(cleanName)}
-            title="Open Profile"
+            onClick={() => { setClearHistoryError(''); setConfirmClearHistory(true); }}
+            title="Clear chat history"
+            aria-label="Clear chat history"
             className="actionicon"
             style={{
               width: '26px',
@@ -280,7 +314,7 @@ function SingleChatBox({
               cursor: 'pointer',
             }}
           >
-            <ExternalLink size={14} style={{ stroke: 'currentColor', display: 'block' }} />
+            <Trash2 size={14} style={{ stroke: 'currentColor', display: 'block' }} />
           </button>
           <button
             type="button"
@@ -293,6 +327,34 @@ function SingleChatBox({
           </button>
         </div>
       </div>
+
+      {confirmClearHistory && (
+        <div
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget && !isClearingHistory) setConfirmClearHistory(false);
+          }}
+          style={{ position: 'fixed', inset: 0, zIndex: 12000, display: 'grid', placeItems: 'center', padding: 16, background: 'rgba(15, 23, 42, 0.48)' }}
+        >
+          <section
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="clear-chat-title"
+            aria-describedby="clear-chat-description"
+            style={{ width: 'min(100%, 360px)', borderRadius: 12, padding: 20, background: 'var(--surface-primary, #fff)', boxShadow: '0 20px 60px rgba(15,23,42,.25)' }}
+          >
+            <h2 id="clear-chat-title" style={{ margin: 0, fontSize: 16, color: 'var(--text-primary, #1f2937)' }}>Clear chat history?</h2>
+            <p id="clear-chat-description" style={{ margin: '10px 0 18px', fontSize: 13, lineHeight: 1.5, color: 'var(--text-secondary, #64748b)' }}>
+              This removes the conversation from your account. The other participant will keep their chat history.
+            </p>
+            {clearHistoryError && <p role="alert" style={{ color: '#b91c1c', fontSize: 12 }}>{clearHistoryError}</p>}
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <button ref={cancelClearButtonRef} type="button" disabled={isClearingHistory} onClick={() => setConfirmClearHistory(false)} style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--border-interactive, #cbd5e1)', background: 'transparent', cursor: 'pointer' }}>Cancel</button>
+              <button type="button" disabled={isClearingHistory} onClick={handleClearHistory} style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: 0, background: '#b91c1c', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>{isClearingHistory ? 'Clearing…' : 'Clear history'}</button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* Linked Freight Record Context Bar */}
       {contact?.contextRecord && (

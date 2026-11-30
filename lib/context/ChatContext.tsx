@@ -6,10 +6,12 @@ import { useAuth } from './AuthContext';
 import { ChatConnectionState, NhostChatRealtimeClient } from '@/lib/nhost/chatClient';
 import {
   MUTATION_INSERT_MESSAGE,
+  MUTATION_CLEAR_CONVERSATION_HISTORY,
   MUTATION_MARK_MESSAGES_READ,
   MUTATION_UPSERT_CONVERSATION,
   MUTATION_UPSERT_PRESENCE,
   QUERY_CONVERSATION_BY_DIRECT_KEY,
+  QUERY_CONVERSATION_MEMBER,
   QUERY_CONVERSATION_MESSAGES,
   QUERY_MISSED_MESSAGES,
   SUB_CHAT_CONVERSATIONS,
@@ -21,6 +23,7 @@ const INITIAL_CONTACTS: ChatContact[] = [];
 const INITIAL_MESSAGES: Record<string, ChatMessage[]> = {};
 const CHAT_CONTACTS_KEY = 'fr8x_chat_contacts';
 const CHAT_MESSAGES_KEY = 'fr8x_chat_messages';
+const CHAT_CLEARED_AT_KEY = 'fr8x_chat_cleared_at';
 const scopedKey = (base: string, uid?: string) => (uid && uid !== 'guest' ? `${base}_${uid}` : base);
 
 interface ChatContextType {
@@ -39,6 +42,7 @@ interface ChatContextType {
   toggleMinimizeWindow: (contactId: string) => void;
   sendMessageTo: (contactId: string, text: string) => void;
   retryMessage: (contactId: string, messageId: string) => void;
+  clearHistoryFor: (contactId: string) => Promise<boolean>;
   setTyping: (contactId: string, isTyping: boolean) => void;
   getContact: (contactId: string) => ChatContact | undefined;
   getMessagesFor: (contactId: string) => ChatMessage[];
@@ -126,6 +130,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   const clientRef = useRef<NhostChatRealtimeClient | null>(null);
   const conversationIdByPeerRef = useRef<Map<string, string>>(new Map());
+  const clearedAtByPeerRef = useRef<Map<string, string>>(new Map());
   const lastSyncedAtRef = useRef<string>(new Date(Date.now() - 5 * 60_000).toISOString());
   const sessionIdRef = useRef<string>(
     typeof window !== 'undefined' ? `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}` : 'sess_ssr'
@@ -151,6 +156,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             (Boolean(currentEmail) && senderClean === currentEmail.toLowerCase());
           const peerKey = isMe ? recipientClean : senderClean;
           if (!peerKey) continue;
+
+          const clearedAt = clearedAtByPeerRef.current.get(peerKey);
+          if (clearedAt && row.created_at && new Date(row.created_at).getTime() <= new Date(clearedAt).getTime()) continue;
 
           if (row.conversation_id) {
             conversationIdByPeerRef.current.set(peerKey, row.conversation_id);
@@ -242,6 +250,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       setActiveWindows([]);
       setIsLauncherOpen(false);
       conversationIdByPeerRef.current.clear();
+      clearedAtByPeerRef.current.clear();
       return;
     }
 
@@ -249,6 +258,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     const mKey = scopedKey(CHAT_MESSAGES_KEY, user.uid);
 
     try {
+      const savedClearCutoffs = localStorage.getItem(scopedKey(CHAT_CLEARED_AT_KEY, user.uid));
+      clearedAtByPeerRef.current = new Map(
+        savedClearCutoffs ? Object.entries(JSON.parse(savedClearCutoffs) as Record<string, string>) : []
+      );
       const savedContacts = localStorage.getItem(cKey);
       if (savedContacts) {
         const parsed = JSON.parse(savedContacts);
@@ -276,7 +289,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           const dummyIds = new Set(['sarah', 'kiran', 'ravi', 'priya']);
           const clean: Record<string, ChatMessage[]> = {};
           Object.keys(parsed).forEach((k) => {
-            if (!dummyIds.has(k)) clean[k] = parsed[k];
+            if (!dummyIds.has(k)) {
+              const cutoff = clearedAtByPeerRef.current.get(k);
+              clean[k] = cutoff
+                ? (parsed[k] as ChatMessage[]).filter((message) => !message.createdAt || new Date(message.createdAt).getTime() > new Date(cutoff).getTime())
+                : parsed[k];
+            }
           });
           setAllMessages(clean);
         }
@@ -626,9 +644,28 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         }
 
         if (convId) {
+          const memberRes = await client.executeGraphQL<{ chat_conversation_members: Array<{ cleared_at: string | null }> }>(
+            QUERY_CONVERSATION_MEMBER,
+            { conversationId: convId, userId: user.uid }
+          );
+          const serverCutoff = memberRes.data?.chat_conversation_members?.[0]?.cleared_at;
+          const localCutoff = clearedAtByPeerRef.current.get(cleanId);
+          const clearedAt = serverCutoff && (!localCutoff || new Date(serverCutoff).getTime() > new Date(localCutoff).getTime())
+            ? serverCutoff
+            : localCutoff || '1970-01-01T00:00:00.000Z';
+          if (serverCutoff && serverCutoff !== localCutoff) {
+            clearedAtByPeerRef.current.set(cleanId, serverCutoff);
+            safeSaveLocalStorage(CHAT_CLEARED_AT_KEY, Object.fromEntries(clearedAtByPeerRef.current), user.uid);
+            setAllMessages((prev) => {
+              const filtered = (prev[cleanId] || []).filter((message) => !message.createdAt || new Date(message.createdAt).getTime() > new Date(serverCutoff).getTime());
+              const next = { ...prev, [cleanId]: filtered };
+              safeSaveLocalStorage(CHAT_MESSAGES_KEY, next, user.uid);
+              return next;
+            });
+          }
           const msgRes = await client.executeGraphQL<{ chat_messages: any[] }>(
             QUERY_CONVERSATION_MESSAGES,
-            { conversationId: convId, limit: 50 }
+            { conversationId: convId, clearedAt, limit: 50 }
           );
           if (msgRes.data?.chat_messages) {
             mergeServerMessages(msgRes.data.chat_messages, user.uid, user.email || '', user.displayName || 'Me');
@@ -805,6 +842,56 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     await persistMessageToNhost(cleanPeerId, canonicalPeerId, messageId, clientMessageId, target.text);
   };
 
+  const clearHistoryFor = useCallback(async (contactId: string): Promise<boolean> => {
+    const currentUserId = user?.uid;
+    if (!currentUserId || currentUserId === 'guest') return false;
+    const cleanPeerId = contactId.replace(/^c-/, '').toLowerCase();
+    const client = clientRef.current;
+    if (!client) return false;
+    let convId = conversationIdByPeerRef.current.get(cleanPeerId);
+
+    try {
+      if (!convId) {
+        const directKey = buildDirectKey(currentUserId, cleanPeerId);
+        const conversationRes = await client.executeGraphQL<{ chat_conversations: Array<{ id: string }> }>(
+          QUERY_CONVERSATION_BY_DIRECT_KEY,
+          { directKey }
+        );
+        convId = conversationRes.data?.chat_conversations?.[0]?.id;
+        if (convId) conversationIdByPeerRef.current.set(cleanPeerId, convId);
+      }
+
+      const clearedAt = new Date().toISOString();
+      if (convId) {
+        const result = await client.executeGraphQL<{ update_chat_conversation_members: { affected_rows: number } }>(
+          MUTATION_CLEAR_CONVERSATION_HISTORY,
+          { conversationId: convId, userId: currentUserId, clearedAt }
+        );
+        if (result.data?.update_chat_conversation_members?.affected_rows !== 1) return false;
+      }
+
+      clearedAtByPeerRef.current.set(cleanPeerId, clearedAt);
+      safeSaveLocalStorage(CHAT_CLEARED_AT_KEY, Object.fromEntries(clearedAtByPeerRef.current), currentUserId);
+      setAllMessages((prev) => {
+        const next = { ...prev, [cleanPeerId]: [] };
+        safeSaveLocalStorage(CHAT_MESSAGES_KEY, next, currentUserId);
+        return next;
+      });
+      setContacts((prev) => {
+        const next = prev.map((contact) =>
+          contact.id.replace(/^c-/, '').toLowerCase() === cleanPeerId
+            ? { ...contact, unreadCount: 0 }
+            : contact
+        );
+        safeSaveLocalStorage(CHAT_CONTACTS_KEY, next, currentUserId);
+        return next;
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }, [user?.uid]);
+
   const setTyping = (contactId: string, isTyping: boolean) => {
     const client = clientRef.current;
     if (!client || !user?.uid) return;
@@ -840,6 +927,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       toggleMinimizeWindow,
       sendMessageTo,
       retryMessage,
+      clearHistoryFor,
       setTyping,
       getContact,
       getMessagesFor,
@@ -854,6 +942,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       connectionState,
       loadingHistoryByContact,
       typingByContact,
+      clearHistoryFor,
     ]
   );
 

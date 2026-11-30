@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { GoldenTick } from '@/components/ui/GoldenTick';
-import { Building2 } from 'lucide-react';
 
 export interface UserAvatarProps {
   /** Optional user or member object from which avatar, logo, and name can be extracted */
@@ -23,7 +22,7 @@ export interface UserAvatarProps {
   style?: React.CSSProperties;
   /** Custom font size for initials */
   fontSize?: string;
-  /** Whether to render overlapping company logo when available (default: true) */
+  /** Whether to render an explicit company badge beside the personal avatar (default: false) */
   showCompanyLogo?: boolean;
   /** Whether user possesses FR8X Golden Tick verification */
   hasGoldenTick?: boolean;
@@ -37,26 +36,9 @@ export interface UserAvatarProps {
   title?: string;
 }
 
-function getCompanyMonogram(company: string): string {
-  const clean = company.replace(/\b(Pvt|Ltd|Private|Limited|Corp|Inc|LLC|LLP|Co|SA|GmbH)\b/gi, '').trim();
-  const parts = clean.split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) {
-    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
-  }
-  if (parts.length === 1 && parts[0].length >= 2) {
-    return parts[0].substring(0, 2).toUpperCase();
-  }
-  return (parts[0]?.[0] || 'C').toUpperCase();
-}
-
 /**
- * Global Profile Picture & Company Logo Standard Component
- *
- * Implements the mandatory FR8X application-wide visual standard:
- * - LARGE CIRCULAR PERSONAL PROFILE PICTURE (100% of avatar diameter)
- * - SMALLER SQUARE COMPANY LOGO (32-38% of diameter) overlapping bottom-right corner
- * - Subtle white border, restrained shadow, transparent PNG preservation
- * - Graceful fallbacks: circular initials if no photo; logo omitted if no company logo
+ * Renders a personal profile photo or initials. Organization badges are opt-in so they
+ * cannot be mistaken for a second copy of a user's profile photo.
  */
 export function UserAvatar({
   user,
@@ -68,7 +50,7 @@ export function UserAvatar({
   className = '',
   style = {},
   fontSize,
-  showCompanyLogo = true,
+  showCompanyLogo = false,
   hasGoldenTick: explicitGoldenTick,
   isVerified: explicitVerified,
   status,
@@ -299,36 +281,6 @@ export function UserAvatar({
                 background: 'transparent',
               }}
             />
-          </div>
-        ) : companyName ? (
-          <div
-            className="fr8x-avatar-company-badge"
-            title={`Organization: ${companyName}`}
-            style={{
-              position: 'absolute',
-              bottom: `-${overlapOffset}px`,
-              right: `-${overlapOffset}px`,
-              width: `${logoSize}px`,
-              height: `${logoSize}px`,
-              borderRadius: `${logoBorderRadius}px`,
-              background: '#075B5B',
-              border: `${logoBorderWidth}px solid #FFFFFF`,
-              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.25)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              overflow: 'hidden',
-              boxSizing: 'border-box',
-              zIndex: 2,
-              color: '#FFFFFF',
-              fontWeight: 800,
-              fontSize: `${Math.max(7, Math.round(logoSize * 0.44))}px`,
-              lineHeight: 1,
-              fontFamily: 'Calibri, Arial, sans-serif',
-              textTransform: 'uppercase',
-            }}
-          >
-            {getCompanyMonogram(companyName)}
           </div>
         ) : null
       )}

@@ -62,6 +62,7 @@ import {
   MessageCircle,
   Sparkles,
   Loader2,
+  Menu,
   Plus,
   ArrowRight,
   CornerDownLeft,
@@ -1291,35 +1292,17 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
       )}
 
       <header className="top" style={{ backgroundColor: 'var(--surface-primary, #FFFFFF)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', fontFamily: "var(--font-family-primary)", fontSize: '12px', height: '48px', boxSizing: 'border-box' }}>
-        {/* Left Section: Logo, Breadcrumbs, Global Search */}
+        {/* Left Section: Mobile navigation, breadcrumbs, and global search */}
         <div className="top-left-section" style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flexShrink: 1 }}>
-          {/* FR8X Application Logo - Visible on Desktop and Mobile */}
-          <Link
-            href="/"
-            className="brand-logo-link mobile-brand-icon-link"
-            aria-label="FR8X Home"
-            title="FR8X Enterprise Network"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-              textDecoration: 'none',
-              flexShrink: 0,
-            }}
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            title="Open navigation menu"
+            onClick={onMobileMenuClick}
           >
-            <img
-              src="/ART/LOGOS/fr8x.svg"
-              alt="FR8X"
-              style={{ width: '24px', height: '24px', objectFit: 'contain' }}
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = '/ART/LOGOS/logo_primary.png';
-                // Fallback alias: /FR8X ICON.png
-              }}
-            />
-            <b className="desktop-only" style={{ fontSize: '13px', fontWeight: 900, color: 'var(--text-primary, #243447)', letterSpacing: '0.04em' }}>
-              FR8X
-            </b>
-          </Link>
+            <Menu size={19} aria-hidden="true" />
+          </button>
 
           {/* Vertical Separator - Desktop */}
           <div className="desktop-only" style={{ width: '1px', height: '18px', background: 'var(--border-subtle, #E5EAF0)', flexShrink: 0 }} />

@@ -86,7 +86,6 @@ export function JobDetailsModal({
             name={job.postedBy}
             companyName={job.company}
             size={52}
-            showCompanyLogo={true}
           />
           <div style={{ flex: 1, minWidth: 0 }}>
             <h2 style={{ margin: 0, fontSize: '17px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', lineHeight: 1.3 }}>

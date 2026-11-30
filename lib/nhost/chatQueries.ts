@@ -56,11 +56,34 @@ export const SUB_CHAT_PRESENCE = /* GraphQL */ `
   }
 `;
 
+export const QUERY_CONVERSATION_MEMBER = /* GraphQL */ `
+  query GetMyConversationMember($conversationId: uuid!, $userId: String!) {
+    chat_conversation_members(
+      where: { conversation_id: { _eq: $conversationId }, user_id: { _eq: $userId } }
+      limit: 1
+    ) {
+      cleared_at
+    }
+  }
+`;
+
+export const MUTATION_CLEAR_CONVERSATION_HISTORY = /* GraphQL */ `
+  mutation ClearMyConversationHistory($conversationId: uuid!, $userId: String!, $clearedAt: timestamptz!) {
+    update_chat_conversation_members(
+      where: { conversation_id: { _eq: $conversationId }, user_id: { _eq: $userId } }
+      _set: { cleared_at: $clearedAt }
+    ) {
+      affected_rows
+    }
+  }
+`;
+
 export const QUERY_CONVERSATION_MESSAGES = /* GraphQL */ `
-  query GetConversationMessages($conversationId: uuid!, $limit: Int = 50) {
+  query GetConversationMessages($conversationId: uuid!, $clearedAt: timestamptz!, $limit: Int = 50) {
     chat_messages(
       where: {
         conversation_id: { _eq: $conversationId }
+        created_at: { _gt: $clearedAt }
         deleted_at: { _is_null: true }
       }
       order_by: { created_at: desc }
