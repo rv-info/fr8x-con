@@ -88,7 +88,7 @@ const RATE_TYPE_OPTIONS = [
   { value: "Coloader", label: "Coloader" },
 ];
 
-const RATE_TABLE_DEFAULT_WIDTHS = [72, 68, 150, 72, 118, 125, 125, 118, 100, 88, 100, 88, 78, 92, 88, 76, 118, 180, 140];
+const RATE_TABLE_DEFAULT_WIDTHS = [68, 144, 56, 72, 88, 88, 78, 78, 56, 78, 56, 56, 76, 72, 56, 92, 112, 198];
 
 function parseCsvDocument(text: string): string[][] {
   const rows: string[][] = [];
@@ -181,6 +181,7 @@ export default function RatesPage() {
 
   // Bulk Operations State
   const [selectedRateIdsForBulk, setSelectedRateIdsForBulk] = useState<string[]>([]);
+  const [isRateSelectionMode, setIsRateSelectionMode] = useState(false);
   const [rateColumnWidths, setRateColumnWidths] = useState<number[]>(RATE_TABLE_DEFAULT_WIDTHS);
   const rateColumnResizeRef = React.useRef<{ index: number; startX: number; startWidth: number } | null>(null);
   React.useEffect(() => {
@@ -1640,6 +1641,19 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   <Pencil size={12} /> Bulk Edit Selected ({selectedRateIdsForBulk.length})
                 </button>
               )}
+              <button
+                type="button"
+                className="btn secondary sm"
+                style={{ fontSize: '11px', padding: '4px 9px', borderRadius: '4px' }}
+                onClick={() => {
+                  setIsRateSelectionMode((enabled) => !enabled);
+                  if (isRateSelectionMode) setSelectedRateIdsForBulk([]);
+                }}
+                aria-pressed={isRateSelectionMode}
+                title="Show checkboxes to select your rates for bulk editing"
+              >
+                {isRateSelectionMode ? 'Done selecting' : 'Select rates'}
+              </button>
             </div>
 
             {/* Mobile / Tablet Horizontal Scrollable Tab Bar */}
@@ -1902,40 +1916,41 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             onPointerCancel={endRateColumnResize}
             onKeyDown={handleRateColumnResizeKey}
           >
-            <table className="table rates-compact-table" style={{ fontSize: '11.5px', tableLayout: 'fixed', width: '100%', borderCollapse: 'collapse', minWidth: `${rateColumnWidths.reduce((sum, width) => sum + width, 0)}px` }}>
+            <table className="table rates-compact-table" style={{ fontSize: '11px', tableLayout: 'fixed', width: '100%', borderCollapse: 'collapse', minWidth: `${rateColumnWidths.reduce((sum, width) => sum + width, isRateSelectionMode ? 38 : 0)}px` }}>
               <colgroup>
+                {isRateSelectionMode && <col style={{ width: '38px' }} />}
                 {rateColumnWidths.map((width, index) => <col key={index} style={{ width: `${width}px` }} />)}
               </colgroup>
               <thead>
                 {/* Header row — clean, high-contrast, zero-curve, 1px outline */}
                 <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)' }}>
-                  <th data-rate-column={0} tabIndex={0} title="Select rates and resize this column" style={{ color: 'var(--fr8x-text)', fontSize: '10px', padding: '8px 4px', textAlign: 'center', fontWeight: 800, whiteSpace: 'nowrap' }}>
-                    <label style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  {isRateSelectionMode && (
+                    <th style={{ padding: '4px', textAlign: 'center' }}>
                       <input type="checkbox" checked={allVisibleOwnedRatesSelected} onChange={toggleVisibleOwnedRates} aria-label="Select all rates on this page that you own" />
-                      SEL / CMP
-                    </label>
-                  </th>
-                  <th data-rate-column={1} tabIndex={0} title="Resize SEQ column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'center', fontWeight: 800, whiteSpace: 'nowrap' }}>SEQ</th>
-                  <th data-rate-column={2} tabIndex={0} title="Resize service provider column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>SERVICE PROVIDER</th>
-                  <th data-rate-column={3} tabIndex={0} title="Resize line column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 4px', textAlign: 'center', fontWeight: 800, whiteSpace: 'nowrap' }}>LINE</th>
-                  <th data-rate-column={4} tabIndex={0} title="Resize POR column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>POR</th>
-                  <th data-rate-column={5} tabIndex={0} title="Resize POL column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>POL</th>
-                  <th data-rate-column={6} tabIndex={0} title="Resize POD column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>POD</th>
-                  <th data-rate-column={7} tabIndex={0} title="Resize FPOD column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>FPOD</th>
-                  <th data-rate-column={8} tabIndex={0} title="Resize 20DV price column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'right', fontWeight: 800, whiteSpace: 'nowrap' }}>20DV (USD)</th>
-                  <th data-rate-column={9} tabIndex={0} title="Resize 20DV type column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>20TYPE</th>
-                  <th data-rate-column={10} tabIndex={0} title="Resize 40HC price column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'right', fontWeight: 800, whiteSpace: 'nowrap' }}>40HC (USD)</th>
-                  <th data-rate-column={11} tabIndex={0} title="Resize 40HC type column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>40TYPE</th>
-                  <th data-rate-column={12} tabIndex={0} title="Resize free time column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>F/T</th>
-                  <th data-rate-column={13} tabIndex={0} title="Resize date column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>DATE</th>
-                  <th data-rate-column={14} tabIndex={0} title="Resize type column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>TYPE</th>
-                  <th data-rate-column={15} tabIndex={0} title="Resize transit time column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', textAlign: 'right', fontWeight: 800, whiteSpace: 'nowrap' }}>TT</th>
-                  <th data-rate-column={16} tabIndex={0} title="Resize routing column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 6px', fontWeight: 800, whiteSpace: 'nowrap' }}>ROUTING</th>
-                  <th data-rate-column={17} tabIndex={0} title="Resize remarks column" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 14px 8px 6px', fontWeight: 700, whiteSpace: 'nowrap', minWidth: '140px' }}>REMARKS</th>
-                  <th data-rate-column={18} tabIndex={0} title="Resize actions column" className="rates-sticky-action-col" style={{ color: 'var(--fr8x-text)', fontSize: '11px', padding: '8px 10px', textAlign: 'center', fontWeight: 700, whiteSpace: 'nowrap', minWidth: '115px' }}>ACTIONS</th>
+                    </th>
+                  )}
+                  <th data-rate-column={0} tabIndex={0} title="Resize reference column">REF</th>
+                  <th data-rate-column={1} tabIndex={0} title="Resize service provider column">PROVIDER</th>
+                  <th data-rate-column={2} tabIndex={0} title="Resize ocean carrier column">LINE</th>
+                  <th data-rate-column={3} tabIndex={0} title="Resize place of receipt column">POR</th>
+                  <th data-rate-column={4} tabIndex={0} title="Resize port of loading column">POL</th>
+                  <th data-rate-column={5} tabIndex={0} title="Resize port of discharge column">POD</th>
+                  <th data-rate-column={6} tabIndex={0} title="Resize final delivery column">FPOD</th>
+                  <th data-rate-column={7} tabIndex={0} title="Resize 20 foot rate column" style={{ textAlign: 'right' }}>20DV USD</th>
+                  <th data-rate-column={8} tabIndex={0} title="Resize 20 foot container type">20 TYPE</th>
+                  <th data-rate-column={9} tabIndex={0} title="Resize 40 foot rate column" style={{ textAlign: 'right' }}>40HC USD</th>
+                  <th data-rate-column={10} tabIndex={0} title="Resize 40 foot container type">40 TYPE</th>
+                  <th data-rate-column={11} tabIndex={0} title="Resize free time column">F/T</th>
+                  <th data-rate-column={12} tabIndex={0} title="Resize validity date column">VALID TO</th>
+                  <th data-rate-column={13} tabIndex={0} title="Resize rate type column">TYPE</th>
+                  <th data-rate-column={14} tabIndex={0} title="Resize transit time column">T/T</th>
+                  <th data-rate-column={15} tabIndex={0} title="Resize routing column">ROUTING</th>
+                  <th data-rate-column={16} tabIndex={0} title="Resize remarks column">REMARKS</th>
+                  <th data-rate-column={17} tabIndex={0} className="rates-sticky-action-col" title="Rate actions" style={{ textAlign: 'center' }}>ACTIONS</th>
                 </tr>
                 {/* Per-column search row */}
                 <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)' }}>
+                  {isRateSelectionMode && <th />}
                   <th />
                   <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', fontFamily: 'monospace', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="SEQ…" value={colSearch.seq || ''} onChange={(e) => updateColSearch('seq', e.target.value)} /></th>
                   <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="Provider…" value={colSearch.sp || ''} onChange={(e) => updateColSearch('sp', e.target.value)} /></th>
@@ -1973,13 +1988,13 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               <tbody>
                 {!isHydrated ? (
                   <tr>
-                    <td colSpan={19} style={{ padding: '24px 16px' }}>
+                    <td colSpan={18 + (isRateSelectionMode ? 1 : 0)} style={{ padding: '24px 16px' }}>
                       <SkeletonScreen type="table" count={5} label="Loading freight rates table…" />
                     </td>
                   </tr>
                 ) : filteredRates.length === 0 ? (
                   <tr>
-                    <td colSpan={19} style={{ textAlign: 'center', padding: '48px 16px', color: 'var(--text-secondary, #64748B)' }}>
+                    <td colSpan={18 + (isRateSelectionMode ? 1 : 0)} style={{ textAlign: 'center', padding: '48px 16px', color: 'var(--text-secondary, #64748B)' }}>
                       <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--surface-secondary, #F9FAFB)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', color: 'var(--text-secondary, #64748B)' }}>
                         <FileSpreadsheet size={24} />
                       </div>
@@ -2069,7 +2084,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                           setEditingRateId(rate.id);
                         }}
                       >
-                        <td style={{ textAlign: 'center', padding: '6px 4px', whiteSpace: 'nowrap' }}>
+                        {isRateSelectionMode && <td style={{ textAlign: 'center', padding: '3px 4px', whiteSpace: 'nowrap' }}>
                           <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '3px' }}>
                             <input
                               type="checkbox"
@@ -2086,80 +2101,38 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                               title={isOwner ? 'Select for bulk editing' : 'Only the rate owner can edit this rate'}
                               style={{ cursor: isOwner ? 'pointer' : 'not-allowed' }}
                             />
-                            <input
-                              type="checkbox"
-                              checked={isCompared}
-                              onChange={(e) => { e.stopPropagation(); handleToggleCompare(rate.id); }}
-                              title="Select to compare"
-                              style={{ cursor: 'pointer' }}
-                            />
-                            <button
-                              type="button"
-                              className="btn icon sm"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedRateDetail(rate);
-                              }}
-                              title="View Complete Structured Dossier & Table Matrix"
-                              style={{
-                                width: '20px',
-                                height: '20px',
-                                border: '1px solid var(--border-default, #D9DEE5)',
-                                background: 'var(--surface-primary, #FFFFFF)',
-                                borderRadius: '4px',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                padding: 0,
-                                cursor: 'pointer',
-                              }}
-                            >
-                              <FileSpreadsheet size={11} color="var(--brand)" />
-                            </button>
                           </div>
-                        </td>
+                        </td>}
                         <td style={{ textAlign: 'center', color: 'var(--ink)', padding: '6px 6px', fontSize: '11px', fontWeight: 700, fontFamily: 'monospace', whiteSpace: 'nowrap' }}>
                           {getRateSeq(rate, allAvailableRates.indexOf(rate))}
                         </td>
-                        <td style={{ padding: '6px 6px' }}>
-                          <span style={{ fontSize: '11.5px', fontWeight: isOwner ? 700 : 500 }}>{rate.sp}</span>
-                          {isOwner && <span style={{ fontSize: '9px', color: 'var(--brand)', display: 'block', fontWeight: 700 }}>★ Custom / i-Rate</span>}
+                        <td style={{ padding: '3px 5px' }} title={rate.sp}>
+                          <span style={{ fontSize: '11px', fontWeight: isOwner ? 700 : 500 }}>{rate.sp}</span>
+                          {isOwner && <span style={{ fontSize: '9px', color: 'var(--brand)', display: 'inline', fontWeight: 700, marginLeft: 4 }}>★ i-Rate</span>}
                         </td>
                         <td style={{ padding: '6px 4px', fontWeight: 600, fontSize: '11px', textAlign: 'center' }} title={rate.carrier}>
                           {(() => {
                             const carrierMaster = masterCarriers.find((c) => c.name.toLowerCase() === rate.carrier.toLowerCase() || c.carrierCode.toLowerCase() === rate.carrier.toLowerCase() || c.scacCode.toLowerCase() === rate.carrier.toLowerCase());
                             return carrierMaster?.logoUrl ? (
-                              <img src={carrierMaster.logoUrl} alt={`${rate.carrier} logo`} style={{ width: '26px', height: '26px', objectFit: 'contain', display: 'inline-block' }} />
+                              <img src={carrierMaster.logoUrl} alt={`${rate.carrier} logo`} style={{ width: '18px', height: '18px', objectFit: 'contain', display: 'inline-block' }} />
                             ) : (
-                              <span aria-label={rate.carrier} style={{ display: 'inline-flex', width: '26px', height: '26px', alignItems: 'center', justifyContent: 'center', background: '#eef2ff', border: '1px solid #c7d2fe', color: '#3730a3', fontSize: '9px', fontWeight: 800 }}>
+                              <span aria-label={rate.carrier} style={{ display: 'inline-flex', width: '22px', height: '18px', alignItems: 'center', justifyContent: 'center', background: '#eef2ff', border: '1px solid #c7d2fe', color: '#3730a3', fontSize: '8px', fontWeight: 800 }}>
                                 {(carrierMaster?.carrierCode || rate.carrier).replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase()}
                               </span>
                             );
                           })()}
                         </td>
                         <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                            <span>🗺️</span>
-                            <span>{rate.por || '—'}</span>
-                          </span>
+                          <span title={rate.por || '—'}>{rate.por || '—'}</span>
                         </td>
                         <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                            <span>⚓</span>
-                            <span>{rate.pol}</span>
-                          </span>
+                          <span title={rate.pol}>{rate.pol}</span>
                         </td>
                         <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                            <span>⚓</span>
-                            <span>{rate.pod}</span>
-                          </span>
+                          <span title={rate.pod}>{rate.pod}</span>
                         </td>
                         <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
-                            <span>🗺️</span>
-                            <span>{rate.fpod || '—'}</span>
-                          </span>
+                          <span title={rate.fpod || '—'}>{rate.fpod || '—'}</span>
                         </td>
                         <td style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--brand)', fontSize: '12.5px' }}>${rate.d20.toLocaleString()}</td>
                         <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)' }}>{rate.d20Type || 'Dry Std'}</td>

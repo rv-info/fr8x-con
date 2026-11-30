@@ -5004,6 +5004,23 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   box-sizing: border-box;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+.rates-table-resize-wrapper .rates-compact-table th {
+  font-size: 10px !important;
+  line-height: 1.15 !important;
+  letter-spacing: .015em;
+}
+
+.rates-table-resize-wrapper .rates-compact-table tbody tr {
+  height: 34px;
+}
+
+.rates-table-resize-wrapper .rates-compact-table tbody td {
+  line-height: 1.2 !important;
 }
 
 .rates-table-resize-wrapper .rates-compact-table th[data-rate-column] {

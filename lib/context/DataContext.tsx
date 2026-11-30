@@ -2392,20 +2392,37 @@ export function DataProvider({ children }: { children: ReactNode }) {
           ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
         },
         body: JSON.stringify(newRate),
+      }).then(async (response) => {
+        const result = await response.json().catch(() => null);
+        if (!response.ok || result?.success !== true) {
+          setMyRates((prev) => {
+            const next = prev.filter((rate) => rate.id !== id);
+            try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
+            return next;
+          });
+          setRates((prev) => {
+            const next = prev.filter((rate) => rate.id !== id);
+            try { localStorage.setItem('fr8x_rates', JSON.stringify(next)); } catch {}
+            return next;
+          });
+          toast(`Rate ${id} was not published: ${result?.error || 'the server rejected the submission'}.`);
+          return;
+        }
+        toast(`i-Rate ${id} is published and available in the shared rates directory.`);
       }).catch(() => {
         queueAction('create_rate', newRate, user.uid);
+        toast(`Rate ${id} is saved offline and will sync when your connection returns.`);
       });
     } else {
       queueAction('create_rate', newRate, user.uid);
+      toast(`Rate ${id} is saved offline and will sync when your connection returns.`);
     }
-    upsertRateInDB(newRate).catch(() => {});
     eventBus.recordEvent({
       eventType: 'rate_edit',
       actorId: user.uid,
       actorCompany: user.company,
       targetId: id,
     });
-    toast(`i-Rate ${id} added to your published inventory.`);
     return id;
   };
 
