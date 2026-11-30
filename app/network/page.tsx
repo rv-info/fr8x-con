@@ -45,7 +45,6 @@ import {
   ChevronRight,
   SlidersHorizontal,
   RefreshCw,
-  Send,
   AlertCircle,
   CheckCircle2,
   Briefcase,
@@ -54,6 +53,7 @@ import {
 import { useAuth } from '@/lib/context/AuthContext';
 import { useData } from '@/lib/context/DataContext';
 import { useToast } from '@/lib/context/ToastContext';
+import { useChat } from '@/lib/context/ChatContext';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { GoldenTick } from '@/components/ui/GoldenTick';
 import { SearchFilters, PeopleSearchFilters } from '@/components/people/SearchFilters';
@@ -85,15 +85,6 @@ export type ViewMode = 'table' | 'card';
 export type PresenceFilter = 'all' | 'live' | 'away' | 'busy' | 'offline';
 export type CategoryFilter = 'all' | 'Freight Forwarder' | 'Shipping Line / Carrier' | 'Customs Broker' | 'Shipper (BCO)' | 'Transporter / Fleet';
 export type StageFilter = 'all' | 'Active Partner' | 'Rate Quoted' | 'VIP / Key Account' | 'Prospect / Lead';
-
-interface ChatMessage {
-  id: string;
-  sender_id: string;
-  recipient_id: string;
-  content: string;
-  created_at: string;
-  is_read: boolean;
-}
 
 interface ConnectionItem {
   id: string;
@@ -186,6 +177,7 @@ function NetworkPageContent() {
   const { user } = useAuth();
   const { toast } = useToast();
   const { notifications } = useData();
+  const { openChatWith } = useChat();
 
   // ── Tab Management ──────────────────────────────────────────────────────────
   const rawTab = searchParams.get('tab') as string | null;
@@ -282,14 +274,6 @@ function NetworkPageContent() {
     is_favorite: false,
     contact_profile_id: '' as string | null,
   });
-
-  // ── Quick Chat Drawer State ─────────────────────────────────────────────────
-  const [activeChatContact, setActiveChatContact] = useState<ContactRecord | null>(null);
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
-  const [chatLoading, setChatLoading] = useState(false);
-  const [chatInputText, setChatInputText] = useState('');
-  const [chatSending, setChatSending] = useState(false);
-  const chatBottomRef = useRef<HTMLDivElement | null>(null);
 
   // ── 1. Fetch Connections and Requests ───────────────────────────────────────
   const fetchNetworkQueues = useCallback(async () => {
@@ -475,46 +459,15 @@ function NetworkPageContent() {
     }
   };
 
-  // ── Chat Drawer Handlers ────────────────────────────────────────────────────
-  const openChatDrawer = async (contact: ContactRecord) => {
-    setActiveChatContact(contact);
-    setChatLoading(true);
-    setChatMessages([]);
-    try {
-      const targetId = contact.contact_profile_id || contact.id;
-      const res = await fetch(`/api/contacts/chat?recipient_id=${encodeURIComponent(targetId)}`, {
-        headers: getClientAuthHeaders(user?.uid),
-        credentials: 'include',
-      });
-      const data = await res.json();
-      if (data.success && Array.isArray(data.messages)) {
-        setChatMessages(data.messages);
-      }
-    } catch {}
-    setChatLoading(false);
-  };
-
-  const handleSendChatMessage = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!chatInputText.trim() || !activeChatContact) return;
-    setChatSending(true);
-    const content = chatInputText.trim();
-    setChatInputText('');
-    try {
-      const targetId = activeChatContact.contact_profile_id || activeChatContact.id;
-      const res = await fetch('/api/contacts/chat', {
-        method: 'POST',
-        headers: getClientAuthHeaders(user?.uid),
-        credentials: 'include',
-        body: JSON.stringify({ recipient_id: targetId, content }),
-      });
-      const data = await res.json();
-      if (data.success && data.message) {
-        setChatMessages((prev) => [...prev, data.message]);
-        setTimeout(() => chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 50);
-      }
-    } catch {}
-    setChatSending(false);
+  // ── Unified Nhost Chat Handler ──────────────────────────────────────────────
+  const openChatDrawer = (contact: ContactRecord) => {
+    const targetId = contact.contact_profile_id || contact.id;
+    openChatWith(targetId, undefined, {
+      name: contact.name,
+      company: contact.company || '',
+      avatarUrl: (contact as any).avatar_url || (contact as any).avatarUrl || undefined,
+      companyLogoUrl: (contact as any).company_logo_url || (contact as any).companyLogoUrl || undefined,
+    });
   };
 
   // ── Filtered CRM Contacts ───────────────────────────────────────────────────
@@ -2391,133 +2344,6 @@ function NetworkPageContent() {
                 {sendingConnect ? 'Sending…' : 'Send Invitation'}
               </button>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* ── DRAWER: QUICK CHAT ─────────────────────────────────────────────────── */}
-      {activeChatContact && (
-        <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(0, 0, 0, 0.4)',
-            zIndex: 1100,
-            display: 'flex',
-            justifyContent: 'flex-end',
-          }}
-        >
-          <div
-            style={{
-              width: '100%',
-              maxWidth: '420px',
-              height: '100%',
-              background: 'var(--surface-primary, #FFFFFF)',
-              display: 'flex',
-              flexDirection: 'column',
-              boxShadow: '-4px 0 20px rgba(0, 0, 0, 0.1)',
-            }}
-          >
-            {/* Header */}
-            <div
-              style={{
-                padding: '16px',
-                borderBottom: '1px solid var(--border-default, #D9DEE5)',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <UserAvatar
-                  name={activeChatContact.name}
-                  avatarUrl={(activeChatContact as any).avatar_url || (activeChatContact as any).avatarUrl || undefined}
-                  companyLogoUrl={(activeChatContact as any).company_logo_url || (activeChatContact as any).companyLogoUrl || undefined}
-                  companyName={activeChatContact.company || undefined}
-                  size={36}
-                />
-                <div>
-                  <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>{activeChatContact.name}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>{activeChatContact.company}</div>
-                </div>
-              </div>
-              <button onClick={() => setActiveChatContact(null)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
-                <X size={18} />
-              </button>
-            </div>
-
-            {/* Messages Stream */}
-            <div style={{ flex: 1, overflowY: 'auto', padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {chatLoading ? (
-                <div style={{ margin: 'auto' }}>
-                  <OrbLoader variant="section" message="Loading conversation history…" delayMs={150} />
-                </div>
-              ) : chatMessages.length === 0 ? (
-                <div style={{ textAlign: 'center', color: 'var(--text-primary, #1F2937)', fontSize: '12px', margin: 'auto' }}>
-                  No previous messages. Start a conversation with {activeChatContact.name}.
-                </div>
-              ) : (
-                chatMessages.map((msg) => {
-                  const isMine = msg.sender_id === user?.uid;
-                  return (
-                    <div
-                      key={msg.id}
-                      style={{
-                        alignSelf: isMine ? 'flex-end' : 'flex-start',
-                        maxWidth: '80%',
-                        padding: '9px 12px',
-                        borderRadius: '8px',
-                        background: isMine ? 'var(--accent-primary, #006B68)' : 'var(--surface-secondary, #F8FAFC)',
-                        color: isMine ? '#FFFFFF' : 'var(--text-primary, #1F2937)',
-                        fontSize: '12px',
-                      }}
-                    >
-                      <div>{msg.content}</div>
-                      <div style={{ fontSize: '9.5px', color: isMine ? 'rgba(255, 255, 255, 0.8)' : 'var(--text-secondary, #64748B)', marginTop: '4px', textAlign: 'right' }}>
-                        {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-              <div ref={chatBottomRef} />
-            </div>
-
-            {/* Chat Input */}
-            <form onSubmit={handleSendChatMessage} style={{ padding: '12px', borderTop: '1px solid var(--border-subtle, #E5E7EB)', display: 'flex', gap: '8px' }}>
-              <input
-                type="text"
-                placeholder="Type a message…"
-                value={chatInputText}
-                onChange={(e) => setChatInputText(e.target.value)}
-                style={{
-                  flex: 1,
-                  height: '36px',
-                  padding: '0 12px',
-                  fontSize: '12px',
-                  borderRadius: '6px',
-                  border: '1px solid var(--border-subtle, #E5E7EB)',
-                  outline: 'none',
-                }}
-              />
-              <button
-                type="submit"
-                disabled={chatSending || !chatInputText.trim()}
-                style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '6px',
-                  background: 'var(--accent-primary, #006B68)', color: '#FFFFFF',
-                  border: '1px solid var(--accent-primary, #006B68)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                }}
-              >
-                <Send size={14} />
-              </button>
-            </form>
           </div>
         </div>
       )}

@@ -11,20 +11,27 @@ import { PostRow } from '@/lib/supabase/types';
 
 export async function getPosts(options?: { limit?: number; cursor?: string }): Promise<PostRow[]> {
   const supabase = getDbClient();
-  let q = supabase
-    .from('posts')
-    .select('*')
-    .eq('is_published', true)
-    .order('created_at', { ascending: false });
+  const buildQuery = (withPublishedFilter: boolean) => {
+    let q = supabase.from('posts').select('*');
+    if (withPublishedFilter) {
+      q = q.or('is_published.eq.true,is_published.is.null');
+    }
+    q = q.order('created_at', { ascending: false });
+    if (options?.cursor) {
+      q = q.lt('created_at', options.cursor);
+    }
+    q = q.limit(options?.limit || 50);
+    return q;
+  };
 
-  if (options?.cursor) {
-    q = q.lt('created_at', options.cursor);
-  }
-  if (options?.limit) {
-    q = q.limit(options.limit);
-  }
+  let { data, error } = await buildQuery(true);
 
-  const { data, error } = await q;
+  if (error && error.message?.includes('is_published')) {
+    console.warn('[lib/db/posts] is_published column missing on posts table; falling back to unfiltered query.');
+    const fallback = await buildQuery(false);
+    data = fallback.data;
+    error = fallback.error;
+  }
 
   if (error) {
     console.error('[lib/db/posts] getPosts error:', error.message);
@@ -68,11 +75,22 @@ export async function savePost(post: any): Promise<PostRow> {
     updated_at: new Date().toISOString(),
   };
 
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from('posts')
     .upsert(payload, { onConflict: 'id' })
     .select()
     .single();
+
+  if (error && error.message?.includes('is_published')) {
+    const { is_published: _ignored, ...payloadWithoutPublished } = payload;
+    const fallback = await supabase
+      .from('posts')
+      .upsert(payloadWithoutPublished, { onConflict: 'id' })
+      .select()
+      .single();
+    data = fallback.data;
+    error = fallback.error;
+  }
 
   if (error) {
     console.error('[lib/db/posts] savePost error:', error.message);

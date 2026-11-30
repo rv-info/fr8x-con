@@ -22,7 +22,7 @@ export async function getCases(filter?: { userId?: string; companyId?: string; s
     query = query.eq('status', filter.status);
   }
 
-  const { data, error } = await query;
+  const { data, error } = await query.limit(200);
   if (error) {
     console.error('[lib/db/cases] getCases error:', error.message);
     throw new Error(`Failed to get cases: ${error.message}`);

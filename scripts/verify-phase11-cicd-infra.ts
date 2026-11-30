@@ -101,7 +101,9 @@ async function runTests() {
     const nextConfig = fs.readFileSync(nextConfigPath, 'utf8');
     assert(nextConfig.includes("output: 'standalone'"), 'next.config.js enables standalone build output for containerization');
     assert(nextConfig.includes('poweredByHeader: false'), 'next.config.js disables X-Powered-By header');
-    assert(nextConfig.includes('https://checkout.razorpay.com'), 'next.config.js CSP includes checkout.razorpay.com');
+    const middlewarePath = path.join(rootDir, 'middleware.ts');
+    const middlewareContent = fs.existsSync(middlewarePath) ? fs.readFileSync(middlewarePath, 'utf8') : '';
+    assert(middlewareContent.includes('https://checkout.razorpay.com'), 'middleware.ts CSP includes checkout.razorpay.com');
   }
 
   // TEST SUITE 7: GitHub Actions CI Quality Gate Pipeline (CICD-06)

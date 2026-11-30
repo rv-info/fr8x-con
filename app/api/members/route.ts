@@ -36,7 +36,8 @@ export async function GET(req: NextRequest) {
       const supabase = admin || userClient || getDbClient(userToken);
       const { data: dbRows, error: dbError } = await supabase
         .from('profiles')
-        .select('id, display_name, first_name, last_name, designation, position, company_name, company_id, department, city, state, country, postal_code, formatted_address, location, timezone, avatar_url, company_logo_url, role, plan, experiences, educations, certifications, contacts, is_verified, email_verified, has_golden_tick, gstn, pan, mobile, email, status');
+        .select('id, display_name, first_name, last_name, designation, position, company_name, company_id, department, city, state, country, postal_code, formatted_address, location, timezone, avatar_url, company_logo_url, role, plan, experiences, educations, certifications, contacts, is_verified, email_verified, has_golden_tick, gstn, pan, mobile, email, status')
+        .limit(200);
 
       if (!dbError && Array.isArray(dbRows)) {
         for (const row of dbRows) {
