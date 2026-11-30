@@ -215,7 +215,6 @@ export const MUTATION_MARK_MESSAGES_READ = /* GraphQL */ `
 export const MUTATION_UPSERT_PRESENCE = /* GraphQL */ `
   mutation UpsertPresenceSession(
     $sessionId: String!
-    $userId: String!
     $status: String!
     $lastSeenAt: timestamptz!
     $typingConversationId: uuid
@@ -224,7 +223,6 @@ export const MUTATION_UPSERT_PRESENCE = /* GraphQL */ `
     insert_chat_presence_sessions_one(
       object: {
         session_id: $sessionId
-        user_id: $userId
         status: $status
         last_seen_at: $lastSeenAt
         typing_conversation_id: $typingConversationId

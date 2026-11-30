@@ -303,7 +303,7 @@ export function MobileNav() {
                 <NavigationIcon name="resize" filled={true} size={15} style={{ color: 'var(--text-primary, #1F2937)' }} />
                 <span
                   style={{
-                    fontSize: '12.5px',
+                    fontSize: '14.5px',
                     fontFamily: 'var(--font-family-primary)',
                     fontWeight: 800,
                     color: 'var(--text-primary, #1F2937)',
@@ -383,7 +383,7 @@ export function MobileNav() {
                           />
                           <span
                             style={{
-                              fontSize: '11.5px',
+                              fontSize: '13px',
                               fontWeight: 700,
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',
@@ -396,7 +396,7 @@ export function MobileNav() {
                       </div>
                       <span
                         style={{
-                          fontSize: '9.5px',
+                          fontSize: '11.5px',
                           color: item.isDestructive ? '#DC2626' : 'var(--text-secondary, #64748B)',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
@@ -557,7 +557,7 @@ export function MobileNav() {
                 </div>
                 <span
                   style={{
-                    fontSize: '11px',
+                    fontSize: '12px',
                     fontFamily: 'var(--font-family-primary)',
                     fontWeight: active ? 600 : 400,
                     marginTop: '2px',
@@ -608,7 +608,7 @@ export function MobileNav() {
             </div>
             <span
               style={{
-                fontSize: '11px',
+                fontSize: '12px',
                 fontFamily: 'var(--font-family-primary)',
                 fontWeight: isMoreTabActive ? 700 : 500,
                 marginTop: '2px',

@@ -1,6 +1,7 @@
 'use client';
 
 import { createClient, Client } from 'graphql-ws';
+import { createClient as createSupabaseBrowserClient } from '@/lib/supabase/client';
 
 export type ChatConnectionState =
   | 'CONNECTING'
@@ -71,10 +72,19 @@ export class NhostChatRealtimeClient {
 
     this.activeTokenFetch = (async () => {
       try {
+        const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+        try {
+          const sb = createSupabaseBrowserClient();
+          const { data } = await sb.auth.getSession();
+          if (data?.session?.access_token) {
+            headers.Authorization = `Bearer ${data.session.access_token}`;
+          }
+        } catch {}
+
         const res = await fetch(this.tokenEndpoint, {
           method: 'POST',
           credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
+          headers,
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data?.success || !data?.token) {
@@ -244,7 +254,30 @@ export class NhostChatRealtimeClient {
       return retryRes.json();
     }
 
-    return res.json();
+    const json = await res.json();
+    const isJwtError = Array.isArray(json?.errors) && json.errors.some(
+      (e: any) =>
+        e?.extensions?.code === 'invalid-jwt' ||
+        /Could not verify JWT|JWTExpired|JWSInvalidSignature/i.test(String(e?.message || ''))
+    );
+    if (isJwtError) {
+      const refreshed = await this.getValidToken(true);
+      if (!refreshed) {
+        this.setState('AUTHENTICATION_ERROR');
+        return json;
+      }
+      const retryRes = await fetch(this.graphqlUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${refreshed}`,
+        },
+        body: JSON.stringify({ query, variables }),
+      });
+      return retryRes.json();
+    }
+
+    return json;
   }
 
   public async dispose() {

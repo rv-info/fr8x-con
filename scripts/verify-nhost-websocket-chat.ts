@@ -23,6 +23,7 @@ async function testHs256JwtClaims() {
     },
   })
     .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
+    .setSubject('user-123')
     .setIssuer('fr8x-chat-bridge')
     .setAudience(subdomain)
     .setIssuedAt()
