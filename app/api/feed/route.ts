@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getPosts, getPostById, savePost, deletePost } from '@/lib/db/posts';
+import { getPosts, getPostById, mapPostRowToFeedPost, savePost, deletePost } from '@/lib/db/posts';
 import { authenticateUserSession, authenticateGodfatherOperator } from '@/lib/auth-guard';
 import { redis } from '@/lib/redis';
 import { timelineEngine } from '@/lib/feed/timeline';
@@ -21,9 +21,10 @@ export async function GET(req: NextRequest) {
     const surface = (searchParams.get('surface') as any) || 'home';
     const viewerId = userAuth.user?.uid || gfAuth.operator?.uid || '';
 
-    const rawPosts = await getPosts({ limit: limit * 2, cursor: cursor || undefined });
+    const rawRows = await getPosts({ limit: limit * 2, cursor: cursor || undefined });
+    const rawPosts = rawRows.map((row) => mapPostRowToFeedPost(row, viewerId));
 
-    const timeline = timelineEngine.generateTimeline(rawPosts as any, {
+    const timeline = timelineEngine.generateTimeline(rawPosts, {
       viewerId,
       viewerRole: userAuth.user?.role || gfAuth.operator?.role,
       viewerCompany: userAuth.user?.companyId,

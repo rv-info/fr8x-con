@@ -80,9 +80,6 @@ const upsertJobInDB = async (job: JobPost) => {
 const deleteJobInDB = async (id: string) => {
   fetch(`/api/jobs?id=${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
 };
-const upsertNexusTopicInDB = async (topic: NexusTopic) => {
-  fetch('/api/nexus', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(topic) }).catch(() => {});
-};
 const deleteNexusTopicInDB = async (id: string) => {
   fetch(`/api/nexus?id=${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(() => {});
 };
@@ -339,6 +336,32 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isHydrated, setIsHydrated] = useState<boolean>(false);
+
+  const persistNexusTopic = async (topic: NexusTopic, successMessage?: string) => {
+    try {
+      const response = await fetch('/api/nexus', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', ...getClientAuthHeaders(user.uid) },
+        body: JSON.stringify({ type: 'topic', topic }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.success) {
+        if (successMessage) {
+          setTopics((previous) => {
+            const next = previous.filter((item) => item.id !== topic.id);
+            try { localStorage.setItem('fr8x_nexus_topics', JSON.stringify(next)); } catch {}
+            return next;
+          });
+        }
+        toast(result?.error || 'Nexus could not save this topic. Please try again.');
+        return;
+      }
+      if (successMessage) toast(successMessage);
+    } catch {
+      toast('Nexus is unavailable. The topic was not shared with other users.');
+    }
+  };
 
   // Master Data States with Live Synchronizer
   const [masterLocations, setMasterLocations] = useState<LocationMasterItem[]>(MASTER_LOCATIONS);
@@ -996,22 +1019,38 @@ export function DataProvider({ children }: { children: ReactNode }) {
       return next;
     });
 
-    // Persist exclusively via server API; queue to offline outbox only if offline or fetch fails
+    // A successful browser request is not enough: reject failed HTTP writes so
+    // local-only posts are never described as globally published.
     const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
     if (isOnline) {
       fetch('/api/feed', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
           ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
         },
         body: JSON.stringify(newPost),
+      }).then(async (response) => {
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result?.success) {
+          setPosts((previous) => {
+            const next = previous.filter((post) => post.id !== newPost.id);
+            try { localStorage.setItem('fr8x_feed_posts', JSON.stringify(next)); } catch {}
+            return next;
+          });
+          toast(result?.error || 'The post was not published. Please try again.');
+          return;
+        }
+        toast('Post published to Global Freight Feed.');
       }).catch(() => {
         queueAction('create_post', newPost, user.uid);
+        toast('Connection lost. The post is queued and will publish when the service is available.');
       });
     } else {
       queueAction('create_post', newPost, user.uid);
+      toast('You are offline. The post is queued and will publish when the connection returns.');
     }
     eventBus.recordEvent({
       eventType: 'post_create',
@@ -1021,7 +1060,6 @@ export function DataProvider({ children }: { children: ReactNode }) {
       targetType: 'post',
       immediate: true,
     });
-    toast('Post published to Global Freight Feed.');
   };
 
   const editPost = (postId: string | number, newText: string) => {
@@ -1528,18 +1566,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       return next;
     });
 
-    const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
-    fetch('/api/nexus', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
-      },
-      body: JSON.stringify({ type: 'topic', topic: newTopic }),
-    }).catch(() => {});
-    upsertNexusTopicInDB(newTopic).catch(() => {});
-
-    toast('Discussion topic published to Nexus Community.');
+    void persistNexusTopic(newTopic, 'Discussion topic published to Nexus Community.');
   };
 
   const updateTopic = (topicId: string, title: string, category: string, text: string) => {
@@ -1564,16 +1591,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     });
 
     if (updatedTopic) {
-      const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
-      fetch('/api/nexus', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
-        },
-        body: JSON.stringify({ type: 'topic', topic: updatedTopic }),
-      }).catch(() => {});
-      upsertNexusTopicInDB(updatedTopic).catch(() => {});
+      void persistNexusTopic(updatedTopic);
     }
 
     toast('Topic successfully updated.');
@@ -1625,16 +1643,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     });
 
     if (updatedTopic) {
-      const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
-      fetch('/api/nexus', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
-        },
-        body: JSON.stringify({ type: 'topic', topic: updatedTopic }),
-      }).catch(() => {});
-      upsertNexusTopicInDB(updatedTopic).catch(() => {});
+      void persistNexusTopic(updatedTopic);
     }
 
     toast('Discussion response submitted.');
@@ -1658,16 +1667,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     });
 
     if (updatedTopic) {
-      const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
-      fetch('/api/nexus', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
-        },
-        body: JSON.stringify({ type: 'topic', topic: updatedTopic }),
-      }).catch(() => {});
-      upsertNexusTopicInDB(updatedTopic).catch(() => {});
+      void persistNexusTopic(updatedTopic);
     }
 
     toast('Reply removed.');
@@ -1691,16 +1691,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     });
 
     if (updatedTopic) {
-      const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
-      fetch('/api/nexus', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
-        },
-        body: JSON.stringify({ type: 'topic', topic: updatedTopic }),
-      }).catch(() => {});
-      upsertNexusTopicInDB(updatedTopic).catch(() => {});
+      void persistNexusTopic(updatedTopic);
     }
   };
 
@@ -1728,16 +1719,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     });
 
     if (updatedTopic) {
-      const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
-      fetch('/api/nexus', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
-        },
-        body: JSON.stringify({ type: 'topic', topic: updatedTopic }),
-      }).catch(() => {});
-      upsertNexusTopicInDB(updatedTopic).catch(() => {});
+      void persistNexusTopic(updatedTopic);
     }
   };
 

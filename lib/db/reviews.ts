@@ -6,6 +6,7 @@
  */
 
 import { getDbClient } from '@/lib/supabase/server';
+import { CompanyReview } from '@/lib/types';
 import { ReviewRow } from '@/lib/supabase/types';
 
 export async function getReviews(companyId?: string, limit = 50): Promise<ReviewRow[]> {
@@ -23,6 +24,52 @@ export async function getReviews(companyId?: string, limit = 50): Promise<Review
     throw new Error(`Failed to get reviews: ${error.message}`);
   }
   return data || [];
+}
+
+export async function mapReviewRowsToCompanyDirectory(rows: ReviewRow[]): Promise<CompanyReview[]> {
+  if (rows.length === 0) return [];
+  const supabase = getDbClient();
+  const companyIds = Array.from(new Set(rows.map((row) => row.target_company_id).filter(Boolean)));
+  const { data: companies, error } = companyIds.length
+    ? await supabase.from('companies').select('id,name,legal_name,city,country').in('id', companyIds.slice(0, 100)).limit(100)
+    : { data: [], error: null };
+  if (error) throw new Error(`Failed to resolve review companies: ${error.message}`);
+
+  type ReviewCompany = { id: string; name: string | null; legal_name: string | null; city: string | null; country: string | null };
+  const companyById = new Map<string, ReviewCompany>();
+  for (const company of companies || []) companyById.set(company.id, company);
+  const grouped = new Map<string, ReviewRow[]>();
+  for (const row of rows) {
+    const key = row.target_company_id || 'unknown-company';
+    const bucket = grouped.get(key) || [];
+    bucket.push(row);
+    grouped.set(key, bucket);
+  }
+
+  return Array.from(grouped.entries()).map(([companyId, companyRows]) => {
+    const company = companyById.get(companyId);
+    const ratings = companyRows.map((row) => Math.min(5, Math.max(1, Math.trunc(Number(row.rating) || 0))));
+    const totalReviews = ratings.length;
+    const ratingAverage = totalReviews ? ratings.reduce((sum, rating) => sum + rating, 0) / totalReviews : 0;
+    const starDistribution = [5, 4, 3, 2, 1].map((star) => ratings.filter((rating) => rating === star).length) as [number, number, number, number, number];
+    return {
+      id: companyId,
+      companyName: company?.name || company?.legal_name || companyId,
+      location: [company?.city, company?.country].filter(Boolean).join(', '),
+      ratingAverage,
+      totalReviews,
+      starDistribution,
+      recentReviews: companyRows.map((row) => ({
+        id: row.id,
+        author: row.reviewer_name || row.reviewer_company || 'FR8X Member',
+        authorUid: row.reviewer_id || undefined,
+        rating: Number(row.rating) || 0,
+        text: row.comment || '',
+        date: row.created_at,
+        verified: false,
+      })),
+    };
+  });
 }
 
 export async function getReviewById(id: string): Promise<ReviewRow | null> {

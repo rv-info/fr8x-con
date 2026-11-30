@@ -17,3 +17,10 @@
 
 - Use the canonical FR8X favicon and app icon assets.
 - Run the build and architectural quality gate; review the final diff.
+
+## Phase 4 — Shared post round-trip repair
+
+- Use request-scoped Supabase cookies when the service-role client is unavailable, preserving RLS.
+- Normalize database post rows into the feed and Nexus UI models before ranking or rendering.
+- Persist Nexus titles and backfill existing topic tags, publish visibility, and rate read policies.
+- Aggregate review rows into the company directory model expected by the Nexus page.

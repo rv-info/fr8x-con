@@ -14,6 +14,7 @@ Make published rates and public community content visible across authenticated F
 4. Bulk CSV ingestion is inspected server-side before any database write, and errors are shown to the user.
 5. Published feed posts and Nexus topics/reviews intended for community sharing are readable across authenticated users. Confidential cases remain private to their owner/operator.
 6. The app serves the canonical FR8X icon/favicons from the asset library.
+7. Feed posts and Nexus topics round-trip through shared database models for historical, current, and future records; one user's local cache must not be the only source other users can see.
 
 ## Constraints
 

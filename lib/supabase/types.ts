@@ -304,6 +304,7 @@ export interface PostRow {
   author_company:  string | null;
   author_avatar:   string | null;
   content:         string;
+  title?:          string | null;
   media_url:       string | null;
   media_type:      string | null;
   likes_count:     number | null;

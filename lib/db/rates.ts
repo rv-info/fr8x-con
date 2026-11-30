@@ -108,7 +108,9 @@ export async function getRateDirectoryPage(options: {
   let query = supabase
     .from('rates')
     .select('*')
-    .or('status.eq.active,status.is.null')
+    // The shared directory includes current, explicitly published and expired
+    // records so older rates remain discoverable with their expiry state.
+    .or('status.eq.active,status.is.null,status.eq.published,status.eq.approved,status.eq.live,status.eq.expired')
     .order('created_at', { ascending: false })
     .order('id', { ascending: false });
 

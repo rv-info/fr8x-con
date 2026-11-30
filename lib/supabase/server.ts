@@ -72,6 +72,25 @@ export function getDbClient(userToken?: string) {
   const admin = createAdminClient();
   if (admin) return admin;
 
+  // Route handlers should use the signed-in user's Supabase cookies so RLS
+  // sees the authenticated role. A bare anon client silently returns no rows
+  // for policies scoped to `authenticated`.
+  if (!userToken) {
+    try {
+      const requestCookies = cookies();
+      const cookieNames = requestCookies.getAll().map(({ name }) => name);
+      const hasSupabaseSession = cookieNames.some((name) => /^sb-[a-z0-9_-]+-auth-token(?:\.\d+)?$/i.test(name));
+      const hasFr8xSession = cookieNames.includes('fr8x_session');
+      if (hasFr8xSession && !hasSupabaseSession) {
+        throw new Error('Shared database access is unavailable: configure SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY for FR8X server sessions.');
+      }
+      return createClient();
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith('Shared database access is unavailable:')) throw error;
+      // Continue with the stateless fallback for scripts outside a request.
+    }
+  }
+
   const url =
     process.env.NEXT_PUBLIC_SUPABASE_URL ||
     process.env.SUPABASE_URL ||

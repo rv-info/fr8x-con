@@ -138,6 +138,8 @@ lib/
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Client + Server | Anon key (safe for browser) |
 | `SUPABASE_SERVICE_ROLE_KEY` | **Server only** | Bypasses RLS — NEVER use NEXT_PUBLIC_ prefix |
 
+FR8X's signed `fr8x_session` is not a Supabase JWT. API routes using that session need the server-only service key for database operations; the anon/publishable key cannot read or write rows covered by `TO authenticated` RLS policies. Supabase Auth cookie sessions use the request-scoped SSR client and remain subject to RLS.
+
 ---
 
 ## Storage Buckets
@@ -181,3 +183,4 @@ No local emulator required — dev connects to hosted Supabase project directly.
 | `new row violates RLS` | Wrong owner uid | Confirm `auth.uid()` matches the record's owner column |
 | `column X does not exist` | Old column name in code | Reference `lib/supabase/types.ts` for exact column names |
 | `SUPABASE_SERVICE_ROLE_KEY missing` | Not in Cloudflare env | Add in Cloudflare Workers → Settings → Variables & Secrets |
+| Shared feed/rates/Nexus reads return empty under FR8X login | Missing server key or unapplied shared-content migration | Configure `SUPABASE_SECRET_KEY` / `SUPABASE_SERVICE_ROLE_KEY`, then apply the latest migration in `supabase/migrations` |

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCases, getCaseById, saveCase, deleteCase } from '@/lib/db/cases';
-import { getReviews, getReviewById, saveReview } from '@/lib/db/reviews';
-import { getPosts, getPostById, savePost, deletePost } from '@/lib/db/posts';
+import { getReviews, mapReviewRowsToCompanyDirectory, getReviewById, saveReview } from '@/lib/db/reviews';
+import { getPosts, getPostById, mapPostRowToNexusTopic, savePost, deletePost } from '@/lib/db/posts';
 import { authenticateUserSession, authenticateGodfatherOperator } from '@/lib/auth-guard';
 
 export const dynamic = 'force-dynamic';
@@ -22,13 +22,14 @@ export async function GET(req: NextRequest) {
 
     if (type === 'topics' || type === 'topic') {
       const posts = await getPosts({ limit: 50, tag: 'topic' });
-      const topics = posts.filter((p) => p.tags && p.tags.includes('topic'));
+      const topics = posts.map(mapPostRowToNexusTopic);
       return NextResponse.json({ success: true, topics }, { status: 200 });
     }
 
     if (type === 'reviews' || type === 'review') {
       const companyId = searchParams.get('companyId') || undefined;
-      const reviews = await getReviews(companyId, 50);
+      const reviewRows = await getReviews(companyId, 50);
+      const reviews = await mapReviewRowsToCompanyDirectory(reviewRows);
       return NextResponse.json({ success: true, reviews }, { status: 200 });
     }
 
@@ -49,8 +50,9 @@ export async function GET(req: NextRequest) {
       getPosts({ limit: 50, tag: 'topic' }),
       casesPromise,
     ]);
-    const topics = posts.filter((p) => p.tags && p.tags.includes('topic'));
-    const reviews = await getReviews(undefined, 50);
+    const topics = posts.map(mapPostRowToNexusTopic);
+    const reviewRows = await getReviews(undefined, 50);
+    const reviews = await mapReviewRowsToCompanyDirectory(reviewRows);
 
     return NextResponse.json({ success: true, topics, reviews, cases }, { status: 200 });
   } catch (err: any) {

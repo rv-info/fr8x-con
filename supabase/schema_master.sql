@@ -462,6 +462,7 @@ CREATE TABLE IF NOT EXISTS public.posts (
   author_company  TEXT,
   author_avatar   TEXT,
   content         TEXT        NOT NULL,
+  title           TEXT,
   media_url       TEXT,
   media_type      TEXT,
   likes_count     INT         DEFAULT 0,
@@ -474,6 +475,7 @@ CREATE TABLE IF NOT EXISTS public.posts (
 
 CREATE INDEX IF NOT EXISTS idx_posts_author_uid ON public.posts(author_uid);
 CREATE INDEX IF NOT EXISTS idx_posts_created_at ON public.posts(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_posts_tags_gin ON public.posts USING GIN (tags);
 
 DROP TRIGGER IF EXISTS set_posts_updated_at ON public.posts;
 CREATE TRIGGER set_posts_updated_at
@@ -857,7 +859,12 @@ DROP POLICY IF EXISTS "Rates viewable by authenticated users" ON public.rates;
 CREATE POLICY "Rates viewable by authenticated users"
   ON public.rates FOR SELECT
   TO authenticated
-  USING (status = 'active' OR auth.uid() = owner_uid);
+  USING (
+    status IS NULL
+    OR status IN ('active', 'published', 'approved', 'live', 'expired')
+    OR auth.uid() = owner_uid
+    OR auth.uid() = created_by
+  );
 
 DROP POLICY IF EXISTS "Users can create rates" ON public.rates;
 CREATE POLICY "Users can create rates"
