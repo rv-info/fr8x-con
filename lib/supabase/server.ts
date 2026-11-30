@@ -53,8 +53,10 @@ export function createAdminClient() {
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL || 'https://haarbaqeuuirwkhmefev.supabase.co';
   const { createClient: createSupabaseClient } = require('@supabase/supabase-js');
+  const wsTransport = typeof WebSocket !== 'undefined' ? WebSocket : class SafeWebSocket {};
   return createSupabaseClient(url, secretKey, {
     auth: { autoRefreshToken: false, persistSession: false },
+    realtime: { transport: wsTransport },
   });
 }
 
@@ -81,8 +83,10 @@ export function getDbClient(userToken?: string) {
     process.env.SUPABASE_ANON_KEY ||
     'placeholder';
   const { createClient: createSupabaseClient } = require('@supabase/supabase-js');
+  const wsTransport = typeof WebSocket !== 'undefined' ? WebSocket : class SafeWebSocket {};
   const options: any = {
     auth: { autoRefreshToken: false, persistSession: false },
+    realtime: { transport: wsTransport },
   };
   if (userToken) {
     options.global = {
@@ -93,4 +97,3 @@ export function getDbClient(userToken?: string) {
   }
   return createSupabaseClient(url, publishableKey, options);
 }
-
