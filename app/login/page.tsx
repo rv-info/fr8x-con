@@ -690,6 +690,7 @@ export default function LoginPage() {
 
   return (
     <div
+      className="login-page-shell"
       style={{
         minHeight: '100vh',
         background: 'var(--app-bg, #F7F9FC)',
@@ -736,30 +737,7 @@ export default function LoginPage() {
             textAlign: 'center',
           }}
         >
-          {/* Mobile Value Banner (Visible on mobile only to highlight benefits) */}
-          <div className="login-mobile-value-header" style={{ display: 'none', marginBottom: '14px' }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '4px 10px',
-                borderRadius: '16px',
-                background: 'rgba(16, 185, 129, 0.1)',
-                border: '1px solid rgba(16, 185, 129, 0.25)',
-                color: '#059669',
-                fontSize: '10.5px',
-                fontWeight: 700,
-                letterSpacing: '0.04em',
-                marginBottom: '8px',
-              }}
-            >
-              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10B981', display: 'inline-block' }} />
-              FREIGHT CLEARINGHOUSE
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', margin: '0 auto 8px' }}>
+          <div className="login-brand-lockup" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', margin: '0 auto 8px' }}>
             <img
               src="/ART/LOGOS/fr8x.svg"
               className="login-brand-logo"
@@ -779,34 +757,12 @@ export default function LoginPage() {
               FR8X
             </div>
           </div>
-          <h1 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #0F172A)' }}>
+          <h1 className="login-title" style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #0F172A)' }}>
             Sign In to Workspace
           </h1>
-          <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.4 }}>
+          <p className="login-subtitle" style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.4 }}>
             Enterprise Freight Forwarding &amp; Reverse Auctions
           </p>
-
-          {/* Quick Platform Pillars (Mobile only) */}
-          <div
-            className="login-mobile-pillars"
-            style={{
-              display: 'none',
-              justifyContent: 'center',
-              gap: '6px',
-              marginTop: '10px',
-              flexWrap: 'wrap',
-            }}
-          >
-            <span style={{ fontSize: '10px', fontWeight: 600, color: '#0369A1', background: '#F0F9FF', border: '1px solid #BAE6FD', padding: '2px 8px', borderRadius: '12px' }}>
-              ⚡ Spot Auctions
-            </span>
-            <span style={{ fontSize: '10px', fontWeight: 600, color: '#047857', background: '#ECFDF5', border: '1px solid #A7F3D0', padding: '2px 8px', borderRadius: '12px' }}>
-              🚢 i-Rate Matrix
-            </span>
-            <span style={{ fontSize: '10px', fontWeight: 600, color: '#6D28D9', background: '#F5F3FF', border: '1px solid #DDD6FE', padding: '2px 8px', borderRadius: '12px' }}>
-              🔒 100% KYC Verified
-            </span>
-          </div>
         </div>
 
         {/* Body */}
@@ -1163,7 +1119,7 @@ export default function LoginPage() {
               )}
             </button>
 
-            <div style={{ marginTop: '14px', textAlign: 'center', fontSize: '11px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5 }}>
+            <div className="login-terms-notice" style={{ marginTop: '14px', textAlign: 'center', fontSize: '11px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5 }}>
               By signing in, you confirm compliance with the{' '}
               <Link href="/terms" target="_blank" style={{ color: 'var(--text-primary, #0F172A)', fontWeight: 600, textDecoration: 'underline' }}>
                 Master Terms of Service
@@ -1611,43 +1567,61 @@ export default function LoginPage() {
       </div>{/* end right panel */}
       </div>{/* end centered container */}
       <style>{`
-        @media (max-width: 859px) {
-          .login-mobile-value-header { display: block !important; }
-          .login-mobile-pillars { display: flex !important; }
-        }
         @media (max-width: 640px) {
-          .login-composition { padding: 0 !important; gap: 0 !important; }
-          .login-card { border-radius: 14px !important; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08) !important; }
-          .login-card-body { padding: 20px 16px !important; }
-          .login-card-header { padding: 22px 16px 16px !important; }
-          .login-brand-logo {
-            width: 46px !important;
-            height: 46px !important;
+          .login-page-shell {
+            min-height: 100svh !important;
+            align-items: flex-start !important;
+            padding: max(16px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom)) !important;
+            box-sizing: border-box !important;
           }
+          .login-composition { max-width: 440px !important; padding: 0 !important; gap: 0 !important; }
+          .login-card { border-radius: 12px !important; box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.24) !important; }
+          .login-card-body { padding: 16px !important; }
+          .login-card-header { padding: 16px !important; text-align: left !important; }
+          .login-brand-lockup { flex-direction: row !important; justify-content: flex-start !important; gap: 8px !important; margin: 0 0 12px !important; }
+          .login-brand-logo {
+            width: 32px !important;
+            height: 32px !important;
+          }
+          .login-brand-lockup > div { font-size: 18px !important; }
+          .login-title { font-size: 18px !important; line-height: 1.25 !important; }
+          .login-subtitle { margin-top: 3px !important; font-size: 14px !important; line-height: 1.4 !important; }
+          .login-card-body .field { margin-bottom: 12px !important; }
+          .login-card-body label { font-size: 13px !important; }
           .login-input-field {
             font-size: 16px !important;
             height: 48px !important;
           }
+          .login-card-body .field > div:first-child > button { min-height: 44px; padding-inline: 8px !important; }
           .login-submit-btn {
             min-height: 48px !important;
             height: 48px !important;
-            font-size: 14px !important;
+            font-size: 15px !important;
           }
           .login-remember-row {
             flex-direction: row !important;
             align-items: center !important;
             justify-content: space-between !important;
-            gap: 8px !important;
+            gap: 8px 12px !important;
+            margin-bottom: 16px !important;
           }
           .gateway-status-pill {
-            font-size: 10px !important;
+            font-size: 12px !important;
+            min-height: 32px;
+            padding: 4px 8px !important;
           }
+          .login-terms-notice { margin-top: 12px !important; font-size: 12px !important; line-height: 1.5 !important; }
+          .login-card > div:last-child { padding: 12px 16px !important; font-size: 13px !important; }
         }
         @media (max-width: 380px) {
+          .login-page-shell { padding-inline: 8px !important; }
+          .login-card-header { padding: 14px !important; }
+          .login-card-body { padding: 14px !important; }
           .login-remember-row {
-            flex-direction: column !important;
-            align-items: flex-start !important;
-            gap: 10px !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+            gap: 4px 8px !important;
           }
         }
       `}</style>
