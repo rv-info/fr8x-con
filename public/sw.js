@@ -1,9 +1,9 @@
 // FR8X Enterprise Service Worker v6.0.0
 // Ultra-low latency caching, instant cache-purging for stale assets, and offline fallback.
 
-const CACHE_NAME = 'fr8x-cache-v6.0.0';
+const CACHE_NAME = 'fr8x-cache-v6.1.0';
 const STATIC_ASSETS = [
-  '/logo.png',
+  '/favicon.svg',
   '/icon.png',
   '/favicon.ico',
   '/favicon.png',
