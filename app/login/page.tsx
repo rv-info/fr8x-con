@@ -776,6 +776,7 @@ export default function LoginPage() {
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', margin: '0 auto 8px' }}>
             <img
               src="/ART/LOGOS/fr8x.svg"
+              className="login-brand-logo"
               onError={(e) => {
                 e.currentTarget.src = '/ART/LOGOS/logo_primary.png';
                 // Fallback alias: /FR8X ICON.png
@@ -1636,6 +1637,10 @@ export default function LoginPage() {
           .login-card { border-radius: 14px !important; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08) !important; }
           .login-card-body { padding: 20px 16px !important; }
           .login-card-header { padding: 22px 16px 16px !important; }
+          .login-brand-logo {
+            width: 46px !important;
+            height: 46px !important;
+          }
           .login-input-field {
             font-size: 16px !important;
             height: 48px !important;

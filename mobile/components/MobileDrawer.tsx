@@ -86,7 +86,13 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
         <div className="fr8x-m-drawer-header">
           <div className="fr8x-m-drawer-profile">
             <div className="fr8x-m-brand-badge">
-              <img src="/ART/LOGOS/logo_primary.png" alt="FR8X" />
+              <img
+                src="/ART/LOGOS/fr8x.svg"
+                alt="FR8X"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/ART/LOGOS/logo_primary.png';
+                }}
+              />
             </div>
             <div style={{ minWidth: 0 }}>
               <div

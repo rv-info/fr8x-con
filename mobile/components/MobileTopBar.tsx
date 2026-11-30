@@ -53,7 +53,13 @@ export function MobileTopBar({ activePageTitle, onOpenDrawer }: MobileTopBarProp
           </button>
 
           <Link href="/dashboard" className="fr8x-m-brand-badge" aria-label="FR8X Home">
-            <img src="/ART/LOGOS/logo_primary.png" alt="FR8X" />
+            <img
+              src="/ART/LOGOS/fr8x.svg"
+              alt="FR8X"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = '/ART/LOGOS/logo_primary.png';
+              }}
+            />
           </Link>
 
           <h1 className="fr8x-m-page-title">{activePageTitle}</h1>
