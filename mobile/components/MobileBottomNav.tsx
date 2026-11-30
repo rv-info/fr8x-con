@@ -45,7 +45,7 @@ export function MobileBottomNav() {
               className={`fr8x-m-bottomnav-item ${active ? 'is-active' : ''}`}
               aria-current={active ? 'page' : undefined}
             >
-              <NavigationIcon name={item.id} filled={active} size={20} />
+              <NavigationIcon name={item.id} filled={active} size={17} />
               <span>{item.label}</span>
             </Link>
           );

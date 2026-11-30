@@ -1,5 +1,6 @@
 /* ============================================================================
    FR8X MOBILE DESIGN TOKENS (ISOLATED TO MOBILE VIEWPORTS <= 900px)
+   High-density enterprise logistics typography & spacing scale.
    Strictly scoped — zero desktop impact.
    ============================================================================ */
 
@@ -19,7 +20,7 @@
     --m-surface-muted: #F8FAFC;
     --m-border: #E2E8F0;
     --m-border-strong: #CBD5E1;
-    --m-text: #1F2937;
+    --m-text: #1E293B;
     --m-text-secondary: #475569;
     --m-text-muted: #64748B;
     --m-success: #15803D;
@@ -29,30 +30,30 @@
     --m-warning: #B45309;
     --m-warning-bg: #FEF3C7;
 
-    /* Typography Scale */
-    --m-h1-size: 20px;
-    --m-h2-size: 17px;
-    --m-h3-size: 15.5px;
-    --m-body-size: 15px;
-    --m-kpi-size: 21px;
-    --m-label-size: 12.5px;
-    --m-input-size: 16px;
-    --m-btn-size: 14.5px;
-    --m-table-size: 13px;
-    --m-badge-size: 10.5px;
-    --m-help-size: 12.5px;
-    --m-meta-size: 11.5px;
+    /* High-Density Enterprise Mobile Typography Scale */
+    --m-h1-size: 15.5px;
+    --m-h2-size: 13.5px;
+    --m-h3-size: 12.5px;
+    --m-body-size: 12px;
+    --m-kpi-size: 17px;
+    --m-label-size: 10.5px;
+    --m-input-size: 12.5px;
+    --m-btn-size: 11.5px;
+    --m-table-size: 11px;
+    --m-badge-size: 9.5px;
+    --m-help-size: 11px;
+    --m-meta-size: 10px;
 
-    /* Radii & Spacing */
-    --m-radius-sm: 8px;
-    --m-radius-md: 12px;
-    --m-radius-lg: 16px;
+    /* Radii & Compact Chrome Spacing */
+    --m-radius-sm: 6px;
+    --m-radius-md: 10px;
+    --m-radius-lg: 12px;
     --m-radius-pill: 9999px;
-    --m-touch-min: 44px;
-    --m-topbar-height: 56px;
-    --m-bottomnav-height: 64px;
-    --m-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-    --m-shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
-    --m-shadow-sheet: 0 -8px 30px rgba(15, 23, 42, 0.14);
+    --m-touch-min: 34px;
+    --m-topbar-height: 46px;
+    --m-bottomnav-height: 52px;
+    --m-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --m-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+    --m-shadow-sheet: 0 -8px 28px rgba(15, 23, 42, 0.14);
   }
 }

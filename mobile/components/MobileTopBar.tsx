@@ -49,7 +49,7 @@ export function MobileTopBar({ activePageTitle, onOpenDrawer }: MobileTopBarProp
             onClick={onOpenDrawer}
             aria-label="Open navigation menu"
           >
-            <Menu size={20} strokeWidth={2.2} />
+            <Menu size={17} strokeWidth={2.2} />
           </button>
 
           <Link href="/dashboard" className="fr8x-m-brand-badge" aria-label="FR8X Home">
@@ -72,7 +72,7 @@ export function MobileTopBar({ activePageTitle, onOpenDrawer }: MobileTopBarProp
             onClick={() => setSearchOpen(true)}
             aria-label="Search workspace"
           >
-            <Search size={19} strokeWidth={2.1} />
+            <Search size={16} strokeWidth={2.1} />
           </button>
 
           <Link
@@ -80,7 +80,7 @@ export function MobileTopBar({ activePageTitle, onOpenDrawer }: MobileTopBarProp
             className="fr8x-m-icon-btn"
             aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
           >
-            <Bell size={19} strokeWidth={2.1} />
+            <Bell size={16} strokeWidth={2.1} />
             {unreadCount > 0 && (
               <span className="fr8x-m-unread-dot">
                 {unreadCount > 99 ? '99+' : unreadCount}
