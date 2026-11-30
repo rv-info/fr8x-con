@@ -97,7 +97,8 @@ export async function getUserContacts(userId: string, userToken?: string): Promi
       .select('*')
       .eq('owner_id', userId)
       .order('is_favorite', { ascending: false })
-      .order('updated_at', { ascending: false });
+      .order('updated_at', { ascending: false })
+      .limit(500);
 
     if (!error && Array.isArray(data)) {
       dbContacts = data.map((c: any) => ({

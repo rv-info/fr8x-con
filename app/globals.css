@@ -5014,7 +5014,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .multichattray {
   position: fixed !important;
   bottom: 24px !important;
-  right: 88px !important;
+  /* right is controlled by React inline style in TradeChat.tsx — do NOT set !important here */
+  right: 76px;
   z-index: 9998 !important;
   display: flex !important;
   align-items: flex-end !important;

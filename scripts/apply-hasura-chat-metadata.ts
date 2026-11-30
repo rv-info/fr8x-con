@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 
-const ADMIN_SECRET = "p6'*gSDPsxBa)CV=B2I#)BODCZqb3Gw8";
+const ADMIN_SECRET = process.env.NHOST_ADMIN_SECRET || (() => { throw new Error('NHOST_ADMIN_SECRET env var is required. Set it before running this script.'); })();
 const METADATA_URL = 'https://rqkhnmhhbethgegaowhs.hasura.ap-south-1.nhost.run/v1/metadata';
 
 async function main() {

@@ -179,30 +179,11 @@ const nextConfig = {
             value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
           },
           {
-            // Content Security Policy — blocks XSS injection.
-            // Configured for Supabase, Google Fonts, and Razorpay.
-            key: 'Content-Security-Policy',
-            value: [
-              "default-src 'self'",
-              // Scripts: self + Razorpay checkout
-              `script-src 'self' 'unsafe-inline' ${process.env.NODE_ENV === 'production' ? '' : "'unsafe-eval'"} https://checkout.razorpay.com`,
-              // Styles: self + Google Fonts
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              // Fonts
-              "font-src 'self' https://fonts.gstatic.com",
-              // Images: self + Supabase Storage + data URIs
-              "img-src 'self' data: blob: https://*.supabase.co https://haarbaqeuuirwkhmefev.supabase.co",
-              // XHR/fetch + WebSocket: self + Supabase + Nhost Chat Realtime + Razorpay + ZeptoMail + Currency APIs
-              "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://haarbaqeuuirwkhmefev.supabase.co wss://haarbaqeuuirwkhmefev.supabase.co https://rqkhnmhhbethgegaowhs.graphql.ap-south-1.nhost.run wss://rqkhnmhhbethgegaowhs.graphql.ap-south-1.nhost.run https://api.razorpay.com https://lumberjack.razorpay.com https://api.zeptomail.in https://open.er-api.com https://api.exchangerate-api.com https://api.frankfurter.dev https://cdn.jsdelivr.net",
-              // Frames: Razorpay checkout modal
-              "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
-              // Objects: none
-              "object-src 'none'",
-              // Base URI: self only
-              "base-uri 'self'",
-              // Form action: self
-              "form-action 'self'",
-            ].join('; '),
+            // Content-Security-Policy is managed exclusively in middleware.ts
+            // to avoid duplicate headers on Cloudflare Workers with OpenNext.
+            // Do not add CSP here.
+            key: 'X-Content-Type-Options',
+            value: 'nosniff',
           },
         ],
       },
