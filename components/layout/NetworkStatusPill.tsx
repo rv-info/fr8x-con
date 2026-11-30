@@ -95,21 +95,21 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
 
   const dotColor =
     !isOnline
-      ? '#526174'
+      ? 'var(--text-secondary, #68778A)'
       : effectiveStatus === 'active'
-      ? '#075B5B'
+      ? '#16a34a'
       : effectiveStatus === 'away'
-      ? '#B7791F'
-      : '#526174';
+      ? '#f59e0b'
+      : 'var(--text-secondary, #68778A)';
 
   const dotGlow =
     effectiveStatus === 'active' && isOnline
-      ? '0 0 6px rgba(7, 91, 91, 0.45)'
+      ? '0 0 6px rgba(22, 163, 74, 0.45)'
       : 'none';
 
   const pillBg = 'var(--surface-primary, #FFFFFF)';
-  const pillBorder = 'var(--border-default, #D9DEE5)';
-  const pillText = 'var(--text-primary, #1F2937)';
+  const pillBorder = 'var(--border-default, #E5EAF0)';
+  const pillText = 'var(--text-primary, #243447)';
 
   return (
     <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', flexShrink: 0 }} ref={popoverRef}>
@@ -126,11 +126,11 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
           justifyContent: 'center',
           gap: '6px',
           padding: '0 8px',
-          height: '30px',
+          height: '32px',
           minWidth: '76px',
           flexShrink: 0,
           boxSizing: 'border-box',
-          borderRadius: '6px',
+          borderRadius: '8px',
           background: pillBg,
           border: `1px solid ${pillBorder}`,
           color: pillText,

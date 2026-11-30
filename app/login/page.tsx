@@ -8,6 +8,7 @@ import { useToast } from '@/lib/context/ToastContext';
 import { isCorporateEmail } from '@/lib/utils';
 import { sanitizeNextRedirect } from '@/lib/auth-redirect';
 import { Lock, ArrowRight, AlertCircle, Wifi, WifiOff, KeyRound, X, ShieldAlert, Clock, Info, ShieldCheck, Mail, CheckCircle2, Smartphone, Download, Zap, Sparkles, Eye, EyeOff, Calendar, Shield, RefreshCw } from 'lucide-react';
+import LogisticsHero3D from '@/components/auth/LogisticsHero3D';
 
 // --- Password Strength Scorer (reused in reset modal) ---
 type StrengthLevel = 'empty' | 'too_weak' | 'weak' | 'fair' | 'strong' | 'very_strong';
@@ -691,7 +692,7 @@ export default function LoginPage() {
     <div
       style={{
         minHeight: '100vh',
-        background: 'var(--app-bg, #E5E6E8)',
+        background: 'var(--app-bg, #F7F9FC)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -702,7 +703,7 @@ export default function LoginPage() {
         className="login-composition"
         style={{
           width: '100%',
-          maxWidth: '760px',
+          maxWidth: '860px',
           display: 'flex',
           flexDirection: 'row',
           alignItems: 'stretch',
@@ -711,22 +712,32 @@ export default function LoginPage() {
           position: 'relative',
         }}
       >
-        {/* LEFT PANEL — Integrated Elevated Clock & Calendar Card */}
+        {/* LEFT PANEL — 3D Multimodal Logistics Hero */}
         <div
           style={{
-            width: '280px',
-            minWidth: '280px',
+            width: '380px',
+            minWidth: '380px',
             flexShrink: 0,
             display: 'none',
           }}
           className="login-left-panel"
         >
-          <LiveClockPanel />
+          <LogisticsHero3D />
         </div>
 
-        {/* RIGHT PANEL — Login Form Card */}
-        <div style={{ flex: 1, minWidth: 0, maxWidth: '456px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        <div className="login-card" style={{ width: '100%', overflow: 'hidden' }}>
+        {/* RIGHT PANEL — Enterprise Login Form Card */}
+        <div style={{ flex: 1, minWidth: 0, maxWidth: '440px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div
+          className="login-card"
+          style={{
+            width: '100%',
+            overflow: 'hidden',
+            background: 'var(--surface-primary, #FFFFFF)',
+            border: '1px solid var(--border-default, #E5EAF0)',
+            borderRadius: '16px',
+            boxShadow: '0 20px 45px -15px rgba(23, 105, 170, 0.08), 0 1px 3px rgba(0, 0, 0, 0.03)',
+          }}
+        >
 
         {/* Header */}
         <div
@@ -734,29 +745,32 @@ export default function LoginPage() {
           style={{
             padding: '24px 24px 18px',
             background: 'var(--surface-primary, #FFFFFF)',
-            borderBottom: '1px solid var(--border-subtle, #E7E7E8)',
+            borderBottom: '1px solid var(--border-default, #E5EAF0)',
             textAlign: 'center',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', margin: '0 auto 8px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', margin: '0 auto 8px' }}>
             <img
-              src="/ART/LOGOS/logo_primary.png"
+              src="/ART/LOGOS/fr8x.svg"
+              onError={(e) => {
+                e.currentTarget.src = '/ART/LOGOS/logo_primary.png';
+              }}
               alt="FR8X"
               style={{
-                width: '32px',
-                height: '32px',
+                width: '36px',
+                height: '36px',
                 objectFit: 'contain',
                 display: 'block',
               }}
             />
-            <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary, #26313A)', letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1.1 }}>
+            <div style={{ fontSize: '18px', fontWeight: 700, color: 'var(--text-primary, #243447)', letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1.1 }}>
               FR8X
             </div>
           </div>
-          <h1 style={{ fontSize: '15px', fontWeight: 600, margin: 0, color: 'var(--text-primary, #26313A)' }}>
+          <h1 style={{ fontSize: '15px', fontWeight: 600, margin: 0, color: 'var(--text-primary, #243447)' }}>
             FR8X Workspace
           </h1>
-          <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #646E78)', margin: '4px 0 0' }}>
+          <p style={{ fontSize: '11px', color: 'var(--text-secondary, #68778A)', margin: '4px 0 0' }}>
             Enterprise Freight Forwarding &amp; Reverse Auctions Platform
           </p>
         </div>
@@ -1027,8 +1041,17 @@ export default function LoginPage() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                minHeight: '42px',
-                height: '42px',
+                minHeight: '40px',
+                height: '40px',
+                borderRadius: '8px',
+                background: 'var(--accent-primary, #1769AA)',
+                color: '#FFFFFF',
+                fontWeight: 600,
+                fontSize: '12px',
+                border: 'none',
+                boxShadow: '0 4px 12px rgba(23, 105, 170, 0.25)',
+                cursor: isLoading ? 'not-allowed' : 'pointer',
+                transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
               disabled={isLoading}
             >

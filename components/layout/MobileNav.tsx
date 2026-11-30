@@ -267,7 +267,7 @@ export function MobileNav() {
             onClick={(e) => e.stopPropagation()}
             style={{
               backgroundColor: 'var(--surface-primary, #FFFFFF)',
-              color: 'var(--text-primary, #1F2937)',
+              color: 'var(--text-primary, #243447)',
               borderTopLeftRadius: '16px',
               borderTopRightRadius: '16px',
               padding: '12px 14px calc(66px + env(safe-area-inset-bottom, 8px))',
@@ -300,13 +300,13 @@ export function MobileNav() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <NavigationIcon name="resize" filled={true} size={15} style={{ color: 'var(--text-primary, #1F2937)' }} />
+                <NavigationIcon name="resize" filled={true} size={15} style={{ color: 'var(--text-primary, #243447)' }} />
                 <span
                   style={{
                     fontSize: '14.5px',
                     fontFamily: 'var(--font-family-primary)',
                     fontWeight: 800,
-                    color: 'var(--text-primary, #1F2937)',
+                    color: 'var(--text-primary, #243447)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em',
                   }}
@@ -328,7 +328,7 @@ export function MobileNav() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  color: 'var(--text-secondary, #64748B)',
+                  color: 'var(--text-secondary, #68778A)',
                   fontWeight: 'bold',
                   fontSize: '12px',
                   transition: 'background-color 0.15s ease',
@@ -367,7 +367,7 @@ export function MobileNav() {
                         borderRadius: '8px',
                         border: item.isDestructive ? '1px solid rgba(220, 38, 38, 0.4)' : '1px solid var(--border-subtle, #E5E7EB)',
                         backgroundColor: item.isDestructive ? 'rgba(220, 38, 38, 0.08)' : 'var(--surface-elevated, #F8FAFC)',
-                        color: item.isDestructive ? '#DC2626' : 'var(--text-primary, #1F2937)',
+                        color: item.isDestructive ? '#DC2626' : 'var(--text-primary, #243447)',
                         cursor: 'pointer',
                         fontFamily: 'var(--font-family-primary)',
                         transition: 'all 0.15s ease',
@@ -379,7 +379,7 @@ export function MobileNav() {
                             name={item.icon}
                             filled={false}
                             size={18}
-                            style={{ color: item.isDestructive ? '#DC2626' : 'var(--text-primary, #1F2937)', flexShrink: 0 }}
+                            style={{ color: item.isDestructive ? '#DC2626' : 'var(--text-primary, #243447)', flexShrink: 0 }}
                           />
                           <span
                             style={{
@@ -397,7 +397,7 @@ export function MobileNav() {
                       <span
                         style={{
                           fontSize: '11.5px',
-                          color: item.isDestructive ? '#DC2626' : 'var(--text-secondary, #64748B)',
+                          color: item.isDestructive ? '#DC2626' : 'var(--text-secondary, #68778A)',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
                           whiteSpace: 'nowrap',
@@ -421,10 +421,10 @@ export function MobileNav() {
                       gap: '3px',
                       padding: '10px 11px',
                       borderRadius: '8px',
-                      border: isSelected ? '1px solid var(--accent-primary, #006B68)' : '1px solid var(--border-subtle, #E5E7EB)',
+                      border: isSelected ? '1px solid var(--accent-primary, #1769AA)' : '1px solid var(--border-subtle, #E5E7EB)',
                       backgroundColor: isSelected ? 'var(--surface-elevated, #F8FAFC)' : 'var(--surface-primary, #FFFFFF)',
                       textDecoration: 'none',
-                      color: isSelected ? 'var(--accent-primary, #006B68)' : 'var(--text-primary, #1F2937)',
+                      color: isSelected ? 'var(--accent-primary, #1769AA)' : 'var(--text-primary, #243447)',
                       fontFamily: 'var(--font-family-primary)',
                       transition: 'all 0.15s ease',
                       position: 'relative',
@@ -436,7 +436,7 @@ export function MobileNav() {
                           name={item.icon}
                           filled={isSelected}
                           size={18}
-                          style={{ color: isSelected ? 'var(--accent-primary, #006B68)' : 'var(--text-primary, #1F2937)', flexShrink: 0 }}
+                          style={{ color: isSelected ? 'var(--accent-primary, #1769AA)' : 'var(--text-primary, #243447)', flexShrink: 0 }}
                         />
                         <span
                           style={{
@@ -469,7 +469,7 @@ export function MobileNav() {
                     <span
                       style={{
                         fontSize: '9.5px',
-                        color: isSelected ? 'var(--text-primary, #1F2937)' : 'var(--text-secondary, #64748B)',
+                        color: isSelected ? 'var(--text-primary, #243447)' : 'var(--text-secondary, #68778A)',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap',
@@ -537,11 +537,11 @@ export function MobileNav() {
                   minWidth: '46px',
                   height: '46px',
                   textDecoration: 'none',
-                  borderRadius: '6px',
+                  borderRadius: '8px',
                   padding: '2px 1px',
-                  backgroundColor: active ? 'var(--accent-primary, #006B68)' : 'transparent',
-                  border: active ? '1px solid var(--accent-primary, #006B68)' : '1px solid var(--border-subtle, #E5E7EB)',
-                  color: active ? '#FFFFFF' : 'var(--text-secondary, #64748B)',
+                  backgroundColor: active ? 'var(--accent-primary, #1769AA)' : 'transparent',
+                  border: active ? '1px solid var(--accent-primary, #1769AA)' : '1px solid var(--border-subtle, #E5EAF0)',
+                  color: active ? '#FFFFFF' : 'var(--text-secondary, #68778A)',
                   transition: 'all 0.15s ease',
                   userSelect: 'none',
                   WebkitTapHighlightColor: 'transparent',
@@ -552,7 +552,7 @@ export function MobileNav() {
                     name={item.id}
                     filled={active}
                     size={18}
-                    style={{ color: active ? '#FFFFFF' : 'var(--text-secondary, #64748B)' }}
+                    style={{ color: active ? '#FFFFFF' : 'var(--text-secondary, #68778A)' }}
                   />
                 </div>
                 <span
@@ -587,12 +587,12 @@ export function MobileNav() {
               flex: 1,
               minWidth: '46px',
               height: '46px',
-              background: isMoreTabActive ? 'var(--accent-primary, #006B68)' : 'transparent',
-              border: isMoreTabActive ? '1px solid var(--accent-primary, #006B68)' : '1px solid var(--border-subtle, #E5E7EB)',
-              borderRadius: '6px',
+              background: isMoreTabActive ? 'var(--accent-primary, #1769AA)' : 'transparent',
+              border: isMoreTabActive ? '1px solid var(--accent-primary, #1769AA)' : '1px solid var(--border-subtle, #E5EAF0)',
+              borderRadius: '8px',
               padding: '2px 1px',
               cursor: 'pointer',
-              color: isMoreTabActive ? '#FFFFFF' : 'var(--text-secondary, #64748B)',
+              color: isMoreTabActive ? '#FFFFFF' : 'var(--text-secondary, #68778A)',
               transition: 'all 0.15s ease',
               userSelect: 'none',
               WebkitTapHighlightColor: 'transparent',
@@ -603,7 +603,7 @@ export function MobileNav() {
                 name="resize"
                 filled={isMoreTabActive}
                 size={18}
-                style={{ color: isMoreTabActive ? '#FFFFFF' : 'var(--text-secondary, #64748B)' }}
+                style={{ color: isMoreTabActive ? '#FFFFFF' : 'var(--text-secondary, #68778A)' }}
               />
             </div>
             <span

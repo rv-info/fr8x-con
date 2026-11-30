@@ -109,8 +109,8 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
     <aside
       className={`side ${collapsed ? 'is-collapsed' : ''} ${isMobileDrawer ? 'mobile-drawer-side' : ''}`}
       style={{
-        backgroundColor: 'var(--sidebar-bg, #E1E2E6)',
-        borderRight: '1px solid var(--border-default, #E0E1E3)',
+        backgroundColor: 'var(--sidebar-bg, #FFFFFF)',
+        borderRight: '1px solid var(--border-default, #E5EAF0)',
       }}
     >
       {/* Brand Header */}
@@ -121,7 +121,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
           padding: collapsed ? '10px 0 12px' : '10px 10px 12px',
           alignItems: 'center',
           backgroundColor: 'transparent',
-          borderBottom: '1px solid var(--border-subtle, #E7E7E8)',
+          borderBottom: '1px solid var(--border-default, #E5EAF0)',
         }}
       >
         <Link
@@ -138,13 +138,13 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
           title="FR8X Home"
         >
           <img
-            src="/ART/LOGOS/logo_primary.svg"
+            src="/ART/LOGOS/fr8x.svg"
             alt="FR8X"
             style={{
               width: collapsed ? '26px' : '28px',
               height: collapsed ? '26px' : '28px',
               objectFit: 'contain',
-              borderRadius: '8px',
+              borderRadius: '6px',
               flexShrink: 0,
               display: 'block',
             }}
@@ -155,11 +155,11 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
           <span
             style={{
               fontSize: collapsed ? '10px' : '14px',
-              fontWeight: 600,
-              letterSpacing: '0.03em',
-              color: 'var(--text-primary, #20242B)',
+              fontWeight: 700,
+              letterSpacing: '0.04em',
+              color: 'var(--text-primary, #243447)',
               lineHeight: 1,
-              fontFamily: 'Calibri, "Segoe UI", Arial, sans-serif',
+              fontFamily: 'Inter, "Segoe UI", Arial, sans-serif',
             }}
           >
             FR8X
@@ -203,26 +203,25 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
               title={collapsed ? item.label : undefined}
               style={{
                 justifyContent: collapsed ? 'center' : 'flex-start',
-                padding: collapsed ? '0' : '0 14px',
-                width: collapsed ? '42px' : 'auto',
-                height: '42px',
+                padding: collapsed ? '0' : '0 12px',
+                width: collapsed ? '40px' : 'auto',
+                height: '38px',
                 margin: collapsed ? '3px auto' : '2px 0',
-                borderRadius: '24px',
+                borderRadius: '8px',
                 boxSizing: 'border-box',
                 ...(active
                   ? {
-                      backgroundColor: 'var(--surface-primary, #FFFFFF)',
-                      color: 'var(--text-primary, #20242B)',
-                      border: '1px solid var(--border-default, #E0E1E3)',
-                      boxShadow: 'var(--shadow-card)',
+                      backgroundColor: 'var(--accent-pale, #EAF3FB)',
+                      color: 'var(--accent-primary, #1769AA)',
+                      border: '1px solid rgba(23, 105, 170, 0.15)',
                     }
                   : {
-                      color: 'var(--text-secondary, #777B82)',
+                      color: 'var(--text-secondary, #68778A)',
                       backgroundColor: 'transparent',
                       border: '1px solid transparent',
                     }),
                 fontFamily: 'Calibri, "Segoe UI", Arial, sans-serif',
-                fontSize: '13px',
+                fontSize: '12px',
                 fontWeight: active ? 600 : 500,
                 display: 'flex',
                 alignItems: 'center',
@@ -235,7 +234,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
                 name={item.id}
                 filled={active}
                 size={18}
-                style={{ color: active ? 'var(--text-primary, #20242B)' : 'var(--icon-inactive, #858A91)' }}
+                style={{ color: active ? 'var(--accent-primary, #1769AA)' : 'var(--text-secondary, #68778A)' }}
               />
               {!collapsed && <span>{item.label}</span>}
               {!collapsed && item.badge && <em>{item.badge}</em>}
@@ -278,8 +277,8 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
             gap: '6px',
             padding: '4px',
             borderRadius: '20px',
-            background: 'var(--surface-recessed, #ECEDEF)',
-            border: '1px solid var(--border-default, #E0E1E3)',
+            background: 'var(--surface-recessed, #F1F4F8)',
+            border: '1px solid var(--border-default, #E5EAF0)',
           }}
         >
           <button
@@ -292,11 +291,11 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
               width: collapsed ? '24px' : undefined,
               height: '28px',
               padding: 0,
-              borderRadius: '16px',
+              borderRadius: '8px',
               border: 'none',
               background: theme === 'light' ? 'var(--surface-primary, #FFFFFF)' : 'transparent',
-              color: theme === 'light' ? 'var(--text-primary, #20242B)' : 'var(--icon-inactive, #858A91)',
-              boxShadow: theme === 'light' ? 'var(--shadow-card)' : 'none',
+              color: theme === 'light' ? 'var(--accent-primary, #1769AA)' : 'var(--text-secondary, #68778A)',
+              boxShadow: theme === 'light' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
             }}
           >
             <Sun size={14} />
@@ -311,11 +310,11 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
               width: collapsed ? '24px' : undefined,
               height: '28px',
               padding: 0,
-              borderRadius: '16px',
+              borderRadius: '8px',
               border: 'none',
-              background: theme === 'dark' ? 'var(--surface-primary, #FFFFFF)' : 'transparent',
-              color: theme === 'dark' ? 'var(--text-primary, #20242B)' : 'var(--icon-inactive, #858A91)',
-              boxShadow: theme === 'dark' ? 'var(--shadow-card)' : 'none',
+              background: theme === 'dark' ? 'var(--surface-primary, #1B2535)' : 'transparent',
+              color: theme === 'dark' ? 'var(--accent-primary, #60A5FA)' : 'var(--text-secondary, #68778A)',
+              boxShadow: theme === 'dark' ? '0 1px 3px rgba(0,0,0,0.2)' : 'none',
             }}
           >
             <Moon size={14} />
@@ -331,13 +330,13 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
             style={{
               justifyContent: collapsed ? 'center' : 'flex-start',
               cursor: 'pointer',
-              border: '1px solid var(--border-default, #E0E1E3)',
+              border: '1px solid var(--border-default, #E5EAF0)',
               background: 'var(--surface-primary, #FFFFFF)',
-              color: 'var(--text-secondary, #777B82)',
-              borderRadius: '10px',
+              color: 'var(--text-secondary, #68778A)',
+              borderRadius: '8px',
             }}
           >
-            <NavigationIcon name="resize" filled={!collapsed} size={16} style={{ color: 'var(--icon-inactive, #858A91)' }} />
+            <NavigationIcon name="resize" filled={!collapsed} size={16} style={{ color: 'var(--text-secondary, #68778A)' }} />
             {!collapsed && <span>{collapsed ? 'Expand sidebar' : 'Collapse sidebar'}</span>}
           </button>
         )}
@@ -352,13 +351,13 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
           title="Sign out"
           style={{
             justifyContent: collapsed ? 'center' : 'flex-start',
-            border: '1px solid var(--border-default, #E0E1E3)',
+            border: '1px solid var(--border-default, #E5EAF0)',
             background: 'var(--surface-primary, #FFFFFF)',
-            color: 'var(--text-secondary, #777B82)',
-            borderRadius: '10px',
+            color: 'var(--text-secondary, #68778A)',
+            borderRadius: '8px',
           }}
         >
-          <NavigationIcon name="signout" filled={false} size={16} style={{ color: 'var(--icon-inactive, #858A91)' }} />
+          <NavigationIcon name="signout" filled={false} size={16} style={{ color: 'var(--text-secondary, #68778A)' }} />
           {!collapsed && <span>Sign out</span>}
         </Link>
       </div>
