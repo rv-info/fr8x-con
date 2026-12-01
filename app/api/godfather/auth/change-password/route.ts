@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
-import { requireGodfatherAuth } from '@/lib/auth-guard';
+import { authenticateGodfatherOperator } from '@/lib/auth-guard';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
 import { createAdminClient } from '@/lib/supabase/server';
 import { sendPasswordChangedConfirmation } from '@/lib/mailer';
@@ -21,9 +21,12 @@ export async function POST(req: NextRequest) {
   const correlationId = generateCorrelationId();
 
   try {
-    const auth = requireGodfatherAuth(req);
-    if (!auth.ok) {
-      return auth.response;
+    const auth = authenticateGodfatherOperator(req);
+    if (!auth.authenticated || !auth.operator) {
+      return (
+        auth.errorResponse ||
+        NextResponse.json({ error: 'Unauthorized', correlationId }, { status: 401 })
+      );
     }
 
     const body: unknown = await req.json().catch(() => ({}));
