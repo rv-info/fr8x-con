@@ -100,12 +100,20 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      const accessToken = authData.session?.access_token;
+      if (!accessToken) {
+        return NextResponse.json(
+          { error: 'Unable to establish a secure administrator session. Please try again.' },
+          { status: 401 }
+        );
+      }
+
       let isAuthorizedAdmin = normEmail === authorizedEmail;
       let resolvedRole = isAuthorizedAdmin ? 'godfather_owner' : '';
       let resolvedName = authData.user.user_metadata?.full_name || authData.user.email || 'Administrator';
 
       try {
-        const db = getDbClient();
+        const db = getDbClient(accessToken);
         const { data: profile } = await db
           .from('profiles')
           .select('role, display_name')

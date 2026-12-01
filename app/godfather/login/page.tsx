@@ -120,12 +120,10 @@ export default function DedicatedGodfatherLoginPage() {
 
       const next = params.get('next');
       if (next) {
-        try {
-          const decoded = decodeURIComponent(next);
-          if (decoded.startsWith('/godfather') && !decoded.startsWith('//') && !decoded.includes('://')) {
-            setTargetNextUrl(decoded);
-          }
-        } catch {}
+        // URLSearchParams has already decoded the value once.
+        if (/^\/godfather(?:\/|$)/i.test(next) && !next.startsWith('//') && !next.includes('\\')) {
+          setTargetNextUrl(next);
+        }
       }
     }
   }, []);
@@ -175,7 +173,7 @@ export default function DedicatedGodfatherLoginPage() {
     setIsGoogleLoading(true);
     try {
       const supabase = createClient();
-      const redirectNext = targetNextUrl && targetNextUrl.startsWith('/godfather') ? targetNextUrl : '/godfather';
+      const redirectNext = /^\/godfather(?:\/|$)/i.test(targetNextUrl) && !targetNextUrl.includes('\\') ? targetNextUrl : '/godfather';
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {

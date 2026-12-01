@@ -15,21 +15,21 @@ const AUTHORIZED_ADMIN_ROLES = new Set([
 
 function sanitizeNextPath(rawNext: string | null): string {
   if (!rawNext) return '/dashboard';
-  let candidate = rawNext;
-  try {
-    if (candidate.includes('%')) candidate = decodeURIComponent(candidate);
-  } catch {}
-  if (candidate.startsWith('/') && !candidate.startsWith('//') && !candidate.includes('://')) {
-    return candidate;
-  }
-  return '/dashboard';
+  // URLSearchParams has already decoded the query value once. Decoding again
+  // turns a legitimate %2F path into a protocol-relative redirect.
+  if (!rawNext.startsWith('/') || rawNext.startsWith('//') || rawNext.includes('\\')) return '/dashboard';
+  return rawNext;
+}
+
+function isGodfatherPath(pathname: string): boolean {
+  return /^\/godfather(?:\/|$)/i.test(pathname);
 }
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const code = searchParams.get('code');
   const nextPath = sanitizeNextPath(searchParams.get('next'));
-  const isGodfatherTarget = nextPath.toLowerCase().startsWith('/godfather');
+  const isGodfatherTarget = isGodfatherPath(nextPath);
 
   if (!code) {
     return NextResponse.redirect(
@@ -74,7 +74,9 @@ export async function GET(request: NextRequest) {
 
     if (!isAuthorizedAdmin) {
       try {
-        const db = getDbClient();
+        const accessToken = data.session?.access_token;
+        if (!accessToken) throw new Error('OAuth session is missing an access token.');
+        const db = getDbClient(accessToken);
         const { data: profile } = await db
           .from('profiles')
           .select('role')
