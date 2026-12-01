@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
-import { isAuthorizedOperatorEmail, verifyOperatorPassword } from '@/lib/godfather/operator-store';
-import { getLatestOperatorCredentialHash } from '@/lib/godfather/recovery-challenge-store';
-import { createAdminClient, getDbClient } from '@/lib/supabase/server';
-import { createSignedSessionToken, generateSecureToken, verifyPassword } from '@/lib/crypto';
+import { isAuthorizedOperatorEmail } from '@/lib/godfather/operator-store';
+import { getDbClient } from '@/lib/supabase/server';
+import { createSignedSessionToken, generateSecureToken } from '@/lib/crypto';
 import { serverSecurityStore } from '@/lib/server-auth-store';
 
 const AUTHORIZED_ADMIN_ROLES = new Set([
@@ -33,97 +32,58 @@ export async function POST(req: NextRequest) {
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
       process.env.SUPABASE_PUBLISHABLE_KEY ||
       process.env.SUPABASE_ANON_KEY;
+    if (!supabaseUrl || !supabaseKey) {
+      console.error('[GodfatherAuthAPI]', { correlationId, stage: 'supabase_auth_configuration_missing' });
+      return NextResponse.json({ error: 'Authentication service temporarily unavailable.', correlationId }, { status: 503 });
+    }
+
     const isOperator = isAuthorizedOperatorEmail(email);
-    let uid = '';
-    let isAuthorizedAdmin = false;
-    let role = '';
-    let displayName = 'Administrator';
+    const supabase = createSupabaseClient(supabaseUrl, supabaseKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+    const { data: authData, error: authError } = await supabase.auth.signInWithPassword({ email, password });
 
-    if (supabaseUrl && supabaseKey) {
-      const supabase = createSupabaseClient(supabaseUrl, supabaseKey, {
-        auth: { autoRefreshToken: false, persistSession: false },
-      });
-      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({ email, password });
-      if (!authError && authData.user && authData.session?.access_token) {
-        uid = authData.user.id;
-        isAuthorizedAdmin = isOperator;
-        role = isAuthorizedAdmin ? 'godfather_owner' : '';
-        displayName = authData.user.user_metadata?.full_name || authData.user.email || 'Administrator';
-
-        try {
-          const db = getDbClient(authData.session.access_token);
-          const { data: profile, error } = await db
-            .from('profiles')
-            .select('role, display_name')
-            .eq('id', authData.user.id)
-            .maybeSingle();
-          if (!error && profile) {
-            const profileRole = String(profile.role || '').trim().toLowerCase();
-            if (AUTHORIZED_ADMIN_ROLES.has(profileRole)) {
-              isAuthorizedAdmin = true;
-              role = profileRole;
-            }
-            if (profile.display_name) displayName = profile.display_name;
-          }
-        } catch (error) {
-          console.warn('[GodfatherAuthAPI]', {
-            correlationId,
-            stage: 'profile_authorization_lookup_failed',
-            errorName: error instanceof Error ? error.name : 'UnknownError',
-          });
-        }
-
-        if (!isAuthorizedAdmin) {
-          await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
-          return NextResponse.json(
-            { error: 'Access denied: This account does not hold Godfather administrator clearance.', correlationId },
-            { status: 403 }
-          );
-        }
-      }
-    }
-
-    // Fallback: Direct PBKDF2-HMAC-SHA512 hashed operator credential verification
-    // for the authorized Godfather operator email.
-    if (!uid && isOperator) {
-      const admin = createAdminClient();
-      let hashMatched = false;
-
-      if (admin) {
-        const storedCred = await getLatestOperatorCredentialHash(admin, email).catch(() => null);
-        if (storedCred) {
-          try {
-            hashMatched = verifyPassword(password, storedCred.salt, storedCred.hash);
-          } catch {
-            hashMatched = false;
-          }
-        } else {
-          hashMatched = verifyOperatorPassword(password);
-        }
-
-        if (hashMatched) {
-          const { data: profile } = await admin
-            .from('profiles')
-            .select('id, role, display_name')
-            .ilike('email', email)
-            .maybeSingle();
-          uid = profile?.id || 'godfather-operator';
-          role = String(profile?.role || '').trim().toLowerCase() || 'godfather_owner';
-          displayName = profile?.display_name || 'Godfather Operator';
-          isAuthorizedAdmin = true;
-        }
-      } else if (verifyOperatorPassword(password)) {
-        uid = 'godfather-operator';
-        role = 'godfather_owner';
-        displayName = 'Godfather Operator';
-        isAuthorizedAdmin = true;
-      }
-    }
-
-    if (!uid || !isAuthorizedAdmin) {
+    if (authError || !authData.user || !authData.session?.access_token) {
       return NextResponse.json(
         { error: 'Unable to sign in. Please check your credentials.', correlationId },
         { status: 401 }
+      );
+    }
+
+    const uid = authData.user.id;
+    let isAuthorizedAdmin = isOperator;
+    let role = isAuthorizedAdmin ? 'godfather_owner' : '';
+    let displayName = authData.user.user_metadata?.full_name || authData.user.email || 'Administrator';
+    const requiresPasswordChange = authData.user.user_metadata?.must_change_password === true;
+
+    try {
+      const db = getDbClient(authData.session.access_token);
+      const { data: profile, error } = await db
+        .from('profiles')
+        .select('role, display_name')
+        .eq('id', authData.user.id)
+        .maybeSingle();
+      if (!error && profile) {
+        const profileRole = String(profile.role || '').trim().toLowerCase();
+        if (AUTHORIZED_ADMIN_ROLES.has(profileRole)) {
+          isAuthorizedAdmin = true;
+          role = profileRole;
+        }
+        if (profile.display_name) displayName = profile.display_name;
+      }
+    } catch (error) {
+      console.warn('[GodfatherAuthAPI]', {
+        correlationId,
+        stage: 'profile_authorization_lookup_failed',
+        errorName: error instanceof Error ? error.name : 'UnknownError',
+      });
+    }
+
+    if (!isAuthorizedAdmin) {
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => undefined);
+      return NextResponse.json(
+        { error: 'Access denied: This account does not hold Godfather administrator clearance.', correlationId },
+        { status: 403 }
       );
     }
 
@@ -144,6 +104,7 @@ export async function POST(req: NextRequest) {
       success: true,
       message: 'Authentication successful',
       sessionId,
+      requiresPasswordChange,
       operator: {
         uid,
         email,
