@@ -1573,14 +1573,12 @@ export default function LoginPage() {
       </div>
       <style>{`
         .login-artwork {
-          position: absolute;
+          position: fixed;
+          inset: 0;
           z-index: 0;
           pointer-events: none;
-          width: min(100vmin, 1040px);
-          aspect-ratio: 1;
-          left: 50%;
-          top: 50%;
-          transform: translate(-50%, -50%);
+          width: 100%;
+          height: 100%;
           background: url('/ART/fr8x-login-background.svg') center / contain no-repeat;
           opacity: 0.4;
         }
@@ -1591,7 +1589,6 @@ export default function LoginPage() {
             padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)) !important;
             box-sizing: border-box !important;
           }
-          .login-artwork { width: min(100vmin, 640px); }
           .login-composition { max-width: 440px !important; padding: 0 !important; gap: 0 !important; }
           .login-card { border-radius: 12px !important; box-shadow: 0 12px 38px -18px rgba(15, 23, 42, 0.32) !important; }
           .login-card-body { padding: 16px !important; }
