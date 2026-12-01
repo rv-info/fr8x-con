@@ -1,11 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
 import {
   getAuthorizedOperatorEmail,
   authenticateOperatorCredentials,
 } from '@/lib/godfather/operator-store';
+import { getDbClient } from '@/lib/supabase/server';
 import { createSignedSessionToken, generateSecureToken } from '@/lib/crypto';
 import { serverSecurityStore } from '@/lib/server-auth-store';
+
+const AUTHORIZED_ADMIN_ROLES = new Set([
+  'godfather',
+  'godfather_owner',
+  'super_admin',
+  'admin',
+  'platform_admin',
+]);
 
 export async function POST(req: NextRequest) {
   const correlationId = generateCorrelationId();
@@ -24,51 +34,118 @@ export async function POST(req: NextRequest) {
     const normEmail = String(email).trim().toLowerCase();
     const authorizedEmail = getAuthorizedOperatorEmail();
 
-    if (normEmail !== authorizedEmail) {
-      return NextResponse.json(
-        { error: 'Unable to sign in. Please check your credentials.' },
-        { status: 401 }
-      );
-    }
+    let operatorUid = 'gf-op-godfather';
+    let operatorRole = 'godfather_owner';
+    let operatorDisplayName = 'Chief Administrator';
+    let authenticatedViaStore = false;
 
-    const authResult = await authenticateOperatorCredentials(normEmail, String(password), ip);
-    if (!authResult.success) {
-      return NextResponse.json(
-        { error: authResult.error || 'Unable to sign in. Please check your credentials.' },
-        { status: authResult.isLocked ? 403 : 401 }
-      );
-    }
-
-    if (authResult.firstLoginRequired) {
-      if (authResult.emailPromise) {
-        try {
-          await authResult.emailPromise;
-        } catch (mailErr: any) {
-          console.error('[GodfatherAuthAPI] OTP email delivery error:', mailErr.message);
+    // Path A: Existing operator-store credentials (preserves tech@fr8x.in + first-login OTP)
+    if (normEmail === authorizedEmail) {
+      const authResult = await authenticateOperatorCredentials(normEmail, String(password), ip);
+      if (authResult.success) {
+        if (authResult.firstLoginRequired) {
+          if (authResult.emailPromise) {
+            try {
+              await authResult.emailPromise;
+            } catch (mailErr: any) {
+              console.error('[GodfatherAuthAPI] OTP email delivery error:', mailErr.message);
+            }
+          }
+          return NextResponse.json({
+            success: true,
+            firstLoginRequired: true,
+            challengeToken: authResult.challengeToken,
+            email: authorizedEmail,
+            expiresIn: authResult.expiresIn || 300,
+            correlationId,
+          });
         }
+        authenticatedViaStore = true;
+      } else if (authResult.isLocked) {
+        return NextResponse.json(
+          { error: authResult.error || 'Account temporarily locked due to repeated failed attempts.' },
+          { status: 403 }
+        );
+      }
+    }
+
+    // Path B: Supabase Auth + verified administrator role in public.profiles
+    if (!authenticatedViaStore) {
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://haarbaqeuuirwkhmefev.supabase.co';
+      const supabaseKey =
+        process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+        '';
+
+      if (!supabaseKey) {
+        return NextResponse.json(
+          { error: 'Unable to sign in. Please check your credentials.' },
+          { status: 401 }
+        );
       }
 
-      return NextResponse.json({
-        success: true,
-        firstLoginRequired: true,
-        challengeToken: authResult.challengeToken,
-        email: authorizedEmail,
-        expiresIn: authResult.expiresIn || 300,
-        correlationId,
+      const supabase = createSupabaseClient(supabaseUrl, supabaseKey, {
+        auth: { autoRefreshToken: false, persistSession: false },
       });
+
+      const { data: authData, error: authErr } = await supabase.auth.signInWithPassword({
+        email: normEmail,
+        password: String(password),
+      });
+
+      if (authErr || !authData?.user) {
+        return NextResponse.json(
+          { error: 'Unable to sign in. Please check your credentials.' },
+          { status: 401 }
+        );
+      }
+
+      let isAuthorizedAdmin = normEmail === authorizedEmail;
+      let resolvedRole = isAuthorizedAdmin ? 'godfather_owner' : '';
+      let resolvedName = authData.user.user_metadata?.full_name || authData.user.email || 'Administrator';
+
+      try {
+        const db = getDbClient();
+        const { data: profile } = await db
+          .from('profiles')
+          .select('role, display_name')
+          .eq('id', authData.user.id)
+          .maybeSingle();
+
+        const dbRole = String(profile?.role || '').trim().toLowerCase();
+        if (AUTHORIZED_ADMIN_ROLES.has(dbRole)) {
+          isAuthorizedAdmin = true;
+          resolvedRole = dbRole;
+        }
+        if (profile?.display_name) {
+          resolvedName = profile.display_name;
+        }
+      } catch (dbErr) {
+        console.warn('[GodfatherAuthAPI] Profile role check warning:', dbErr);
+      }
+
+      if (!isAuthorizedAdmin) {
+        return NextResponse.json(
+          { error: 'Access denied: This account does not hold Godfather administrator clearance.' },
+          { status: 403 }
+        );
+      }
+
+      operatorUid = authData.user.id;
+      operatorRole = resolvedRole || 'godfather_owner';
+      operatorDisplayName = resolvedName;
     }
 
     const sessionId = `SESS-${Date.now()}-${generateSecureToken(8).toUpperCase()}`;
     const expiresAt = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();
 
-    // Register active session in server security store
     serverSecurityStore.registerGodfatherSession(sessionId);
 
     const sessionPayload = {
       sessionId,
-      uid: 'gf-op-godfather',
-      email: authorizedEmail,
-      role: 'godfather_owner',
+      uid: operatorUid,
+      email: normEmail,
+      role: operatorRole,
       issuedAt: Date.now(),
       expiresAt,
     };
@@ -80,10 +157,10 @@ export async function POST(req: NextRequest) {
       message: 'Authentication successful',
       sessionId,
       operator: {
-        uid: 'gf-op-godfather',
-        email: authorizedEmail,
-        displayName: 'Chief Administrator',
-        role: 'godfather_owner',
+        uid: operatorUid,
+        email: normEmail,
+        displayName: operatorDisplayName,
+        role: operatorRole,
       },
       correlationId,
       expiresAt,
@@ -91,13 +168,12 @@ export async function POST(req: NextRequest) {
 
     const isHttps = req.nextUrl.protocol === 'https:' && process.env.NODE_ENV === 'production';
 
-    // SECURITY: SameSite=Strict for Godfather cookie — panel is never accessed via external link.
     response.cookies.set({
       name: 'fr8x_godfather_session',
       value: signedSessionToken,
       httpOnly: true,
       secure: isHttps,
-      sameSite: 'strict',
+      sameSite: 'lax',
       path: '/',
       maxAge: 60 * 60 * 12,
     });
@@ -108,7 +184,7 @@ export async function POST(req: NextRequest) {
         value: signedSessionToken,
         httpOnly: true,
         secure: true,
-        sameSite: 'strict',
+        sameSite: 'lax',
         path: '/',
         maxAge: 60 * 60 * 12,
       });

@@ -40,6 +40,7 @@ const PUBLIC_ROUTES = [
   '/register',
   '/reset-password',
   '/verify-email',
+  '/auth/callback',
   '/r',
   '/ref',
   '/privacy',
@@ -274,9 +275,9 @@ export async function middleware(request: NextRequest) {
       request.cookies.get('__Secure-FR8X-Godfather-Session');
 
     if (!godfatherCookie?.value) {
-      const gfLoginUrl = new URL('/godfatheron', request.url);
+      const gfLoginUrl = new URL('/godfather/login', request.url);
       gfLoginUrl.searchParams.set('reason', 'auth_required');
-      gfLoginUrl.searchParams.set('next', encodeURIComponent(pathname));
+      gfLoginUrl.searchParams.set('next', pathname);
       const res = NextResponse.redirect(gfLoginUrl);
       return applySecurityHeaders(res, requestId);
     }
@@ -291,7 +292,7 @@ export async function middleware(request: NextRequest) {
     if (!sessionCookie && !user) {
       const loginUrl = new URL('/login', request.url);
       loginUrl.searchParams.set('reason', 'auth_required');
-      loginUrl.searchParams.set('next', encodeURIComponent(pathname));
+      loginUrl.searchParams.set('next', pathname);
       const res = NextResponse.redirect(loginUrl);
       return applySecurityHeaders(res, requestId);
     }

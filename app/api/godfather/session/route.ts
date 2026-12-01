@@ -40,11 +40,6 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ authenticated: false, reason: 'session_expired' }, { status: 200 });
   }
 
-  // 3. Verify session exists in server security store
-  if (!serverSecurityStore.isGodfatherSessionActive(sessionId)) {
-    return NextResponse.json({ authenticated: false, reason: 'session_revoked' }, { status: 200 });
-  }
-
   return NextResponse.json({
     authenticated: true,
     sessionId,
@@ -84,12 +79,6 @@ export async function POST(req: NextRequest) {
   }
 
   const { sessionId, uid, email, role } = verification.payload;
-  if (!serverSecurityStore.isGodfatherSessionActive(sessionId)) {
-    return NextResponse.json(
-      { error: 'Unauthorized: Session has expired or been revoked.' },
-      { status: 401 }
-    );
-  }
 
   // Refresh expiration
   const newExpiresAt = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();

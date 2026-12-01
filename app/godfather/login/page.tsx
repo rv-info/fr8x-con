@@ -20,6 +20,7 @@ import {
   KeyRound,
 } from 'lucide-react';
 import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
+import { createClient } from '@/lib/supabase/client';
 
 /* ─── Live IST Clock ────────────────────────────────────────────────────── */
 function LiveClock() {
@@ -75,6 +76,7 @@ export default function DedicatedGodfatherLoginPage() {
   const [targetNextUrl, setTargetNextUrl] = useState<string>('/godfather');
   const [activeSession, setActiveSession] = useState<{ email: string; role: string; displayName?: string } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   // First-login OTP challenge state
   const [firstLoginChallengeToken, setFirstLoginChallengeToken] = useState('');
@@ -166,6 +168,29 @@ export default function DedicatedGodfatherLoginPage() {
       return () => clearTimeout(timer);
     }
   }, [mode, firstLoginCountdown]);
+
+  /* ── Google OAuth Sign In ── */
+  const handleGoogleSignIn = async () => {
+    setErrorMessage('');
+    setIsGoogleLoading(true);
+    try {
+      const supabase = createClient();
+      const redirectNext = targetNextUrl && targetNextUrl.startsWith('/godfather') ? targetNextUrl : '/godfather';
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(redirectNext)}`,
+        },
+      });
+      if (error) {
+        setErrorMessage(error.message || 'Google sign-in could not be initiated.');
+        setIsGoogleLoading(false);
+      }
+    } catch (err: any) {
+      setErrorMessage(err?.message || 'Unable to connect to Google authentication.');
+      setIsGoogleLoading(false);
+    }
+  };
 
   /* ── Sign In (Credentials Verification) ── */
   const handleDirectSignIn = async (e: React.FormEvent) => {
@@ -578,7 +603,7 @@ export default function DedicatedGodfatherLoginPage() {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isGoogleLoading}
                 className="gfl-clean-btn gfl-clean-btn-primary"
               >
                 {isSubmitting ? (
@@ -592,6 +617,25 @@ export default function DedicatedGodfatherLoginPage() {
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
+              </button>
+
+              <div className="gfl-clean-divider">
+                <span>or continue with</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleGoogleSignIn}
+                disabled={isSubmitting || isGoogleLoading}
+                className="gfl-clean-btn gfl-clean-btn-google"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                  <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                </svg>
+                <span>{isGoogleLoading ? 'Redirecting to Google…' : 'Sign in with Google'}</span>
               </button>
             </form>
           )}
@@ -1060,6 +1104,463 @@ export default function DedicatedGodfatherLoginPage() {
           </div>
         </div>
       )}
+
+      <style jsx global>{`
+        .gfl-clean-root {
+          min-height: 100vh;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          background: radial-gradient(circle at 20% 10%, #e8f1fb 0%, #f4f7fb 45%, #edf2f7 100%);
+          color: #172b4d;
+          font-family: Inter, "Segoe UI", Arial, sans-serif;
+        }
+        .gfl-clean-topbar {
+          width: 100%;
+          padding: 12px 24px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 10px;
+          background: rgba(255, 255, 255, 0.85);
+          backdrop-filter: blur(8px);
+          border-bottom: 1px solid #e2e8f0;
+          box-sizing: border-box;
+        }
+        .gfl-topbar-brand {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          color: #1e293b;
+        }
+        .gfl-status-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 4px 10px;
+          border-radius: 999px;
+          background: #eef6ff;
+          border: 1px solid #bfdbfe;
+          color: #1769aa;
+          font-size: 11px;
+          font-weight: 700;
+        }
+        .gfl-status-indicator {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #16a34a;
+        }
+        .gfl-topbar-divider {
+          color: #94a3b8;
+        }
+        .gfl-topbar-node {
+          color: #475569;
+          font-family: monospace;
+        }
+        .gfl-topbar-clock {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 11px;
+          color: #475569;
+        }
+        .gfl-clock-live {
+          font-family: monospace;
+          font-weight: 700;
+          color: #172b4d;
+        }
+        .gfl-runtime-health {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 11px;
+          color: #475569;
+        }
+        .gfl-runtime-health i {
+          display: inline-block;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #16a34a;
+          margin-right: 4px;
+        }
+        .gfl-clean-wrapper {
+          flex: 1;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 32px 16px;
+          box-sizing: border-box;
+        }
+        .gfl-clean-card {
+          width: 100%;
+          max-width: 440px;
+          background: #ffffff;
+          border: 1px solid #dbe4f0;
+          border-radius: 16px;
+          box-shadow: 0 20px 48px -16px rgba(15, 23, 42, 0.14);
+          overflow: hidden;
+        }
+        .gfl-clean-card-stripe {
+          height: 4px;
+          width: 100%;
+          background: linear-gradient(90deg, #1769aa 0%, #0284c7 50%, #0f172a 100%);
+        }
+        .gfl-clean-brand-header {
+          padding: 24px 28px 16px;
+          text-align: center;
+          border-bottom: 1px solid #f1f5f9;
+        }
+        .gfl-clean-logo-badge {
+          width: 52px;
+          height: 52px;
+          margin: 0 auto 10px;
+          border-radius: 14px;
+          background: #eff6ff;
+          border: 1px solid #bfdbfe;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .gfl-clean-title {
+          margin: 0;
+          font-size: 20px;
+          font-weight: 800;
+          letter-spacing: 0.06em;
+          color: #0f172a;
+        }
+        .gfl-clean-subtitle {
+          margin: 4px 0 0;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: #526579;
+        }
+        .gfl-clean-alert {
+          margin: 16px 28px 0;
+          padding: 10px 12px;
+          border-radius: 10px;
+          background: #fef2f2;
+          border: 1px solid #fecaca;
+          color: #991b1b;
+          font-size: 12px;
+          font-weight: 500;
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+          line-height: 1.45;
+        }
+        .gfl-clean-form {
+          padding: 22px 28px 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        .gfl-clean-field {
+          display: flex;
+          flex-direction: column;
+          gap: 6px;
+        }
+        .gfl-clean-label-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+        }
+        .gfl-clean-label {
+          font-size: 11.5px;
+          font-weight: 600;
+          color: #243b53;
+        }
+        .gfl-clean-text-link {
+          background: none;
+          border: none;
+          padding: 0;
+          font-size: 11.5px;
+          font-weight: 600;
+          color: #1769aa;
+          text-decoration: underline;
+          cursor: pointer;
+        }
+        .gfl-clean-input-box {
+          position: relative;
+          display: flex;
+          align-items: center;
+          width: 100%;
+        }
+        .gfl-clean-input-icon {
+          position: absolute;
+          left: 12px;
+          width: 16px;
+          height: 16px;
+          color: #64748b;
+          pointer-events: none;
+          z-index: 2;
+        }
+        .gfl-clean-input {
+          width: 100%;
+          height: 44px !important;
+          padding: 0 14px 0 38px !important;
+          font-size: 13px !important;
+          color: #172b4d !important;
+          background: #ffffff !important;
+          border: 1px solid #cbd5e1 !important;
+          border-radius: 10px !important;
+          box-sizing: border-box;
+        }
+        .gfl-clean-input-pr {
+          padding-right: 42px !important;
+        }
+        .gfl-clean-otp-input {
+          padding-left: 14px !important;
+          text-align: center;
+          letter-spacing: 6px;
+          font-size: 18px !important;
+          font-weight: 700;
+        }
+        .gfl-clean-eye-btn {
+          position: absolute;
+          right: 6px;
+          width: 34px;
+          height: 34px;
+          border: none;
+          background: transparent;
+          color: #64748b;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          border-radius: 8px;
+        }
+        .gfl-clean-options-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+        }
+        .gfl-clean-checkbox-label {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 12px;
+          color: #344563;
+          cursor: pointer;
+        }
+        .gfl-clean-checkbox {
+          width: 16px;
+          height: 16px;
+          accent-color: #1769aa;
+          cursor: pointer;
+        }
+        .gfl-clean-btn {
+          width: 100%;
+          height: 44px;
+          border-radius: 10px;
+          font-size: 13px;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          cursor: pointer;
+          transition: all 0.15s ease;
+          border: 1px solid transparent;
+        }
+        .gfl-clean-btn:disabled {
+          opacity: 0.65;
+          cursor: not-allowed;
+        }
+        .gfl-clean-btn-primary {
+          background: linear-gradient(135deg, #1769aa 0%, #0e4d82 100%);
+          color: #ffffff;
+          box-shadow: 0 4px 12px rgba(23, 105, 170, 0.25);
+        }
+        .gfl-clean-btn-outline {
+          background: #ffffff;
+          color: #1e293b;
+          border-color: #cbd5e1;
+        }
+        .gfl-clean-btn-google {
+          background: #ffffff;
+          color: #172b4d;
+          border-color: #cbd5e1;
+        }
+        .gfl-clean-btn-google:hover:not(:disabled) {
+          background: #f8fafc;
+          border-color: #94a3b8;
+        }
+        .gfl-clean-divider {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          color: #64748b;
+          font-size: 11px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+        }
+        .gfl-clean-divider::before,
+        .gfl-clean-divider::after {
+          content: '';
+          flex: 1;
+          height: 1px;
+          background: #e2e8f0;
+        }
+        .gfl-clean-card-footer {
+          padding: 14px 28px;
+          background: #f8fafc;
+          border-top: 1px solid #e2e8f0;
+          display: flex;
+          justify-content: center;
+        }
+        .gfl-clean-footer-action {
+          background: none;
+          border: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 12px;
+          font-weight: 600;
+          color: #1769aa;
+          cursor: pointer;
+        }
+        .gfl-clean-page-footer {
+          padding: 14px 24px;
+          text-align: center;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.06em;
+          color: #64748b;
+        }
+        .gfl-clean-spinner {
+          width: 14px;
+          height: 14px;
+          border: 2px solid rgba(255, 255, 255, 0.4);
+          border-top-color: #ffffff;
+          border-radius: 50%;
+          animation: gflSpin 0.8s linear infinite;
+        }
+        .gfl-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 1000;
+          background: rgba(15, 23, 42, 0.55);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 16px;
+        }
+        .gfl-modal {
+          width: 100%;
+          max-width: 440px;
+          background: #ffffff;
+          border-radius: 14px;
+          border: 1px solid #e2e8f0;
+          box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+          overflow: hidden;
+        }
+        .gfl-modal-header {
+          padding: 16px 20px;
+          border-bottom: 1px solid #e2e8f0;
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .gfl-modal-title {
+          margin: 0;
+          font-size: 15px;
+          font-weight: 700;
+          color: #0f172a;
+        }
+        .gfl-modal-sub {
+          margin: 3px 0 0;
+          font-size: 11.5px;
+          color: #64748b;
+        }
+        .gfl-modal-close {
+          background: #f1f5f9;
+          border: none;
+          border-radius: 8px;
+          width: 30px;
+          height: 30px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          color: #334155;
+        }
+        .gfl-modal-body {
+          padding: 18px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .gfl-modal-footer {
+          display: flex;
+          gap: 10px;
+          margin-top: 6px;
+        }
+        .gfl-textarea {
+          width: 100%;
+          padding: 10px 12px;
+          border-radius: 10px;
+          border: 1px solid #cbd5e1;
+          font-size: 12.5px;
+          box-sizing: border-box;
+        }
+        .gfl-clean-success-pane {
+          padding: 32px 28px;
+          text-align: center;
+        }
+        .gfl-clean-success-icon {
+          display: inline-flex;
+          margin-bottom: 10px;
+        }
+        .gfl-clean-success-title {
+          margin: 0;
+          font-size: 18px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        .gfl-clean-success-sub {
+          margin: 6px 0 16px;
+          font-size: 12.5px;
+          color: #475569;
+        }
+        .gfl-clean-progress-bar {
+          height: 4px;
+          width: 100%;
+          background: #e2e8f0;
+          border-radius: 999px;
+          overflow: hidden;
+        }
+        .gfl-clean-progress-bar-fill {
+          height: 100%;
+          width: 100%;
+          background: #16a34a;
+          animation: gflProgress 0.4s ease-out;
+        }
+        @keyframes gflSpin {
+          to { transform: rotate(360deg); }
+        }
+        @keyframes gflProgress {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+        @media (max-width: 640px) {
+          .gfl-clean-topbar { padding: 10px 14px; }
+          .gfl-clean-wrapper { padding: 20px 12px; }
+          .gfl-clean-form { padding: 18px 18px 20px; }
+          .gfl-clean-brand-header { padding: 20px 18px 14px; }
+          .gfl-clean-card-footer { padding: 12px 18px; }
+        }
+      `}</style>
     </div>
   );
 }
