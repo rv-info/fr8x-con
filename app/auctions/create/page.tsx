@@ -447,16 +447,17 @@ export default function CreateReverseAuctionPage() {
   };
 
   const handleSaveDraft = () => {
-    if (!title.trim() && !pol.trim() && !pod.trim()) {
-      toast('Please enter an Auction Title or Route before saving as Draft.');
-      return;
-    }
-
     const todayStr = new Date().toISOString().slice(0, 10);
-    if (startDate < todayStr) {
+    if (startDate && startDate < todayStr) {
       toast('Back-dated bidding is strictly forbidden. Please select today or a future date for the auction start date.');
       return;
     }
+
+    const missingFields: string[] = [];
+    if (!title.trim()) missingFields.push('Auction Title');
+    if (!pol.trim()) missingFields.push('Port of Loading (POL)');
+    if (!pod.trim()) missingFields.push('Port of Discharge (POD)');
+    if (auctionType === 'Specific bidder' && assignedBidders.size === 0) missingFields.push('Assigned Bidders');
 
     const selectedBiddersData = availableBidders.filter((b) =>
       assignedBidders.has(b.id) &&
@@ -477,18 +478,18 @@ export default function CreateReverseAuctionPage() {
       isPublished: false,
       paymentStatus: 'unpaid',
       shipment: {
-        por: por || pol || 'Origin Port',
-        pol: pol || 'Origin Port',
-        pod: pod || 'Destination Port',
-        finalDestination: finalDest || pod || 'Destination Port',
+        por: por || pol || '',
+        pol: pol || '',
+        pod: pod || '',
+        finalDestination: finalDest || pod || '',
         cargoReadyDate: cargoReadyDate >= todayStr ? cargoReadyDate : todayStr,
         shipmentType,
         incoterm,
         rateCurrency,
-        commodity: commodity || 'General Cargo',
-        hsCode: hsCode || '8400.00',
-        weightKg: Number(grossWeight) || 20000,
-        cbm: Number(cbm) || 60,
+        commodity: commodity || '',
+        hsCode: hsCode || '',
+        weightKg: Number(grossWeight) || 0,
+        cbm: Number(cbm) || 0,
       },
       containers,
       selectedBidders: selectedBiddersData,
@@ -507,7 +508,11 @@ export default function CreateReverseAuctionPage() {
       competitionCeiling: showCompetitionCeiling ? Number(competitionCeilingAmount || 2850) : 0,
     });
 
-    toast(`Auction ${draftAuctionId} saved as Draft. You can resume or publish anytime.`);
+    if (missingFields.length > 0) {
+      toast(`Draft ${draftAuctionId} saved with incomplete optional fields: ${missingFields.join(', ')}.`);
+    } else {
+      toast(`Auction ${draftAuctionId} saved as Draft. You can resume or publish anytime.`);
+    }
     router.push('/auctions?tab=drafts');
   };
 

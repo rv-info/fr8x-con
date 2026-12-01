@@ -12,10 +12,10 @@ import { PostRow } from '@/lib/supabase/types';
 
 export async function getPosts(options?: { limit?: number; cursor?: string; tag?: string; viewerUid?: string; isOperator?: boolean }): Promise<PostRow[]> {
   const supabase = getDbClient();
-  const buildQuery = (withPublishedFilter: boolean, cursorAt?: string) => {
+  const buildQuery = (withPublishedFilter: boolean, withVisibilityFilter: boolean, cursorAt?: string) => {
     let q = supabase.from('posts').select('*');
     if (withPublishedFilter) q = q.eq('is_published', true);
-    if (!options?.isOperator) {
+    if (withVisibilityFilter && !options?.isOperator) {
       const viewerUid = options?.viewerUid && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(options.viewerUid)
         ? options.viewerUid
         : null;
@@ -35,11 +35,15 @@ export async function getPosts(options?: { limit?: number; cursor?: string; tag?
     const { data: cursorRow } = await supabase.from('posts').select('created_at').eq('id', options.cursor).maybeSingle();
     cursorCreatedAt = cursorRow?.created_at || undefined;
   }
-  let { data, error } = await buildQuery(true, cursorCreatedAt);
+  let withPublished = true;
+  let withVisibility = true;
+  let { data, error } = await buildQuery(withPublished, withVisibility, cursorCreatedAt);
 
-  if (error && error.message?.includes('is_published')) {
-    console.warn('[lib/db/posts] is_published column missing on posts table; falling back to unfiltered query.');
-    const fallback = await buildQuery(false, cursorCreatedAt);
+  if (error && (error.message?.includes('is_published') || error.message?.includes('visibility') || error.message?.includes('visible_to'))) {
+    if (error.message?.includes('is_published')) withPublished = false;
+    if (error.message?.includes('visibility') || error.message?.includes('visible_to')) withVisibility = false;
+    console.warn('[lib/db/posts] compatibility fallback on posts query:', error.message);
+    const fallback = await buildQuery(withPublished, withVisibility, cursorCreatedAt);
     data = fallback.data;
     error = fallback.error;
   }
@@ -146,8 +150,20 @@ export async function savePost(post: any): Promise<PostRow> {
     .select()
     .single();
 
-  if (error && (error.message?.includes('is_published') || error.message?.includes('title'))) {
-    const { is_published: _published, title: _title, ...payloadWithoutCompatibilityColumns } = payload;
+  if (
+    error &&
+    (error.message?.includes('is_published') ||
+      error.message?.includes('title') ||
+      error.message?.includes('visibility') ||
+      error.message?.includes('visible_to'))
+  ) {
+    const {
+      is_published: _published,
+      title: _title,
+      visibility: _visibility,
+      visible_to: _visibleTo,
+      ...payloadWithoutCompatibilityColumns
+    } = payload;
     payloadToSave = payloadWithoutCompatibilityColumns;
     const fallback = await supabase
       .from('posts')

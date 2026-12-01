@@ -70,6 +70,53 @@ export async function GET(req: NextRequest) {
       visibleAuctions.push(a);
     }
 
+    // Attach persisted bids from auction_bids so creators & bidders see live bids across refreshes
+    const visibleIds = visibleAuctions.map((a: any) => String(a.id)).filter(Boolean);
+    if (visibleIds.length > 0) {
+      const { data: bidRows } = await getDbClient()
+        .from('auction_bids')
+        .select('*')
+        .in('auction_id', visibleIds.slice(0, 50))
+        .order('amount', { ascending: true })
+        .limit(200);
+
+      if (Array.isArray(bidRows) && bidRows.length > 0) {
+        const bidsByAuction = new Map<string, any[]>();
+        for (const b of bidRows) {
+          const aid = String(b.auction_id);
+          const list = bidsByAuction.get(aid) || [];
+          list.push(b);
+          bidsByAuction.set(aid, list);
+        }
+        for (const a of visibleAuctions as any[]) {
+          const auctionBids = bidsByAuction.get(String(a.id)) || [];
+          const isCreatorOrOp = isOperator || a.creatorUid === callerUid || a.creator_uid === callerUid;
+          const visibleBids = isCreatorOrOp
+            ? auctionBids
+            : auctionBids.filter((b: any) => String(b.bidder_uid) === callerUid);
+          a.bids = visibleBids.map((b: any) => ({
+            id: b.id,
+            auctionId: b.auction_id,
+            bidderUid: b.bidder_uid,
+            bidderName: b.bidder_name || '',
+            bidderCompany: b.bidder_company || '',
+            grandTotalUSD: Number(b.grand_total_usd ?? b.amount ?? 0),
+            amount: Number(b.amount ?? b.grand_total_usd ?? 0),
+            currency: b.currency || 'USD',
+            charges: Array.isArray(b.charges) ? b.charges : (b.details?.charges || []),
+            notes: b.notes || b.remarks || b.details?.notes || '',
+            rank: b.rank || 1,
+            submittedAt: b.submitted_at || b.created_at,
+            status: b.status || 'active',
+            evidenceDocket: b.details?.evidenceDocket || undefined,
+          }));
+          if (auctionBids.length > (a.bidsSubmittedCount || 0)) {
+            a.bidsSubmittedCount = auctionBids.length;
+          }
+        }
+      }
+    }
+
     return NextResponse.json({ success: true, auctions: visibleAuctions, limit, offset, nextOffset: offset + rawAuctions.length, hasMore: pageRows.length > limit }, { status: 200 });
   } catch (err: any) {
     console.error('[API/auctions] GET error:', err);
@@ -165,15 +212,16 @@ export async function POST(req: NextRequest) {
     const auctionType = auctionTypeValue === 'general bidding' ? 'General bidding' : 'Specific bidder';
     payload.auctionType = auctionType;
     payload.auction_type = auctionType;
+    const isPublishingLive = Boolean(payload.isPublished ?? payload.is_published) || String(payload.status || '').toLowerCase() === 'live';
     const auctionTypeWasSubmitted = Object.prototype.hasOwnProperty.call(body, 'auctionType') || Object.prototype.hasOwnProperty.call(body, 'auction_type');
-    if (auctionType === 'Specific bidder' && sanitizedSelectedBidders.length === 0 && auctionTypeWasSubmitted) {
-      return NextResponse.json({ success: false, error: 'Invitation-only auctions require at least one eligible bidder.' }, { status: 400 });
+    if (isPublishingLive && auctionType === 'Specific bidder' && sanitizedSelectedBidders.length === 0 && auctionTypeWasSubmitted) {
+      return NextResponse.json({ success: false, error: 'Invitation-only auctions require at least one eligible bidder before publishing live.' }, { status: 400 });
     }
     const inviteeUids = Array.from(new Set(sanitizedSelectedBidders
       .map((bidder) => String(bidder?.id || bidder?.uid || bidder?.userId || bidder?.user_id || '').trim())
       .filter(Boolean)));
-    if (auctionType === 'Specific bidder' && auctionTypeWasSubmitted && inviteeUids.length === 0) {
-      return NextResponse.json({ success: false, error: 'Invitation-only auctions require valid bidder account IDs.' }, { status: 400 });
+    if (isPublishingLive && auctionType === 'Specific bidder' && auctionTypeWasSubmitted && inviteeUids.length === 0) {
+      return NextResponse.json({ success: false, error: 'Invitation-only auctions require valid bidder account IDs before publishing live.' }, { status: 400 });
     }
 
     const todayStr = new Date().toISOString().slice(0, 10);

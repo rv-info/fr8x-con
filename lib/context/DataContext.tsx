@@ -1502,19 +1502,38 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
     fetch('/api/jobs', {
       method: 'POST',
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
         ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
       },
       body: JSON.stringify(newJob),
-    }).catch(() => {});
-    upsertJobInDB(newJob).catch(() => {});
-
-    if (isPaidOrWaived) {
-      toast(`Job opportunity '${newJob.title}' posted successfully.`);
-    } else {
-      toast(`Job opportunity '${newJob.title}' submitted. Pending payment verification.`);
-    }
+    })
+      .then(async (res) => {
+        const result = await res.json().catch(() => null);
+        if (!res.ok || !result?.success) {
+          setJobs((prev) => {
+            const next = prev.filter((j) => j.id !== newJob.id);
+            try { localStorage.setItem('fr8x_jobs', JSON.stringify(next)); } catch {}
+            return next;
+          });
+          toast(`Failed to save job: ${result?.error || 'Database error'}`);
+          return;
+        }
+        if (isPaidOrWaived) {
+          toast(`Job opportunity '${newJob.title}' saved & posted successfully.`);
+        } else {
+          toast(`Job opportunity '${newJob.title}' saved. Pending payment verification.`);
+        }
+      })
+      .catch((err) => {
+        setJobs((prev) => {
+          const next = prev.filter((j) => j.id !== newJob.id);
+          try { localStorage.setItem('fr8x_jobs', JSON.stringify(next)); } catch {}
+          return next;
+        });
+        toast(`Failed to save job: ${err?.message || 'Network error'}`);
+      });
   };
 
   const verifyJobPayment = (jobId: string, verifiedBy: string = 'Godfather Platform Tech') => {
@@ -1575,10 +1594,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   // Nexus Actions
   const addTopic = (title: string, category: string, text: string, visibility: NexusTopic['visibility'] = 'public') => {
-    if (!title.trim() || !text.trim()) return;
+    if (!title.trim() && !text.trim()) return;
     const newTopic: NexusTopic = {
       id: `top-${Date.now()}`,
-      title: title.trim(),
+      title: title.trim() || 'Untitled Trade Discussion',
       category: category || 'General Trade',
       text: text.trim(),
       author: user.displayName,
@@ -1603,7 +1622,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   };
 
   const updateTopic = (topicId: string, title: string, category: string, text: string) => {
-    if (!title.trim() || !text.trim()) return;
+    if (!title.trim() && !text.trim()) return;
     let updatedTopic: NexusTopic | undefined;
     setTopics((prev) => {
       const next = prev.map((t) => {
@@ -1757,7 +1776,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
   };
 
   const addReview = (companyName: string, location: string, rating: number, text: string) => {
-    if (!companyName.trim() || !text.trim()) return;
+    if (!companyName.trim() && !text.trim()) return;
+    const resolvedCompany = companyName.trim() || 'Unspecified Partner';
     const newReviewItem = {
       id: `rv-${Date.now()}`,
       author: user.displayName,
@@ -1806,16 +1826,25 @@ export function DataProvider({ children }: { children: ReactNode }) {
       const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
       fetch('/api/nexus', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
           ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
         },
         body: JSON.stringify({ type: 'review', review: targetReviewDoc }),
-      }).catch(() => {});
-      upsertReviewInDB(targetReviewDoc).catch(() => {});
+      })
+        .then(async (res) => {
+          const result = await res.json().catch(() => null);
+          if (!res.ok || !result?.success) {
+            toast(`Failed to save review: ${result?.error || 'Database error'}`);
+            return;
+          }
+          toast(`Verified review for ${resolvedCompany} saved.`);
+        })
+        .catch((err) => {
+          toast(`Failed to save review: ${err?.message || 'Network error'}`);
+        });
     }
-
-    toast(`Verified review for ${companyName} submitted.`);
   };
 
   const updateReviewRemark = (companyId: string, remarkId: string, rating: number, text: string) => {
@@ -1938,15 +1967,34 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
     fetch('/api/nexus', {
       method: 'POST',
+      credentials: 'include',
       headers: {
         'Content-Type': 'application/json',
         ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
       },
       body: JSON.stringify({ type: 'case', case: newCase }),
-    }).catch(() => {});
-    upsertBlacklistCaseInDB(newCase).catch(() => {});
-
-    toast(`Compliance report for ${newCase.companyName} submitted for verification.`);
+    })
+      .then(async (res) => {
+        const result = await res.json().catch(() => null);
+        if (!res.ok || !result?.success) {
+          setCases((prev) => {
+            const next = prev.filter((c) => c.id !== newCase.id);
+            try { localStorage.setItem(userScopedStorageKey('fr8x_nexus_cases', user?.uid), JSON.stringify(next)); } catch {}
+            return next;
+          });
+          toast(`Failed to save compliance case: ${result?.error || 'Database error'}`);
+          return;
+        }
+        toast(`Compliance report for ${newCase.companyName} saved for verification.`);
+      })
+      .catch((err) => {
+        setCases((prev) => {
+          const next = prev.filter((c) => c.id !== newCase.id);
+          try { localStorage.setItem(userScopedStorageKey('fr8x_nexus_cases', user?.uid), JSON.stringify(next)); } catch {}
+          return next;
+        });
+        toast(`Failed to save compliance case: ${err?.message || 'Network error'}`);
+      });
   };
 
   const agreeCase = (caseId: string) => {

@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
     const type = body.type || (body.topic ? 'topic' : body.review ? 'review' : body.case ? 'case' : null);
 
     // 1. Topic
-    if (type === 'topic' || body.topic || (body.title && body.content)) {
+    if (type === 'topic' || body.topic || body.title || body.content || body.text) {
       let topicData = body.topic || body;
       if (!topicData.id) {
         return NextResponse.json(

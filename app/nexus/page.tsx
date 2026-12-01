@@ -217,11 +217,17 @@ export default function NexusPage() {
 
   const handleCreateTopic = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newTopicSubject.trim() || !newTopicBody.trim()) {
-      toast('Subject and content are required.');
+    if (!newTopicSubject.trim() && !newTopicBody.trim()) {
+      toast('Please enter a subject or description before saving.');
       return;
     }
+    const missingFields: string[] = [];
+    if (!newTopicSubject.trim()) missingFields.push('Subject');
+    if (!newTopicBody.trim()) missingFields.push('Discussion Details');
     addTopic(newTopicSubject, newTopicCategory, newTopicBody, newTopicVisibility);
+    if (missingFields.length > 0) {
+      toast(`Saved with incomplete optional fields: ${missingFields.join(', ')}.`);
+    }
     setShowNewTopicModal(false);
     setNewTopicSubject('');
     setNewTopicBody('');
@@ -267,20 +273,20 @@ export default function NexusPage() {
 
   const handleUpdateTopic = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedTopic || !editTopicTitle.trim() || !editTopicBody.trim()) {
-      toast('Title and content are required.');
+    if (!selectedTopic || (!editTopicTitle.trim() && !editTopicBody.trim())) {
+      toast('Please enter a title or description before saving.');
       return;
     }
     if (!isTopicOwner(selectedTopic)) {
       toast('Permission denied: Only the topic owner can edit this community post.');
       return;
     }
-    updateTopic(selectedTopic.id, editTopicTitle, editTopicCategory, editTopicBody);
+    updateTopic(selectedTopic.id, editTopicTitle || selectedTopic.title, editTopicCategory, editTopicBody);
     setSelectedTopic((prev) =>
       prev
         ? {
             ...prev,
-            title: editTopicTitle.trim(),
+            title: editTopicTitle.trim() || prev.title,
             category: editTopicCategory,
             text: editTopicBody.trim(),
             isEdited: true,
@@ -537,11 +543,18 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
 
   const handleCreateReview = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reviewCompanyName.trim() || !reviewFeedback.trim()) {
-      toast('Please provide company name and review feedback.');
+    if (!reviewCompanyName.trim() && !reviewFeedback.trim()) {
+      toast('Please enter a company name or review feedback before saving.');
       return;
     }
+    const missingFields: string[] = [];
+    if (!reviewCompanyName.trim()) missingFields.push('Company Name');
+    if (!reviewLocation.trim()) missingFields.push('Location');
+    if (!reviewFeedback.trim()) missingFields.push('Review Feedback');
     addReview(reviewCompanyName, reviewLocation, reviewRatingStars, reviewFeedback);
+    if (missingFields.length > 0) {
+      toast(`Review saved with incomplete optional fields: ${missingFields.join(', ')}.`);
+    }
     setShowAddReviewModal(false);
     setReviewFeedback('');
   };
@@ -559,18 +572,27 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
 
   const handleCreateCase = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!caseCompany.trim() || !caseDescription.trim()) {
-      toast('Company name and facts description are required.');
+    if (!caseCompany.trim() && !caseDescription.trim() && !caseReason.trim()) {
+      toast('Please enter at least one case detail before saving.');
       return;
     }
+    const missingFields: string[] = [];
+    if (!caseCompany.trim()) missingFields.push('Company Name');
+    if (!caseLocation.trim()) missingFields.push('Country / Location');
+    if (!caseReason.trim()) missingFields.push('Reason');
+    if (!caseDescription.trim()) missingFields.push('Facts Description');
+    if (!caseEvidence.trim()) missingFields.push('Reference Document');
     addCase({
-      companyName: caseCompany.trim(),
+      companyName: caseCompany.trim() || 'Unspecified Counterparty',
       location: caseLocation.trim(),
       reason: caseReason.trim(),
       severity: caseSeverity,
       description: caseDescription.trim(),
-      evidenceRef: caseEvidence.trim() || 'Verified Invoice Documentation',
+      evidenceRef: caseEvidence.trim(),
     });
+    if (missingFields.length > 0) {
+      toast(`Case saved with incomplete optional fields: ${missingFields.join(', ')}.`);
+    }
     setShowNewCaseModal(false);
     setCaseCompany('');
     setCaseDescription('');
@@ -881,6 +903,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
               {isEditingTopic ? (
                 /* Edit Form (Update Operation) */
                 <form
+                  noValidate
                   onSubmit={handleUpdateTopic}
                   style={{
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -1155,6 +1178,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           }
         >
           <form
+            noValidate
             onSubmit={handleCreateTopic}
             style={{
               display: 'flex',
@@ -1239,7 +1263,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           title="Submit Verified Company Review"
           maxWidth="640px"
         >
-          <form onSubmit={handleCreateReview} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <form noValidate onSubmit={handleCreateReview} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div className="grid g2">
               <div className="field">
                 <label>Company Name <span className="req">*</span></label>
@@ -1302,7 +1326,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           title="Submit Trade Non-Compliance Report"
           maxWidth="640px"
         >
-          <form onSubmit={handleCreateCase} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <form noValidate onSubmit={handleCreateCase} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div className="grid g2">
               <div className="field" style={{ position: 'relative' }}>
                 <label>Reported Company Name <span className="req">*</span></label>

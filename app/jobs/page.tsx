@@ -91,15 +91,25 @@ export default function JobsPage() {
   const [appNote, setAppNote] = useState('');
   const [isSubmittingApp, setIsSubmittingApp] = useState(false);
 
-  // Load applications from localStorage on mount
+  // Load applications from authoritative Supabase API on mount
   React.useEffect(() => {
-    try {
-      const stored = localStorage.getItem('fr8x_job_applications');
-      if (stored) {
-        setJobApplications(JSON.parse(stored));
-      }
-    } catch {}
-  }, []);
+    let active = true;
+    const activeUid = user?.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
+    fetch('/api/jobs/applications', {
+      credentials: 'include',
+      headers: activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {},
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data?.success && Array.isArray(data.applications)) {
+          setJobApplications(data.applications);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [user?.uid]);
 
   const openApplyModal = (job: JobPost) => {
     setApplyingJob(job);
@@ -111,18 +121,27 @@ export default function JobsPage() {
     setAppNote('');
   };
 
-  const handleApplySubmit = (e: React.FormEvent) => {
+  const handleApplySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!applyingJob) return;
 
-    if (!appName.trim() || !appEmail.trim() || !appPhone.trim()) {
-      toast('Please enter your full name, email, and contact phone number.');
+    if (!appName.trim() && !appEmail.trim() && !appPhone.trim() && !appNote.trim() && !appResume.trim()) {
+      toast('Please enter at least one application detail before submitting.');
       return;
     }
 
+    const missingFields: string[] = [];
+    if (!appName.trim()) missingFields.push('Full Name');
+    if (!appEmail.trim()) missingFields.push('Email');
+    if (!appPhone.trim()) missingFields.push('Phone');
+    if (!appResume.trim()) missingFields.push('Resume URL');
+
     // Duplicate application check
     const isDuplicate = jobApplications.some(
-      (a) => a.jobId === applyingJob.id && (a.candidateUid === user.uid || a.candidateEmail.toLowerCase() === appEmail.trim().toLowerCase())
+      (a) =>
+        a.jobId === applyingJob.id &&
+        (a.candidateUid === user.uid ||
+          (appEmail.trim() && a.candidateEmail.toLowerCase() === appEmail.trim().toLowerCase()))
     );
     if (isDuplicate) {
       toast('⚠️ You have already submitted an application for this position.');
@@ -136,7 +155,7 @@ export default function JobsPage() {
       jobTitle: applyingJob.title,
       companyName: applyingJob.company,
       candidateUid: user.uid,
-      candidateName: appName.trim(),
+      candidateName: appName.trim() || user.displayName || 'Applicant',
       candidateEmail: appEmail.trim(),
       candidatePhone: appPhone.trim(),
       experience: appExp.trim(),
@@ -147,24 +166,64 @@ export default function JobsPage() {
       appliedAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
     };
 
-    const next = [newApp, ...jobApplications];
-    setJobApplications(next);
     try {
-      localStorage.setItem('fr8x_job_applications', JSON.stringify(next));
-    } catch {}
+      const activeUid = user?.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
+      const res = await fetch('/api/jobs/applications', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
+        },
+        body: JSON.stringify(newApp),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        toast(`Failed to submit application: ${data?.error || 'Database error'}`);
+        setIsSubmittingApp(false);
+        return;
+      }
 
-    setIsSubmittingApp(false);
-    setApplyingJob(null);
-    toast(`🎉 Application successfully submitted to ${applyingJob.company}! The recruiter will review your profile.`);
+      const savedApp = { ...newApp, ...(data.application || {}), jobTitle: applyingJob.title, companyName: applyingJob.company };
+      setJobApplications((prev) => [savedApp, ...prev]);
+      setApplyingJob(null);
+      if (missingFields.length > 0) {
+        toast(`Application saved with incomplete optional fields: ${missingFields.join(', ')}.`);
+      } else {
+        toast(`🎉 Application successfully submitted to ${applyingJob.company}!`);
+      }
+    } catch (err: any) {
+      toast(`Failed to submit application: ${err?.message || 'Network error'}`);
+    } finally {
+      setIsSubmittingApp(false);
+    }
   };
 
-  const handleUpdateAppStatus = (appId: string, newStatus: JobApplication['status']) => {
-    const next = jobApplications.map((a) => (a.id === appId ? { ...a, status: newStatus } : a));
-    setJobApplications(next);
+  const handleUpdateAppStatus = async (appId: string, newStatus: JobApplication['status']) => {
+    const prevApps = jobApplications;
+    setJobApplications((prev) => prev.map((a) => (a.id === appId ? { ...a, status: newStatus } : a)));
     try {
-      localStorage.setItem('fr8x_job_applications', JSON.stringify(next));
-    } catch {}
-    toast(`Candidate application status updated to '${newStatus}'.`);
+      const activeUid = user?.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
+      const res = await fetch('/api/jobs/applications', {
+        method: 'PATCH',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
+        },
+        body: JSON.stringify({ id: appId, status: newStatus }),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data?.success) {
+        setJobApplications(prevApps);
+        toast(`Failed to update status: ${data?.error || 'Database error'}`);
+        return;
+      }
+      toast(`Candidate application status updated to '${newStatus}'.`);
+    } catch (err: any) {
+      setJobApplications(prevApps);
+      toast(`Failed to update status: ${err?.message || 'Network error'}`);
+    }
   };
 
   // Job create form state
@@ -231,13 +290,19 @@ export default function JobsPage() {
 
   const handleCreateJob = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newTitle.trim() || !newReq.trim()) {
-      toast('Job title and requirements are required.');
+    if (!newTitle.trim() && !newReq.trim() && !newResp.trim() && !newQual.trim() && !newPkg.trim()) {
+      toast('Please enter at least one job detail before saving.');
       return;
     }
 
+    const missingFields: string[] = [];
+    if (!newTitle.trim()) missingFields.push('Job Title');
+    if (!newReq.trim()) missingFields.push('Requirements');
+    if (!newPkg.trim()) missingFields.push('Salary / Package');
+    if (!newClosing.trim()) missingFields.push('Closing Date');
+
     const payload = {
-      title: newTitle.trim(),
+      title: newTitle.trim() || 'Logistics Opportunity',
       company: newCompany.trim() || user.company,
       location: newLocation.trim(),
       employmentType: newType as any,
@@ -265,7 +330,9 @@ export default function JobsPage() {
       });
       setShowCreateModal(false);
       resetJobForm();
-      toast('🎉 Promotional free waiver applied! Job posted successfully.');
+      if (missingFields.length > 0) {
+        toast(`Job saved with incomplete optional fields: ${missingFields.join(', ')}.`);
+      }
       return;
     }
 
@@ -308,7 +375,7 @@ export default function JobsPage() {
           title={`Apply for ${applyingJob.title}`}
           maxWidth="560px"
         >
-          <form onSubmit={handleApplySubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <form noValidate onSubmit={handleApplySubmit} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <UserAvatar name={applyingJob.postedBy} companyName={applyingJob.company} size={36} />
               <div>
@@ -319,37 +386,34 @@ export default function JobsPage() {
 
             <div className="grid g2">
               <div className="field">
-                <label>Full Name <span className="req">*</span></label>
+                <label>Full Name</label>
                 <input
                   className="input"
                   value={appName}
                   onChange={(e) => setAppName(e.target.value)}
                   placeholder="e.g. Rajat Kumar Rai"
-                  required
                 />
               </div>
               <div className="field">
-                <label>Corporate / Contact Email <span className="req">*</span></label>
+                <label>Corporate / Contact Email</label>
                 <input
                   className="input"
                   type="email"
                   value={appEmail}
                   onChange={(e) => setAppEmail(e.target.value)}
                   placeholder="candidate@company.com"
-                  required
                 />
               </div>
             </div>
 
             <div className="grid g2">
               <div className="field">
-                <label>Contact Phone <span className="req">*</span></label>
+                <label>Contact Phone</label>
                 <input
                   className="input"
                   value={appPhone}
                   onChange={(e) => setAppPhone(e.target.value)}
                   placeholder="+91 9876543210"
-                  required
                 />
               </div>
               <div className="field">

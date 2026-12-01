@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { getDbClient } from '@/lib/supabase/server';
 import { authenticateUserSession, authenticateGodfatherOperator } from '@/lib/auth-guard';
 import { redis } from '@/lib/redis';
 import { getAuctionEndAt, getAuctionStartAt, resolveAuctionLifecycleStatus } from '@/lib/auctions/lifecycle';
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const supabase = createClient();
+    const supabase = getDbClient();
 
     // Verify auction exists and inspect current status
     const { data: auction, error: auctionError } = await supabase
@@ -225,24 +225,43 @@ export async function POST(req: NextRequest) {
     }
 
     // Insert bid into auction_bids
-    const { data: insertedBid, error: bidError } = await supabase
-      .from('auction_bids')
-      .insert({
-        id: bid.id,
-        auction_id: auctionId,
-        bidder_uid: callerUid,
-        bidder_name: (sessionAuth.user as any)?.displayName || callerEmail,
-        bidder_company: bidderCompany || (sessionAuth.user as any)?.company || sessionAuth.user?.companyId || '',
-        amount: bidAmount,
-        grand_total_usd: bidAmount,
-        currency: bid.currency || 'USD',
+    const bidInsertPayload: Record<string, any> = {
+      id: bid.id,
+      auction_id: auctionId,
+      bidder_uid: callerUid,
+      bidder_name: (sessionAuth.user as any)?.displayName || callerEmail,
+      bidder_company: bidderCompany || (sessionAuth.user as any)?.company || sessionAuth.user?.companyId || '',
+      amount: bidAmount,
+      grand_total_usd: bidAmount,
+      currency: bid.currency || 'USD',
+      charges: bid.charges || [],
+      notes: bid.notes || '',
+      remarks: bid.notes || '',
+      details: {
         charges: bid.charges || [],
         notes: bid.notes || '',
-        status: 'active',
-        created_at: new Date().toISOString(),
-      })
+        evidenceDocket: bid.evidenceDocket || null,
+      },
+      status: 'active',
+      created_at: new Date().toISOString(),
+    };
+
+    let { data: insertedBid, error: bidError } = await supabase
+      .from('auction_bids')
+      .insert(bidInsertPayload)
       .select()
       .single();
+
+    if (bidError && (bidError.message?.includes('charges') || bidError.message?.includes('notes') || bidError.message?.includes('grand_total_usd'))) {
+      const { charges: _c, notes: _n, grand_total_usd: _g, ...compatPayload } = bidInsertPayload;
+      const fallback = await supabase
+        .from('auction_bids')
+        .insert(compatPayload)
+        .select()
+        .single();
+      insertedBid = fallback.data;
+      bidError = fallback.error;
+    }
 
     if (bidError) {
       return NextResponse.json({ success: false, error: bidError.message }, { status: 500 });

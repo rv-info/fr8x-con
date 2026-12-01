@@ -40,22 +40,26 @@ export async function mapReviewRowsToCompanyDirectory(rows: ReviewRow[]): Promis
   for (const company of companies || []) companyById.set(company.id, company);
   const grouped = new Map<string, ReviewRow[]>();
   for (const row of rows) {
-    const key = row.target_company_id || 'unknown-company';
+    const rowAny = row as any;
+    const key = row.target_company_id || rowAny.company_name || rowAny.metadata?.companyName || row.id || 'unknown-company';
     const bucket = grouped.get(key) || [];
     bucket.push(row);
     grouped.set(key, bucket);
   }
 
-  return Array.from(grouped.entries()).map(([companyId, companyRows]) => {
-    const company = companyById.get(companyId);
+  return Array.from(grouped.entries()).map(([groupKey, companyRows]) => {
+    const firstRow = companyRows[0] as any;
+    const company = firstRow.target_company_id ? companyById.get(firstRow.target_company_id) : undefined;
     const ratings = companyRows.map((row) => Math.min(5, Math.max(1, Math.trunc(Number(row.rating) || 0))));
     const totalReviews = ratings.length;
-    const ratingAverage = totalReviews ? ratings.reduce((sum, rating) => sum + rating, 0) / totalReviews : 0;
+    const ratingAverage = totalReviews ? Number((ratings.reduce((sum, rating) => sum + rating, 0) / totalReviews).toFixed(1)) : 0;
     const starDistribution = [5, 4, 3, 2, 1].map((star) => ratings.filter((rating) => rating === star).length) as [number, number, number, number, number];
+    const companyName = company?.name || company?.legal_name || firstRow.company_name || firstRow.metadata?.companyName || groupKey;
+    const location = [company?.city, company?.country].filter(Boolean).join(', ') || firstRow.location || firstRow.metadata?.location || 'Global';
     return {
-      id: companyId,
-      companyName: company?.name || company?.legal_name || companyId,
-      location: [company?.city, company?.country].filter(Boolean).join(', '),
+      id: firstRow.target_company_id || firstRow.metadata?.companyDocId || groupKey,
+      companyName,
+      location,
       ratingAverage,
       totalReviews,
       starDistribution,
@@ -81,21 +85,61 @@ export async function getReviewById(id: string): Promise<ReviewRow | null> {
 
 export async function saveReview(review: any): Promise<ReviewRow> {
   const supabase = getDbClient();
-  const payload = {
-    id: review.id || `rev_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-    target_company_id: review.targetCompanyId || review.target_company_id,
-    reviewer_id: review.reviewerUid || review.reviewer_uid || review.reviewerId || review.reviewer_id || null,
-    reviewer_name: review.reviewerName || review.reviewer_name || 'Anonymous',
+  const latestRemark = Array.isArray(review.recentReviews) && review.recentReviews.length > 0
+    ? review.recentReviews[0]
+    : null;
+
+  const rawTargetCompanyId = review.targetCompanyId || review.target_company_id || null;
+  let validTargetCompanyId: string | null = null;
+  if (rawTargetCompanyId) {
+    const { data: comp } = await supabase
+      .from('companies')
+      .select('id')
+      .eq('id', String(rawTargetCompanyId))
+      .maybeSingle();
+    if (comp?.id) validTargetCompanyId = comp.id;
+  }
+
+  const companyName = review.companyName || review.company_name || null;
+  const location = review.location || null;
+  const recordId = latestRemark?.id || review.id || `rev_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const ratingVal = Number(latestRemark?.rating ?? review.rating);
+  const clampedRating = Number.isFinite(ratingVal) ? Math.max(1, Math.min(5, Math.round(ratingVal))) : 5;
+  const commentText = latestRemark?.text ?? review.comment ?? '';
+
+  const payload: Record<string, any> = {
+    id: String(recordId),
+    target_company_id: validTargetCompanyId,
+    reviewer_id: latestRemark?.authorUid || review.reviewerUid || review.reviewer_uid || review.reviewerId || review.reviewer_id || null,
+    reviewer_name: latestRemark?.author || review.reviewerName || review.reviewer_name || 'FR8X Member',
     reviewer_company: review.reviewerCompany || review.reviewer_company || null,
-    rating: Math.max(1, Math.min(5, Number(review.rating) || 5)),
-    comment: review.comment || '',
+    rating: clampedRating,
+    comment: commentText,
+    company_name: companyName,
+    location,
+    metadata: {
+      companyName,
+      location,
+      companyDocId: review.id || null,
+    },
   };
 
-  const { data, error } = await supabase
+  let { data, error } = await supabase
     .from('reviews')
     .upsert(payload, { onConflict: 'id' })
     .select()
     .single();
+
+  if (error && (error.message?.includes('company_name') || error.message?.includes('location') || error.message?.includes('metadata'))) {
+    const { company_name: _cn, location: _loc, metadata: _meta, ...basePayload } = payload;
+    const fallback = await supabase
+      .from('reviews')
+      .upsert(basePayload, { onConflict: 'id' })
+      .select()
+      .single();
+    data = fallback.data;
+    error = fallback.error;
+  }
 
   if (error) {
     console.error('[lib/db/reviews] saveReview error:', error.message);

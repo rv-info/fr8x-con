@@ -9,10 +9,30 @@
 import { getDbClient } from '@/lib/supabase/server';
 import { AuctionRow, AuctionBidRow } from '@/lib/supabase/types';
 
+function resolveValidEndDateTime(a: any, durationMinutes: number): string {
+  const raw = a.endDateTime || a.end_date_time;
+  if (typeof raw === 'string' && raw.trim() && raw !== 'Auto calculated') {
+    const parsed = new Date(raw);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString();
+    }
+  }
+  const startDate = a.startDate || a.start_date;
+  const startTime = a.startTime || a.start_time || '10:00';
+  if (typeof startDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(startDate)) {
+    const startCandidate = new Date(`${startDate}T${startTime}:00`);
+    if (!Number.isNaN(startCandidate.getTime())) {
+      return new Date(startCandidate.getTime() + durationMinutes * 60000).toISOString();
+    }
+  }
+  return new Date(Date.now() + durationMinutes * 60000).toISOString();
+}
+
 function mapToDbAuction(a: any): any {
+  const durationMinutes = Number(a.durationMinutes || a.duration_minutes) || 120;
   return {
     id: a.id || `RA-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`,
-    title: a.title || 'Spot Container Auction',
+    title: a.title || 'Draft Reverse Auction',
     rfq_id: a.rfqId || a.rfq_id || null,
     creator_uid: a.creatorUid || a.creator_uid || null,
     creator_name: a.creatorName || a.creator_name || null,
@@ -20,8 +40,8 @@ function mapToDbAuction(a: any): any {
     auction_type: a.auctionType || a.auction_type || 'Specific bidder',
     start_date: a.startDate || a.start_date || new Date().toISOString().split('T')[0],
     start_time: a.startTime || a.start_time || '10:00',
-    duration_minutes: Number(a.durationMinutes || a.duration_minutes) || 120,
-    end_date_time: a.endDateTime || a.end_date_time || new Date(Date.now() + 120 * 60000).toISOString(),
+    duration_minutes: durationMinutes,
+    end_date_time: resolveValidEndDateTime(a, durationMinutes),
     timezone: a.timezone || 'Asia/Kolkata',
     status: a.status || 'Draft',
     rank: a.rank || 'Pending',
