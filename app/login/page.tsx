@@ -8,7 +8,6 @@ import { useToast } from '@/lib/context/ToastContext';
 import { isCorporateEmail } from '@/lib/utils';
 import { sanitizeNextRedirect } from '@/lib/auth-redirect';
 import { Lock, ArrowRight, AlertCircle, Wifi, WifiOff, KeyRound, X, ShieldAlert, Clock, Info, ShieldCheck, Mail, CheckCircle2, Smartphone, Download, Zap, Sparkles, Eye, EyeOff, Calendar, Shield, RefreshCw } from 'lucide-react';
-import LogisticsHero3D from '@/components/auth/LogisticsHero3D';
 
 // --- Password Strength Scorer (reused in reset modal) ---
 type StrengthLevel = 'empty' | 'too_weak' | 'weak' | 'fair' | 'strong' | 'very_strong';
@@ -693,52 +692,43 @@ export default function LoginPage() {
     <div
       className="login-page-shell"
       style={{
-        minHeight: '100vh',
+        minHeight: '100svh',
         background: 'var(--app-bg, #F7F9FC)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         padding: '24px 16px',
+        position: 'relative',
+        isolation: 'isolate',
+        overflow: 'hidden auto',
       }}
     >
+      <div className="login-artwork" aria-hidden="true" />
       <div
         className="login-composition"
         style={{
           width: '100%',
-          maxWidth: '940px',
+          maxWidth: '440px',
           display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'stretch',
+          flexDirection: 'column',
+          alignItems: 'center',
           justifyContent: 'center',
-          gap: '28px',
           position: 'relative',
+          zIndex: 1,
         }}
       >
-        {/* LEFT PANEL — FR8X Global Freight Illustration */}
-        <div
-          className="login-left-panel"
-          style={{
-            flex: '1 1 440px',
-            minWidth: 0,
-            maxWidth: '472px',
-            flexShrink: 0,
-            display: 'none',
-          }}
-        >
-          <LogisticsHero3D />
-        </div>
-
-        {/* RIGHT PANEL — Enterprise Login Form Card */}
         <div style={{ flex: 1, minWidth: 0, maxWidth: '440px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div
           className="login-card"
           style={{
             width: '100%',
             overflow: 'hidden',
-            background: 'var(--surface-primary, #FFFFFF)',
-            border: '1px solid var(--border-default, #E2E8F0)',
+            background: 'rgba(255, 255, 255, 0.78)',
+            backdropFilter: 'blur(18px) saturate(145%)',
+            WebkitBackdropFilter: 'blur(18px) saturate(145%)',
+            border: '1px solid rgba(255, 255, 255, 0.88)',
             borderRadius: '16px',
-            boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(0, 0, 0, 0.04)',
+            boxShadow: '0 24px 70px -30px rgba(23, 57, 112, 0.32), 0 2px 10px rgba(23, 57, 112, 0.06)',
           }}
         >
 
@@ -747,8 +737,8 @@ export default function LoginPage() {
           className="login-card-header"
           style={{
             padding: '28px 24px 20px',
-            background: 'linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%)',
-            borderBottom: '1px solid var(--border-default, #E2E8F0)',
+            background: 'rgba(255, 255, 255, 0.24)',
+            borderBottom: '1px solid rgba(148, 163, 184, 0.20)',
             textAlign: 'center',
           }}
         >
@@ -1152,8 +1142,8 @@ export default function LoginPage() {
         <div
           style={{
             padding: '16px 24px',
-            background: 'var(--surface-secondary, #F8FAFC)',
-            borderTop: '1px solid var(--border-default, #E2E8F0)',
+            background: 'rgba(219, 234, 254, 0.38)',
+            borderTop: '1px solid rgba(148, 163, 184, 0.18)',
             textAlign: 'center',
             fontSize: '12px',
             color: 'var(--text-secondary, #64748B)',
@@ -1579,21 +1569,31 @@ export default function LoginPage() {
 
 
 
-      </div>{/* end right panel */}
-      </div>{/* end centered container */}
+      </div>
+      </div>
       <style>{`
-        @media (min-width: 860px) {
-          .login-left-panel { display: flex !important; }
+        .login-artwork {
+          position: absolute;
+          z-index: 0;
+          pointer-events: none;
+          width: min(100vmin, 1040px);
+          aspect-ratio: 1;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          background: url('/ART/fr8x-login-background.svg') center / contain no-repeat;
+          opacity: 0.4;
         }
         @media (max-width: 640px) {
           .login-page-shell {
             min-height: 100svh !important;
-            align-items: flex-start !important;
-            padding: max(16px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom)) !important;
+            align-items: center !important;
+            padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)) !important;
             box-sizing: border-box !important;
           }
+          .login-artwork { width: min(100vmin, 640px); }
           .login-composition { max-width: 440px !important; padding: 0 !important; gap: 0 !important; }
-          .login-card { border-radius: 12px !important; box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.24) !important; }
+          .login-card { border-radius: 12px !important; box-shadow: 0 12px 38px -18px rgba(15, 23, 42, 0.32) !important; }
           .login-card-body { padding: 16px !important; }
           .login-card-header { padding: 16px !important; text-align: left !important; }
           .login-brand-lockup { flex-direction: row !important; justify-content: flex-start !important; gap: 8px !important; margin: 0 0 12px !important; }
