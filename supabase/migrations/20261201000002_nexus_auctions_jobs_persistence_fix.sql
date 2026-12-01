@@ -236,4 +236,22 @@ CREATE POLICY "Job owners can update application status"
     )
   );
 
+-- 6. USER_BLOCKS (Ensure block-lookup table exists for shared content filtering)
+CREATE TABLE IF NOT EXISTS public.user_blocks (
+  id          UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+  blocker_id  UUID        NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  blocked_id  UUID        NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT chk_user_blocks_no_self CHECK (blocker_id <> blocked_id)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_user_blocks_pair_unique ON public.user_blocks(blocker_id, blocked_id);
+ALTER TABLE public.user_blocks ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Users can view own blocks" ON public.user_blocks;
+CREATE POLICY "Users can view own blocks"
+  ON public.user_blocks FOR SELECT
+  TO authenticated
+  USING (auth.uid() = blocker_id OR auth.uid() = blocked_id);
+
 NOTIFY pgrst, 'reload schema';

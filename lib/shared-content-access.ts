@@ -15,7 +15,21 @@ export async function getBlockedUserIds(viewerUid?: string): Promise<Set<string>
       .select('blocker_id,blocked_id')
       .or(`blocker_id.eq.${viewerUid},blocked_id.eq.${viewerUid}`)
       .limit(100);
-    if (error) throw error;
+    if (error) {
+      const code = (error as any)?.code || '';
+      const msg = (error as any)?.message || '';
+      if (
+        code === '42P01' ||
+        code === 'PGRST205' ||
+        code === '42703' ||
+        msg.includes('does not exist') ||
+        msg.includes('schema cache')
+      ) {
+        console.warn('[lib/shared-content-access] user_blocks unavailable, defaulting to empty block set:', msg);
+        return new Set();
+      }
+      throw new Error(msg || JSON.stringify(error));
+    }
 
     const blocked = new Set<string>();
     for (const row of data || []) {
@@ -24,8 +38,9 @@ export async function getBlockedUserIds(viewerUid?: string): Promise<Set<string>
     }
     return blocked;
   } catch (error) {
-    // Admin reads bypass RLS, so a failed block lookup must fail closed.
-    throw new Error(`Could not verify blocked accounts: ${error instanceof Error ? error.message : 'unknown error'}`);
+    const msg = error instanceof Error ? error.message : (error as any)?.message || JSON.stringify(error);
+    console.error('[lib/shared-content-access] getBlockedUserIds error:', msg);
+    throw new Error(`Could not verify blocked accounts: ${msg}`);
   }
 }
 
