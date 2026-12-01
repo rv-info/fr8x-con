@@ -419,7 +419,7 @@ export default function GodfatherCommandCentrePage() {
           subtitle="Live corporate entities from Supabase PostgreSQL."
           data={companies}
           columns={companyColumns}
-          getRowId={(c) => c.companyId || c.id}
+          getRowId={(c) => c.companyId || String(c.legalName || '')}
           searchPlaceholder="Search companies by legal name, city, GSTIN..."
           exportFilename="FR8X_Companies_Summary"
           storageKey="gf_cmd_companies"
