@@ -92,7 +92,9 @@ export default function DedicatedGodfatherLoginPage() {
   const [showForgotConfirmPass, setShowForgotConfirmPass] = useState(false);
   const [forgotSent, setForgotSent] = useState(false);
   const [forgotTimer, setForgotTimer] = useState(0);
+  const [hasRecoveryExpiry, setHasRecoveryExpiry] = useState(false);
   const [forgotSuccess, setForgotSuccess] = useState(false);
+  const [forgotSuccessMessage, setForgotSuccessMessage] = useState('');
   const [smtpStatusMessage, setSmtpStatusMessage] = useState<string | null>(null);
 
   // Access request modal
@@ -347,12 +349,20 @@ export default function DedicatedGodfatherLoginPage() {
         body: JSON.stringify({ email: forgotEmail }),
       });
       const data = await res.json();
+      if (!res.ok || !data.success) {
+        setErrorMessage(data.error || 'Recovery service temporarily unavailable. Please try again later.');
+        return;
+      }
       setForgotSent(true);
-      setForgotTimer(60);
-      setSmtpStatusMessage(data.message || 'Recovery code dispatched to your registered email.');
+      setForgotOtp('');
+      setForgotNewPassword('');
+      setForgotConfirmPassword('');
+      const expiresIn = Number(data.expiresIn);
+      setHasRecoveryExpiry(Number.isFinite(expiresIn) && expiresIn > 0);
+      setForgotTimer(Number.isFinite(expiresIn) && expiresIn > 0 ? expiresIn : 0);
+      setSmtpStatusMessage(data.message || 'If the account exists, recovery instructions will be sent to its registered mailbox.');
     } catch {
-      setForgotSent(true);
-      setForgotTimer(60);
+      setErrorMessage('Recovery service temporarily unavailable. Please try again later.');
     } finally {
       setIsSubmitting(false);
     }
@@ -365,8 +375,12 @@ export default function DedicatedGodfatherLoginPage() {
       setErrorMessage('Please enter the full 6-digit recovery code.');
       return;
     }
-    if (!forgotNewPassword || forgotNewPassword.length < 8) {
-      setErrorMessage('New passphrase must be at least 8 characters long.');
+    if (forgotTimer === 0 && hasRecoveryExpiry) {
+      setErrorMessage('Recovery code expired. Request a new code.');
+      return;
+    }
+    if (forgotNewPassword.length < 12 || !/[a-z]/.test(forgotNewPassword) || !/[A-Z]/.test(forgotNewPassword) || !/[0-9]/.test(forgotNewPassword)) {
+      setErrorMessage('Use at least 12 characters, including lowercase, uppercase, and a number.');
       return;
     }
     if (forgotNewPassword !== forgotConfirmPassword) {
@@ -389,6 +403,7 @@ export default function DedicatedGodfatherLoginPage() {
       const data = await res.json();
       if (res.ok && data.success) {
         setForgotSuccess(true);
+        setForgotSuccessMessage(data.message || 'Password successfully updated. Sign in with your new passphrase.');
         setPassword(forgotNewPassword);
       } else {
         setErrorMessage(data.error || 'Password reset failed. Please verify your code.');
@@ -776,7 +791,7 @@ export default function DedicatedGodfatherLoginPage() {
                   </div>
                   <h3 className="gfl-recovery-title">Passphrase Reset Complete</h3>
                   <p className="gfl-recovery-desc">
-                    Your operator credentials have been updated successfully and an audit confirmation has been dispatched to your mailbox. You may now sign in using your new passphrase.
+                    {forgotSuccessMessage}
                   </p>
                   <button
                     type="button"
@@ -787,6 +802,7 @@ export default function DedicatedGodfatherLoginPage() {
                       setForgotConfirmPassword('');
                       setForgotSent(false);
                       setForgotSuccess(false);
+                      setForgotSuccessMessage('');
                       setErrorMessage('');
                     }}
                     className="gfl-clean-btn gfl-clean-btn-primary"
@@ -870,6 +886,14 @@ export default function DedicatedGodfatherLoginPage() {
                           className="gfl-clean-input gfl-clean-otp-input"
                           autoFocus
                         />
+                        {hasRecoveryExpiry && forgotTimer > 0 && (
+                          <p className="gfl-clean-help" role="status">
+                            Code expires in {Math.floor(forgotTimer / 60)}:{String(forgotTimer % 60).padStart(2, '0')}.
+                          </p>
+                        )}
+                        {hasRecoveryExpiry && forgotTimer === 0 && (
+                          <p className="gfl-clean-help" role="status">This code may have expired. Request a new code if verification fails.</p>
+                        )}
                       </div>
 
                       <div className="gfl-clean-field">
@@ -917,12 +941,12 @@ export default function DedicatedGodfatherLoginPage() {
                       <div className="gfl-recovery-actions">
                         <button
                           type="button"
-                          disabled={forgotTimer > 0 || isSubmitting}
+                          disabled={isSubmitting}
                           onClick={handleSendRecoveryOtp}
-                          className={`gfl-clean-resend-link ${forgotTimer === 0 ? 'active' : ''}`}
+                          className={`gfl-clean-resend-link ${!hasRecoveryExpiry || forgotTimer === 0 ? 'active' : ''}`}
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
-                          {forgotTimer > 0 ? `Resend code in ${forgotTimer}s` : 'Resend code'}
+                          {!hasRecoveryExpiry || forgotTimer === 0 ? 'Request a new code' : 'Resend code'}
                         </button>
                       </div>
 

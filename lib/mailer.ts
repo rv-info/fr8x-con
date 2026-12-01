@@ -451,13 +451,15 @@ export async function sendPasswordResetOtpEmail(
   recipient: string,
   otpCode?: string,
   correlationId?: string,
-  resetLink?: string
+  resetLink?: string,
+  expiryMinutes?: number
 ) {
   const corrId = correlationId || generateCorrelationId();
   return EmailService.sendPasswordResetEmail({
     to: recipient,
     otpCode,
     resetLink,
+    expiryMinutes,
     correlationId: corrId,
   });
 }

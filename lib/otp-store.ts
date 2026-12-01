@@ -228,7 +228,7 @@ export const otpStore = {
     identifier: string,
     maxSends = 3,
     windowSeconds = 25 * 60 * 60
-  ): Promise<{ allowed: boolean; remaining: number; count: number }> {
+  ): Promise<{ allowed: boolean; remaining: number; count: number; persistent: boolean }> {
     const key = `rate:send:${identifier.trim().toLowerCase()}`;
     const fullKey = `${KEY_PREFIX}${key}`;
 
@@ -242,7 +242,7 @@ export const otpStore = {
         }
         const allowed = count <= maxSends;
         const remaining = Math.max(0, maxSends - count);
-        return { allowed, remaining, count };
+        return { allowed, remaining, count, persistent: true };
       } catch (err: any) {
         console.error('[OTP Store] REST KV recordOtpSend failed:', err.message);
       }
@@ -258,7 +258,7 @@ export const otpStore = {
         }
         const allowed = count <= maxSends;
         const remaining = Math.max(0, maxSends - count);
-        return { allowed, remaining, count };
+        return { allowed, remaining, count, persistent: true };
       } catch (err: any) {
         console.error('[OTP Store] ioredis recordOtpSend failed:', err.message);
       }
@@ -270,7 +270,7 @@ export const otpStore = {
     const windowMs = windowSeconds * 1000;
     const valid = existing.filter((t) => t > now - windowMs);
     if (valid.length >= maxSends) {
-      return { allowed: false, remaining: 0, count: valid.length };
+      return { allowed: false, remaining: 0, count: valid.length, persistent: false };
     }
     valid.push(now);
     memTimestamps.set(fullKey, valid);
@@ -278,6 +278,7 @@ export const otpStore = {
       allowed: true,
       remaining: Math.max(0, maxSends - valid.length),
       count: valid.length,
+      persistent: false,
     };
   },
 

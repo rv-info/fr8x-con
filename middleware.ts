@@ -48,6 +48,7 @@ const PUBLIC_ROUTES = [
   '/godfatheron',
   '/GODFATHERON',
   '/godfather/login',
+  '/godfather/reset-password',
 ];
 
 // ── Sliding-Window In-Memory Rate Limiter for Edge Runtime ───────────────────

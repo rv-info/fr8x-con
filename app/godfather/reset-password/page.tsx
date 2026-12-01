@@ -12,7 +12,6 @@ import {
   AlertTriangle,
   ArrowRight,
   KeyRound,
-  RotateCcw,
 } from 'lucide-react';
 
 function ResetPasswordForm() {
@@ -30,6 +29,9 @@ function ResetPasswordForm() {
   const [successMessage, setSuccessMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isResetDone, setIsResetDone] = useState(false);
+  const [isRequestingCode, setIsRequestingCode] = useState(false);
+  const [recoveryMessage, setRecoveryMessage] = useState('');
+  const [expiresIn, setExpiresIn] = useState(0);
 
   useEffect(() => {
     const qEmail = searchParams.get('email');
@@ -37,6 +39,44 @@ function ResetPasswordForm() {
     if (qEmail) setEmail(qEmail);
     if (qOtp) setOtp(qOtp.replace(/\D/g, '').slice(0, 6));
   }, [searchParams]);
+
+  useEffect(() => {
+    if (expiresIn <= 0) return;
+    const timer = window.setTimeout(() => setExpiresIn((value) => Math.max(0, value - 1)), 1000);
+    return () => window.clearTimeout(timer);
+  }, [expiresIn]);
+
+  const handleRequestCode = async () => {
+    setErrorMessage('');
+    setRecoveryMessage('');
+    if (!email.trim()) {
+      setErrorMessage('Enter your registered administrator email first.');
+      return;
+    }
+
+    setIsRequestingCode(true);
+    try {
+      const response = await fetch('/api/godfather/auth/forgot-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        setErrorMessage(data.error || 'Recovery service temporarily unavailable. Please try again later.');
+        return;
+      }
+      setOtp('');
+      setNewPassword('');
+      setConfirmPassword('');
+      setExpiresIn(Number.isFinite(Number(data.expiresIn)) ? Number(data.expiresIn) : 0);
+      setRecoveryMessage(data.message || 'If an account exists, recovery instructions will be sent to its registered mailbox.');
+    } catch {
+      setErrorMessage('Recovery service temporarily unavailable. Please try again later.');
+    } finally {
+      setIsRequestingCode(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,8 +98,13 @@ function ResetPasswordForm() {
       return;
     }
 
-    if (newPassword.length < 8) {
-      setErrorMessage('Password must be at least 8 characters long.');
+    if (expiresIn === 0 && recoveryMessage) {
+      setErrorMessage('Recovery code expired. Request a new code.');
+      return;
+    }
+
+    if (newPassword.length < 12 || !/[a-z]/.test(newPassword) || !/[A-Z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
+      setErrorMessage('Use at least 12 characters, including lowercase, uppercase, and a number.');
       return;
     }
 
@@ -134,7 +179,7 @@ function ResetPasswordForm() {
                 </div>
                 <h3 className="gfl-recovery-title">Passphrase Reset Complete</h3>
                 <p className="gfl-recovery-desc">
-                  Your operator credentials have been updated successfully. A confirmation notice has been dispatched via email.
+                  {successMessage}
                 </p>
                 <button
                   type="button"
@@ -163,11 +208,24 @@ function ResetPasswordForm() {
                 </div>
               </div>
 
+              {recoveryMessage && <p className="gfl-clean-help" role="status">{recoveryMessage}</p>}
+              <button
+                type="button"
+                onClick={handleRequestCode}
+                disabled={isRequestingCode || isSubmitting}
+                className="gfl-clean-btn gfl-clean-btn-outline"
+              >
+                {isRequestingCode ? 'Requesting recovery code…' : recoveryMessage ? 'Resend recovery code' : 'Send recovery code'}
+              </button>
+
               <div className="gfl-clean-field">
                 <label className="gfl-clean-label">6-Digit Verification Code</label>
                 <input
                   type="text"
                   maxLength={6}
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
                   required
                   value={otp}
                   onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
@@ -175,6 +233,13 @@ function ResetPasswordForm() {
                   className="gfl-clean-input gfl-clean-otp-input"
                   autoFocus
                 />
+                {expiresIn > 0 ? (
+                  <p className="gfl-clean-help" role="timer">
+                    Code expires in {Math.floor(expiresIn / 60)}:{String(expiresIn % 60).padStart(2, '0')}.
+                  </p>
+                ) : recoveryMessage ? (
+                  <p className="gfl-clean-help" role="status">The code may have expired. Request a new code if verification fails.</p>
+                ) : null}
               </div>
 
               <div className="gfl-clean-field">
@@ -183,6 +248,7 @@ function ResetPasswordForm() {
                   <Lock className="gfl-clean-input-icon" />
                   <input
                     type={showPassword ? 'text' : 'password'}
+                    autoComplete="new-password"
                     required
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
@@ -193,6 +259,7 @@ function ResetPasswordForm() {
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="gfl-clean-eye-btn"
+                    aria-label={showPassword ? 'Hide new passphrase' : 'Show new passphrase'}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -205,6 +272,7 @@ function ResetPasswordForm() {
                   <Lock className="gfl-clean-input-icon" />
                   <input
                     type={showConfirm ? 'text' : 'password'}
+                    autoComplete="new-password"
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -215,6 +283,7 @@ function ResetPasswordForm() {
                     type="button"
                     onClick={() => setShowConfirm(!showConfirm)}
                     className="gfl-clean-eye-btn"
+                    aria-label={showConfirm ? 'Hide confirmation passphrase' : 'Show confirmation passphrase'}
                   >
                     {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
