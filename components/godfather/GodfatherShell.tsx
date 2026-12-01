@@ -16,12 +16,26 @@ export function GodfatherShell({ children }: GodfatherShellProps) {
   const router = useRouter();
   const { isAuthenticated, authLoading, logoutOperator } = useGodfatherAuth();
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const [isClientReady, setIsClientReady] = useState(false);
 
   useEffect(() => {
     setIsClientReady(true);
+    try {
+      setIsSidebarCollapsed(localStorage.getItem('fr8x_gf_sidebar_collapsed') === 'true');
+    } catch {}
   }, []);
+
+  const toggleSidebarCollapse = () => {
+    setIsSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('fr8x_gf_sidebar_collapsed', String(next));
+      } catch {}
+      return next;
+    });
+  };
 
   const isLoginPage =
     pathname.toLowerCase().startsWith('/godfatheron') ||
@@ -123,9 +137,9 @@ export function GodfatherShell({ children }: GodfatherShellProps) {
       )}
 
       {/* Sidebar Navigation */}
-      <div className={`gf-sidebar-container ${isMobileSidebarOpen ? 'mobile-visible' : ''}`}>
+      <div className={`gf-sidebar-container ${isSidebarCollapsed ? 'collapsed' : ''} ${isMobileSidebarOpen ? 'mobile-visible' : ''}`}>
         <React.Suspense fallback={<div className="gf-sidebar" />}>
-          <GodfatherSidebar />
+          <GodfatherSidebar collapsed={isSidebarCollapsed} onToggleCollapse={toggleSidebarCollapse} />
         </React.Suspense>
       </div>
 

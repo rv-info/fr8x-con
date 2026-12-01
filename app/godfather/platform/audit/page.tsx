@@ -1,453 +1,269 @@
 'use client';
 
-import React, { useState } from 'react';
-import {
-  FileText,
-  Search,
-  ShieldCheck,
-  Clock,
-  User,
-  ArrowRight,
-  Filter,
-  Eye,
-  Hash,
-  Download,
-  Printer,
-  Table,
-  Columns,
-  X,
-  CheckCircle2,
-  Lock,
-  FileSpreadsheet,
-} from 'lucide-react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { Eye, Lock, RefreshCw } from 'lucide-react';
 import { useGodfatherData } from '@/lib/godfather/context/GodfatherDataContext';
-import { AdminAction } from '@/lib/godfather/types';
-import { JSONDiffViewer } from '@/components/godfather/JSONDiffViewer';
+import {
+  EnterpriseDataTable,
+  EnterpriseColumn,
+  formatEnterpriseDate,
+} from '@/components/godfather/EnterpriseDataTable';
+
+interface ActivityRow {
+  id: string;
+  createdAt: string;
+  actor: string;
+  actorRole: string;
+  module: string;
+  activityType: string;
+  recordRef: string;
+  description: string;
+  ipSession: string;
+  status: string;
+  raw: any;
+}
 
 export default function AuditLogsPage() {
   const { auditLogs } = useGodfatherData();
-  const [searchQuery, setSearchQuery] = useState('');
-  const [actionTypeFilter, setActionTypeFilter] = useState('ALL');
-  const [viewMode, setViewMode] = useState<'table' | 'split'>('table');
-  const [selectedAction, setSelectedAction] = useState<AdminAction | null>(null);
-  const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
+  const [dbRecords, setDbRecords] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
+  const [selectedRow, setSelectedRow] = useState<ActivityRow | null>(null);
 
-  const actionTypes = Array.from(new Set(auditLogs.map((l) => l.actionType)));
+  const loadLedger = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/godfather/records?table=audit_logs&limit=100', {
+        credentials: 'include',
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || !json.success) {
+        setError(json.error || 'Failed to load Supabase audit ledger.');
+      } else {
+        setDbRecords(Array.isArray(json.records) ? json.records : []);
+      }
+    } catch (e: any) {
+      setError(e?.message || 'Network error loading audit ledger.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-  const filteredLogs = auditLogs.filter((log) => {
-    const matchesSearch =
-      log.actionId.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      log.correlationId.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      log.actionType.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      log.actorEmail.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      log.actorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      log.reason.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (log.targetLabel && log.targetLabel.toLowerCase().includes(searchQuery.toLowerCase()));
+  useEffect(() => {
+    void loadLedger();
+  }, [loadLedger]);
 
-    if (actionTypeFilter === 'ALL') return matchesSearch;
-    return matchesSearch && log.actionType === actionTypeFilter;
-  });
+  const rows: ActivityRow[] = useMemo(() => {
+    const dbMapped: ActivityRow[] = dbRecords.map((r) => {
+      const nd = (r.new_data || {}) as Record<string, any>;
+      return {
+        id: String(r.id || ''),
+        createdAt: String(r.created_at || ''),
+        actor: String(nd.email || nd.deletedBy || nd.updatedBy || r.actor_uid || 'System'),
+        actorRole: String(nd.role || 'operator'),
+        module: String(r.target_entity || r.entity || 'system'),
+        activityType: String(r.action || 'AUDIT_EVENT'),
+        recordRef: String(r.target_id || r.entity_id || '—'),
+        description: String(nd.reason || nd.targetLabel || nd.correlation_id || r.action || 'Recorded event'),
+        ipSession: String(r.ip_address || nd.correlation_id || '—'),
+        status: 'SUCCESS',
+        raw: r,
+      };
+    });
 
-  const handleOpenDetail = (log: AdminAction) => {
-    setSelectedAction(log);
-    setIsDetailModalOpen(true);
-  };
+    const seen = new Set(dbMapped.map((x) => x.id));
+    const localMapped: ActivityRow[] = auditLogs
+      .filter((l) => !seen.has(l.actionId))
+      .map((l) => ({
+        id: l.actionId,
+        createdAt: l.createdAt,
+        actor: l.actorEmail || l.actorName,
+        actorRole: l.actorRole,
+        module: l.targetType || 'godfather',
+        activityType: l.actionType,
+        recordRef: l.targetLabel || l.targetId,
+        description: l.reason || l.actionType,
+        ipSession: l.correlationId || '—',
+        status: 'SUCCESS',
+        raw: l,
+      }));
 
-  const handleExportCSV = () => {
-    const headers = ['ActionID,CorrelationID,Timestamp,ActorName,ActorEmail,ActorRole,ActionType,TargetLabel,Reason,StepUpVerified\n'];
-    const rows = filteredLogs.map((l) =>
-      `"${l.actionId}","${l.correlationId}","${l.createdAt}","${l.actorName}","${l.actorEmail}","${l.actorRole}","${l.actionType}","${l.targetLabel || l.targetId}","${l.reason.replace(/"/g, '""')}","${l.stepUpVerified}"`
-    );
-    const blob = new Blob([headers.join('') + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `FR8X_Audit_Report_${new Date().toISOString().split('T')[0]}.csv`;
-    link.click();
-  };
+    return [...dbMapped, ...localMapped].filter((row) => {
+      if (!dateFrom && !dateTo) return true;
+      const t = new Date(row.createdAt).getTime();
+      if (Number.isNaN(t)) return false;
+      if (dateFrom && t < new Date(dateFrom).getTime()) return false;
+      if (dateTo && t > new Date(`${dateTo}T23:59:59`).getTime()) return false;
+      return true;
+    });
+  }, [dbRecords, auditLogs, dateFrom, dateTo]);
 
-  const handleExportJSON = () => {
-    const blob = new Blob([JSON.stringify(filteredLogs, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `FR8X_Audit_Ledger_${new Date().toISOString().split('T')[0]}.json`;
-    link.click();
-  };
+  const filterOptions = useMemo(() => {
+    const modules = Array.from(new Set(rows.map((r) => r.module))).slice(0, 12);
+    return modules.map((m) => ({
+      label: `Module: ${m}`,
+      value: m,
+      predicate: (r: ActivityRow) => r.module === m,
+    }));
+  }, [rows]);
+
+  const columns: EnterpriseColumn<ActivityRow>[] = [
+    {
+      key: 'id',
+      label: 'ACTIVITY ID',
+      sortable: true,
+      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{r.id.slice(0, 14)}</span>,
+    },
+    {
+      key: 'createdAt',
+      label: 'DATE & TIME',
+      sortable: true,
+      sortValue: (r) => new Date(r.createdAt || 0).getTime(),
+      render: (r) => <span style={{ whiteSpace: 'nowrap' }}>{formatEnterpriseDate(r.createdAt)}</span>,
+    },
+    {
+      key: 'actor',
+      label: 'ADMINISTRATOR / USER',
+      sortable: true,
+      render: (r) => (
+        <div>
+          <div style={{ fontWeight: 600 }}>{r.actor}</div>
+          <div style={{ fontSize: '10.5px', color: '#64748B' }}>{r.actorRole}</div>
+        </div>
+      ),
+    },
+    {
+      key: 'module',
+      label: 'MODULE',
+      sortable: true,
+      render: (r) => <span className="gf-badge gf-badge-gray">{r.module}</span>,
+    },
+    {
+      key: 'activityType',
+      label: 'ACTIVITY TYPE',
+      sortable: true,
+      render: (r) => (
+        <span className="gf-badge gf-badge-blue" style={{ fontFamily: 'monospace', fontSize: '10.5px' }}>
+          {r.activityType}
+        </span>
+      ),
+    },
+    {
+      key: 'recordRef',
+      label: 'RECORD REF',
+      sortable: true,
+      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{r.recordRef}</span>,
+    },
+    {
+      key: 'description',
+      label: 'DESCRIPTION',
+      render: (r) => (
+        <span style={{ maxWidth: '260px', display: 'inline-block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          {r.description}
+        </span>
+      ),
+    },
+    {
+      key: 'ipSession',
+      label: 'IP / CORRELATION',
+      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#475569' }}>{r.ipSession}</span>,
+    },
+    {
+      key: 'status',
+      label: 'STATUS',
+      align: 'center',
+      render: (r) => <span className="gf-badge gf-badge-green">{r.status}</span>,
+    },
+  ];
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div className="gf-page-header">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="gf-badge gf-badge-blue text-[11px] font-bold">PLATFORM AUDIT</span>
-            <span className="gf-badge gf-badge-green text-[11px] font-mono font-bold">
-              APPEND-ONLY IMMUTABLE LEDGER
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+            <span className="gf-badge gf-badge-blue">ACTIVITY &amp; SECURITY</span>
+            <span className="gf-badge gf-badge-green">
+              <Lock size={11} /> IMMUTABLE AUDIT LEDGER
             </span>
           </div>
-          <h1 className="gf-page-title">Immutable Platform Audit Ledger &amp; Reports</h1>
+          <h1 className="gf-page-title">Activity &amp; Immutable Audit Ledger</h1>
           <p className="gf-page-subtitle">
-            Cryptographic audit trail tracking all operator state mutations, step-up MFA authorizations, correlation IDs, and Before/After JSON state snapshots.
+            Chronological Supabase audit trail across all modules. Security audit records are append-only and protected against erasure.
           </p>
         </div>
 
-        {/* Export & View Controls */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-lg">
-            <button
-              type="button"
-              onClick={() => setViewMode('table')}
-              className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 ${
-                viewMode === 'table'
-                  ? 'bg-white text-sky-900 shadow-xs border border-slate-200'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Table className="lucide w-3.5 h-3.5" />
-              <span>Full Report Table</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setViewMode('split');
-                if (!selectedAction && auditLogs.length > 0) setSelectedAction(auditLogs[0]);
-              }}
-              className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 ${
-                viewMode === 'split'
-                  ? 'bg-white text-sky-900 shadow-xs border border-slate-200'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Columns className="lucide w-3.5 h-3.5" />
-              <span>Split Diff Inspector</span>
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleExportCSV}
-            className="gf-btn gf-btn-secondary text-xs font-bold flex items-center gap-1.5"
-            title="Download CSV report"
-          >
-            <Download className="lucide w-3.5 h-3.5 text-emerald-600" />
-            <span>Export CSV</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExportJSON}
-            className="gf-btn gf-btn-secondary text-xs font-bold flex items-center gap-1.5"
-            title="Download JSON Ledger"
-          >
-            <FileSpreadsheet className="lucide w-3.5 h-3.5 text-sky-600" />
-            <span>Export JSON</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="gf-btn gf-btn-secondary text-xs font-bold flex items-center gap-1.5"
-            title="Print Audit Report"
-          >
-            <Printer className="lucide w-3.5 h-3.5 text-slate-600" />
-            <span>Print Report</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <input
+            type="date"
+            value={dateFrom}
+            onChange={(e) => setDateFrom(e.target.value)}
+            className="gf-input"
+            aria-label="From date"
+            style={{ height: '32px', padding: '0 8px' }}
+          />
+          <span style={{ fontSize: '12px', color: '#64748B' }}>to</span>
+          <input
+            type="date"
+            value={dateTo}
+            onChange={(e) => setDateTo(e.target.value)}
+            className="gf-input"
+            aria-label="To date"
+            style={{ height: '32px', padding: '0 8px' }}
+          />
+          <button type="button" onClick={loadLedger} className="gf-btn gf-btn-primary">
+            <RefreshCw size={13} /> Refresh
           </button>
         </div>
       </div>
 
-      {/* Filter & Search Bar */}
-      <div className="gf-card">
-        <div className="gf-filter-bar flex-wrap">
-          <div className="gf-search-input-wrap max-w-md">
-            <Search className="lucide w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search audit trail by correlation ID, actor, reason, target..."
-              className="gf-search-input font-mono"
-            />
-          </div>
-
-          <div className="flex items-center gap-3 flex-wrap">
-            <div className="flex items-center gap-1.5 text-xs">
-              <span className="text-slate-500 font-bold">Action Type:</span>
-              <select
-                value={actionTypeFilter}
-                onChange={(e) => setActionTypeFilter(e.target.value)}
-                className="gf-select text-xs font-mono font-bold"
-              >
-                <option value="ALL">ALL ACTION CODES ({auditLogs.length})</option>
-                {actionTypes.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="text-xs text-slate-500 font-medium">
-              Showing <strong className="text-slate-900">{filteredLogs.length}</strong> verified events
-            </div>
-          </div>
-        </div>
-
-        {/* VIEW MODE 1: FULL REPORT TABLE FORMAT */}
-        {viewMode === 'table' && (
-          <div className="overflow-x-auto">
-            <table className="gf-table text-xs">
-              <thead>
-                <tr>
-                  <th>Timestamp (UTC)</th>
-                  <th>Correlation ID</th>
-                  <th>Action Code</th>
-                  <th>Operator Actor</th>
-                  <th>Target Entity</th>
-                  <th>Operational Rationale</th>
-                  <th>MFA Elevation</th>
-                  <th className="text-right">Inspection</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredLogs.map((log) => (
-                  <tr key={log.actionId} className="hover:bg-slate-50">
-                    <td>
-                      <div className="font-mono text-slate-900 font-semibold">
-                        {new Date(log.createdAt).toLocaleDateString()}
-                      </div>
-                      <div className="text-[10px] text-slate-500 font-mono">
-                        {new Date(log.createdAt).toLocaleTimeString()}
-                      </div>
-                    </td>
-                    <td>
-                      <span className="font-mono font-bold text-sky-800 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">
-                        {log.correlationId}
-                      </span>
-                    </td>
-                    <td>
-                      <span className="font-mono text-[10.5px] font-bold text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 block w-fit">
-                        {log.actionType}
-                      </span>
-                    </td>
-                    <td>
-                      <div className="font-bold text-slate-900">{log.actorName}</div>
-                      <div className="text-[10px] text-slate-500 font-mono">
-                        {log.actorRole.replace('godfather_', '')} · {log.actorEmail}
-                      </div>
-                    </td>
-                    <td>
-                      <div className="font-semibold text-slate-800 truncate max-w-[200px]" title={log.targetLabel || log.targetId}>
-                        {log.targetLabel || log.targetId}
-                      </div>
-                      <div className="text-[10px] text-slate-400 font-mono">{log.targetType}</div>
-                    </td>
-                    <td>
-                      <div className="text-slate-700 max-w-[260px] truncate" title={log.reason}>
-                        {log.reason}
-                      </div>
-                    </td>
-                    <td>
-                      {log.stepUpVerified ? (
-                        <span className="gf-badge gf-badge-green text-[9.5px] font-mono font-bold">
-                          ✓ MFA ELEVATED
-                        </span>
-                      ) : (
-                        <span className="gf-badge gf-badge-gray text-[9.5px] font-mono">
-                          STANDARD
-                        </span>
-                      )}
-                    </td>
-                    <td className="text-right">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenDetail(log)}
-                        className="gf-btn gf-btn-secondary text-[11px] py-1 px-2.5 font-bold flex items-center gap-1 text-sky-700 hover:bg-sky-50 ml-auto"
-                      >
-                        <Eye className="lucide w-3.5 h-3.5 text-sky-600" />
-                        <span>Inspect</span>
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+      <EnterpriseDataTable
+        data={rows}
+        columns={columns}
+        getRowId={(r) => r.id}
+        searchPlaceholder="Search activity ID, user, module, action type, record ref..."
+        filterOptions={filterOptions}
+        exportFilename="FR8X_Activity_Audit_Ledger"
+        storageKey="gf_audit_ledger"
+        loading={loading}
+        error={error}
+        renderExpandedRow={(r) => (
+          <pre style={{ margin: 0, fontSize: '11px', fontFamily: 'monospace', color: '#0F172A', whiteSpace: 'pre-wrap' }}>
+            {JSON.stringify(r.raw, null, 2)}
+          </pre>
         )}
-
-        {/* VIEW MODE 2: SPLIT DIFF INSPECTOR */}
-        {viewMode === 'split' && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-t border-slate-200">
-            {/* Left Column: Log Entries */}
-            <div className="lg:col-span-5 border-r border-slate-200 max-h-[70vh] overflow-y-auto divide-y divide-slate-100">
-              {filteredLogs.map((log) => {
-                const isSelected = selectedAction?.actionId === log.actionId;
-                return (
-                  <div
-                    key={log.actionId}
-                    onClick={() => setSelectedAction(log)}
-                    className={`p-4 cursor-pointer transition-all ${
-                      isSelected
-                        ? 'bg-sky-50/80 border-l-4 border-l-sky-600'
-                        : 'hover:bg-slate-50'
-                    }`}
-                  >
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <div className="flex items-center gap-1.5 mb-1 flex-wrap">
-                          <span className="font-mono text-[10px] text-sky-900 font-bold bg-sky-100 px-1.5 py-0.5 rounded border border-sky-200">
-                            {log.actionType}
-                          </span>
-                          {log.stepUpVerified && (
-                            <span className="gf-badge gf-badge-green text-[9px] font-mono font-bold">
-                              MFA ELEVATED
-                            </span>
-                          )}
-                        </div>
-                        <div className="font-bold text-slate-900 text-xs truncate max-w-[240px]">
-                          {log.targetLabel || log.targetId}
-                        </div>
-                        <p className="text-[11px] text-slate-600 truncate mt-0.5">{log.reason}</p>
-                      </div>
-
-                      <span className="text-[10px] text-slate-500 font-mono text-right flex-shrink-0">
-                        {new Date(log.createdAt).toLocaleTimeString()}
-                      </span>
-                    </div>
-
-                    <div className="mt-2.5 text-[10px] flex items-center justify-between text-slate-500 border-t border-slate-100 pt-2 font-mono">
-                      <span className="font-medium text-slate-700">
-                        Actor: {log.actorName.split(' ')[0]} ({log.actorRole.replace('godfather_', '')})
-                      </span>
-                      <span className="text-sky-800 font-bold">{log.correlationId}</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Right Column: Diff Inspector */}
-            <div className="lg:col-span-7 p-4 space-y-4 max-h-[70vh] overflow-y-auto">
-              {selectedAction ? (
-                <div className="space-y-4">
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg flex items-start justify-between">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="font-bold text-slate-900 font-mono">{selectedAction.actionType}</h3>
-                        <span className="gf-badge gf-badge-blue text-[10px] font-mono font-bold">
-                          {selectedAction.correlationId}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-600 mt-1">
-                        Target: <strong className="text-slate-900">{selectedAction.targetLabel || selectedAction.targetId}</strong>
-                      </p>
-                    </div>
-                    <span className="text-emerald-700 font-mono font-bold text-xs">COMMITTED</span>
-                  </div>
-
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-700">
-                    <strong className="block text-slate-900 mb-1">Audited Rationale:</strong>
-                    {selectedAction.reason}
-                  </div>
-
-                  {/* JSON Diff Component */}
-                  <div>
-                    <h4 className="text-xs font-bold text-slate-800 mb-2">Cryptographic State Mutation Diff</h4>
-                    <JSONDiffViewer
-                      before={selectedAction.beforeSnapshot}
-                      after={selectedAction.afterSnapshot}
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className="p-8 text-center text-slate-400 text-xs">
-                  Select an audit entry from the left list to inspect state diffs.
-                </div>
-              )}
-            </div>
-          </div>
+        renderRowActions={(r) => (
+          <button
+            type="button"
+            onClick={() => setSelectedRow(r)}
+            className="gf-btn gf-btn-secondary"
+            style={{ fontSize: '11px', padding: '4px 8px' }}
+          >
+            <Eye size={12} /> Inspect
+          </button>
         )}
-      </div>
+      />
 
-      {/* DETAILED AUDIT INSPECTION MODAL */}
-      {isDetailModalOpen && selectedAction && (
-        <div className="gf-modal-overlay" onClick={() => setIsDetailModalOpen(false)}>
-          <div className="gf-modal-card max-w-3xl" onClick={(e) => e.stopPropagation()}>
+      {selectedRow && (
+        <div className="gf-modal-overlay" onClick={() => setSelectedRow(null)}>
+          <div className="gf-modal-card" style={{ maxWidth: '680px' }} onClick={(e) => e.stopPropagation()}>
             <div className="gf-modal-header">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="lucide w-5 h-5 text-emerald-600" />
-                <div>
-                  <h3 className="gf-modal-title font-mono">{selectedAction.actionType}</h3>
-                  <p className="gf-modal-subtitle font-mono">
-                    Correlation ID: {selectedAction.correlationId} · Action ID: {selectedAction.actionId}
-                  </p>
-                </div>
-              </div>
-              <button onClick={() => setIsDetailModalOpen(false)} className="gf-modal-close-btn">
-                <X className="lucide w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="gf-modal-body space-y-4 max-h-[72vh] overflow-y-auto">
-              {/* Metadata Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <span className="text-slate-500 text-[10px] uppercase font-bold block">Operator Actor</span>
-                  <span className="font-bold text-slate-900 block mt-0.5">{selectedAction.actorName}</span>
-                  <span className="text-[10px] text-slate-500 font-mono">{selectedAction.actorEmail}</span>
-                </div>
-
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <span className="text-slate-500 text-[10px] uppercase font-bold block">Assigned Role</span>
-                  <span className="font-mono text-sky-800 font-bold block mt-0.5">{selectedAction.actorRole}</span>
-                  <span className="text-[10px] text-slate-500">MFA: {selectedAction.stepUpVerified ? 'Elevated' : 'Standard'}</span>
-                </div>
-
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <span className="text-slate-500 text-[10px] uppercase font-bold block">Target Entity</span>
-                  <span className="font-bold text-slate-900 truncate block mt-0.5">
-                    {selectedAction.targetLabel || selectedAction.targetId}
-                  </span>
-                  <span className="text-[10px] text-slate-500 font-mono">{selectedAction.targetType}</span>
-                </div>
-
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-                  <span className="text-slate-500 text-[10px] uppercase font-bold block">Commit Time</span>
-                  <span className="font-mono text-slate-900 block mt-0.5">
-                    {new Date(selectedAction.createdAt).toLocaleTimeString()}
-                  </span>
-                  <span className="text-[10px] text-emerald-700 font-bold">SHA-256 Verified</span>
-                </div>
-              </div>
-
-              {/* Rationale Callout */}
-              <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-950">
-                <span className="font-bold block mb-1 text-amber-900">Audited Execution Rationale:</span>
-                <p className="leading-relaxed font-medium">{selectedAction.reason}</p>
-              </div>
-
-              {/* JSON State Diff */}
               <div>
-                <h4 className="text-xs font-bold text-slate-800 mb-2">Before vs. After State Mutation Diff</h4>
-                <JSONDiffViewer
-                  before={selectedAction.beforeSnapshot}
-                  after={selectedAction.afterSnapshot}
-                />
+                <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>{selectedRow.activityType}</h3>
+                <p style={{ margin: '2px 0 0', fontSize: '11.5px', color: '#64748B' }}>
+                  {selectedRow.actor} · {formatEnterpriseDate(selectedRow.createdAt)}
+                </p>
               </div>
-            </div>
-
-            <div className="gf-modal-footer flex items-center justify-between">
-              <span className="text-xs text-slate-500 font-mono">
-                Cryptographically Sealed on Con.FR8X.IN Root Node
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsDetailModalOpen(false)}
-                className="gf-btn gf-btn-primary text-xs font-bold"
-              >
-                Close Inspector
+              <button type="button" onClick={() => setSelectedRow(null)} className="gf-btn gf-btn-secondary">
+                Close
               </button>
+            </div>
+            <div className="gf-modal-body" style={{ padding: '16px', maxHeight: '65vh', overflowY: 'auto' }}>
+              <pre style={{ margin: 0, fontSize: '11.5px', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
+                {JSON.stringify(selectedRow.raw, null, 2)}
+              </pre>
             </div>
           </div>
         </div>

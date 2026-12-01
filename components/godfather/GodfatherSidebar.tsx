@@ -87,7 +87,13 @@ const NAV_SECTIONS: NavSection[] = [
   },
 ];
 
-export function GodfatherSidebar() {
+export function GodfatherSidebar({
+  collapsed = false,
+  onToggleCollapse,
+}: {
+  collapsed?: boolean;
+  onToggleCollapse?: () => void;
+}) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentTab = searchParams?.get('tab');
@@ -109,47 +115,75 @@ export function GodfatherSidebar() {
     <aside className="gf-sidebar" style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
       {/* Brand Header */}
       <div className="gf-sidebar-header" style={{ padding: '10px 12px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--surface-primary, #FFFFFF)' }}>
-        <Link href="/godfather" className="gf-brand-wrap" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
-          <div
-            style={{
-              width: '28px',
-              height: '28px',
-              borderRadius: '7px',
-              background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              border: '1px solid #334155',
-              flexShrink: 0,
-            }}
-          >
-            <ShieldCheck style={{ width: '16px', height: '16px', color: '#38bdf8' }} />
-          </div>
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <span>GODFATHER</span>
-              <span
-                style={{
-                  fontSize: '9px',
-                  fontWeight: 800,
-                  fontFamily: 'Consolas, monospace',
-                  background: '#fef9c3',
-                  color: '#854d0e',
-                  border: '1px solid #fde047',
-                  padding: '1px 4px',
-                  borderRadius: '3px',
-                }}
-              >
-                SOVEREIGN
-              </span>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: collapsed ? 'center' : 'space-between', gap: '6px' }}>
+          <Link href="/godfather" className="gf-brand-wrap" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', minWidth: 0 }}>
+            <div
+              style={{
+                width: '28px',
+                height: '28px',
+                borderRadius: '7px',
+                background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: '1px solid #334155',
+                flexShrink: 0,
+              }}
+            >
+              <ShieldCheck style={{ width: '16px', height: '16px', color: '#38bdf8' }} />
             </div>
-            <div style={{ fontSize: '9.5px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              FR8X SUPER ADMIN
-            </div>
-          </div>
-        </Link>
+            {!collapsed && (
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                  <span>GODFATHER</span>
+                  <span
+                    style={{
+                      fontSize: '9px',
+                      fontWeight: 800,
+                      fontFamily: 'Consolas, monospace',
+                      background: '#fef9c3',
+                      color: '#854d0e',
+                      border: '1px solid #fde047',
+                      padding: '1px 4px',
+                      borderRadius: '3px',
+                    }}
+                  >
+                    SOVEREIGN
+                  </span>
+                </div>
+                <div style={{ fontSize: '9.5px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  FR8X SUPER ADMIN
+                </div>
+              </div>
+            )}
+          </Link>
+          {onToggleCollapse && (
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              style={{
+                width: '24px',
+                height: '24px',
+                borderRadius: '6px',
+                border: '1px solid #E2E8F0',
+                background: '#F8FAFC',
+                color: '#475569',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                flexShrink: 0,
+              }}
+            >
+              {collapsed ? <ChevronRight style={{ width: '14px', height: '14px' }} /> : <ChevronDown style={{ width: '14px', height: '14px', transform: 'rotate(90deg)' }} />}
+            </button>
+          )}
+        </div>
 
         {/* Env Switcher */}
+        {!collapsed && (
         <div
           style={{
             marginTop: '8px',
@@ -200,6 +234,7 @@ export function GodfatherSidebar() {
             <option value="Local Emulator">Emulator</option>
           </select>
         </div>
+        )}
       </div>
 
       {/* Navigation */}
