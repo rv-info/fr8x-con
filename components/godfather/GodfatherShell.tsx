@@ -107,6 +107,7 @@ export function GodfatherShell({ children }: GodfatherShellProps) {
   else if (pathname.startsWith('/godfather/platform/config')) activeTitle = 'Feature Flags & System Configuration';
   else if (pathname.startsWith('/godfather/support/lookup')) activeTitle = '360° Customer Dossier Lookup';
   else if (pathname.startsWith('/godfather/support/cases')) activeTitle = 'Support Case Management & Remediation';
+  else if (pathname.startsWith('/godfather/support/desk')) activeTitle = 'Complaints, Suggestions & Support Desk';
 
   return (
     <div className="gf-app-layout">

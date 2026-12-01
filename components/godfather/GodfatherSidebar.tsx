@@ -12,6 +12,7 @@ import {
   KeyRound, Smartphone, ShieldAlert, History, Sparkles, TrendingUp, Send,
 } from 'lucide-react';
 import { useGodfatherAuth, PlatformEnvironment } from '@/lib/godfather/context/GodfatherAuthContext';
+import { ROLE_PERMISSIONS } from '@/lib/godfather/utils/audit';
 
 interface NavSection {
   title: string;
@@ -26,6 +27,7 @@ const NAV_SECTIONS: NavSection[] = [
   {
     title: 'Operations',
     items: [
+      { label: 'Support Desk', href: '/godfather/support/desk', icon: MessageSquare },
       { label: 'Users & Profiles', href: '/godfather/operations/users', icon: Users },
       { label: 'Companies & KYC', href: '/godfather/operations/companies', icon: Building },
       { label: 'Corporate Master Registry', href: '/godfather/operations/companies?tab=master_dbms', icon: Database },
@@ -212,6 +214,8 @@ export function GodfatherSidebar() {
         </div>
 
         {NAV_SECTIONS.map((section) => {
+          const visibleItems = section.items.filter((item) => item.href !== '/godfather/support/desk' || Boolean(ROLE_PERMISSIONS[operator.role]?.canManageSupport));
+          if (!visibleItems.length) return null;
           const isOpen = openSections[section.title] ?? true;
           return (
             <div key={section.title} style={{ marginTop: '10px' }}>
@@ -246,7 +250,7 @@ export function GodfatherSidebar() {
               </button>
               {isOpen && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', marginTop: '2px' }}>
-                  {section.items.map((item) => {
+                  {visibleItems.map((item) => {
                     const Icon = item.icon;
                     const itemPath = item.href.split('?')[0];
                     const itemQuery = item.href.includes('?') ? item.href.split('?')[1] : null;

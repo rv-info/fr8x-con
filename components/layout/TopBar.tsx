@@ -18,6 +18,7 @@ import { NavigationIcon } from '@/components/ui/NavigationIcon';
 import { NetworkStatusPill } from './NetworkStatusPill';
 import SearchableDropdown, { DropdownOption } from '@/components/ui/SearchableDropdown';
 import { ProfilePreviewModal } from '@/components/ui/ProfilePreviewModal';
+import { SupportFeedbackCentre } from '@/components/support/SupportFeedbackCentre';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { AnimatedOrb } from '@/components/ui/LoadingSystem';
 import { useChat } from '@/lib/context/ChatContext';
@@ -86,6 +87,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [selectedHub, setSelectedHub] = useState<string>('');
   const [showUserDropdown, setShowUserDropdown] = useState(false);
+  const [showSupportCentre, setShowSupportCentre] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [selectedNotifCategory, setSelectedNotifCategory] = useState<string | null>(null);
   const [isSyncingNotifs, setIsSyncingNotifs] = useState(false);
@@ -2504,6 +2506,19 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     <span>Workspace Preferences</span>
                   </Link>
 
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowUserDropdown(false);
+                      setShowSupportCentre(true);
+                    }}
+                    className="user-switch-item"
+                    style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: '12px', color: 'var(--text-primary, #243447)', textAlign: 'left', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent', background: 'transparent', cursor: 'pointer' }}
+                  >
+                    <MessageCircle size={14} style={{ color: 'var(--accent-primary, #1769AA)' }} />
+                    <span>Online Complaint &amp; Suggestion</span>
+                  </button>
+
                   <div style={{ borderTop: '1px solid var(--border-subtle, #E5E7EB)', margin: '4px 0' }} />
 
                   <Link
@@ -2525,6 +2540,8 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
           </div>
         </div>
       </header>
+
+      <SupportFeedbackCentre isOpen={showSupportCentre} onClose={() => setShowSupportCentre(false)} user={user} />
 
       {/* Global Profile Passport Preview */}
       {previewPassportUid && (

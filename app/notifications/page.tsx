@@ -29,6 +29,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { useData } from '@/lib/context/DataContext';
 import { useAuth } from '@/lib/context/AuthContext';
 import { NotificationCategory, AppNotification } from '@/lib/types';
+import { SupportFeedbackCentre } from '@/components/support/SupportFeedbackCentre';
 
 const CATEGORY_MAP: Record<
   string,
@@ -57,6 +58,7 @@ export default function NotificationCenterPage() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [unreadOnly, setUnreadOnly] = useState<boolean>(false);
   const [confirmClearAll, setConfirmClearAll] = useState<boolean>(false);
+  const [showSupportCentre, setShowSupportCentre] = useState(false);
 
   const unreadCount = notifications.filter((n) => !n.read).length;
 
@@ -225,6 +227,14 @@ export default function NotificationCenterPage() {
           </div>
         </div>
       )}
+
+      <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap', padding: '14px 16px', marginBottom: 18, border: '1px solid var(--border, #dbe3ec)', borderRadius: 12, background: 'var(--bg-card, #fff)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+          <span style={{ width: 34, height: 34, borderRadius: 9, display: 'grid', placeItems: 'center', color: '#1769aa', background: '#eaf4fc' }}><MessageSquare size={17}/></span>
+          <div><strong style={{ display: 'block', fontSize: 13, color: 'var(--ink, #17324d)' }}>My Complaints &amp; Suggestions</strong><span style={{ fontSize: 11, color: 'var(--mut, #64748b)' }}>Private ticket conversations, status updates and resolutions</span></div>
+        </div>
+        <button onClick={() => setShowSupportCentre(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, border: '1px solid #1769aa', borderRadius: 8, padding: '8px 11px', background: '#1769aa', color: '#fff', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>Open support inbox</button>
+      </section>
 
       {/* Filter Tabs & Toggle */}
       <div
@@ -442,6 +452,7 @@ export default function NotificationCenterPage() {
           })
         )}
       </div>
+      {user && <SupportFeedbackCentre isOpen={showSupportCentre} onClose={() => setShowSupportCentre(false)} user={user} />}
     </div>
   );
 }
