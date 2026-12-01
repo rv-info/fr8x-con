@@ -6258,6 +6258,173 @@ button:disabled,
 }
 
 /* ==========================================================================
+   GODFATHER COMMAND CENTRE SHELL & NAVIGATION LAYOUT
+   ========================================================================== */
+.gf-app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--surface-canvas, #F8FAFC);
+}
+
+.gf-sidebar-container {
+  width: 264px;
+  min-width: 264px;
+  flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  border-right: 1px solid var(--border-subtle, #E5E7EB);
+  background: var(--surface-primary, #FFFFFF);
+  z-index: 40;
+  overflow: hidden;
+}
+
+.gf-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 35;
+}
+
+@media (max-width: 1024px) {
+  .gf-sidebar-container {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  }
+  .gf-sidebar-container.mobile-visible {
+    transform: translateX(0);
+  }
+}
+
+.gf-main-container {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--surface-canvas, #F8FAFC);
+}
+
+.gf-content-viewport {
+  flex: 1;
+  padding: 20px 24px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.gf-tricolore-ribbon {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
+  position: sticky;
+  top: 0;
+  z-index: 31;
+}
+
+.gf-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #334155;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gf-nav-link:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.gf-nav-link svg,
+.gf-nav-link .lucide {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.gf-card {
+  background: var(--surface-primary, #FFFFFF);
+  border: 1px solid var(--border-subtle, #E5E7EB);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.gf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.gf-btn-primary {
+  background: #0F4C81;
+  color: #FFFFFF;
+}
+
+.gf-btn-primary:hover {
+  background: #0C3B66;
+}
+
+.gf-btn-secondary {
+  background: #FFFFFF;
+  color: #1E293B;
+  border-color: #CBD5E1;
+}
+
+.gf-btn-secondary:hover {
+  background: #F8FAFC;
+}
+
+.gf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.gf-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+  padding: 9px 12px;
+  border-bottom: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  position: sticky;
+  top: 0;
+}
+
+.gf-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #F1F5F9;
+  color: #0F172A;
+}
+
+/* ==========================================================================
    PRINT & DOCUMENT OUTPUT ISOLATION
    Keep screen-only navigation, shadows, backgrounds, and overlays out of print
    ========================================================================== */
