@@ -381,42 +381,75 @@ function SingleChatBox({
         ) : (
           <>
             {messages.map((m) => (
-              <div key={m.id} className={`msg ${m.me ? 'me' : ''}`}>
-                <div style={{ color: 'var(--text-primary, #1F2937)', fontWeight: 500 }}>{m.text}</div>
-                <small style={{ color: m.status === 'failed' ? '#B91C1C' : 'var(--text-secondary, #64748B)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                  <span>
-                    {m.time}
-                  </span>
-                  {m.me && m.id === latestOutgoingMessageId && m.status === 'read' && (
-                    <img src="/icons/fr8x-chat-read.svg" width="15" height="15" alt="Seen" title="Seen" style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle' }} />
-                  )}
-                  {m.me && m.id === latestOutgoingMessageId && (m.status === 'sent' || m.status === 'delivered' || !m.status) && (
-                    <img src="/icons/fr8x-chat-sent.svg" width="15" height="15" alt="Sent" title={m.status === 'delivered' ? 'Delivered' : 'Sent'} style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle' }} />
-                  )}
-                  {m.me && m.id === latestOutgoingMessageId && m.status === 'sending' && <span aria-label="Sending">…</span>}
-                  {m.me && m.status === 'failed' && <span>Failed</span>}
-                  {m.me && m.status === 'failed' && (
-                    <button
-                      type="button"
-                      onClick={() => retryMessage(contactId, m.id)}
+              <React.Fragment key={m.id}>
+                <div className={`msg ${m.me ? 'me' : ''}`}>
+                  <div style={{ color: 'var(--text-primary, #1F2937)', fontWeight: 500 }}>{m.text}</div>
+                  <small style={{ color: m.status === 'failed' ? '#B91C1C' : 'var(--text-secondary, #64748B)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <span>
+                      {m.time}
+                    </span>
+                    {m.me && m.id === latestOutgoingMessageId && m.status === 'sending' && <span aria-label="Sending">…</span>}
+                    {m.me && m.status === 'failed' && <span>Failed</span>}
+                    {m.me && m.status === 'failed' && (
+                      <button
+                        type="button"
+                        onClick={() => retryMessage(contactId, m.id)}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '3px',
+                          border: 'none',
+                          background: 'transparent',
+                          color: '#B91C1C',
+                          fontWeight: 700,
+                          fontSize: '11px',
+                          cursor: 'pointer',
+                          padding: 0,
+                        }}
+                      >
+                        <RefreshCw size={11} /> Retry
+                      </button>
+                    )}
+                  </small>
+                </div>
+                {m.me && m.id === latestOutgoingMessageId && m.status !== 'sending' && m.status !== 'failed' && (
+                  <div
+                    style={{
+                      alignSelf: 'flex-end',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'flex-end',
+                      marginTop: '-1px',
+                      marginBottom: '2px',
+                      paddingRight: '1px',
+                      lineHeight: 0,
+                    }}
+                    title={m.status === 'read' ? 'Read' : 'Sent'}
+                  >
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-label={m.status === 'read' ? 'Message read' : 'Message sent'}
                       style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '3px',
-                        border: 'none',
-                        background: 'transparent',
-                        color: '#B91C1C',
-                        fontWeight: 700,
-                        fontSize: '11px',
-                        cursor: 'pointer',
-                        padding: 0,
+                        display: 'block',
+                        color: m.status === 'read' ? '#16A34A' : '#929292',
+                        transition: 'color 0.2s ease',
                       }}
                     >
-                      <RefreshCw size={11} /> Retry
-                    </button>
-                  )}
-                </small>
-              </div>
+                      <path
+                        d="M2.5 8.5L6.2 12.2L13.5 4.2"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
+                )}
+              </React.Fragment>
             ))}
             {isPeerTyping && (
               <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontStyle: 'italic', padding: '2px 4px' }}>
