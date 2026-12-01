@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import { useAuth } from '@/lib/context/AuthContext';
 import { useToast } from '@/lib/context/ToastContext';
 import { Modal } from '@/components/ui/Modal';
@@ -2619,13 +2620,22 @@ export default function ProfilePage() {
                 const normalizedUserPlan = (user.plan || 'trial').toLowerCase();
                 const isCurrent = planId === `sub_${normalizedUserPlan === 'professional' ? 'pro' : normalizedUserPlan}`;
                 return (
-                  <article key={plan.id} style={{ padding: '13px 14px', border: `1px solid ${isCurrent ? 'var(--brand, #0284c7)' : 'var(--line, #e2e8f0)'}`, borderRadius: 9, background: isCurrent ? 'var(--surface-secondary, #f8fafc)' : 'var(--surface-primary, #fff)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
-                      <strong style={{ fontSize: 13, color: 'var(--ink)' }}>{plan.title}</strong>
-                      {isCurrent && <span style={{ fontSize: 9, color: 'var(--brand)', fontWeight: 800 }}>CURRENT</span>}
+                  <article key={plan.id} style={{ padding: '13px 14px', border: `1px solid ${isCurrent ? 'var(--brand, #0284c7)' : 'var(--line, #e2e8f0)'}`, borderRadius: 9, background: isCurrent ? 'var(--surface-secondary, #f8fafc)' : 'var(--surface-primary, #fff)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}>
+                    <div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
+                        <strong style={{ fontSize: 13, color: 'var(--ink)' }}>{plan.title}</strong>
+                        {isCurrent && <span style={{ fontSize: 9, color: 'var(--brand)', fontWeight: 800 }}>CURRENT</span>}
+                      </div>
+                      <div style={{ margin: '8px 0 5px', fontSize: 20, lineHeight: 1.1, fontWeight: 800, color: 'var(--brand)' }}>₹{plan.basePriceINR.toLocaleString('en-IN')}<span style={{ fontSize: 11, fontWeight: 500, color: 'var(--mut)' }}> / {plan.durationDays ? `${plan.durationDays} days` : 'custom'}</span></div>
+                      <p style={{ margin: 0, fontSize: 11, lineHeight: 1.45, color: 'var(--mut)' }}>{plan.description}</p>
                     </div>
-                    <div style={{ margin: '8px 0 5px', fontSize: 20, lineHeight: 1.1, fontWeight: 800, color: 'var(--brand)' }}>₹{plan.basePriceINR.toLocaleString('en-IN')}<span style={{ fontSize: 11, fontWeight: 500, color: 'var(--mut)' }}> / {plan.durationDays ? `${plan.durationDays} days` : 'custom'}</span></div>
-                    <p style={{ margin: 0, fontSize: 11, lineHeight: 1.45, color: 'var(--mut)' }}>{plan.description}</p>
+                    <Link
+                      href={`/workspace/subscriptions?plan=${plan.id}`}
+                      className={isCurrent ? 'btn secondary sm' : 'btn primary sm'}
+                      style={{ justifyContent: 'center', fontSize: '11px', textDecoration: 'none' }}
+                    >
+                      {isCurrent ? 'Manage Plan' : 'Upgrade Subscription'}
+                    </Link>
                   </article>
                 );
               })}

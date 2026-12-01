@@ -243,6 +243,39 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
         })}
       </nav>
 
+      {/* Authorized Administrator Entry: Open Godfather Command Centre */}
+      {(() => {
+        const role = String(user?.role || '').toLowerCase();
+        const isAuthorizedAdmin = ['godfather', 'super_admin', 'admin', 'platform_admin', 'operator'].includes(role);
+        if (!isAuthorizedAdmin) return null;
+        return (
+          <div style={{ padding: collapsed ? '6px 0' : '6px 8px' }}>
+            <Link
+              href="/godfather"
+              onClick={handleLinkClick}
+              title="Open Godfather Command Centre"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: collapsed ? 'center' : 'flex-start',
+                gap: '8px',
+                padding: collapsed ? '8px 0' : '8px 10px',
+                borderRadius: '8px',
+                background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+                color: '#38BDF8',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                textDecoration: 'none',
+                border: '1px solid #334155',
+              }}
+            >
+              <span style={{ fontSize: '12px', lineHeight: 1 }}>⚡</span>
+              {!collapsed && <span>Open Godfather Command Centre</span>}
+            </Link>
+          </div>
+        );
+      })()}
+
       {/* Sidebar Footer */}
       <div className="sidefoot">
         <Link

@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 
-import { serverSecurityStore } from '@/lib/server-auth-store';
-import { saveTransaction } from '@/lib/db/transactions';
-import { updateUser } from '@/lib/db/users';
-import { saveJob } from '@/lib/db/jobs';
-import { EmailService } from '@/lib/email-service';
+import { saveTransaction, getTransactionByOrderId } from '@/lib/db/transactions';
+import { fulfillVerifiedPayment } from '@/lib/billing/subscription-fulfillment';
+import { getDbClient } from '@/lib/supabase/server';
 
 /**
  * Razorpay Webhook Receiver
@@ -84,118 +82,78 @@ export async function POST(req: NextRequest) {
 
     console.log(`[Razorpay Webhook] Received event=${event}, paymentId=${paymentId}, amount=${amount}, planId=${planId}`);
 
+    const existingOrder = orderId ? await getTransactionByOrderId(orderId) : null;
+    const txStatus =
+      event === 'payment.failed' || status === 'failed'
+        ? 'failed'
+        : event === 'refund.created' || event === 'refund.processed'
+        ? 'refunded'
+        : event === 'payment.dispute.created'
+        ? 'disputed'
+        : 'paid';
+
     // 1. Authoritative Financial Transaction Persistence in Supabase PostgreSQL
     try {
       await saveTransaction({
-        id: `tx_${paymentId}`,
+        id: existingOrder?.id || `tx_${paymentId}`,
         order_id: orderId || paymentId,
         payment_id: paymentId,
-        user_id: userId || undefined,
-        user_email: userEmail || undefined,
-        amount,
-        currency,
-        plan_id: planId || undefined,
-        item_type: itemType,
-        item_title: itemTitle,
-        status: status === 'failed' ? 'failed' : 'captured',
+        user_id: existingOrder?.user_id || userId || undefined,
+        user_email: existingOrder?.user_email || userEmail || undefined,
+        amount: amount || existingOrder?.amount || 0,
+        currency: currency || existingOrder?.currency || 'INR',
+        plan_id: existingOrder?.plan_id || planId || undefined,
+        item_type: existingOrder?.item_type || itemType,
+        item_title: existingOrder?.item_title || itemTitle,
+        status: txStatus,
         gateway: 'Razorpay',
         raw_payload: {
+          ...(typeof existingOrder?.raw_payload === 'object' && existingOrder?.raw_payload ? existingOrder.raw_payload : {}),
           eventId: payload.id,
           event,
           signatureVerified: Boolean(isSignatureValid),
           notes,
         },
-        created_at: new Date().toISOString(),
+        created_at: existingOrder?.created_at || new Date().toISOString(),
       });
     } catch (dbmsErr: any) {
       console.error('[Razorpay Webhook] Failed to persist transaction in Supabase PostgreSQL:', dbmsErr.message);
     }
 
-    // 2. Automatic User Plan Entitlement Provisioning or Job Activation
-    const isPaymentSuccessful = event === 'payment.captured' || event === 'order.paid' || status === 'captured';
-    if (isPaymentSuccessful) {
-      if (itemType === 'job' || notes.itemType === 'job') {
-        const targetJobId = notes.jobId || notes.itemId;
-        if (targetJobId) {
-          try {
-            await saveJob({
-              id: targetJobId,
-              status: 'active',
-              payment_status: 'paid',
-              paid_amount: amount,
-              payment_reference: paymentId,
-              updated_at: new Date().toISOString(),
-            });
-            console.info(`[Razorpay Webhook] Successfully activated job ${targetJobId}`);
-          } catch (jobErr: any) {
-            console.warn(`[Razorpay Webhook] Could not update job ${targetJobId}:`, jobErr.message);
-          }
-        }
-      }
+    // 2. Idempotent Entitlement Provisioning ONLY on confirmed capture/paid
+    const isPaymentSuccessful = event === 'payment.captured' || event === 'order.paid' || (status === 'captured' && txStatus === 'paid');
+    const alreadyFulfilled = existingOrder && (existingOrder.status === 'paid' || existingOrder.status === 'captured');
 
-      const userIdentifier = userId || userEmail;
-      if (userIdentifier && planId) {
-        try {
-          const upgradeRes = serverSecurityStore.updateUserPlan(userIdentifier, planId, {
-            paymentReference: paymentId,
-            upgradedBy: 'razorpay_webhook_automated',
-          });
-          if (upgradeRes.success) {
-            console.info(`[Razorpay Webhook] Upgraded user ${userIdentifier} to plan '${planId}'`);
-          } else {
-            console.warn(`[Razorpay Webhook] Plan upgrade status: ${upgradeRes.error}`);
-          }
-        } catch (planErr: any) {
-          console.error('[Razorpay Webhook] Plan upgrade exception:', planErr.message);
-        }
-      }
-
-      // 3. Transactional Receipt Email Dispatch via ZeptoMail
-      if (userEmail) {
-        try {
-          await EmailService.sendTransactionalEmail({
-            type: 'SUPPORT_NOTIFICATION',
-            to: userEmail,
-            subject: `Payment Receipt: ${itemTitle} (${currency} ${amount})`,
-            html: `<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #1e293b;">
-              <div style="margin-bottom: 16px;">
-                <img src="https://con.fr8x.in/email-logo.png" width="36" height="36" alt="FR8X" style="width: 36px; height: 36px; display: block; border-radius: 8px; border: 0;" />
-              </div>
-              <h2 style="color: #0f172a; margin-bottom: 8px;">FR8X Payment Confirmation</h2>
-              <p style="color: #475569; font-size: 14px;">Your payment for <strong>${itemTitle}</strong> has been successfully verified.</p>
-              <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin: 20px 0;">
-                <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-                  <tr><td style="padding: 6px 0; color: #64748b;">Payment Reference:</td><td style="padding: 6px 0; font-family: monospace; font-weight: bold;">${paymentId}</td></tr>
-                  <tr><td style="padding: 6px 0; color: #64748b;">Amount:</td><td style="padding: 6px 0; font-weight: bold;">${currency} ${amount.toFixed(2)}</td></tr>
-                  ${planId ? `<tr><td style="padding: 6px 0; color: #64748b;">Subscription Plan:</td><td style="padding: 6px 0; text-transform: uppercase; font-weight: bold; color: #0284c7;">${planId}</td></tr>` : ''}
-                  <tr><td style="padding: 6px 0; color: #64748b;">Status:</td><td style="padding: 6px 0; color: #16a34a; font-weight: bold;">PAID &amp; SETTLED</td></tr>
-                </table>
-              </div>
-              <p style="font-size: 12px; color: #94a3b8;">This is an automated financial notification generated by FR8X Global Logistics Cloud.</p>
-            </div>`,
-            text: `FR8X Payment Confirmed: ${itemTitle} (${currency} ${amount}). Reference: ${paymentId}. Status: PAID.`,
-            clientReference: paymentId,
-          });
-        } catch (emailErr: any) {
-          console.warn('[Razorpay Webhook] Non-blocking receipt email dispatch notice:', emailErr.message);
-        }
-      }
+    if (isPaymentSuccessful && !alreadyFulfilled) {
+      await fulfillVerifiedPayment({
+        userId: existingOrder?.user_id || userId || null,
+        userEmail: existingOrder?.user_email || userEmail || null,
+        itemType: existingOrder?.item_type || itemType,
+        itemId: notes.jobId || notes.itemId || existingOrder?.plan_id || planId || null,
+        planId: existingOrder?.plan_id || planId || null,
+        itemTitle: existingOrder?.item_title || itemTitle,
+        amount: amount || Number(existingOrder?.amount) || 0,
+        currency: currency || existingOrder?.currency || 'INR',
+        paymentId,
+        orderId: orderId || paymentId,
+        billingCycle: notes.billingCycle || (existingOrder?.raw_payload as any)?.billingCycle || 'monthly',
+        source: 'razorpay_webhook',
+      });
     }
 
-    // 4. Idempotent audit recording in Supabase PostgreSQL
+    // 4. Immutable audit recording in Supabase PostgreSQL
     try {
-      const { createServerSupabaseClient } = await import('@/lib/supabase/server');
-      const supabase = createServerSupabaseClient();
+      const supabase = getDbClient();
       await (supabase.from('audit_logs') as any).insert({
-        action: status === 'failed' ? 'PAYMENT_FAILED' : 'PAYMENT_CAPTURED',
+        action: txStatus === 'failed' ? 'PAYMENT_FAILED' : txStatus === 'refunded' ? 'PAYMENT_REFUNDED' : txStatus === 'disputed' ? 'PAYMENT_DISPUTED' : 'PAYMENT_CAPTURED',
         entity: 'razorpay_payment',
         entity_id: paymentId,
         new_data: {
           paymentId,
           orderId,
           amount,
-          status,
-          planId,
+          status: txStatus,
+          planId: existingOrder?.plan_id || planId,
           signatureVerified: Boolean(isSignatureValid),
         },
       });

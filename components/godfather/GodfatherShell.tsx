@@ -81,8 +81,11 @@ export function GodfatherShell({ children }: GodfatherShellProps) {
   }
 
   // Get active title based on route
-  let activeTitle = 'Overview Dashboard';
+  let activeTitle = 'Godfather Command Centre';
   if (pathname === '/godfather/search') activeTitle = 'Global Deep Search';
+  else if (pathname === '/godfather/subscriptions') activeTitle = 'Subscription Management';
+  else if (pathname === '/godfather/payments') activeTitle = 'Payment & Reconciliation';
+  else if (pathname === '/godfather/support') activeTitle = 'Support Desk';
   else if (pathname.startsWith('/godfather/operations/users')) activeTitle = 'Users & Profiles Governance';
   else if (pathname.startsWith('/godfather/operations/companies')) activeTitle = 'Companies & KYC Verification';
   else if (pathname.startsWith('/godfather/operations/auctions')) activeTitle = 'Auctions & Bids Administration';

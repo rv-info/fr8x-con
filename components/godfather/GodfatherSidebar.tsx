@@ -27,7 +27,7 @@ const NAV_SECTIONS: NavSection[] = [
   {
     title: 'Operations',
     items: [
-      { label: 'Support Desk', href: '/godfather/support/desk', icon: MessageSquare },
+      { label: 'Support Desk', href: '/godfather/support', icon: MessageSquare },
       { label: 'Users & Profiles', href: '/godfather/operations/users', icon: Users },
       { label: 'Companies & KYC', href: '/godfather/operations/companies', icon: Building },
       { label: 'Corporate Master Registry', href: '/godfather/operations/companies?tab=master_dbms', icon: Database },
@@ -64,6 +64,8 @@ const NAV_SECTIONS: NavSection[] = [
   {
     title: 'Commerce & Accounting',
     items: [
+      { label: 'Subscriptions', href: '/godfather/subscriptions', icon: CreditCard },
+      { label: 'Payments & Reconciliation', href: '/godfather/payments', icon: Receipt },
       { label: 'Promotional Settings', href: '/godfather/commerce/promotions', icon: Sparkles },
       { label: 'Plans & Pricing', href: '/godfather/commerce/plans', icon: DollarSign },
       { label: 'Payment Gateways', href: '/godfather/commerce/payments', icon: CreditCard },

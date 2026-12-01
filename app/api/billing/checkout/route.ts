@@ -118,11 +118,42 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Generate Order via Razorpay Adapter or Fallback Engine
-    const orderId = `order_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
-    const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID || 'rzp_live_fr8x_ind';
+    // Generate Order via Razorpay Orders API when live/sandbox keys exist
+    const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID || '';
+    const keySecret = process.env.RAZORPAY_KEY_SECRET || '';
+    let orderId = `order_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    let gatewayReady = false;
 
-    // Record created transaction in Supabase
+    if (keyId && keySecret) {
+      const authHeader = 'Basic ' + Buffer.from(`${keyId}:${keySecret}`).toString('base64');
+      const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: authHeader,
+        },
+        body: JSON.stringify({
+          amount: quote.minorUnits,
+          currency: quote.targetCurrency,
+          receipt: `rcpt_${Date.now().toString(36)}`,
+          notes: {
+            userId: callerUid,
+            userEmail: callerEmail,
+            planId: quote.itemId || catalogKey || '',
+            itemType: quote.serviceType,
+            itemTitle: quote.itemTitle,
+            billingCycle: itemDetails?.billingCycle || 'monthly',
+          },
+        }),
+      });
+      const rzpData = await rzpRes.json().catch(() => null);
+      if (rzpRes.ok && rzpData?.id) {
+        orderId = rzpData.id;
+        gatewayReady = true;
+      }
+    }
+
+    // Record Pending Payment transaction in Supabase (NEVER active before verification)
     const tx = await saveTransaction({
       order_id: orderId,
       user_id: callerUid,
@@ -132,14 +163,16 @@ export async function POST(req: NextRequest) {
       plan_id: quote.itemId || catalogKey,
       item_type: quote.serviceType,
       item_title: quote.itemTitle,
-      status: 'created',
+      status: 'pending_payment',
       gateway: 'Razorpay',
       raw_payload: {
         quote,
         itemDetails,
+        billingCycle: itemDetails?.billingCycle || 'monthly',
         basePriceINR: quote.basePriceINR,
         exchangeRate: quote.exchangeRate,
         minorUnits: quote.minorUnits,
+        gatewayReady,
         createdAt: new Date().toISOString(),
       },
     });
@@ -147,13 +180,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       isFree: false,
+      gatewayReady,
       orderId,
-      keyId,
+      keyId: keyId || null,
       amount: quote.minorUnits,
       currency: quote.targetCurrency,
       displayAmount: quote.finalAmount,
       quote,
       transactionId: tx.id,
+      status: 'pending_payment',
     });
   } catch (err: any) {
     console.error('[lib/billing/checkout] Error:', err);
