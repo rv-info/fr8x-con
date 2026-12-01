@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
-import { isAuthorizedOperatorEmail, updateOperatorPassword } from '@/lib/godfather/operator-store';
+import { isAuthorizedOperatorEmail } from '@/lib/godfather/operator-store';
 import {
   getLatestActiveChallenge,
-  saveOperatorCredentialHash,
   updateChallengeState,
   verifyRecoveryOtpHash,
 } from '@/lib/godfather/recovery-challenge-store';
-import { hashPassword } from '@/lib/crypto';
 import { sendPasswordChangedConfirmation } from '@/lib/mailer';
 import { createAdminClient } from '@/lib/supabase/server';
 
@@ -195,46 +193,65 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Update Supabase Auth user password
-    let supabaseUpdated = false;
-    if (challenge.user_id) {
-      const { error: updateError } = await admin.auth.admin.updateUserById(challenge.user_id, {
-        password: newPassword,
+    // Update Supabase Auth user password (sole password authority)
+    let targetUserId = challenge.user_id;
+    if (!targetUserId) {
+      const { data: linkData } = await admin.auth.admin.generateLink({
+        type: 'recovery',
+        email,
       });
-      if (!updateError) {
-        supabaseUpdated = true;
-      } else {
-        console.warn('[GODFATHER_RECOVERY]', {
-          correlationId,
-          stage: 'supabase_password_update_warning',
-          message: updateError.message,
-        });
+      if (linkData?.user?.id) {
+        targetUserId = linkData.user.id;
       }
     }
 
-    // Persist salted PBKDF2-HMAC-SHA512 credential hash durably for operator login
-    if (isOperator) {
-      const { salt, hash } = hashPassword(newPassword);
-      await saveOperatorCredentialHash(admin, email, salt, hash, correlationId);
-      updateOperatorPassword(newPassword);
-    } else if (!supabaseUpdated) {
+    if (!targetUserId) {
       return NextResponse.json(
-        { error: 'Password could not be updated. Request a new recovery code and try again.', correlationId },
+        { error: 'Administrator account not found in Supabase Auth.', correlationId },
+        { status: 404 }
+      );
+    }
+
+    const { data: existingUserData } = await admin.auth.admin.getUserById(targetUserId);
+    const existingMeta =
+      typeof existingUserData?.user?.user_metadata === 'object' &&
+      existingUserData.user.user_metadata !== null
+        ? existingUserData.user.user_metadata
+        : {};
+
+    const { error: updateError } = await admin.auth.admin.updateUserById(targetUserId, {
+      password: newPassword,
+      user_metadata: {
+        ...existingMeta,
+        must_change_password: false,
+        password_changed_at: new Date().toISOString(),
+      },
+    });
+
+    if (updateError) {
+      console.error('[GODFATHER_RECOVERY]', {
+        correlationId,
+        stage: 'supabase_password_update_failed',
+        message: updateError.message,
+      });
+      return NextResponse.json(
+        { error: 'Password could not be updated in Supabase Auth. Request a new recovery code and try again.', correlationId },
         { status: 503 }
       );
     }
 
     // Immutable audit trail
     const { error: auditError } = await (admin.from('audit_logs') as any).insert({
+      actor_uid: targetUserId,
       action: 'GODFATHER_PASSWORD_RECOVERY',
       target_entity: 'auth.users',
-      target_id: challenge.user_id || email,
+      target_id: targetUserId,
       entity: 'auth.users',
-      entity_id: challenge.user_id || email,
+      entity_id: targetUserId,
       new_data: {
         email,
         correlation_id: correlationId,
-        supabaseUpdated,
+        supabaseUpdated: true,
         userAgent: req.headers.get('user-agent') || 'Unknown',
         resetAt: new Date().toISOString(),
       },
