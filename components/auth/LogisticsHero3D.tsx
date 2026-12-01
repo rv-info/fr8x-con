@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ShieldCheck, Gavel, TrendingUp, Users } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 
 export default function LogisticsHero3D() {
   const [mounted, setMounted] = useState(false);
@@ -32,60 +32,32 @@ export default function LogisticsHero3D() {
       style={{
         width: '100%',
         height: '100%',
-        minHeight: '620px',
-        background: 'linear-gradient(165deg, #0B132B 0%, #1C2541 45%, #0B132B 100%)',
-        border: '1px solid rgba(255, 255, 255, 0.1)',
+        minHeight: '580px',
+        background: 'var(--surface-primary, #FFFFFF)',
+        border: '1px solid var(--border-default, #E2E8F0)',
         borderRadius: '16px',
-        boxShadow: '0 25px 50px -12px rgba(11, 19, 43, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05)',
+        boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(0, 0, 0, 0.04)',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: '32px 28px',
+        padding: '28px 28px 22px',
         position: 'relative',
         overflow: 'hidden',
-        color: '#FFFFFF',
+        color: 'var(--text-primary, #0F172A)',
       }}
     >
-      {/* Ambient background glow effects */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: '-20%',
-          right: '-10%',
-          width: '320px',
-          height: '320px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, rgba(14, 165, 233, 0) 70%)',
-          pointerEvents: 'none',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          bottom: '-15%',
-          left: '-10%',
-          width: '300px',
-          height: '300px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0) 70%)',
-          pointerEvents: 'none',
-        }}
-      />
-
       {/* TOP HEADER */}
       <div style={{ position: 'relative', zIndex: 1 }}>
         <div
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: '8px',
-            padding: '5px 12px',
+            gap: '7px',
+            padding: '4px 11px',
             borderRadius: '24px',
-            background: 'rgba(16, 185, 129, 0.12)',
-            border: '1px solid rgba(16, 185, 129, 0.3)',
-            marginBottom: '16px',
+            background: '#EAF3FB',
+            border: '1px solid rgba(23, 105, 170, 0.22)',
+            marginBottom: '12px',
           }}
         >
           <span
@@ -95,16 +67,15 @@ export default function LogisticsHero3D() {
               borderRadius: '50%',
               backgroundColor: '#10B981',
               display: 'inline-block',
-              boxShadow: '0 0 10px #10B981',
             }}
           />
           <span
             style={{
-              fontSize: '10.5px',
+              fontSize: '10px',
               fontWeight: 700,
-              letterSpacing: '0.08em',
+              letterSpacing: '0.07em',
               textTransform: 'uppercase',
-              color: '#34D399',
+              color: '#1769AA',
             }}
           >
             REALTIME FREIGHT CLEARINGHOUSE
@@ -113,11 +84,11 @@ export default function LogisticsHero3D() {
 
         <h2
           style={{
-            fontSize: '22px',
+            fontSize: '20px',
             fontWeight: 800,
-            color: '#F8FAFC',
+            color: 'var(--text-primary, #0F172A)',
             lineHeight: 1.25,
-            margin: '0 0 10px 0',
+            margin: '0 0 8px 0',
             letterSpacing: '-0.02em',
           }}
         >
@@ -126,22 +97,22 @@ export default function LogisticsHero3D() {
         <p
           style={{
             fontSize: '12px',
-            color: '#94A3B8',
-            lineHeight: 1.55,
+            color: 'var(--text-secondary, #64748B)',
+            lineHeight: 1.5,
             margin: 0,
-            maxWidth: '380px',
+            maxWidth: '400px',
           }}
         >
           Sub-second container rate discovery, dynamic reverse spot auctions, and direct verified counterparty settlement.
         </p>
       </div>
 
-      {/* CENTER: LOGISTICS SVG ILLUSTRATION */}
+      {/* CENTER: FR8X LOGIN PAGES SVG ILLUSTRATION */}
       <div
         style={{
           position: 'relative',
           zIndex: 1,
-          margin: '20px 0',
+          margin: '12px 0',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -154,161 +125,76 @@ export default function LogisticsHero3D() {
           draggable={false}
           style={{
             width: '100%',
-            maxWidth: '360px',
+            maxWidth: '390px',
             height: 'auto',
-            maxHeight: '240px',
+            maxHeight: '340px',
             objectFit: 'contain',
-            filter:
-              'invert(1) brightness(0.75) sepia(0.4) hue-rotate(180deg) saturate(1.8)',
-            opacity: 0.92,
+            mixBlendMode: 'multiply',
             userSelect: 'none',
+            display: 'block',
           }}
         />
       </div>
 
-      {/* 3 CORE ENTERPRISE VALUE PILLARS */}
-      <div style={{ position: 'relative', zIndex: 1 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-            <div
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '6px',
-                background: 'rgba(14, 165, 233, 0.15)',
-                border: '1px solid rgba(14, 165, 233, 0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-                marginTop: '1px',
-              }}
-            >
-              <Gavel size={14} style={{ color: '#38BDF8' }} />
-            </div>
-            <div>
-              <b style={{ fontSize: '12px', color: '#F1F5F9', display: 'block', fontWeight: 700 }}>
-                Dynamic Reverse Spot Auctions
-              </b>
-              <span style={{ fontSize: '11px', color: '#94A3B8', lineHeight: 1.4, display: 'block' }}>
-                Verified carriers bid downward in sealed real-time rounds, cutting freight procurement costs.
-              </span>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-            <div
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '6px',
-                background: 'rgba(16, 185, 129, 0.15)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-                marginTop: '1px',
-              }}
-            >
-              <TrendingUp size={14} style={{ color: '#34D399' }} />
-            </div>
-            <div>
-              <b style={{ fontSize: '12px', color: '#F1F5F9', display: 'block', fontWeight: 700 }}>
-                Global i-Rate Tariff Matrix
-              </b>
-              <span style={{ fontSize: '11px', color: '#94A3B8', lineHeight: 1.4, display: 'block' }}>
-                Benchmark ocean and air rates with live multi-currency interbank forex conversion.
-              </span>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-            <div
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: '6px',
-                background: 'rgba(168, 85, 247, 0.15)',
-                border: '1px solid rgba(168, 85, 247, 0.3)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-                marginTop: '1px',
-              }}
-            >
-              <Users size={14} style={{ color: '#C084FC' }} />
-            </div>
-            <div>
-              <b style={{ fontSize: '12px', color: '#F1F5F9', display: 'block', fontWeight: 700 }}>
-                100% KYC &amp; DGFT Verified Network
-              </b>
-              <span style={{ fontSize: '11px', color: '#94A3B8', lineHeight: 1.4, display: 'block' }}>
-                Direct trade communication (Nexus) exclusively between legally audited freight organizations.
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* FOOTER: SYSTEM HEALTH & SECURITY ASSURANCE */}
+      {/* FOOTER: SYSTEM HEALTH & SECURITY ASSURANCE */}
+      <div
+        style={{
+          position: 'relative',
+          zIndex: 1,
+          borderTop: '1px solid var(--border-default, #E2E8F0)',
+          paddingTop: '14px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '8px',
+        }}
+      >
         <div
           style={{
-            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-            paddingTop: '16px',
             display: 'flex',
-            flexDirection: 'column',
-            gap: '8px',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            fontSize: '11px',
           }}
         >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              fontSize: '11px',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#94A3B8' }}>
-              <span
-                style={{
-                  width: '6px',
-                  height: '6px',
-                  borderRadius: '50%',
-                  backgroundColor: '#10B981',
-                  display: 'inline-block',
-                }}
-              />
-              <span>Exchange Engine SLA 99.98%</span>
-            </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-secondary, #64748B)', fontWeight: 500 }}>
             <span
               style={{
-                fontFamily: 'monospace',
-                fontSize: '11px',
-                fontWeight: 700,
-                color: '#38BDF8',
-                background: 'rgba(56, 189, 248, 0.1)',
-                padding: '2px 8px',
-                borderRadius: '4px',
-                border: '1px solid rgba(56, 189, 248, 0.2)',
+                width: '6px',
+                height: '6px',
+                borderRadius: '50%',
+                backgroundColor: '#10B981',
+                display: 'inline-block',
               }}
-            >
-              {mounted && utcTime ? utcTime : '--:--:-- UTC'}
-            </span>
+            />
+            <span>Global Freight Exchange · Verified Network</span>
           </div>
-
-          <div
+          <span
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '10.5px',
-              color: '#94A3B8',
+              fontFamily: 'monospace',
+              fontSize: '11px',
+              fontWeight: 700,
+              color: '#1769AA',
+              background: '#EAF3FB',
+              padding: '2px 8px',
+              borderRadius: '4px',
+              border: '1px solid rgba(23, 105, 170, 0.2)',
             }}
           >
-            <ShieldCheck size={13} style={{ color: '#34D399', flexShrink: 0 }} />
-            <span>Continuous RLS Partitioning · 256-Bit TLS Bank-Grade Encryption</span>
-          </div>
+            {mounted && utcTime ? utcTime : '--:--:-- UTC'}
+          </span>
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            fontSize: '10.5px',
+            color: 'var(--text-secondary, #64748B)',
+          }}
+        >
+          <ShieldCheck size={13} style={{ color: '#10B981', flexShrink: 0 }} />
+          <span>Continuous RLS Partitioning · 256-Bit TLS Bank-Grade Encryption</span>
         </div>
       </div>
     </div>

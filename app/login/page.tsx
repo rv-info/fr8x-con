@@ -8,6 +8,7 @@ import { useToast } from '@/lib/context/ToastContext';
 import { isCorporateEmail } from '@/lib/utils';
 import { sanitizeNextRedirect } from '@/lib/auth-redirect';
 import { Lock, ArrowRight, AlertCircle, Wifi, WifiOff, KeyRound, X, ShieldAlert, Clock, Info, ShieldCheck, Mail, CheckCircle2, Smartphone, Download, Zap, Sparkles, Eye, EyeOff, Calendar, Shield, RefreshCw } from 'lucide-react';
+import LogisticsHero3D from '@/components/auth/LogisticsHero3D';
 
 // --- Password Strength Scorer (reused in reset modal) ---
 type StrengthLevel = 'empty' | 'too_weak' | 'weak' | 'fair' | 'strong' | 'very_strong';
@@ -713,6 +714,20 @@ export default function LoginPage() {
           position: 'relative',
         }}
       >
+        {/* LEFT PANEL — FR8X Global Freight Illustration */}
+        <div
+          className="login-left-panel"
+          style={{
+            flex: '1 1 440px',
+            minWidth: 0,
+            maxWidth: '472px',
+            flexShrink: 0,
+            display: 'none',
+          }}
+        >
+          <LogisticsHero3D />
+        </div>
+
         {/* RIGHT PANEL — Enterprise Login Form Card */}
         <div style={{ flex: 1, minWidth: 0, maxWidth: '440px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div
@@ -1567,6 +1582,9 @@ export default function LoginPage() {
       </div>{/* end right panel */}
       </div>{/* end centered container */}
       <style>{`
+        @media (min-width: 860px) {
+          .login-left-panel { display: flex !important; }
+        }
         @media (max-width: 640px) {
           .login-page-shell {
             min-height: 100svh !important;
