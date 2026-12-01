@@ -65,7 +65,7 @@ export default function DedicatedGodfatherLoginPage() {
   const router = useRouter();
   const { validateCredentials, loginOperator, logoutOperator, loadRememberedOperator, rememberOperator, forgetOperator } = useGodfatherAuth();
 
-  const [mode, setMode] = useState<'login' | 'first_login_otp' | 'forgot' | 'success'>('login');
+  const [mode, setMode] = useState<'login' | 'first_login_otp' | 'change_initial_password' | 'forgot' | 'success'>('login');
   const [email, setEmail] = useState('tech@fr8x.in');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -82,6 +82,11 @@ export default function DedicatedGodfatherLoginPage() {
   const [firstLoginChallengeToken, setFirstLoginChallengeToken] = useState('');
   const [firstLoginOtp, setFirstLoginOtp] = useState('');
   const [firstLoginCountdown, setFirstLoginCountdown] = useState(300);
+
+  // Mandatory initial password change state
+  const [initialNewPassword, setInitialNewPassword] = useState('');
+  const [initialConfirmPassword, setInitialConfirmPassword] = useState('');
+  const [showInitialNewPass, setShowInitialNewPass] = useState(false);
 
   // Forgot password state
   const [forgotEmail, setForgotEmail] = useState('tech@fr8x.in');
@@ -235,6 +240,14 @@ export default function DedicatedGodfatherLoginPage() {
         return;
       }
 
+      if (data.requiresPasswordChange) {
+        setInitialNewPassword('');
+        setInitialConfirmPassword('');
+        setMode('change_initial_password');
+        setIsSubmitting(false);
+        return;
+      }
+
       // Existing verified operator: direct session established
       if (rememberDevice) {
         rememberOperator(email);
@@ -243,6 +256,59 @@ export default function DedicatedGodfatherLoginPage() {
       }
 
       loginOperator(email, password);
+      setMode('success');
+
+      setTimeout(() => {
+        window.location.href = targetNextUrl || '/godfather';
+      }, 400);
+    } catch {
+      setErrorMessage('Failed to connect to authentication server.');
+      setIsSubmitting(false);
+    }
+  };
+
+  /* ── Mandatory First-Login Initial Password Change ── */
+  const handleChangeInitialPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage('');
+
+    if (initialNewPassword.length < 12 || !/[a-z]/.test(initialNewPassword) || !/[A-Z]/.test(initialNewPassword) || !/[0-9]/.test(initialNewPassword)) {
+      setErrorMessage('Use at least 12 characters, including lowercase, uppercase, and a number.');
+      return;
+    }
+    if (initialNewPassword === password) {
+      setErrorMessage('New passphrase must be different from your initial passphrase.');
+      return;
+    }
+    if (initialNewPassword !== initialConfirmPassword) {
+      setErrorMessage('New passphrase and confirmation do not match.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch('/api/godfather/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          currentPassword: password,
+          newPassword: initialNewPassword,
+          confirmPassword: initialConfirmPassword,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setErrorMessage(data.error || 'Failed to update initial passphrase.');
+        setIsSubmitting(false);
+        return;
+      }
+
+      if (rememberDevice) {
+        rememberOperator(email);
+      } else {
+        forgetOperator();
+      }
+      loginOperator(email, initialNewPassword);
       setMode('success');
 
       setTimeout(() => {
@@ -649,6 +715,74 @@ export default function DedicatedGodfatherLoginPage() {
                   <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
                 </svg>
                 <span>{isGoogleLoading ? 'Redirecting to Google…' : 'Sign in with Google'}</span>
+              </button>
+            </form>
+          )}
+
+          {/* ── MODE: MANDATORY INITIAL PASSPHRASE CHANGE ── */}
+          {mode === 'change_initial_password' && (
+            <form onSubmit={handleChangeInitialPassword} className="gfl-clean-form">
+              <div className="gfl-recovery-header" style={{ marginBottom: '12px' }}>
+                <h2 className="gfl-recovery-title">Update Initial Passphrase</h2>
+                <p className="gfl-recovery-desc">
+                  For security, you must replace your initial passphrase before entering Godfather Command Centre.
+                </p>
+              </div>
+
+              <div className="gfl-clean-field">
+                <label className="gfl-clean-label">New Passphrase</label>
+                <div className="gfl-clean-input-box">
+                  <Lock className="gfl-clean-input-icon" />
+                  <input
+                    type={showInitialNewPass ? 'text' : 'password'}
+                    required
+                    value={initialNewPassword}
+                    onChange={(e) => setInitialNewPassword(e.target.value)}
+                    placeholder="Min. 12 chars (upper, lower, number)"
+                    className="gfl-clean-input gfl-clean-input-pr"
+                    autoFocus
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowInitialNewPass(!showInitialNewPass)}
+                    className="gfl-clean-eye-btn"
+                  >
+                    {showInitialNewPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="gfl-clean-field">
+                <label className="gfl-clean-label">Confirm New Passphrase</label>
+                <div className="gfl-clean-input-box">
+                  <Lock className="gfl-clean-input-icon" />
+                  <input
+                    type="password"
+                    required
+                    value={initialConfirmPassword}
+                    onChange={(e) => setInitialConfirmPassword(e.target.value)}
+                    placeholder="Re-enter new passphrase"
+                    className="gfl-clean-input"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting || !initialNewPassword || !initialConfirmPassword}
+                className="gfl-clean-btn gfl-clean-btn-primary"
+              >
+                {isSubmitting ? (
+                  <>
+                    <span className="gfl-clean-spinner" />
+                    <span>Updating Passphrase…</span>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Save Passphrase &amp; Enter Console</span>
+                  </>
+                )}
               </button>
             </form>
           )}
