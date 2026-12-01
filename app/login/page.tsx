@@ -723,12 +723,12 @@ export default function LoginPage() {
           style={{
             width: '100%',
             overflow: 'hidden',
-            background: 'rgba(255, 255, 255, 0.78)',
-            backdropFilter: 'blur(18px) saturate(145%)',
-            WebkitBackdropFilter: 'blur(18px) saturate(145%)',
-            border: '1px solid rgba(255, 255, 255, 0.88)',
+            background: 'rgba(255, 255, 255, 0.14)',
+            backdropFilter: 'blur(8px) saturate(140%)',
+            WebkitBackdropFilter: 'blur(8px) saturate(140%)',
+            border: '1px solid rgba(255, 255, 255, 0.62)',
             borderRadius: '16px',
-            boxShadow: '0 24px 70px -30px rgba(23, 57, 112, 0.32), 0 2px 10px rgba(23, 57, 112, 0.06)',
+            boxShadow: '0 16px 42px -28px rgba(23, 57, 112, 0.30)',
           }}
         >
 
@@ -737,7 +737,7 @@ export default function LoginPage() {
           className="login-card-header"
           style={{
             padding: '28px 24px 20px',
-            background: 'rgba(255, 255, 255, 0.24)',
+            background: 'rgba(255, 255, 255, 0.06)',
             borderBottom: '1px solid rgba(148, 163, 184, 0.20)',
             textAlign: 'center',
           }}
@@ -1140,9 +1140,10 @@ export default function LoginPage() {
 
         {/* Footer */}
         <div
+          className="login-card-footer"
           style={{
             padding: '16px 24px',
-            background: 'rgba(219, 234, 254, 0.38)',
+            background: 'rgba(219, 234, 254, 0.08)',
             borderTop: '1px solid rgba(148, 163, 184, 0.18)',
             textAlign: 'center',
             fontSize: '12px',
@@ -1582,6 +1583,20 @@ export default function LoginPage() {
           background: url('/ART/fr8x-login-background.svg') center / contain no-repeat;
           opacity: 0.4;
         }
+        .login-page-shell .login-card {
+          background: rgba(255, 255, 255, 0.14) !important;
+          background-color: rgba(255, 255, 255, 0.14) !important;
+          border: 1px solid rgba(255, 255, 255, 0.62) !important;
+          box-shadow: 0 16px 42px -28px rgba(23, 57, 112, 0.30) !important;
+          backdrop-filter: blur(8px) saturate(140%);
+          -webkit-backdrop-filter: blur(8px) saturate(140%);
+        }
+        .login-page-shell .login-card-header,
+        .login-page-shell .login-card-body,
+        .login-page-shell .login-card-footer {
+          background: transparent !important;
+          background-color: transparent !important;
+        }
         @media (max-width: 640px) {
           .login-page-shell {
             min-height: 100svh !important;
@@ -1626,7 +1641,7 @@ export default function LoginPage() {
             padding: 4px 8px !important;
           }
           .login-terms-notice { margin-top: 12px !important; font-size: 12px !important; line-height: 1.5 !important; }
-          .login-card > div:last-child { padding: 12px 16px !important; font-size: 13px !important; }
+          .login-card-footer { padding: 12px 16px !important; font-size: 13px !important; }
         }
         @media (max-width: 380px) {
           .login-page-shell { padding-inline: 8px !important; }
