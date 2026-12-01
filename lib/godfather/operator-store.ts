@@ -22,8 +22,8 @@ export interface OperatorCredential {
 export const DEFAULT_GODFATHER_OPERATOR_EMAIL = 'tech@fr8x.in';
 
 // Canonical fallback credentials (PBKDF2-HMAC-SHA512 @ 200,000 rounds)
-const CANONICAL_FALLBACK_SALT = '2294f348728987c1fc5e5fe97d89802eee53e3100f1364d54e7483e97da1c842';
-const CANONICAL_FALLBACK_HASH = '494b74c2625bd8766170cc05c5274c401da8de4198d750e3157f19f880d4c6354ab0e2a5dd2e246203326c8de807495759c9391cdfb8c21e5b9f6c63b81012c0';
+const CANONICAL_FALLBACK_SALT = '19be16e2a96f63137d1e12e20a495e7f37f45b5ceb760864b1f7dc1f34977f0d';
+const CANONICAL_FALLBACK_HASH = '42d8b8aa971cc90ecab903886aa22983431ea5d6357c0b78af5bd39181e84beb7c4f8a2d32eaed4ea0ed3f59be033fbdfaf57149db992da262f945df554deb56';
 
 function getGodfatherOperatorFile(): string {
   const baseTmp = process.env.TMPDIR || process.env.TEMP || os.tmpdir() || '/tmp';

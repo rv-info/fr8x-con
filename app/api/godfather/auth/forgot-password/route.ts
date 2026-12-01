@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import crypto from 'crypto';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
 import { getAuthorizedOperatorEmail } from '@/lib/godfather/operator-store';
+import {
+  createRecoveryChallenge,
+  hashRecoveryOtp,
+  invalidateChallengeByCorrelation,
+} from '@/lib/godfather/recovery-challenge-store';
 import { sendPasswordResetOtpEmail } from '@/lib/mailer';
 import { createAdminClient } from '@/lib/supabase/server';
 import { generateSecureOtp } from '@/lib/crypto';
@@ -26,12 +30,6 @@ function recoveryTtlSeconds(): number {
   return Number.isInteger(configured) && configured >= 300 && configured <= 3600
     ? configured
     : DEFAULT_TTL_SECONDS;
-}
-
-function hashRecoveryOtp(otp: string): { salt: string; hash: string } {
-  const salt = crypto.randomBytes(16).toString('hex');
-  const hash = crypto.pbkdf2Sync(otp, salt, 100_000, 32, 'sha256').toString('hex');
-  return { salt, hash };
 }
 
 /**
@@ -119,43 +117,25 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Single-active-challenge policy: invalidate any prior unused challenges for this email
-    const nowIso = new Date().toISOString();
-    const { error: invalidateError } = await admin
-      .from('godfather_recovery_challenges')
-      .update({ invalidated_at: nowIso })
-      .eq('email', normalizedEmail)
-      .is('used_at', null)
-      .is('invalidated_at', null);
-    if (invalidateError) {
-      console.error('[GODFATHER_RECOVERY]', { correlationId, stage: 'prior_challenge_invalidation_failed', code: invalidateError.code });
-      return NextResponse.json(
-        { error: 'Recovery service temporarily unavailable. Please try again later.', correlationId },
-        { status: 503 }
-      );
-    }
-
     const otp = generateSecureOtp(6);
     const { salt, hash } = hashRecoveryOtp(otp);
     const expiresAt = new Date(Date.now() + ttlSeconds * 1000).toISOString();
 
-    const { error: insertErr } = await admin.from('godfather_recovery_challenges').insert({
-      user_id: targetUserId,
+    const created = await createRecoveryChallenge(admin, {
+      userId: targetUserId,
       email: normalizedEmail,
-      otp_salt: salt,
-      otp_hash: hash,
-      attempts: 0,
-      max_attempts: 5,
-      expires_at: expiresAt,
-      correlation_id: correlationId,
+      otpSalt: salt,
+      otpHash: hash,
+      expiresAt,
+      correlationId,
+      maxAttempts: 5,
     });
 
-    if (insertErr) {
+    if (!created.ok) {
       console.error('[GODFATHER_RECOVERY]', {
         correlationId,
         stage: 'challenge_insert_failed',
-        code: insertErr.code,
-        message: insertErr.message,
+        message: created.error,
       });
       return NextResponse.json(
         { error: 'Recovery service temporarily unavailable. Please try again later.', correlationId },
@@ -173,12 +153,7 @@ export async function POST(req: NextRequest) {
     );
 
     if (!delivery.success || delivery.provider === 'MOCK_SANDBOX' || delivery.provider === 'Sandbox_Mock') {
-      await admin
-        .from('godfather_recovery_challenges')
-        .update({ invalidated_at: new Date().toISOString() })
-        .eq('correlation_id', correlationId)
-        .is('used_at', null)
-        .is('invalidated_at', null);
+      await invalidateChallengeByCorrelation(admin, correlationId, created.challengeId, created.storage);
       console.error('[GODFATHER_RECOVERY]', {
         correlationId,
         stage: 'email_dispatch_failed',
