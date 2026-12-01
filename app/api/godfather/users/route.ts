@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { authenticateGodfatherOperator } from '@/lib/auth-guard';
 import { getAllUsers, updateUser, getUserByIdentifier } from '@/lib/db/users';
+import { createAdminClient } from '@/lib/supabase/server';
 import { UserProfile } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -149,5 +150,95 @@ export async function PUT(req: NextRequest) {
   } catch (error: any) {
     console.error('[API/godfather/users] PUT error:', error);
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+  }
+}
+
+export async function DELETE(req: NextRequest) {
+  const { authenticated, operator, errorResponse } = authenticateGodfatherOperator(req);
+  if (!authenticated || !operator) return errorResponse!;
+
+  try {
+    const body = await req.json().catch(() => ({}));
+    const { searchParams } = new URL(req.url);
+    const uid = String(body?.uid || searchParams.get('uid') || '').trim();
+    const email = String(body?.email || searchParams.get('email') || '').trim().toLowerCase();
+    const reason = String(body?.reason || 'Removed from records by Godfather Super Admin').trim();
+
+    if (!uid && !email) {
+      return NextResponse.json({ success: false, error: 'User UID or email is required.' }, { status: 400 });
+    }
+
+    if (
+      (uid && uid === operator.uid) ||
+      (email && email === operator.email.toLowerCase())
+    ) {
+      return NextResponse.json(
+        { success: false, error: 'Cannot delete the currently signed-in Godfather operator.' },
+        { status: 403 }
+      );
+    }
+
+    const admin = createAdminClient();
+    if (!admin) {
+      return NextResponse.json(
+        { success: false, error: 'Supabase admin client is unavailable.' },
+        { status: 503 }
+      );
+    }
+
+    const existing = await getUserByIdentifier(uid || email).catch(() => null);
+    const targetId = String(existing?.id || existing?.uid || uid || '').trim();
+    const targetEmail = String(existing?.email || email || '').trim().toLowerCase();
+    const targetRole = String(existing?.role || '').trim().toLowerCase();
+
+    if (targetRole === 'godfather' || targetRole === 'godfather_owner') {
+      return NextResponse.json(
+        { success: false, error: 'Protected Godfather owner accounts cannot be deleted.' },
+        { status: 403 }
+      );
+    }
+
+    if (targetId) {
+      const { error: profileErr } = await admin.from('profiles').delete().eq('id', targetId);
+      if (profileErr) {
+        return NextResponse.json({ success: false, error: profileErr.message }, { status: 500 });
+      }
+      if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetId)) {
+        const { error: authErr } = await admin.auth.admin.deleteUser(targetId);
+        if (authErr && !String(authErr.message || '').toLowerCase().includes('not found')) {
+          return NextResponse.json({ success: false, error: authErr.message }, { status: 500 });
+        }
+      }
+    } else if (targetEmail) {
+      const { error: profileErr } = await admin.from('profiles').delete().ilike('email', targetEmail);
+      if (profileErr) {
+        return NextResponse.json({ success: false, error: profileErr.message }, { status: 500 });
+      }
+    }
+
+    await (admin.from('audit_logs') as any).insert({
+      actor_uid: operator.uid,
+      action: 'GODFATHER_USER_DELETED',
+      target_entity: 'profiles',
+      target_id: targetId || targetEmail,
+      entity: 'profiles',
+      entity_id: targetId || targetEmail,
+      new_data: {
+        uid: targetId,
+        email: targetEmail,
+        reason,
+        deletedBy: operator.email,
+        deletedAt: new Date().toISOString(),
+      },
+    });
+
+    return NextResponse.json({
+      success: true,
+      message: `User ${targetEmail || targetId} permanently removed from records.`,
+      uid: targetId,
+    });
+  } catch (error: any) {
+    console.error('[API/godfather/users] DELETE error:', error);
+    return NextResponse.json({ success: false, error: error.message || 'Failed to delete user.' }, { status: 500 });
   }
 }

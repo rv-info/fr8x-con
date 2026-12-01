@@ -1968,6 +1968,7 @@ interface GodfatherDataContextType {
   unblockUser: (blockId: string, reason: string) => Promise<boolean>;
   forceUserLogout: (uid: string, reason: string) => Promise<boolean>;
   grantFreeTrial: (uid: string, days: number, reason: string) => Promise<boolean>;
+  deleteUserRecord: (uid: string, reason: string) => Promise<{ success: boolean; error?: string }>;
 
   // Company Actions
   verifyCompany: (companyId: string, reason: string) => Promise<boolean>;
@@ -2491,6 +2492,39 @@ export function GodfatherDataProvider({ children }: { children: ReactNode }) {
       mutationFn: () => {},
     });
     return true;
+  };
+
+  const deleteUserRecord = async (uid: string, reason: string): Promise<{ success: boolean; error?: string }> => {
+    const user = users.find((u) => u.uid === uid);
+    if (!user) return { success: false, error: 'User not found.' };
+
+    try {
+      const res = await fetch('/api/godfather/users', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ uid: user.uid, email: user.email, reason }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        return { success: false, error: data.error || 'Failed to delete user record.' };
+      }
+
+      await executeAction({
+        targetType: 'user',
+        targetId: uid,
+        targetLabel: user.displayName,
+        actionType: 'GODFATHER_USER_DELETED',
+        reason,
+        beforeSnapshot: { uid: user.uid, email: user.email, role: user.role },
+        afterSnapshot: null,
+        mutationFn: () => {
+          setUsers((prev) => prev.filter((u) => u.uid !== uid));
+        },
+      });
+      return { success: true };
+    } catch (err: any) {
+      return { success: false, error: err?.message || 'Network error deleting user.' };
+    }
   };
 
   // Company Actions
@@ -4003,6 +4037,7 @@ export function GodfatherDataProvider({ children }: { children: ReactNode }) {
         unblockUser,
         forceUserLogout,
         grantFreeTrial,
+        deleteUserRecord,
         verifyCompany,
         rejectCompany,
         requestCompanyInfo,

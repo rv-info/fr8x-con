@@ -18,6 +18,7 @@ import {
   Lock,
   Eye,
   Sliders,
+  Trash2,
 } from 'lucide-react';
 import { useGodfatherData } from '@/lib/godfather/context/GodfatherDataContext';
 import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
@@ -35,11 +36,14 @@ export default function UsersGovernancePage() {
     blockUserScoped,
     forceUserLogout,
     grantFreeTrial,
+    deleteUserRecord,
   } = useGodfatherData();
   const { requestStepUpVerification, checkPermission } = useGodfatherAuth();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null);
+  const [selectedUids, setSelectedUids] = useState<string[]>([]);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'all' | 'active' | 'verified' | 'gold' | 'blocked'>('active');
 
   // URL query parameter support (e.g. ?filter=active or ?filter=all)
@@ -175,6 +179,60 @@ export default function UsersGovernancePage() {
     });
   };
 
+  const isProtectedOperator = (u: UserProfile) => {
+    const r = String(u.role || '').trim().toLowerCase();
+    return r === 'godfather' || r === 'godfather_owner';
+  };
+
+  const handleDeleteUser = (u: UserProfile) => {
+    setDeleteError(null);
+    setModalConfig({
+      isOpen: true,
+      title: 'Permanently Delete User From Records',
+      actionType: 'GODFATHER_USER_DELETED',
+      targetLabel: `${u.displayName} (${u.email})`,
+      targetId: u.uid,
+      beforeSnapshot: { uid: u.uid, email: u.email, role: u.role },
+      afterSnapshot: null,
+      isDestructive: true,
+      onConfirm: async (reason) => {
+        const res = await deleteUserRecord(u.uid, reason);
+        if (!res.success) {
+          setDeleteError(res.error || 'Failed to delete user.');
+        } else {
+          setSelectedUids((prev) => prev.filter((id) => id !== u.uid));
+        }
+        setModalConfig(null);
+      },
+    });
+  };
+
+  const handleBulkDeleteSelected = () => {
+    if (selectedUids.length === 0) return;
+    setDeleteError(null);
+    const targets = users.filter((u) => selectedUids.includes(u.uid) && !isProtectedOperator(u));
+    if (targets.length === 0) return;
+
+    setModalConfig({
+      isOpen: true,
+      title: `Permanently Delete ${targets.length} Selected User(s)`,
+      actionType: 'GODFATHER_BULK_USER_DELETED',
+      targetLabel: targets.map((t) => t.email).join(', '),
+      targetId: targets.map((t) => t.uid).join(','),
+      isDestructive: true,
+      onConfirm: async (reason) => {
+        for (const t of targets) {
+          const res = await deleteUserRecord(t.uid, reason);
+          if (!res.success) {
+            setDeleteError(res.error || `Failed to delete ${t.email}.`);
+          }
+        }
+        setSelectedUids([]);
+        setModalConfig(null);
+      },
+    });
+  };
+
   const handleOpenEdit = (u: UserProfile) => {
     setSelectedUser(u);
     setEditFormData({
@@ -257,7 +315,42 @@ export default function UsersGovernancePage() {
             Search, inspect, verify, apply feature blocks, correct profiles, and audit freight member credentials
           </p>
         </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={selectedUids.length === 0}
+            onClick={handleBulkDeleteSelected}
+            className="gf-btn"
+            style={{
+              background: selectedUids.length > 0 ? '#DC2626' : '#F1F5F9',
+              color: selectedUids.length > 0 ? '#FFFFFF' : '#94A3B8',
+              border: '1px solid ' + (selectedUids.length > 0 ? '#B91C1C' : '#CBD5E1'),
+              cursor: selectedUids.length > 0 ? 'pointer' : 'not-allowed',
+            }}
+            title="Select one or more users below to permanently remove them from records"
+          >
+            <Trash2 style={{ width: '14px', height: '14px' }} />
+            <span>Delete Selected{selectedUids.length > 0 ? ` (${selectedUids.length})` : ''}</span>
+          </button>
+        </div>
       </div>
+
+      {deleteError && (
+        <div
+          style={{
+            padding: '10px 14px',
+            borderRadius: '8px',
+            background: '#FEF2F2',
+            border: '1px solid #FECACA',
+            color: '#991B1B',
+            fontSize: '12px',
+            fontWeight: 600,
+          }}
+        >
+          {deleteError}
+        </div>
+      )}
 
       {/* Member Filter Tabs (All, Active, Verified, Gold, Blocked) */}
       <div className="flex items-center gap-2 flex-wrap pb-1">
@@ -367,6 +460,25 @@ export default function UsersGovernancePage() {
           <table className="gf-table">
             <thead>
               <tr>
+                <th style={{ width: '34px', textAlign: 'center' }}>
+                  <input
+                    type="checkbox"
+                    aria-label="Select all deletable users"
+                    checked={
+                      displayedUsers.some((u) => !isProtectedOperator(u)) &&
+                      displayedUsers
+                        .filter((u) => !isProtectedOperator(u))
+                        .every((u) => selectedUids.includes(u.uid))
+                    }
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setSelectedUids(displayedUsers.filter((u) => !isProtectedOperator(u)).map((u) => u.uid));
+                      } else {
+                        setSelectedUids([]);
+                      }
+                    }}
+                  />
+                </th>
                 <th className="col-index">#</th>
                 <th className="text-left">OPERATOR &amp; IDENTITY</th>
                 <th className="text-left">COMPANY &amp; TAX IDS</th>
@@ -380,6 +492,23 @@ export default function UsersGovernancePage() {
               {displayedUsers.map((u, idx) => {
                 return (
                   <tr key={u.uid}>
+                    {/* Select checkbox */}
+                    <td style={{ textAlign: 'center' }}>
+                      <input
+                        type="checkbox"
+                        disabled={isProtectedOperator(u)}
+                        aria-label={`Select ${u.email}`}
+                        checked={selectedUids.includes(u.uid)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedUids((prev) => [...prev, u.uid]);
+                          } else {
+                            setSelectedUids((prev) => prev.filter((id) => id !== u.uid));
+                          }
+                        }}
+                      />
+                    </td>
+
                     {/* Index */}
                     <td className="col-index">{idx + 1}</td>
 
@@ -540,6 +669,26 @@ export default function UsersGovernancePage() {
                         >
                           <LogOut style={{ width: '13px', height: '13px' }} />
                         </button>
+
+                        {/* Delete User */}
+                        {!isProtectedOperator(u) && (
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteUser(u)}
+                            className="gf-btn"
+                            style={{
+                              fontSize: '11px',
+                              padding: '3px 7px',
+                              height: '26px',
+                              background: '#FEF2F2',
+                              color: '#DC2626',
+                              border: '1px solid #FECACA',
+                            }}
+                            title="Permanently Delete User From Records"
+                          >
+                            <Trash2 style={{ width: '13px', height: '13px' }} />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
