@@ -17,6 +17,7 @@ import {
 } from '@/lib/utils';
 import { searchPorts, formatPort } from '@/lib/master-data';
 import { ContainerEquipmentRow } from '@/lib/types';
+import { getAuctionStartAt } from '@/lib/auctions/lifecycle';
 import {
   ArrowLeft,
   Plus,
@@ -324,23 +325,13 @@ export default function CreateReverseAuctionPage() {
   // Auto-calculate end date & time
   useEffect(() => {
     if (startDate && startTime && durationMinutes) {
-      try {
-        const dt = new Date(`${startDate}T${startTime}`);
-        dt.setMinutes(dt.getMinutes() + Number(durationMinutes));
-        setEndDateTime(
-          dt.toLocaleDateString('en-GB', {
-            day: '2-digit',
-            month: 'short',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-          })
-        );
-      } catch {
-        setEndDateTime('Invalid Date/Time');
-      }
+      const startAt = getAuctionStartAt({ start_date: startDate, start_time: startTime, timezone });
+      const duration = Number(durationMinutes);
+      setEndDateTime(startAt && Number.isFinite(duration) && duration > 0
+        ? new Date(startAt.getTime() + duration * 60_000).toISOString()
+        : '');
     }
-  }, [startDate, startTime, durationMinutes]);
+  }, [startDate, startTime, durationMinutes, timezone]);
 
   // Port Suggestion Handler
   const handlePortInput = (field: string, val: string) => {
@@ -530,6 +521,11 @@ export default function CreateReverseAuctionPage() {
     const todayStr = new Date().toISOString().slice(0, 10);
     if (startDate < todayStr) {
       toast('Back-dated bidding is strictly forbidden. Please select today or a future date for the auction start date.');
+      return;
+    }
+    const scheduledStart = getAuctionStartAt({ start_date: startDate, start_time: startTime, timezone });
+    if (!scheduledStart || scheduledStart.getTime() <= Date.now()) {
+      toast('Choose a start time in the future. Bidding only opens at the scheduled start time.');
       return;
     }
     if (cargoReadyDate < todayStr) {
@@ -833,7 +829,13 @@ export default function CreateReverseAuctionPage() {
 
               <div className="field">
                 <label>End Date & Time (Auto-calculated)</label>
-                <input className="input" value={endDateTime} readOnly />
+                <input
+                  className="input"
+                  value={endDateTime && Number.isFinite(new Date(endDateTime).getTime())
+                    ? new Intl.DateTimeFormat('en-GB', { timeZone: timezone, dateStyle: 'medium', timeStyle: 'short' }).format(new Date(endDateTime))
+                    : 'Choose a valid start time'}
+                  readOnly
+                />
               </div>
             </div>
           </div>

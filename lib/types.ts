@@ -340,6 +340,8 @@ export interface FeedPost {
   updatedBy?: string;
   status?: 'active' | 'archived' | 'moderated' | 'deleted' | 'hidden';
   isHidden?: boolean;
+  visibility?: 'public' | 'private' | 'restricted';
+  visibleTo?: string[];
   hiddenAt?: string;
   schemaVersion?: number;
   source?: string;
@@ -420,6 +422,8 @@ export interface NexusTopic {
     liked?: boolean;
     disliked?: boolean;
   }[];
+  visibility?: 'public' | 'private' | 'restricted';
+  visibleTo?: string[];
 }
 
 export interface CompanyReview {
@@ -741,6 +745,8 @@ export interface RateItem {
   createdBy?: string;
   updatedBy?: string;
   status?: 'active' | 'expired' | 'suspended';
+  visibility?: 'public' | 'private' | 'restricted';
+  visibleTo?: string[];
   schemaVersion?: number;
   source?: string;
 }

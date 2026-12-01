@@ -10,12 +10,18 @@ import { getDbClient } from '@/lib/supabase/server';
 import { FeedPost, NexusTopic } from '@/lib/types';
 import { PostRow } from '@/lib/supabase/types';
 
-export async function getPosts(options?: { limit?: number; cursor?: string; tag?: string }): Promise<PostRow[]> {
+export async function getPosts(options?: { limit?: number; cursor?: string; tag?: string; viewerUid?: string; isOperator?: boolean }): Promise<PostRow[]> {
   const supabase = getDbClient();
   const buildQuery = (withPublishedFilter: boolean, cursorAt?: string) => {
     let q = supabase.from('posts').select('*');
-    if (withPublishedFilter) {
-      q = q.or('is_published.eq.true,is_published.is.null');
+    if (withPublishedFilter) q = q.eq('is_published', true);
+    if (!options?.isOperator) {
+      const viewerUid = options?.viewerUid && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(options.viewerUid)
+        ? options.viewerUid
+        : null;
+      q = viewerUid
+        ? q.or(`visibility.eq.public,visibility.is.null,author_uid.eq.${viewerUid},and(visibility.eq.restricted,visible_to.cs.{${viewerUid}})`)
+        : q.or('visibility.eq.public,visibility.is.null');
     }
     if (options?.tag) q = q.contains('tags', [options.tag]);
     q = q.order('created_at', { ascending: false });
@@ -66,6 +72,8 @@ export function mapPostRowToFeedPost(row: PostRow, viewerUid?: string): FeedPost
     updatedAt: row.updated_at,
     status: isHidden ? 'hidden' : 'active',
     isHidden,
+    visibility: row.visibility || 'public',
+    visibleTo: row.visible_to || [],
     source: 'shared-feed',
   };
 }
@@ -86,6 +94,8 @@ export function mapPostRowToNexusTopic(row: PostRow): NexusTopic {
     commentsCount: Number(row.comments_count) || 0,
     createdAt: row.created_at,
     replies: [],
+    visibility: row.visibility || 'public',
+    visibleTo: row.visible_to || [],
   };
 }
 
@@ -122,6 +132,10 @@ export async function savePost(post: any): Promise<PostRow> {
     likes_count: Number(post.likesCount || post.likes_count || post.likes) || 0,
     comments_count: Number(post.commentsCount || post.comments_count || post.comments) || 0,
     is_published: post.isPublished !== false && post.status !== 'hidden' && post.isHidden !== true,
+    visibility: ['private', 'restricted'].includes(String(post.visibility || '').toLowerCase()) ? String(post.visibility).toLowerCase() : 'public',
+    visible_to: String(post.visibility || '').toLowerCase() === 'restricted' && Array.isArray(post.visibleTo ?? post.visible_to)
+      ? (post.visibleTo ?? post.visible_to).filter((uid: unknown): uid is string => typeof uid === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uid))
+      : [],
     updated_at: new Date().toISOString(),
   };
 

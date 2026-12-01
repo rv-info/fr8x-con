@@ -31,18 +31,18 @@
     --m-warning-bg: #FEF3C7;
 
     /* High-Density Enterprise Mobile Typography Scale */
-    --m-h1-size: 15.5px;
-    --m-h2-size: 13.5px;
-    --m-h3-size: 12.5px;
-    --m-body-size: 12px;
-    --m-kpi-size: 17px;
-    --m-label-size: 10.5px;
-    --m-input-size: 12.5px;
-    --m-btn-size: 11.5px;
-    --m-table-size: 11px;
-    --m-badge-size: 9.5px;
-    --m-help-size: 11px;
-    --m-meta-size: 10px;
+    --m-h1-size: 14px;
+    --m-h2-size: 12.5px;
+    --m-h3-size: 11.5px;
+    --m-body-size: 11.5px;
+    --m-kpi-size: 16px;
+    --m-label-size: 10px;
+    --m-input-size: 12px;
+    --m-btn-size: 10.5px;
+    --m-table-size: 10.5px;
+    --m-badge-size: 9px;
+    --m-help-size: 10.5px;
+    --m-meta-size: 9.5px;
 
     /* Radii & Compact Chrome Spacing */
     --m-radius-sm: 6px;

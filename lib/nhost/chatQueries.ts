@@ -69,11 +69,18 @@ export const QUERY_CONVERSATION_MEMBER = /* GraphQL */ `
 
 export const MUTATION_CLEAR_CONVERSATION_HISTORY = /* GraphQL */ `
   mutation ClearMyConversationHistory($conversationId: uuid!, $userId: String!, $clearedAt: timestamptz!) {
-    update_chat_conversation_members(
-      where: { conversation_id: { _eq: $conversationId }, user_id: { _eq: $userId } }
-      _set: { cleared_at: $clearedAt }
+    insert_chat_conversation_members_one(
+      object: {
+        conversation_id: $conversationId
+        user_id: $userId
+        cleared_at: $clearedAt
+      }
+      on_conflict: {
+        constraint: chat_conversation_members_pkey
+        update_columns: [cleared_at]
+      }
     ) {
-      affected_rows
+      user_id
     }
   }
 `;

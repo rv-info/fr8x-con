@@ -28,6 +28,7 @@ import {
   maskStatutory,
 } from '@/lib/connections';
 import { resolveDisplayName } from '@/lib/utils';
+import { AUTHORITATIVE_SUBSCRIPTION_CATALOG } from '@/lib/billing/subscription-catalog';
 import { normalizeAssociationName } from '@/lib/utils/associations';
 import { profileService } from '@/lib/supabase/db';
 import { createClient } from '@/lib/supabase/client';
@@ -107,6 +108,8 @@ const submitUserKYC = async (uid: string, kycData: any) => {
     }
   } catch {}
 };
+
+const SUBSCRIPTION_PLAN_IDS = ['sub_trial', 'sub_pro', 'sub_premium', 'sub_enterprise'] as const;
 import {
   LayoutGrid,
   UserCheck,
@@ -2600,6 +2603,35 @@ export default function ProfilePage() {
               </div>
             )}
           </div>
+
+          {/* Subscription pricing is rendered from the same catalog used by billing. */}
+          <section className="card" aria-labelledby="profile-subscription-pricing" style={{ padding: '20px 24px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
+              <div>
+                <h3 id="profile-subscription-pricing" style={{ margin: 0, fontSize: 15, color: 'var(--ink)' }}>Subscription plans &amp; pricing</h3>
+                <p style={{ margin: '4px 0 0', fontSize: 12, color: 'var(--mut)' }}>FR8X platform access, billed for each 30-day term where applicable.</p>
+              </div>
+              <span className="badge blue">Current plan: {(user.plan || 'trial').replaceAll('_', ' ').toUpperCase()}</span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 10 }}>
+              {SUBSCRIPTION_PLAN_IDS.map((planId) => {
+                const plan = AUTHORITATIVE_SUBSCRIPTION_CATALOG[planId];
+                const normalizedUserPlan = (user.plan || 'trial').toLowerCase();
+                const isCurrent = planId === `sub_${normalizedUserPlan === 'professional' ? 'pro' : normalizedUserPlan}`;
+                return (
+                  <article key={plan.id} style={{ padding: '13px 14px', border: `1px solid ${isCurrent ? 'var(--brand, #0284c7)' : 'var(--line, #e2e8f0)'}`, borderRadius: 9, background: isCurrent ? 'var(--surface-secondary, #f8fafc)' : 'var(--surface-primary, #fff)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
+                      <strong style={{ fontSize: 13, color: 'var(--ink)' }}>{plan.title}</strong>
+                      {isCurrent && <span style={{ fontSize: 9, color: 'var(--brand)', fontWeight: 800 }}>CURRENT</span>}
+                    </div>
+                    <div style={{ margin: '8px 0 5px', fontSize: 20, lineHeight: 1.1, fontWeight: 800, color: 'var(--brand)' }}>₹{plan.basePriceINR.toLocaleString('en-IN')}<span style={{ fontSize: 11, fontWeight: 500, color: 'var(--mut)' }}> / {plan.durationDays ? `${plan.durationDays} days` : 'custom'}</span></div>
+                    <p style={{ margin: 0, fontSize: 11, lineHeight: 1.45, color: 'var(--mut)' }}>{plan.description}</p>
+                  </article>
+                );
+              })}
+            </div>
+            <p style={{ margin: '10px 0 0', fontSize: 10.5, color: 'var(--mut)' }}>Prices shown are the billing catalog’s INR base rates. Any promotional waiver or final checkout amount is shown before payment.</p>
+          </section>
 
           {/* Quick Metrics & Operational Capabilities Strip */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>

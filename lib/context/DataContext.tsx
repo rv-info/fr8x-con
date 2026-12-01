@@ -57,6 +57,7 @@ import {
 } from '@/lib/cache/indexedDBCache';
 import { CONNECTIONS_CHANGED_EVENT, syncConnectionsFromServer, getClientAuthHeaders } from '@/lib/connections';
 import { HardenedRealtimeManager } from '@/lib/supabase/realtime';
+import { resolveAuctionLifecycleStatus } from '@/lib/auctions/lifecycle';
 
 // Supabase DBMS Bridge Functions replacing legacy Firestore helpers
 const upsertPostInDB = (post: Partial<FeedPost>) => postDbService.upsertPost(post);
@@ -73,7 +74,6 @@ const batchUpsertRatesInDB = async (rates: RateItem[]) => {
     await rateDbService.upsertRate(r);
   }
 };
-const upsertAuctionInDB = (auction: Partial<Auction>) => auctionDbService.upsertAuction(auction);
 const upsertJobInDB = async (job: JobPost) => {
   fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(job) }).catch(() => {});
 };
@@ -157,6 +157,24 @@ const DUMMY_JOB_TITLES = new Set([
   'Ocean Freight Operations Executive'
 ]);
 
+function canViewSharedContent(
+  item: { visibility?: string; visibleTo?: string[]; ownerUid?: string; authorUid?: string; createdBy?: string; isPublished?: boolean; isHidden?: boolean; status?: string },
+  viewerUid?: string
+): boolean {
+  const ownerUid = item.ownerUid || item.authorUid || item.createdBy;
+  if (viewerUid && ownerUid === viewerUid) return true;
+  if (item.isHidden || item.isPublished === false || ['hidden', 'deleted', 'draft', 'suspended', 'inactive', 'private', 'archived'].includes(String(item.status || '').toLowerCase())) return false;
+  if (item.visibility === 'private') return false;
+  if (item.visibility === 'restricted') return Boolean(viewerUid && item.visibleTo?.some((uid) => uid.toLowerCase() === viewerUid.toLowerCase()));
+  return !item.visibility || item.visibility === 'public';
+}
+
+const userScopedStorageKey = (key: string, uid?: string) => uid && uid !== 'guest' ? `${key}_${uid}` : key;
+
+function canViewPrivateCase(item: BlacklistCase, viewerUid?: string, role?: string): boolean {
+  return role === 'super_admin' || Boolean(viewerUid && item.reporterUid === viewerUid);
+}
+
 const DUMMY_NOTIFICATION_IDS = new Set(['notif-1', 'notif-2', 'notif-3', 'notif-4', 'notif-5', 'notif-6']);
 
 const DUMMY_PERSONAS = new Set([
@@ -225,7 +243,7 @@ export function isDummyNotification(n: any): boolean {
 interface DataContextType {
   // Feeds
   posts: FeedPost[];
-  addPost: (text: string, postType?: FeedPost['postType']) => void;
+  addPost: (text: string, postType?: FeedPost['postType'], visibility?: FeedPost['visibility']) => void;
   editPost: (postId: string | number, newText: string) => void;
   deletePost: (postId: string | number) => void;
   toggleHidePost: (postId: string | number) => void;
@@ -254,7 +272,7 @@ interface DataContextType {
   verifyJobPayment: (jobId: string, verifiedBy?: string) => void;
   // Nexus
   topics: NexusTopic[];
-  addTopic: (title: string, category: string, text: string) => void;
+  addTopic: (title: string, category: string, text: string, visibility?: NexusTopic['visibility']) => void;
   updateTopic: (topicId: string, title: string, category: string, text: string) => void;
   deleteTopic: (topicId: string) => void;
   addTopicReply: (topicId: string, text: string) => void;
@@ -275,7 +293,16 @@ interface DataContextType {
   updateAuctionStatus: (auctionId: string, status: Auction['status']) => void;
   cancelAuction: (auctionId: string) => Promise<boolean>;
   verifyAuctionPayment: (auctionId: string, verifiedBy?: string) => void;
-  submitBid: (auctionId: string, charges: any[], grandTotalUSD: number, evidenceMetadata?: any) => boolean;
+  submitBid: (input: {
+    auctionId: string;
+    charges: SubmittedBid['charges'];
+    grandTotalUSD: number;
+    evidenceMetadata?: Partial<BidEvidenceDocket>;
+    bidId: string;
+    rank: number;
+    bidsCount: number;
+    submittedAt?: string;
+  }) => boolean;
   mySubmittedBids: SubmittedBid[];
   // Rates
   rates: RateItem[];
@@ -336,6 +363,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isHydrated, setIsHydrated] = useState<boolean>(false);
+
+  useEffect(() => {
+    // Shared browser caches can outlive an account switch. Drop records the
+    // current viewer is not allowed to see before the next server refresh.
+    setPosts((items) => items.filter((item) => canViewSharedContent(item, user?.uid)));
+    setTopics((items) => items.filter((item) => canViewSharedContent(item, user?.uid)));
+    setRates((items) => items.filter((item) => canViewSharedContent(item, user?.uid)));
+    setMyRates((items) => items.filter((item) => item.ownerUid === user?.uid));
+    setCases((items) => items.filter((item) => canViewPrivateCase(item, user?.uid, user?.role)));
+  }, [user?.uid, user?.role]);
 
   const persistNexusTopic = async (topic: NexusTopic, successMessage?: string) => {
     try {
@@ -415,7 +452,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         try {
           const parsed = JSON.parse(savedTopics);
           if (Array.isArray(parsed)) {
-            const cleanTopics = parsed.filter((t: any) => !isDummyNexusTopic(t));
+            const cleanTopics = parsed.filter((t: NexusTopic) => !isDummyNexusTopic(t) && canViewSharedContent(t, user?.uid));
             setTopics(cleanTopics);
             localStorage.setItem('fr8x_nexus_topics', JSON.stringify(cleanTopics));
           }
@@ -438,14 +475,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
         setReviews([]);
       }
 
-      const savedCases = localStorage.getItem('fr8x_nexus_cases');
+      const savedCases = localStorage.getItem(userScopedStorageKey('fr8x_nexus_cases', user?.uid));
       if (savedCases) {
         try {
           const parsed = JSON.parse(savedCases);
           if (Array.isArray(parsed)) {
-            const cleanCases = parsed.filter((c: any) => !isDummyBlacklistCase(c));
+            const cleanCases = parsed.filter((c: BlacklistCase) => !isDummyBlacklistCase(c) && canViewPrivateCase(c, user?.uid, user?.role));
             setCases(cleanCases);
-            localStorage.setItem('fr8x_nexus_cases', JSON.stringify(cleanCases));
+            localStorage.setItem(userScopedStorageKey('fr8x_nexus_cases', user?.uid), JSON.stringify(cleanCases));
           }
         } catch {}
       } else {
@@ -462,7 +499,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
               const author = String(p.author || '');
               const isDummyId = /^post-(?:[1-9]|1[0-9]|2[0-2])$/.test(id);
               const isDummyAuthor = DUMMY_PERSONAS.has(author);
-              return !isDummyId && !isDummyAuthor;
+              return !isDummyId && !isDummyAuthor && canViewSharedContent(p, user?.uid);
             });
             setPosts(realPosts);
             localStorage.setItem('fr8x_feed_posts', JSON.stringify(realPosts));
@@ -505,7 +542,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         try {
           const parsed = JSON.parse(savedRates);
           if (Array.isArray(parsed)) {
-            const cleanRates = parsed.filter((r: any) => !isDummyRate(r));
+            const cleanRates = parsed.filter((r: RateItem) => !isDummyRate(r) && canViewSharedContent(r, user?.uid));
             setRates(cleanRates);
             localStorage.setItem('fr8x_rates', JSON.stringify(cleanRates));
           }
@@ -519,7 +556,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         try {
           const parsed = JSON.parse(savedMyRates);
           if (Array.isArray(parsed)) {
-            const cleanMyRates = parsed.filter((r: any) => !isDummyRate(r));
+            const cleanMyRates = parsed.filter((r: RateItem) => !isDummyRate(r) && r.ownerUid === user?.uid);
             setMyRates(cleanMyRates);
             localStorage.setItem('fr8x_my_rates', JSON.stringify(cleanMyRates));
           }
@@ -528,21 +565,21 @@ export function DataProvider({ children }: { children: ReactNode }) {
         setMyRates([]);
       }
 
-      const savedNotifs = localStorage.getItem('fr8x_notifications');
+      const savedNotifs = localStorage.getItem(userScopedStorageKey('fr8x_notifications', user?.uid));
       if (savedNotifs) {
         try {
           const parsed = JSON.parse(savedNotifs);
           if (Array.isArray(parsed)) {
             const cleanNotifs = parsed.filter((n: any) => !isDummyNotification(n));
             setNotifications(cleanNotifs);
-            localStorage.setItem('fr8x_notifications', JSON.stringify(cleanNotifs));
+            localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(cleanNotifs));
           }
         } catch {}
       } else {
         setNotifications([]);
       }
 
-      const savedReports = localStorage.getItem('fr8x_reports');
+      const savedReports = localStorage.getItem(userScopedStorageKey('fr8x_reports', user?.uid));
       if (savedReports) {
         try {
           const parsed = JSON.parse(savedReports);
@@ -580,7 +617,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
           .then((res) => (res.ok ? res.json() : null))
           .then((data) => {
             if (!isMounted) return;
-            if (data?.success && Array.isArray(data.posts) && data.posts.length > 0) {
+              if (data?.success && Array.isArray(data.posts)) {
               const apiPosts = data.posts.filter((p: FeedPost) => {
                 const id = String(p.id || '');
                 const author = String(p.author || '');
@@ -588,7 +625,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
               });
               setPosts((prev) => {
                 const map = new Map<string, FeedPost>();
-                prev.filter((p) => !/^post-(?:[1-9]|1[0-9]|2[0-2])$/.test(String(p.id)) && !DUMMY_PERSONAS.has(String(p.author)))
+                prev.filter((p) => !/^post-(?:[1-9]|1[0-9]|2[0-2])$/.test(String(p.id)) && !DUMMY_PERSONAS.has(String(p.author)) && canViewSharedContent(p, user?.uid))
                   .forEach((p) => map.set(String(p.id), p));
                 apiPosts.forEach((p: FeedPost) => map.set(String(p.id), p));
                 const merged = Array.from(map.values());
@@ -604,21 +641,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
           if (!isMounted) return;
 
           // Sync Reverse Auctions across devices
-          fetch('/api/auctions', { headers: authHeaders })
+          fetch('/api/auctions?limit=50&offset=0', { headers: authHeaders })
             .then((res) => res.json())
             .then((data) => {
               if (data?.success && Array.isArray(data.auctions)) {
                 const apiAuctions = data.auctions.filter((a: Auction) => !isDummyAuction(a));
                 setAuctions((prev) => {
                   const merged = new Map<string, Auction>();
-                  const seenSig = new Set<string>();
-                  // Deduplicate identical records
-                  for (const a of [...apiAuctions, ...prev.filter((p) => !isDummyAuction(p))]) {
-                    const sig = `${a.creatorUid}_${a.shipment?.pol}_${a.shipment?.pod}_${a.shipment?.commodity}_${a.containers?.[0]?.equipmentType}_${a.startDate}`;
-                    if (seenSig.has(sig)) continue;
-                    seenSig.add(sig);
-                    merged.set(a.id, a);
-                  }
+                  prev.filter((a) => !isDummyAuction(a)).forEach((auction: Auction) => merged.set(auction.id, auction));
+                  apiAuctions.forEach((auction: Auction) => merged.set(auction.id, auction));
                   const result = Array.from(merged.values());
                   try { localStorage.setItem('fr8x_auctions', JSON.stringify(result)); } catch {}
                   return result;
@@ -636,7 +667,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
                 setNextRateOffset(Number(data.nextOffset) || apiRates.length);
                 setRates((prev) => {
                   const merged = new Map<string, RateItem>();
-                  prev.filter((r) => !isDummyRate(r)).forEach((r) => merged.set(r.id, r));
+                  prev.filter((r) => !isDummyRate(r) && canViewSharedContent(r, user?.uid)).forEach((r) => merged.set(r.id, r));
                   apiRates.forEach((r: RateItem) => merged.set(r.id, r));
                   const result = Array.from(merged.values());
                   try { localStorage.setItem('fr8x_rates', JSON.stringify(result)); } catch {}
@@ -645,7 +676,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
                 setMyRates((prev) => {
                   const myFromApi = apiRates.filter((r: RateItem) => r.ownerUid === user?.uid);
                   const merged = new Map<string, RateItem>();
-                  prev.filter((r) => !isDummyRate(r)).forEach((r) => merged.set(r.id, r));
+                  prev.filter((r) => !isDummyRate(r) && r.ownerUid === user?.uid).forEach((r) => merged.set(r.id, r));
                   myFromApi.forEach((r: RateItem) => merged.set(r.id, r));
                   const result = Array.from(merged.values());
                   try { localStorage.setItem('fr8x_my_rates', JSON.stringify(result)); } catch {}
@@ -677,11 +708,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
             .then((res) => res.json())
             .then((data) => {
               if (data?.success) {
-                if (Array.isArray(data.topics) && data.topics.length > 0) {
+                if (Array.isArray(data.topics)) {
                   const apiTopics = data.topics.filter((t: NexusTopic) => !isDummyNexusTopic(t));
                   setTopics((prev) => {
                     const map = new Map<string, NexusTopic>();
-                    prev.filter((t) => !isDummyNexusTopic(t)).forEach((t) => map.set(t.id, t));
+                    prev.filter((t) => !isDummyNexusTopic(t) && canViewSharedContent(t, user?.uid)).forEach((t) => map.set(t.id, t));
                     apiTopics.forEach((t: NexusTopic) => map.set(t.id, t));
                     const merged = Array.from(map.values());
                     try { localStorage.setItem('fr8x_nexus_topics', JSON.stringify(merged)); } catch {}
@@ -699,14 +730,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
                     return merged;
                   });
                 }
-                if (Array.isArray(data.cases) && data.cases.length > 0) {
-                  const apiCases = data.cases.filter((c: BlacklistCase) => !isDummyBlacklistCase(c));
+                if (Array.isArray(data.cases)) {
+                  const apiCases = data.cases.filter((c: BlacklistCase) => !isDummyBlacklistCase(c) && canViewPrivateCase(c, user?.uid, user?.role));
                   setCases((prev) => {
                     const map = new Map<string, BlacklistCase>();
-                    prev.filter((c) => !isDummyBlacklistCase(c)).forEach((c) => map.set(c.id, c));
+                    prev.filter((c) => !isDummyBlacklistCase(c) && canViewPrivateCase(c, user?.uid, user?.role)).forEach((c) => map.set(c.id, c));
                     apiCases.forEach((c: BlacklistCase) => map.set(c.id, c));
                     const merged = Array.from(map.values());
-                    try { localStorage.setItem('fr8x_nexus_cases', JSON.stringify(merged)); } catch {}
+                    try { localStorage.setItem(userScopedStorageKey('fr8x_nexus_cases', user?.uid), JSON.stringify(merged)); } catch {}
                     return merged;
                   });
                 }
@@ -722,7 +753,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
               .then((json) => {
                 if (json?.success && Array.isArray(json.notifications)) {
                   setNotifications(json.notifications);
-                  try { localStorage.setItem('fr8x_notifications', JSON.stringify(json.notifications)); } catch {}
+                  try { localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(json.notifications)); } catch {}
                 } else {
                   return notificationDbService.getNotifications(user.uid);
                 }
@@ -743,7 +774,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
                     actionLabel: n.metadata?.actionLabel || (n.type?.includes('connection') ? 'Review Request' : undefined),
                   }));
                   setNotifications(mapped);
-                  try { localStorage.setItem('fr8x_notifications', JSON.stringify(mapped)); } catch {}
+                  try { localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(mapped)); } catch {}
                 }
               })
               .catch(() => {});
@@ -762,7 +793,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     return () => {
       isMounted = false;
     };
-  }, [user?.uid, isLowBandwidth]);
+  }, [user?.uid, user?.role, isLowBandwidth]);
 
   // Active DBMS Notifications synchronization
   const refreshNotifications = useCallback(async () => {
@@ -774,7 +805,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         const json = await res.json();
         if (json?.success && Array.isArray(json.notifications)) {
           setNotifications(json.notifications);
-          try { localStorage.setItem('fr8x_notifications', JSON.stringify(json.notifications)); } catch {}
+          try { localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(json.notifications)); } catch {}
           return;
         }
       }
@@ -798,7 +829,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
           actionLabel: n.metadata?.actionLabel,
         }));
         setNotifications(mapped);
-        try { localStorage.setItem('fr8x_notifications', JSON.stringify(mapped)); } catch {}
+        try { localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(mapped)); } catch {}
       }
     } catch {}
   }, [user?.uid]);
@@ -862,7 +893,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
           .then((json) => {
             if (json?.success && Array.isArray(json.notifications)) {
               setNotifications(json.notifications);
-              try { localStorage.setItem('fr8x_notifications', JSON.stringify(json.notifications)); } catch {}
+              try { localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(json.notifications)); } catch {}
             }
           })
           .catch(() => {});
@@ -874,7 +905,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
           .then((json) => {
             if (json?.success && Array.isArray(json.notifications)) {
               setNotifications(json.notifications);
-              try { localStorage.setItem('fr8x_notifications', JSON.stringify(json.notifications)); } catch {}
+              try { localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(json.notifications)); } catch {}
             }
           })
           .catch(() => {});
@@ -895,7 +926,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const markNotificationRead = (notifId: string) => {
     setNotifications((prev) => {
       const next = prev.map((n) => (n.id === notifId ? { ...n, read: true } : n));
-      try { localStorage.setItem('fr8x_notifications', JSON.stringify(next)); } catch {}
+      try { localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(next)); } catch {}
       return next;
     });
     const authHeaders = getClientAuthHeaders(user?.uid);
@@ -912,7 +943,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const markAllNotificationsRead = () => {
     setNotifications((prev) => {
       const next = prev.map((n) => ({ ...n, read: true }));
-      try { localStorage.setItem('fr8x_notifications', JSON.stringify(next)); } catch {}
+      try { localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(next)); } catch {}
       return next;
     });
     const authHeaders = getClientAuthHeaders(user?.uid);
@@ -932,7 +963,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   const clearNotification = (notifId: string) => {
     setNotifications((prev) => {
       const next = prev.filter((n) => n.id !== notifId);
-      try { localStorage.setItem('fr8x_notifications', JSON.stringify(next)); } catch {}
+      try { localStorage.setItem(userScopedStorageKey('fr8x_notifications', user?.uid), JSON.stringify(next)); } catch {}
       return next;
     });
     const authHeaders = getClientAuthHeaders(user?.uid);
@@ -950,7 +981,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const clearAllNotifications = () => {
     setNotifications([]);
-    try { localStorage.removeItem('fr8x_notifications'); } catch {}
+    try { localStorage.removeItem(userScopedStorageKey('fr8x_notifications', user?.uid)); } catch {}
     const authHeaders = getClientAuthHeaders(user?.uid);
     fetch('/api/notifications', {
       method: 'POST',
@@ -966,7 +997,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   };
 
   // Feed Actions
-  const addPost = (text: string, postType: FeedPost['postType'] = 'general') => {
+  const addPost = (text: string, postType: FeedPost['postType'] = 'general', visibility: FeedPost['visibility'] = 'public') => {
     if (!text.trim()) return;
 
     // Prevent immediate duplicate post submission
@@ -1009,6 +1040,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       createdAt: now,
       updatedAt: now,
       status: 'active',
+      visibility,
       schemaVersion: 2,
     };
     setPosts((prev) => {
@@ -1283,7 +1315,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     setReports((prev) => {
       const next = [newReport, ...prev];
       try {
-        localStorage.setItem('fr8x_reports', JSON.stringify(next));
+        localStorage.setItem(userScopedStorageKey('fr8x_reports', user?.uid), JSON.stringify(next));
       } catch {}
       return next;
     });
@@ -1542,7 +1574,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
   };
 
   // Nexus Actions
-  const addTopic = (title: string, category: string, text: string) => {
+  const addTopic = (title: string, category: string, text: string, visibility: NexusTopic['visibility'] = 'public') => {
     if (!title.trim() || !text.trim()) return;
     const newTopic: NexusTopic = {
       id: `top-${Date.now()}`,
@@ -1559,6 +1591,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       commentsCount: 0,
       createdAt: 'Just now',
       replies: [],
+      visibility,
     };
     setTopics((prev) => {
       const next = [newTopic, ...prev];
@@ -1898,7 +1931,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
     };
     setCases((prev) => {
       const next = [newCase, ...prev];
-      try { localStorage.setItem('fr8x_nexus_cases', JSON.stringify(next)); } catch {}
+      try { localStorage.setItem(userScopedStorageKey('fr8x_nexus_cases', user?.uid), JSON.stringify(next)); } catch {}
       return next;
     });
 
@@ -1930,7 +1963,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         targetCase = u;
         return u;
       });
-      try { localStorage.setItem('fr8x_nexus_cases', JSON.stringify(next)); } catch {}
+      try { localStorage.setItem(userScopedStorageKey('fr8x_nexus_cases', user?.uid), JSON.stringify(next)); } catch {}
       return next;
     });
 
@@ -1976,7 +2009,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         targetCase = u;
         return u;
       });
-      try { localStorage.setItem('fr8x_nexus_cases', JSON.stringify(next)); } catch {}
+      try { localStorage.setItem(userScopedStorageKey('fr8x_nexus_cases', user?.uid), JSON.stringify(next)); } catch {}
       return next;
     });
 
@@ -2010,6 +2043,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
     const rfqId = existingDraft?.rfqId || auctionData.rfqId || `RFQ-${String(Math.floor(10000 + Math.random() * 90000))}`;
 
     const isPaidOrWaived = auctionData.paymentStatus === 'paid' || auctionData.paymentStatus === 'waived_promotional';
+    const initialStatus = resolveAuctionLifecycleStatus({
+      status: auctionData.status || (isPaidOrWaived ? 'Live' : 'Draft'),
+      start_date: auctionData.startDate || new Date().toISOString().slice(0, 10),
+      start_time: auctionData.startTime || '10:00',
+      timezone: auctionData.timezone || user.timezone,
+      duration_minutes: auctionData.durationMinutes || 120,
+      end_date_time: auctionData.endDateTime,
+      is_published: isPaidOrWaived,
+      payment_status: auctionData.paymentStatus || (isPaidOrWaived ? 'paid' : 'unpaid'),
+    });
 
     const newAuction: Auction = {
       id,
@@ -2024,7 +2067,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       durationMinutes: auctionData.durationMinutes || 120,
       endDateTime: auctionData.endDateTime || 'Auto calculated',
       timezone: auctionData.timezone || user.timezone,
-      status: auctionData.status || (isPaidOrWaived ? 'Live' : 'Draft'),
+      status: initialStatus,
       rank: 'Pending',
       timeLeft: `${auctionData.durationMinutes || 120}m`,
       isPublished: isPaidOrWaived,
@@ -2115,14 +2158,44 @@ export function DataProvider({ children }: { children: ReactNode }) {
           ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
         },
         body: JSON.stringify(newAuction),
-      }).catch((err) => {
-        console.warn('[DataContext] Auction server save error:', err);
+      }).then(async (response) => {
+        const result = await response.json().catch(() => null);
+        if (!response.ok || result?.success !== true) {
+          setAuctions((prev) => {
+            const next = prev.filter((auction) => auction.id !== id);
+            try { localStorage.setItem('fr8x_auctions', JSON.stringify(next)); } catch {}
+            return next;
+          });
+          toast(`Auction ${id} was not published: ${result?.error || 'the server rejected the submission'}.`);
+          return;
+        }
+        const savedStatus = result.auction?.status;
+        if (savedStatus && savedStatus !== newAuction.status) {
+          setAuctions((prev) => {
+            const next = prev.map((auction) => auction.id === id ? { ...auction, status: savedStatus } : auction);
+            try { localStorage.setItem('fr8x_auctions', JSON.stringify(next)); } catch {}
+            return next;
+          });
+        }
+        const publishedStatus = savedStatus || newAuction.status;
+        const inviteesNotified = newAuction.auctionType !== 'Specific bidder' ||
+          Number(result.inviteNotificationsSent) >= newAuction.selectedBidders.length;
+        if (newAuction.auctionType === 'Specific bidder' && isPaidOrWaived && !inviteesNotified) {
+          toast(`Auction ${id} is saved, but bidder notifications could not be delivered. Retry or contact invitees directly.`);
+          return;
+        }
+        toast(publishedStatus === 'Draft' && isPaidOrWaived
+          ? `Auction ${id} is scheduled and will open at its start time.`
+          : publishedStatus === 'Expired' ? `Auction ${id} has expired and is filed under completed bidding.`
+          : publishedStatus === 'Draft' ? `Auction ${id} saved as Draft.` : `Reverse Auction ${id} published successfully.`);
+      }).catch(() => {
         queueAction('create_auction', newAuction, user.uid);
+        toast(`Auction ${id} is saved offline and will sync when your connection returns.`);
       });
     } else {
       queueAction('create_auction', newAuction, user.uid);
+      toast(`Auction ${id} is saved offline and will sync when your connection returns.`);
     }
-    upsertAuctionInDB(newAuction).catch(() => {});
     eventBus.recordEvent({
       eventType: 'auction_create',
       actorId: user.uid,
@@ -2131,8 +2204,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
       immediate: true,
     });
 
-    // If published live, post announcement
-    if (newAuction.status === 'Live') {
+    // Public feed announcements are only for auctions discoverable to all verified members.
+    if (newAuction.status === 'Live' && newAuction.auctionType === 'General bidding') {
       const feedAnnouncement: FeedPost = {
         id: `post-auc-${Date.now()}`,
         authorUid: user.uid,
@@ -2159,17 +2232,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
       upsertPostInDB(feedAnnouncement).catch(() => {});
     }
 
-    if (newAuction.selectedBidders.length > 0) {
-      newAuction.selectedBidders.forEach((b) => {
-        toast(`Structured auction notification sent to ${b.name} (${b.company}).`);
-      });
-    }
-
-    toast(newAuction.status === 'Draft' ? `Auction ${id} saved as Draft.` : `Reverse Auction ${id} published successfully.`);
     return id;
   };
 
   const updateAuctionStatus = (auctionId: string, status: Auction['status']) => {
+    const previousStatus = auctions.find((auction) => auction.id === auctionId)?.status;
     setAuctions((prev) => {
       const next = prev.map((a) => (a.id === auctionId ? { ...a, status } : a));
       try { localStorage.setItem('fr8x_auctions', JSON.stringify(next)); } catch {}
@@ -2183,8 +2250,36 @@ export function DataProvider({ children }: { children: ReactNode }) {
         ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
       },
       body: JSON.stringify({ id: auctionId, status }),
-    }).catch(() => {});
-    toast(`Auction ${auctionId} status changed to ${status}.`);
+    }).then(async (response) => {
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) {
+        if (previousStatus) {
+          setAuctions((prev) => {
+            const next = prev.map((auction) => auction.id === auctionId ? { ...auction, status: previousStatus } : auction);
+            try { localStorage.setItem('fr8x_auctions', JSON.stringify(next)); } catch {}
+            return next;
+          });
+        }
+        toast(`Auction status was not changed: ${result?.error || 'the server rejected the update'}.`);
+        return;
+      }
+      const savedStatus = result.auction?.status || status;
+      setAuctions((prev) => {
+        const next = prev.map((auction) => auction.id === auctionId ? { ...auction, status: savedStatus } : auction);
+        try { localStorage.setItem('fr8x_auctions', JSON.stringify(next)); } catch {}
+        return next;
+      });
+      toast(`Auction ${auctionId} status changed to ${savedStatus}.`);
+    }).catch(() => {
+      if (previousStatus) {
+        setAuctions((prev) => {
+          const next = prev.map((auction) => auction.id === auctionId ? { ...auction, status: previousStatus } : auction);
+          try { localStorage.setItem('fr8x_auctions', JSON.stringify(next)); } catch {}
+          return next;
+        });
+      }
+      toast('Auction status could not be saved. Check your connection and retry.');
+    });
   };
 
   const cancelAuction = async (auctionId: string): Promise<boolean> => {
@@ -2212,60 +2307,68 @@ export function DataProvider({ children }: { children: ReactNode }) {
   };
 
   const verifyAuctionPayment = (auctionId: string, verifiedBy: string = 'Godfather Platform Tech') => {
+    const auction = auctions.find((item) => item.id === auctionId);
+    if (!auction) {
+      toast(`Auction ${auctionId} could not be found.`);
+      return;
+    }
+    const verifiedAt = new Date().toISOString();
+    const verifiedAuction: Auction = {
+      ...auction,
+      status: resolveAuctionLifecycleStatus({
+        status: 'Live',
+        start_date: auction.startDate,
+        start_time: auction.startTime,
+        timezone: auction.timezone,
+        duration_minutes: auction.durationMinutes,
+        end_date_time: auction.endDateTime,
+        is_published: true,
+        payment_status: 'paid',
+      }),
+      isPublished: true,
+      paymentStatus: 'paid',
+      paymentVerifiedAt: verifiedAt,
+      paymentVerifiedBy: verifiedBy,
+    };
     setAuctions((prev) => {
       const next = prev.map((a) => {
         if (a.id === auctionId) {
-          return {
-            ...a,
-            status: 'Live' as const,
-            isPublished: true,
-            paymentStatus: 'paid' as const,
-            paymentVerifiedAt: new Date().toISOString(),
-            paymentVerifiedBy: verifiedBy,
-          };
+          return verifiedAuction;
         }
         return a;
       });
       try { localStorage.setItem('fr8x_auctions', JSON.stringify(next)); } catch {}
       return next;
     });
-    toast(`Reverse Auction ${auctionId} payment verified & activated live.`);
+    const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
+    fetch('/api/auctions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
+      },
+      body: JSON.stringify(verifiedAuction),
+    }).then(async (response) => {
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) throw new Error(result?.error || 'Server rejected the payment verification.');
+      if (verifiedAuction.auctionType === 'Specific bidder' && Number(result.inviteNotificationsSent) < verifiedAuction.selectedBidders.length) {
+        toast(`Payment verified, but invitation notifications for auction ${auctionId} could not be delivered.`);
+        return;
+      }
+      toast(verifiedAuction.status === 'Draft'
+        ? `Payment verified. Auction ${auctionId} will open at its scheduled start time.`
+        : `Reverse Auction ${auctionId} payment verified and activated.`);
+    }).catch((error: unknown) => {
+      setAuctions((prev) => {
+        const next = prev.map((item) => item.id === auctionId ? auction : item);
+        try { localStorage.setItem('fr8x_auctions', JSON.stringify(next)); } catch {}
+        return next;
+      });
+      toast(error instanceof Error ? error.message : 'Payment verification could not be saved.');
+    });
   };
 
-  const submitBid = (
-    auctionId: string,
-    charges: any[],
-    grandTotalUSD: number,
-    evidenceMetadata?: any
-  ): boolean => {
-    const targetAuction = auctions.find((a) => a.id === auctionId);
-    if (!targetAuction || targetAuction.status !== 'Live') {
-      toast('This auction is no longer open for bidding.');
-      return false;
-    }
-    // Prevent auction creator & owning company members from submitting bids on their own auction
-    const isOwner = targetAuction.creatorUid === user.uid ||
-                    (targetAuction as any).creator_uid === user.uid ||
-                    (Boolean(targetAuction.creatorCompany && user.company) &&
-                     targetAuction.creatorCompany?.trim().toLowerCase() === user.company?.trim().toLowerCase());
-    if (isOwner) {
-      toast('Auction creators and company members are not permitted to submit bids on their own auctions.');
-      return false;
-    }
-    const configuredLimit = Number(targetAuction.rules?.bidLimit);
-    const bidLimit = ([1, 3, 5] as number[]).includes(configuredLimit) ? configuredLimit : 5;
-    const alreadySubmitted = (targetAuction.bids || []).filter((bid) => bid.bidderUid === user.uid).length;
-    if (alreadySubmitted >= bidLimit) {
-      toast(`Bid limit reached: you may submit up to ${bidLimit} offer${bidLimit === 1 ? '' : 's'} for this auction.`);
-      return false;
-    }
-    // Reverse auction server-authoritative rank calculation: lowest evaluated price is L1
-    const existingBids = targetAuction.bids || [];
-    const allBidsSorted = [...existingBids, { grandTotalUSD }]
-      .sort((a, b) => Number(a.grandTotalUSD || 0) - Number(b.grandTotalUSD || 0));
-    const calculatedRank = allBidsSorted.findIndex((b) => b.grandTotalUSD === grandTotalUSD) + 1;
-    const rank = calculatedRank > 0 ? calculatedRank : 1;
-
+  const submitBid = ({ auctionId, charges, grandTotalUSD, evidenceMetadata, bidId, rank, bidsCount, submittedAt }: Parameters<DataContextType['submitBid']>[0]): boolean => {
     const evidenceDocket: BidEvidenceDocket = {
       docketRef: evidenceMetadata?.docketRef || `FR8X-EVID-${Date.now()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`,
       termsAccepted: Boolean(evidenceMetadata?.termsAccepted ?? true),
@@ -2281,12 +2384,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
       bidderCompany: user.company,
       bidderEmail: user.email,
       evidenceHash: evidenceMetadata?.evidenceHash || `SHA256:BID:${Date.now()}:${user.uid}:${grandTotalUSD}`,
-      ipAddress: '103.21.244.18',
+      ipAddress: 'Not captured',
       userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : 'FR8X-Client/1.0',
     };
 
     const newBid: SubmittedBid = {
-      id: `bid-${Date.now()}`,
+      id: bidId,
       auctionId,
       bidderUid: user.uid,
       bidderName: user.displayName,
@@ -2297,12 +2400,12 @@ export function DataProvider({ children }: { children: ReactNode }) {
       rank,
       feePaid: 0,
       currency: 'USD',
-      submittedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      status: 'winning',
+      submittedAt: submittedAt || new Date().toISOString(),
+      status: rank === 1 ? 'winning' : 'outbid',
       evidenceDocket,
     };
 
-    setMySubmittedBids((prev) => [newBid, ...prev]);
+    setMySubmittedBids((prev) => [newBid, ...prev.filter((bid) => bid.id !== bidId)]);
 
     setAuctions((prev) => {
       const next = prev.map((a) => {
@@ -2310,16 +2413,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
         return {
           ...a,
           rank: `#${rank}`,
-          bidsSubmittedCount: a.bidsSubmittedCount + 1,
-          bids: [...(a.bids || []), newBid],
+          bidsSubmittedCount: bidsCount,
+          bids: [...(a.bids || []).filter((bid) => bid.id !== bidId), newBid],
         };
       });
       try { localStorage.setItem('fr8x_auctions', JSON.stringify(next)); } catch {}
       return next;
     });
-
-    auctionDbService.submitBid({ ...newBid, auctionId }).catch(() => {});
-    queueAction('submit_bid', { auctionId, bid: newBid }, user.uid);
 
     // Save evidence docket directly into audit_logs in Supabase for Godfather
     try {

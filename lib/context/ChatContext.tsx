@@ -99,6 +99,10 @@ function formatMessageTime(iso?: string): string {
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 }
 
+function isChatForegroundVisible(): boolean {
+  return typeof document !== 'undefined' && document.visibilityState === 'visible' && document.hasFocus();
+}
+
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
 
 function safeSaveLocalStorage(key: string, data: any, uid?: string) {
@@ -120,6 +124,45 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     activeWindowsRef.current = activeWindows;
   }, [activeWindows]);
+
+  useEffect(() => {
+    if (!user?.uid || user.uid === 'guest') return;
+    const markActuallyVisibleConversationsRead = () => {
+      if (!isChatForegroundVisible()) return;
+      const client = clientRef.current;
+      if (!client) return;
+      const visiblePeerIds = activeWindowsRef.current
+        .filter((window) => !window.isMinimized)
+        .map((window) => window.contactId.replace(/^c-/, '').toLowerCase());
+      for (const peerId of visiblePeerIds) {
+        const conversationId = conversationIdByPeerRef.current.get(peerId);
+        if (!conversationId) continue;
+        void client.executeGraphQL(MUTATION_MARK_MESSAGES_READ, {
+          conversationId,
+          recipientId: user.uid,
+          readAt: new Date().toISOString(),
+        });
+      }
+      if (visiblePeerIds.length > 0) {
+        setContacts((previous) => {
+          const visiblePeers = new Set(visiblePeerIds);
+          const next = previous.map((contact) =>
+            visiblePeers.has(contact.id.replace(/^c-/, '').toLowerCase())
+              ? { ...contact, unreadCount: 0 }
+              : contact
+          );
+          safeSaveLocalStorage(CHAT_CONTACTS_KEY, next, user.uid);
+          return next;
+        });
+      }
+    };
+    window.addEventListener('focus', markActuallyVisibleConversationsRead);
+    document.addEventListener('visibilitychange', markActuallyVisibleConversationsRead);
+    return () => {
+      window.removeEventListener('focus', markActuallyVisibleConversationsRead);
+      document.removeEventListener('visibilitychange', markActuallyVisibleConversationsRead);
+    };
+  }, [user?.uid]);
 
   // SSR Hydration Safe: Initialize to empty on both server & client initial render
   const [contacts, setContacts] = useState<ChatContact[]>(INITIAL_CONTACTS);
@@ -206,7 +249,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
               const isOpenAndVisible = activeWindowsRef.current.some(
                 (w) => w.contactId.replace(/^c-/, '').toLowerCase() === peerKey && !w.isMinimized
               );
-              if (!isOpenAndVisible) {
+              if (!isOpenAndVisible || !isChatForegroundVisible()) {
                 newUnreadByPeer.set(peerKey, (newUnreadByPeer.get(peerKey) || 0) + 1);
               } else if (row.conversation_id && clientRef.current) {
                 void clientRef.current.executeGraphQL(MUTATION_MARK_MESSAGES_READ, {
@@ -670,11 +713,13 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           if (msgRes.data?.chat_messages) {
             mergeServerMessages(msgRes.data.chat_messages, user.uid, user.email || '', user.displayName || 'Me');
           }
-          await client.executeGraphQL(MUTATION_MARK_MESSAGES_READ, {
-            conversationId: convId,
-            recipientId: user.uid,
-            readAt: new Date().toISOString(),
-          });
+          if (isChatForegroundVisible()) {
+            await client.executeGraphQL(MUTATION_MARK_MESSAGES_READ, {
+              conversationId: convId,
+              recipientId: user.uid,
+              readAt: new Date().toISOString(),
+            });
+          }
         }
       } catch {
         // Handled cleanly; UI exits loading state
@@ -717,7 +762,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         return updated;
       });
       const convId = conversationIdByPeerRef.current.get(cleanId);
-      if (convId && clientRef.current) {
+      if (convId && clientRef.current && isChatForegroundVisible()) {
         void clientRef.current.executeGraphQL(MUTATION_MARK_MESSAGES_READ, {
           conversationId: convId,
           recipientId: user.uid,
@@ -863,11 +908,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
       const clearedAt = new Date().toISOString();
       if (convId) {
-        const result = await client.executeGraphQL<{ update_chat_conversation_members: { affected_rows: number } }>(
+        const result = await client.executeGraphQL<{ insert_chat_conversation_members_one: { user_id: string } | null }>(
           MUTATION_CLEAR_CONVERSATION_HISTORY,
           { conversationId: convId, userId: currentUserId, clearedAt }
         );
-        if (result.data?.update_chat_conversation_members?.affected_rows !== 1) return false;
+        if (result.errors?.length || result.data?.insert_chat_conversation_members_one?.user_id !== currentUserId) return false;
       }
 
       clearedAtByPeerRef.current.set(cleanPeerId, clearedAt);

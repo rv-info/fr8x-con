@@ -353,6 +353,8 @@ CREATE TABLE IF NOT EXISTS public.rates (
   is_owner        BOOLEAN     DEFAULT TRUE,
   is_self_posted  BOOLEAN     DEFAULT TRUE,
   status          TEXT        DEFAULT 'active',
+  visibility      TEXT        NOT NULL DEFAULT 'public' CHECK (visibility IN ('public', 'private', 'restricted')),
+  visible_to      UUID[]      NOT NULL DEFAULT ARRAY[]::UUID[],
   created_at      TIMESTAMPTZ DEFAULT NOW(),
   updated_at      TIMESTAMPTZ DEFAULT NOW()
 );
@@ -362,6 +364,7 @@ CREATE INDEX IF NOT EXISTS idx_rates_owner_uid  ON public.rates(owner_uid);
 CREATE INDEX IF NOT EXISTS idx_rates_validity   ON public.rates(validity);
 CREATE INDEX IF NOT EXISTS idx_rates_status     ON public.rates(status);
 CREATE INDEX IF NOT EXISTS idx_rates_sp         ON public.rates(sp);
+CREATE INDEX IF NOT EXISTS idx_rates_visible_to_gin ON public.rates USING GIN (visible_to);
 
 DROP TRIGGER IF EXISTS set_rates_updated_at ON public.rates;
 CREATE TRIGGER set_rates_updated_at
@@ -399,6 +402,9 @@ CREATE TABLE IF NOT EXISTS public.auctions (
   containers            JSONB       NOT NULL DEFAULT '[]'::jsonb,
   origin_charges        JSONB       DEFAULT '{}'::jsonb,
   destination_charges   JSONB       DEFAULT '{}'::jsonb,
+  selected_bidders      JSONB       NOT NULL DEFAULT '[]'::jsonb,
+  blocked_bidders       JSONB       NOT NULL DEFAULT '[]'::jsonb,
+  rules                 JSONB       NOT NULL DEFAULT '{}'::jsonb,
   -- Timestamps
   created_at            TIMESTAMPTZ DEFAULT NOW(),
   updated_at            TIMESTAMPTZ DEFAULT NOW()
@@ -407,6 +413,7 @@ CREATE TABLE IF NOT EXISTS public.auctions (
 CREATE INDEX IF NOT EXISTS idx_auctions_creator_uid ON public.auctions(creator_uid);
 CREATE INDEX IF NOT EXISTS idx_auctions_status      ON public.auctions(status);
 CREATE INDEX IF NOT EXISTS idx_auctions_created_at  ON public.auctions(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_auctions_selected_bidders_gin ON public.auctions USING GIN (selected_bidders);
 
 DROP TRIGGER IF EXISTS set_auctions_updated_at ON public.auctions;
 CREATE TRIGGER set_auctions_updated_at
@@ -469,6 +476,8 @@ CREATE TABLE IF NOT EXISTS public.posts (
   comments_count  INT         DEFAULT 0,
   tags            TEXT[]      DEFAULT ARRAY[]::TEXT[],
   is_published    BOOLEAN     DEFAULT TRUE,
+  visibility      TEXT        NOT NULL DEFAULT 'public' CHECK (visibility IN ('public', 'private', 'restricted')),
+  visible_to      UUID[]      NOT NULL DEFAULT ARRAY[]::UUID[],
   created_at      TIMESTAMPTZ DEFAULT NOW(),
   updated_at      TIMESTAMPTZ DEFAULT NOW()
 );
@@ -476,6 +485,7 @@ CREATE TABLE IF NOT EXISTS public.posts (
 CREATE INDEX IF NOT EXISTS idx_posts_author_uid ON public.posts(author_uid);
 CREATE INDEX IF NOT EXISTS idx_posts_created_at ON public.posts(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_posts_tags_gin ON public.posts USING GIN (tags);
+CREATE INDEX IF NOT EXISTS idx_posts_visible_to_gin ON public.posts USING GIN (visible_to);
 
 DROP TRIGGER IF EXISTS set_posts_updated_at ON public.posts;
 CREATE TRIGGER set_posts_updated_at
@@ -855,15 +865,33 @@ CREATE POLICY "Service role manages companies"
   WITH CHECK (true);
 
 -- ── RATES ────────────────────────────────────────────────────────────────────
+CREATE OR REPLACE FUNCTION public.shared_content_author_is_visible(p_author_id TEXT)
+RETURNS BOOLEAN
+LANGUAGE SQL
+STABLE
+SECURITY DEFINER
+SET search_path = ''
+AS $$
+  SELECT auth.uid() IS NOT NULL
+    AND p_author_id IS NOT NULL
+    AND NOT EXISTS (
+      SELECT 1 FROM public.user_blocks AS b
+      WHERE (b.blocker_id = auth.uid() AND b.blocked_id::TEXT = p_author_id)
+         OR (b.blocker_id::TEXT = p_author_id AND b.blocked_id = auth.uid())
+    );
+$$;
+REVOKE ALL ON FUNCTION public.shared_content_author_is_visible(TEXT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.shared_content_author_is_visible(TEXT) TO authenticated;
+
 DROP POLICY IF EXISTS "Rates viewable by authenticated users" ON public.rates;
 CREATE POLICY "Rates viewable by authenticated users"
   ON public.rates FOR SELECT
   TO authenticated
   USING (
-    status IS NULL
-    OR status IN ('active', 'published', 'approved', 'live', 'expired')
-    OR auth.uid() = owner_uid
+    auth.uid() = owner_uid
     OR auth.uid() = created_by
+    OR (visibility = 'public' AND lower(COALESCE(status, 'active')) IN ('active', 'published', 'approved', 'live', 'expired') AND public.shared_content_author_is_visible(COALESCE(owner_uid, created_by)::TEXT))
+    OR (visibility = 'restricted' AND auth.uid() = ANY(visible_to) AND lower(COALESCE(status, 'active')) IN ('active', 'published', 'approved', 'live', 'expired') AND public.shared_content_author_is_visible(COALESCE(owner_uid, created_by)::TEXT))
   );
 
 DROP POLICY IF EXISTS "Users can create rates" ON public.rates;
@@ -894,10 +922,24 @@ CREATE POLICY "Service role manages rates"
 
 -- ── AUCTIONS ─────────────────────────────────────────────────────────────────
 DROP POLICY IF EXISTS "Auctions viewable by authenticated users" ON public.auctions;
-CREATE POLICY "Auctions viewable by authenticated users"
+DROP POLICY IF EXISTS "Auctions viewable by creator, invitees, and general bidders" ON public.auctions;
+CREATE POLICY "Auctions viewable by creator, invitees, and general bidders"
   ON public.auctions FOR SELECT
   TO authenticated
-  USING (true);
+  USING (
+    auth.uid() = creator_uid
+    OR (
+      COALESCE(is_published, false)
+      AND lower(COALESCE(payment_status, '')) IN ('paid', 'waived_promotional')
+      AND (
+        lower(COALESCE(auction_type, '')) = 'general bidding'
+        OR COALESCE(selected_bidders, '[]'::jsonb) @> jsonb_build_array(jsonb_build_object('id', auth.uid()::text))
+        OR COALESCE(selected_bidders, '[]'::jsonb) @> jsonb_build_array(jsonb_build_object('uid', auth.uid()::text))
+        OR COALESCE(selected_bidders, '[]'::jsonb) @> jsonb_build_array(jsonb_build_object('userId', auth.uid()::text))
+        OR COALESCE(selected_bidders, '[]'::jsonb) @> jsonb_build_array(jsonb_build_object('user_id', auth.uid()::text))
+      )
+    )
+  );
 
 DROP POLICY IF EXISTS "Users can create auctions" ON public.auctions;
 CREATE POLICY "Users can create auctions"
@@ -957,7 +999,12 @@ DROP POLICY IF EXISTS "Posts viewable by authenticated users" ON public.posts;
 CREATE POLICY "Posts viewable by authenticated users"
   ON public.posts FOR SELECT
   TO authenticated
-  USING (true);
+  USING (
+    auth.uid() = author_uid
+    OR auth.uid()::TEXT = author_id
+    OR (COALESCE(is_published, TRUE) AND visibility = 'public' AND public.shared_content_author_is_visible(COALESCE(author_uid::TEXT, author_id)))
+    OR (COALESCE(is_published, TRUE) AND visibility = 'restricted' AND auth.uid() = ANY(visible_to) AND public.shared_content_author_is_visible(COALESCE(author_uid::TEXT, author_id)))
+  );
 
 DROP POLICY IF EXISTS "Users can create posts" ON public.posts;
 CREATE POLICY "Users can create posts"

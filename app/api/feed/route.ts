@@ -5,6 +5,7 @@ import { redis } from '@/lib/redis';
 import { timelineEngine } from '@/lib/feed/timeline';
 import { outboxService } from '@/lib/outbox/service';
 import { safeCache } from '@/lib/cache/safe-cache';
+import { getBlockedUserIds, isBlockedAuthor } from '@/lib/shared-content-access';
 
 export async function GET(req: NextRequest) {
   const userAuth = authenticateUserSession(req, { allowUnverified: true });
@@ -21,8 +22,16 @@ export async function GET(req: NextRequest) {
     const surface = (searchParams.get('surface') as any) || 'home';
     const viewerId = userAuth.user?.uid || gfAuth.operator?.uid || '';
 
-    const rawRows = await getPosts({ limit: limit * 2, cursor: cursor || undefined });
-    const rawPosts = rawRows.map((row) => mapPostRowToFeedPost(row, viewerId));
+    const rawRows = await getPosts({
+      limit: limit * 2,
+      cursor: cursor || undefined,
+      viewerUid: viewerId,
+      isOperator: gfAuth.authenticated,
+    });
+    const blockedUids = await getBlockedUserIds(viewerId);
+    const rawPosts = rawRows
+      .filter((row) => !isBlockedAuthor(row.author_uid || row.author_id, blockedUids))
+      .map((row) => mapPostRowToFeedPost(row, viewerId));
 
     const timeline = timelineEngine.generateTimeline(rawPosts, {
       viewerId,
@@ -92,6 +101,11 @@ export async function POST(req: NextRequest) {
           { success: false, error: 'Forbidden: You do not have permission to modify this post.' },
           { status: 403 }
         );
+      }
+      if (existing) {
+        body.visibility ??= existing.visibility || 'public';
+        body.visibleTo ??= existing.visible_to || [];
+        body.isPublished ??= existing.is_published !== false;
       }
     }
 

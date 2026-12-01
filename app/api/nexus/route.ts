@@ -3,6 +3,7 @@ import { getCases, getCaseById, saveCase, deleteCase } from '@/lib/db/cases';
 import { getReviews, mapReviewRowsToCompanyDirectory, getReviewById, saveReview } from '@/lib/db/reviews';
 import { getPosts, getPostById, mapPostRowToNexusTopic, savePost, deletePost } from '@/lib/db/posts';
 import { authenticateUserSession, authenticateGodfatherOperator } from '@/lib/auth-guard';
+import { getBlockedUserIds, isBlockedAuthor } from '@/lib/shared-content-access';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,10 +20,11 @@ export async function GET(req: NextRequest) {
     const type = searchParams.get('type');
     const callerUid = userAuth.user?.uid;
     const isOperator = gfAuth.authenticated;
+    const blockedUids = await getBlockedUserIds(callerUid || gfAuth.operator?.uid);
 
     if (type === 'topics' || type === 'topic') {
-      const posts = await getPosts({ limit: 50, tag: 'topic' });
-      const topics = posts.map(mapPostRowToNexusTopic);
+      const posts = await getPosts({ limit: 50, tag: 'topic', viewerUid: callerUid, isOperator });
+      const topics = posts.filter((post) => !isBlockedAuthor(post.author_uid || post.author_id, blockedUids)).map(mapPostRowToNexusTopic);
       return NextResponse.json({ success: true, topics }, { status: 200 });
     }
 
@@ -47,10 +49,10 @@ export async function GET(req: NextRequest) {
       : getCases({ userId: callerUid });
 
     const [posts, cases] = await Promise.all([
-      getPosts({ limit: 50, tag: 'topic' }),
+      getPosts({ limit: 50, tag: 'topic', viewerUid: callerUid, isOperator }),
       casesPromise,
     ]);
-    const topics = posts.map(mapPostRowToNexusTopic);
+    const topics = posts.filter((post) => !isBlockedAuthor(post.author_uid || post.author_id, blockedUids)).map(mapPostRowToNexusTopic);
     const reviewRows = await getReviews(undefined, 50);
     const reviews = await mapReviewRowsToCompanyDirectory(reviewRows);
 
@@ -86,7 +88,7 @@ export async function POST(req: NextRequest) {
 
     // 1. Topic
     if (type === 'topic' || body.topic || (body.title && body.content)) {
-      const topicData = body.topic || body;
+      let topicData = body.topic || body;
       if (!topicData.id) {
         return NextResponse.json(
           { success: false, error: 'Topic ID is required' },
@@ -100,6 +102,12 @@ export async function POST(req: NextRequest) {
             { success: false, error: 'Forbidden: You cannot modify another member\'s Nexus topic.' },
             { status: 403 }
           );
+        }
+        if (existing) {
+          topicData = { ...existing, ...topicData };
+          topicData.visibility ??= existing.visibility || 'public';
+          topicData.visibleTo ??= existing.visible_to || [];
+          topicData.isPublished ??= existing.is_published !== false;
         }
         topicData.authorUid = userAuth.user!.uid;
       } else if (callerUid && !topicData.authorUid) {

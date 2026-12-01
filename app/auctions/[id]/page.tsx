@@ -422,7 +422,7 @@ export default function BidRoomPage() {
       bidderCompany: user.company,
       bidderEmail: user.email,
       evidenceHash,
-      ipAddress: '103.21.244.18 (Verified)',
+      ipAddress: 'Not captured',
       userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : 'FR8X Client Engine',
     };
 
@@ -433,13 +433,36 @@ export default function BidRoomPage() {
     }
 
     const newBidId = `bid-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const normalizedChargeRows: SubmittedBid['charges'] = chargeRows.map((row) => {
+      const oceanFreight = convertAmountToUSD(row.oceanFreight, oceanCurrency);
+      const freightSurcharges = convertAmountToUSD(row.surcharges, oceanCurrency);
+      const originTransport = convertAmountToUSD(row.originTransport, originCurrency);
+      const originClearance = convertAmountToUSD(row.originClearance, originCurrency);
+      const originLocal = convertAmountToUSD(row.originLocal, originCurrency);
+      const destTransport = convertAmountToUSD(row.destTransport, destCurrency);
+      const destClearance = convertAmountToUSD(row.destClearance, destCurrency);
+      const destLocal = convertAmountToUSD(row.destLocal, destCurrency);
+      return {
+        equipment: row.equipment,
+        quantity: row.qty,
+        oceanFreight,
+        freightSurcharges,
+        originTransport,
+        originClearance,
+        originLocal,
+        destTransport,
+        destClearance,
+        destLocal,
+        totalUnit: oceanFreight + freightSurcharges + originTransport + originClearance + originLocal + destTransport + destClearance + destLocal,
+      };
+    });
     const bidPayload = {
       id: newBidId,
       auctionId: auction.id,
       amount: grandTotalUSD,
       grandTotalUSD,
-      currency: biddingCurrency || 'USD',
-      charges: chargeRows,
+      currency: 'USD',
+      charges: normalizedChargeRows,
       proposedCarrier,
       proposedRouting,
       proposedTransitTime,
@@ -471,7 +494,16 @@ export default function BidRoomPage() {
           setUserServerRank(data.rank);
         }
         toast(`Bid of USD $${grandTotalUSD.toFixed(2)} accepted! Authoritative Rank #${data.rank} confirmed.`);
-        submitBid(auction.id, chargeRows, grandTotalUSD, evidenceDocket);
+        submitBid({
+          auctionId: auction.id,
+          charges: normalizedChargeRows,
+          grandTotalUSD,
+          evidenceMetadata: evidenceDocket,
+          bidId: data.bidId,
+          rank: data.rank,
+          bidsCount: data.bidsCount,
+          submittedAt: data.serverTimestamp,
+        });
       })
       .catch((err: any) => {
         setIsSubmittingBid(false);

@@ -742,3 +742,380 @@
     max-height: calc(100dvh - 24px) !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   MOBILE DENSITY + ALIGNMENT OVERRIDES
+   Keep rows compact and aligned without forcing every flex group to wrap.
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  [data-fr8x-mobile-root="true"] {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  [data-fr8x-mobile-root="true"] .view,
+  [data-fr8x-mobile-root="true"] .page {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+    padding: 8px 9px calc(var(--m-bottomnav-height) + env(safe-area-inset-bottom, 0px) + 14px) !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .view > *,
+  [data-fr8x-mobile-root="true"] .page > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  [data-fr8x-mobile-root="true"] p,
+  [data-fr8x-mobile-root="true"] li,
+  [data-fr8x-mobile-root="true"] td,
+  [data-fr8x-mobile-root="true"] label {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .view :is(span, small, a, button, th, b, strong, em) {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] h1 { font-size: 14px !important; line-height: 1.25 !important; }
+  [data-fr8x-mobile-root="true"] h2 { font-size: 12.5px !important; line-height: 1.3 !important; }
+  [data-fr8x-mobile-root="true"] h3 { font-size: 11.5px !important; line-height: 1.3 !important; }
+
+  /* Reset the previous blanket flex-wrap rule. Only intentional toolbars wrap. */
+  [data-fr8x-mobile-root="true"] .view div[style*="display: flex"] {
+    flex-wrap: initial !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .view .head,
+  [data-fr8x-mobile-root="true"] .view .page-header-row,
+  [data-fr8x-mobile-root="true"] .view .cardhead,
+  [data-fr8x-mobile-root="true"] .view [class*="toolbar"],
+  [data-fr8x-mobile-root="true"] .view [class*="actions"],
+  [data-fr8x-mobile-root="true"] .view [class*="filters"] {
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .tablewrap,
+  [data-fr8x-mobile-root="true"] .ui-table-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    border-radius: 8px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  [data-fr8x-mobile-root="true"] .tablewrap table,
+  [data-fr8x-mobile-root="true"] .ui-table {
+    width: max-content !important;
+    min-width: 100% !important;
+    table-layout: auto !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .tablewrap th,
+  [data-fr8x-mobile-root="true"] .ui-table th {
+    padding: 5px 7px !important;
+    font-size: 9.5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .tablewrap td,
+  [data-fr8x-mobile-root="true"] .ui-table td {
+    padding: 5px 7px !important;
+    font-size: 10.5px !important;
+    line-height: 1.25 !important;
+    white-space: nowrap !important;
+    vertical-align: middle !important;
+  }
+
+  /* Compact rate directory cards: aligned route, price, and action rows. */
+  [data-fr8x-mobile-root="true"] .rates-mobile-tablet-view {
+    gap: 8px !important;
+    padding: 8px 0 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .rates-mobile-metrics {
+    gap: 6px !important;
+    margin-bottom: 6px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .rates-mobile-metric-item {
+    min-width: 0 !important;
+    padding: 7px 8px !important;
+    gap: 2px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .rates-mobile-tabs-scroll {
+    gap: 5px !important;
+    margin-inline: -2px;
+    padding: 2px 2px 4px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .rates-mobile-tab-btn {
+    min-height: 29px !important;
+    height: 29px !important;
+    padding: 0 8px !important;
+    gap: 4px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .rates-card-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-card {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+    padding: 9px !important;
+    border: 1px solid var(--m-border) !important;
+    border-radius: 9px !important;
+    background: var(--m-surface) !important;
+    box-shadow: var(--m-shadow-sm) !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-card-header {
+    display: grid !important;
+    grid-template-columns: 16px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-card-header > input[type="checkbox"] {
+    width: 15px !important;
+    height: 15px !important;
+    min-height: 15px !important;
+    margin: 0 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-carrier-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    min-width: 0 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-carrier-icon {
+    display: grid !important;
+    place-items: center !important;
+    width: 27px !important;
+    height: 27px !important;
+    flex: 0 0 27px !important;
+    border-radius: 7px !important;
+    background: #eaf3fb !important;
+    color: #1769aa !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-carrier-title {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    font-weight: 700 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-sp {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    color: var(--m-text-muted) !important;
+    font-size: 9.5px !important;
+    line-height: 1.2 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-corridor {
+    min-width: 0 !important;
+    padding: 7px 8px !important;
+    border: 1px solid #e5edf5 !important;
+    border-radius: 7px !important;
+    background: #f8fbfe !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-route-line {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-port {
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-port-dest { text-align: right !important; }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-port > span {
+    display: block !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    font-weight: 600 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-arrow-track {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2px !important;
+    min-width: 0 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-tt-badge {
+    white-space: nowrap !important;
+    font-size: 8.5px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-route-sub {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    margin-top: 5px !important;
+    padding-top: 5px !important;
+    border-top: 1px solid #e5edf5 !important;
+    color: var(--m-text-muted) !important;
+    font-size: 9.5px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-route-sub > span {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    min-width: 0 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-pricing-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-price-box {
+    min-width: 0 !important;
+    padding: 7px 8px !important;
+    border: 1px solid var(--m-border) !important;
+    border-radius: 7px !important;
+    background: #fff !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-price-label {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    color: var(--m-text-muted) !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-price-label > span {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-price-val {
+    margin-top: 3px !important;
+    color: var(--m-text) !important;
+    font-size: 14px !important;
+    line-height: 1.15 !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-price-val > span,
+  [data-fr8x-mobile-root="true"] .mobile-rate-price-eq {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    color: var(--m-text-muted) !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-meta-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    min-width: 0 !important;
+    color: var(--m-text-secondary) !important;
+    font-size: 10px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-meta-row > * {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-actions-bar {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    padding-bottom: 2px !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-actions-bar::-webkit-scrollbar { display: none !important; }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-action-btn {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 0 7px !important;
+    border: 1px solid var(--m-border-strong) !important;
+    border-radius: 6px !important;
+    background: #fff !important;
+    color: var(--m-text-secondary) !important;
+    font-size: 9.5px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-rate-action-btn.primary {
+    color: #fff !important;
+    border-color: #1769aa !important;
+    background: #1769aa !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .mobile-editor-toggle-btn {
+    min-height: 32px !important;
+    align-self: flex-start !important;
+    font-size: 10.5px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  [data-fr8x-mobile-root="true"] .mobile-rate-card { padding: 8px !important; }
+  [data-fr8x-mobile-root="true"] .mobile-rate-route-line { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) !important; gap: 4px !important; }
+  [data-fr8x-mobile-root="true"] .mobile-rate-price-val { font-size: 12.5px !important; }
+}

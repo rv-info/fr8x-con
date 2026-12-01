@@ -120,6 +120,7 @@ function SingleChatBox({
 
   const contact = getContact(contactId);
   const messages = getMessagesFor(contactId);
+  const latestOutgoingMessageId = [...messages].reverse().find((message) => message.me)?.id;
 
   const cleanName =
     contact?.name && !isRawUUIDOrId(contact.name)
@@ -384,17 +385,16 @@ function SingleChatBox({
                 <div style={{ color: 'var(--text-primary, #1F2937)', fontWeight: 500 }}>{m.text}</div>
                 <small style={{ color: m.status === 'failed' ? '#B91C1C' : 'var(--text-secondary, #64748B)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                   <span>
-                    {m.time}{' '}
-                    {m.me
-                      ? m.status === 'read'
-                        ? '✓✓'
-                        : m.status === 'sending'
-                        ? '…'
-                        : m.status === 'failed'
-                        ? 'Failed'
-                        : '✓'
-                      : ''}
+                    {m.time}
                   </span>
+                  {m.me && m.id === latestOutgoingMessageId && m.status === 'read' && (
+                    <img src="/icons/fr8x-chat-read.svg" width="15" height="15" alt="Seen" title="Seen" style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle' }} />
+                  )}
+                  {m.me && m.id === latestOutgoingMessageId && (m.status === 'sent' || m.status === 'delivered' || !m.status) && (
+                    <img src="/icons/fr8x-chat-sent.svg" width="15" height="15" alt="Sent" title={m.status === 'delivered' ? 'Delivered' : 'Sent'} style={{ display: 'inline-block', flexShrink: 0, verticalAlign: 'middle' }} />
+                  )}
+                  {m.me && m.id === latestOutgoingMessageId && m.status === 'sending' && <span aria-label="Sending">…</span>}
+                  {m.me && m.status === 'failed' && <span>Failed</span>}
                   {m.me && m.status === 'failed' && (
                     <button
                       type="button"

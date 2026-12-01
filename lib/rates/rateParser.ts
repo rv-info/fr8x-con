@@ -821,6 +821,8 @@ function parseSingleBlock(rawText: string): {
     routing: routingExt.routing,
     rateType: rtExt.rateType,
     remarks,
+    visibility: 'public',
+    visibleTo: '',
   };
 
   return {

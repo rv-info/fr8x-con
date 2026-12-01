@@ -713,7 +713,8 @@ export const postDbService = {
     const { data, error } = await supabase
       .from('posts')
       .select('*')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .limit(50);
 
     if (error) return [];
     return (data || []).map((p: any) => ({
@@ -731,6 +732,8 @@ export const postDbService = {
       isPublished: p.is_published !== false,
       status: p.is_published === false ? 'hidden' : 'active',
       isHidden: p.is_published === false,
+      visibility: p.visibility || 'public',
+      visibleTo: p.visible_to || [],
       createdAt: p.created_at,
     }));
   },
@@ -749,6 +752,8 @@ export const postDbService = {
       media_type: (post as any).mediaType || null,
       tags: post.tags || [],
       is_published: !isHidden,
+      visibility: post.visibility || 'public',
+      visible_to: Array.isArray(post.visibleTo) ? post.visibleTo : [],
       updated_at: new Date().toISOString(),
     });
     if (error) return { success: false, error: error.message };

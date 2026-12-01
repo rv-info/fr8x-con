@@ -41,6 +41,12 @@ export interface RateItemDto {
 
 function mapToDbRate(r: any): any {
   const remarksText = (r.remarks || r.remark || '').trim();
+  const visibility = ['private', 'restricted'].includes(String(r.visibility || '').toLowerCase())
+    ? String(r.visibility).toLowerCase()
+    : 'public';
+  const visibleTo = Array.isArray(r.visibleTo ?? r.visible_to)
+    ? (r.visibleTo ?? r.visible_to).filter((uid: unknown): uid is string => typeof uid === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uid))
+    : [];
   return {
     id: r.id || `rate_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
     sp: r.sp || 'Spot Carrier',
@@ -64,6 +70,8 @@ function mapToDbRate(r: any): any {
     is_owner: r.isOwner !== false,
     is_self_posted: r.isSelfPosted !== false,
     status: r.status || 'active',
+    visibility,
+    visible_to: visibility === 'restricted' ? visibleTo : [],
     updated_at: new Date().toISOString(),
   };
 }
@@ -103,16 +111,34 @@ export async function getRateDirectoryPage(options: {
   pol?: string;
   pod?: string;
   sp?: string;
+  viewerUid?: string;
+  isOperator?: boolean;
 }): Promise<RateRow[]> {
   const supabase = getDbClient();
   let query = supabase
     .from('rates')
     .select('*')
-    // The shared directory includes current, explicitly published and expired
-    // records so older rates remain discoverable with their expiry state.
-    .or('status.eq.active,status.is.null,status.eq.published,status.eq.approved,status.eq.live,status.eq.expired')
     .order('created_at', { ascending: false })
     .order('id', { ascending: false });
+
+  const viewerUid = options.viewerUid && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(options.viewerUid)
+      ? options.viewerUid
+      : null;
+  // Keep owner drafts available in their own rates while shared directory rows
+  // remain restricted to active/published/expired statuses.
+  if (options.isOperator) {
+    // Operators may inspect every moderation state; they still use the same
+    // bounded page and ordering as the shared directory.
+    query = query.or('status.eq.active,status.is.null,status.eq.published,status.eq.approved,status.eq.live,status.eq.expired,status.eq.draft,status.eq.suspended,status.eq.inactive,status.eq.deleted,status.eq.archived');
+  } else {
+    // Status and audience are combined in one PostgREST OR expression so that
+    // the privileged server client enforces the same visibility as RLS.
+    const statusFilter = `status.eq.active,status.is.null,status.eq.published,status.eq.approved,status.eq.live,status.eq.expired${viewerUid ? `,owner_uid.eq.${viewerUid},created_by.eq.${viewerUid}` : ''}`;
+    const visibilityFilter = viewerUid
+      ? `visibility.eq.public,visibility.is.null,and(visibility.eq.private,owner_uid.eq.${viewerUid}),and(visibility.eq.restricted,visible_to.cs.{${viewerUid}}),owner_uid.eq.${viewerUid},created_by.eq.${viewerUid}`
+      : 'visibility.eq.public,visibility.is.null';
+    query = query.or(`and(or(${statusFilter}),or(${visibilityFilter}))`);
+  }
 
   if (options.pol) query = query.ilike('pol', `%${options.pol}%`);
   if (options.pod) query = query.ilike('pod', `%${options.pod}%`);
@@ -157,6 +183,8 @@ export function mapRateRowToItem(row: RateRow, viewerUid?: string): import('@/li
     isOwner: isViewerOwner,
     isSelfPosted: isViewerOwner,
     status: row.status === 'expired' || row.status === 'suspended' ? row.status : 'active',
+    visibility: row.visibility || 'public',
+    visibleTo: row.visible_to || [],
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     schemaVersion: 2,

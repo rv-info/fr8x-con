@@ -89,6 +89,7 @@ export default function NexusPage() {
   const [newTopicSubject, setNewTopicSubject] = useState('');
   const [newTopicCategory, setNewTopicCategory] = useState('Routing Strategy');
   const [newTopicBody, setNewTopicBody] = useState('');
+  const [newTopicVisibility, setNewTopicVisibility] = useState<'public' | 'private'>('public');
 
   // Report Modal State (Requirement 11: Render in clear foreground)
   const [reportModalTarget, setReportModalTarget] = useState<{
@@ -220,10 +221,11 @@ export default function NexusPage() {
       toast('Subject and content are required.');
       return;
     }
-    addTopic(newTopicSubject, newTopicCategory, newTopicBody);
+    addTopic(newTopicSubject, newTopicCategory, newTopicBody, newTopicVisibility);
     setShowNewTopicModal(false);
     setNewTopicSubject('');
     setNewTopicBody('');
+    setNewTopicVisibility('public');
   };
 
   const handleTopicReply = () => {
@@ -1190,6 +1192,14 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                   <option value="General Trade">General Trade Discussions</option>
                 </select>
               </div>
+            </div>
+
+            <div className="field" style={{ maxWidth: 320 }}>
+              <label style={{ fontWeight: 700, fontSize: '12px' }}>Audience</label>
+              <select className="input" value={newTopicVisibility} onChange={(e) => setNewTopicVisibility(e.target.value as 'public' | 'private')} style={{ fontSize: '13px' }}>
+                <option value="public">All authenticated members</option>
+                <option value="private">Only me</option>
+              </select>
             </div>
 
             <div className="field" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>

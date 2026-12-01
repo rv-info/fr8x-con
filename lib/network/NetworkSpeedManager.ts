@@ -331,7 +331,6 @@ class NetworkSpeedManager {
       auctionDbService,
       rateDbService,
     } = await import('@/lib/supabase/db');
-    const { createClient } = await import('@/lib/supabase/client');
 
     for (const item of queue) {
       try {
@@ -364,25 +363,6 @@ class NetworkSpeedManager {
         } else if (item.actionType === 'create_auction') {
           if (item.payload && item.payload.id) {
             await auctionDbService.upsertAuction(item.payload);
-          }
-        } else if (item.actionType === 'submit_bid') {
-          if (item.payload && item.payload.auctionId && item.payload.bid) {
-            await auctionDbService.submitBid({ ...item.payload.bid, auctionId: item.payload.auctionId });
-            if (item.payload.bid.evidenceDocket) {
-              try {
-                const supabase = createClient();
-                await supabase.from('audit_logs').insert({
-                  action: 'SUBMIT_BID_EVIDENCE',
-                  target_id: item.payload.bid.evidenceDocket.docketRef,
-                  details: {
-                    ...item.payload.bid.evidenceDocket,
-                    auctionId: item.payload.auctionId,
-                    grandTotalUSD: item.payload.bid.grandTotalUSD,
-                    status: 'VERIFIED_LEGAL_EVIDENCE',
-                  },
-                });
-              } catch {}
-            }
           }
         } else if (item.actionType === 'create_rate' || item.actionType === 'update_rate') {
           if (item.payload && item.payload.id) {

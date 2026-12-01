@@ -1403,6 +1403,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           routing,
           rateType,
           remarks,
+          visibility: rates.find((rate) => rate.id === editingRateId)?.visibility || 'public',
+          visibleTo: rates.find((rate) => rate.id === editingRateId)?.visibleTo?.join(', ') || '',
         }}
         onSave={async (data) => {
           addMyRate({
@@ -1421,6 +1423,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             rateType: data.rateType,
             route: data.routing,
             remark: data.remarks,
+            visibility: data.visibility,
+            visibleTo: data.visibleTo.split(/[\s,;]+/).filter(Boolean),
           });
           setEditingRateId(null);
           handleClearForm(false);
@@ -1444,6 +1448,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             rateType: data.rateType,
             route: data.routing,
             remark: data.remarks,
+            visibility: data.visibility,
+            visibleTo: data.visibleTo.split(/[\s,;]+/).filter(Boolean),
           });
           setEditingRateId(null);
           handleClearForm(false);
@@ -1467,6 +1473,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             rateType: data.rateType,
             route: data.routing,
             remark: data.remarks,
+            visibility: data.visibility,
+            visibleTo: data.visibleTo.split(/[\s,;]+/).filter(Boolean),
           });
           setEditingRateId(null);
           handleClearForm(false);

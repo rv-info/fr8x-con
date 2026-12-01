@@ -39,6 +39,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { Auction, SubmittedBid } from '@/lib/types';
+import { getAuctionEndAt, getAuctionStartAt, resolveAuctionLifecycleStatus } from '@/lib/auctions/lifecycle';
 import { formatNumber } from '@/lib/utils';
 
 export default function AuctionsPage() {
@@ -52,13 +53,14 @@ export default function AuctionsPage() {
     'overview' | 'live' | 'posted' | 'participated' | 'drafts' | 'results' | 'closed' | 'expired'
   >('overview');
   const [searchTerm, setSearchTerm] = useState('');
+  const [lifecycleNow, setLifecycleNow] = useState(() => new Date());
   const [selectedAuctionModal, setSelectedAuctionModal] = useState<Auction | null>(null);
   const [selectedProfileName, setSelectedProfileName] = useState<string | null>(null);
   const [cancellingAuction, setCancellingAuction] = useState<Auction | null>(null);
 
   // Deduplicate auctions and filter out any dummy records
   const cleanAuctions = React.useMemo(() => {
-    const seenSigs = new Set<string>();
+    const seenIds = new Set<string>();
     const result: Auction[] = [];
     for (const a of auctions) {
       if (!a || !a.id) continue;
@@ -66,13 +68,37 @@ export default function AuctionsPage() {
       if (['RA-2026-0842', 'GB-2026-0311', 'RA-2026-0901', 'RA-2026-0788'].includes(a.id)) {
         continue;
       }
-      const sig = `${a.creatorUid}_${a.shipment?.pol}_${a.shipment?.pod}_${a.shipment?.commodity}_${a.containers?.[0]?.equipmentType}_${a.startDate}`;
-      if (seenSigs.has(sig)) continue;
-      seenSigs.add(sig);
-      result.push(a);
+      if (seenIds.has(a.id)) continue;
+      seenIds.add(a.id);
+      result.push({
+        ...a,
+        status: resolveAuctionLifecycleStatus({
+          status: a.status,
+          start_date: a.startDate,
+          start_time: a.startTime,
+          timezone: a.timezone,
+          duration_minutes: a.durationMinutes,
+          end_date_time: a.endDateTime,
+          is_published: a.isPublished,
+          payment_status: a.paymentStatus,
+        }, lifecycleNow),
+      });
     }
     return result;
-  }, [auctions]);
+  }, [auctions, lifecycleNow]);
+
+  React.useEffect(() => {
+    const now = Date.now();
+    const nextBoundary = cleanAuctions
+      .filter((auction) => auction.isPublished && (auction.paymentStatus === 'paid' || auction.paymentStatus === 'waived_promotional') && (auction.status === 'Live' || auction.status === 'Draft'))
+      .flatMap((auction) => [getAuctionStartAt({ start_date: auction.startDate, start_time: auction.startTime, timezone: auction.timezone }), getAuctionEndAt({ start_date: auction.startDate, start_time: auction.startTime, timezone: auction.timezone, duration_minutes: auction.durationMinutes, end_date_time: auction.endDateTime })])
+      .map((date) => date?.getTime() ?? Number.NaN)
+      .filter((timestamp) => Number.isFinite(timestamp) && timestamp > now)
+      .sort((left, right) => left - right)[0];
+    if (!nextBoundary) return;
+    const timer = window.setTimeout(() => setLifecycleNow(new Date()), Math.min(Math.max(nextBoundary - now + 100, 1_000), 2_147_000_000));
+    return () => window.clearTimeout(timer);
+  }, [cleanAuctions]);
 
   // Derived filtered lists
   const liveAuctions = cleanAuctions.filter((a) => a.status === 'Live');

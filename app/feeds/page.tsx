@@ -427,6 +427,7 @@ export default function FeedsPage() {
   // Post Composer
   const [postText, setPostText] = useState('');
   const [composerPostType, setComposerPostType] = useState<PostType>('general');
+  const [composerVisibility, setComposerVisibility] = useState<'public' | 'private'>('public');
 
   // Post Menu & Edit State
   const [openMenuPostId, setOpenMenuPostId] = useState<string | number | null>(null);
@@ -859,7 +860,7 @@ export default function FeedsPage() {
     setIsPostingFeed(true);
     try {
       const sanitized = sanitizeRichTextPost(postText.trim());
-      addPost(sanitized, composerPostType);
+      addPost(sanitized, composerPostType, composerVisibility);
       setPostText('');
     } finally {
       setTimeout(() => setIsPostingFeed(false), 800);
@@ -1898,6 +1899,13 @@ export default function FeedsPage() {
               />
             </div>
             <div className="compose-footer" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginRight: 'auto', fontSize: 11, color: 'var(--text-secondary, #64748B)' }}>
+                Audience
+                <select className="input" value={composerVisibility} onChange={(e) => setComposerVisibility(e.target.value as 'public' | 'private')} style={{ height: 30, width: 'auto', fontSize: 11 }}>
+                  <option value="public">All members</option>
+                  <option value="private">Only me</option>
+                </select>
+              </label>
 
               <button type="submit" className="btn primary" disabled={isPostingFeed || !postText.trim()} style={{ padding: '0 16px', height: '32px' }}>
                 {isPostingFeed ? 'Posting...' : <><Send size={13} /> Post Update</>}

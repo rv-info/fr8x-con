@@ -41,6 +41,8 @@ export interface RateFormData {
   routing: string;
   rateType: string;
   remarks: string;
+  visibility: 'public' | 'private' | 'restricted';
+  visibleTo: string;
 }
 
 export const CONTAINER_20_OPTIONS = [
@@ -117,6 +119,8 @@ export function RatesEditorModal({
   const [routing, setRouting] = useState(initialData?.routing || '');
   const [rateType, setRateType] = useState(initialData?.rateType || 'Direct Spot');
   const [remarks, setRemarks] = useState(initialData?.remarks || '');
+  const [visibility, setVisibility] = useState<'public' | 'private' | 'restricted'>(initialData?.visibility || 'public');
+  const [visibleToText, setVisibleToText] = useState(initialData?.visibleTo || '');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // AI Natural-Language Rate Entry State
@@ -211,6 +215,8 @@ export function RatesEditorModal({
         setRouting(initialData.routing || '');
         setRateType(initialData.rateType || 'Direct Spot');
         setRemarks(initialData.remarks || '');
+        setVisibility(initialData.visibility || 'public');
+        setVisibleToText(initialData.visibleTo || '');
       } else if (!editingRateId && justOpened) {
         handleClearForm(false);
       }
@@ -230,9 +236,11 @@ export function RatesEditorModal({
       validDate.trim() ||
       transitTime.trim() ||
       routing.trim() ||
-      remarks.trim()
+      remarks.trim() ||
+      visibility !== 'public' ||
+      visibleToText.trim()
     );
-  }, [carrier, por, pol, pod, fpod, d20, h40, freeTime, validDate, transitTime, routing, remarks]);
+  }, [carrier, por, pol, pod, fpod, d20, h40, freeTime, validDate, transitTime, routing, remarks, visibility, visibleToText]);
 
   const handleClose = () => {
     if (isDirty && !editingRateId) {
@@ -259,6 +267,8 @@ export function RatesEditorModal({
     setRouting('');
     setRateType('Direct Spot');
     setRemarks('');
+    setVisibility('public');
+    setVisibleToText('');
     setAiInput('');
     setParsedResults(null);
     setActiveRecordIndex(0);
@@ -292,6 +302,12 @@ export function RatesEditorModal({
       toast('Please select a validity date for this rate quotation.');
       return null;
     }
+    const visibleTo = visibleToText.split(/[\s,;]+/).filter(Boolean);
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (visibility === 'restricted' && (visibleTo.length === 0 || visibleTo.some((uid) => !uuidPattern.test(uid)))) {
+      toast('Add one or more valid account UUIDs for a restricted rate.');
+      return null;
+    }
 
     return {
       carrier: carrier.trim(),
@@ -309,6 +325,8 @@ export function RatesEditorModal({
       routing: routing.trim() || 'Direct Ocean Service',
       rateType: rateType || 'Direct Spot',
       remarks: remarks.trim(),
+      visibility,
+      visibleTo: visibleTo.join(','),
     };
   };
 
@@ -1011,6 +1029,18 @@ export function RatesEditorModal({
               onChange={(e) => setRemarks(e.target.value)}
             />
           </div>
+        </div>
+
+        <div className="field" style={{ maxWidth: 360, marginTop: 10 }}>
+          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Audience</label>
+          <select className="input" value={visibility} onChange={(e) => setVisibility(e.target.value as 'public' | 'private' | 'restricted')} style={{ height: 34, fontSize: 12 }}>
+            <option value="public">Shared with all authenticated members</option>
+            <option value="private">Private · only visible to my account</option>
+            <option value="restricted">Selected member accounts</option>
+          </select>
+          {visibility === 'restricted' && (
+            <input className="input" value={visibleToText} onChange={(e) => setVisibleToText(e.target.value)} placeholder="Allowed account UUIDs, comma separated" style={{ height: 34, marginTop: 6, fontSize: 11 }} />
+          )}
         </div>
 
         {/* Modal Action Bar (Fixed at bottom) */}

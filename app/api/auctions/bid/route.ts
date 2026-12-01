@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { authenticateUserSession, authenticateGodfatherOperator } from '@/lib/auth-guard';
 import { redis } from '@/lib/redis';
+import { getAuctionEndAt, getAuctionStartAt, resolveAuctionLifecycleStatus } from '@/lib/auctions/lifecycle';
 
 export const runtime = 'nodejs';
 export const maxDuration = 10;
@@ -72,20 +73,37 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Auction not found' }, { status: 404 });
     }
 
-    // Server-enforced auction status rules
-    const normalizedStatus = (auction.status || '').toLowerCase();
-    if (normalizedStatus === 'cancelled' || normalizedStatus === 'closed' || normalizedStatus === 'settled') {
+    // Server-enforced status, payment and schedule rules.
+    const now = new Date();
+    const lifecycleStatus = resolveAuctionLifecycleStatus(auction, now);
+    if (lifecycleStatus !== auction.status) {
+      const { error: lifecycleError } = await supabase
+        .from('auctions')
+        .update({ status: lifecycleStatus, updated_at: now.toISOString() })
+        .eq('id', auctionId);
+      if (lifecycleError) console.error('[API/auctions/bid] lifecycle status persistence failed', { auctionId, lifecycleStatus, error: lifecycleError.message });
+    }
+    if (lifecycleStatus !== 'Live') {
       return NextResponse.json(
-        { success: false, error: `Bidding rejected: Auction is currently '${auction.status}' and closed to new bids.` },
-        { status: 400 }
+        { success: false, error: lifecycleStatus === 'Expired'
+          ? 'Bidding rejected: The bidding window has expired and the auction has been moved to completed bidding.'
+          : `Bidding rejected: Auction is currently '${lifecycleStatus}' and is not open for bids.` },
+        { status: 409 }
       );
     }
 
-    // Server-controlled timing enforcement
-    if (auction.end_date_time && new Date(auction.end_date_time) < new Date()) {
+    const auctionStartAt = getAuctionStartAt(auction);
+    const auctionEndAt = getAuctionEndAt(auction);
+    if (!auctionStartAt || !auctionEndAt) {
       return NextResponse.json(
-        { success: false, error: 'Bidding rejected: Auction bidding window has closed.' },
-        { status: 400 }
+        { success: false, error: 'Bidding rejected: This auction has an invalid bidding schedule. Contact the auction owner.' },
+        { status: 409 }
+      );
+    }
+    if (now.getTime() < auctionStartAt.getTime() || now.getTime() >= auctionEndAt.getTime()) {
+      return NextResponse.json(
+        { success: false, error: now.getTime() < auctionStartAt.getTime() ? 'Bidding has not opened yet.' : 'Bidding rejected: Auction bidding window has closed.' },
+        { status: 409 }
       );
     }
 
@@ -129,16 +147,16 @@ export async function POST(req: NextRequest) {
 
     // A specific-bidder auction is an invitation-only tender. The invitation
     // list is persisted on the auction instead of trusting UI state.
-    if ((auction.auction_type || '').toLowerCase() === 'specific bidder') {
+    if (String(auction.auction_type || '').toLowerCase() === 'specific bidder') {
       const selectedBidders = Array.isArray((auction as any).selected_bidders)
         ? (auction as any).selected_bidders
         : Array.isArray((auction as any).selectedBidders)
         ? (auction as any).selectedBidders
         : [];
       const isInvited = selectedBidders.some((bidder: any) => {
-        const bId = String(bidder?.id || bidder?.uid || bidder?.userId || bidder?.user_id || '');
+        const bId = String(bidder?.id || bidder?.uid || bidder?.userId || bidder?.user_id || '').toLowerCase();
         const bComp = String(bidder?.company || bidder?.company_name || '').trim().toLowerCase();
-        return (bId && bId === callerUid) || (bidderCompany && bComp && bidderCompany === bComp);
+        return (bId && bId === callerUid.toLowerCase()) || (bidderCompany && bComp && bidderCompany === bComp);
       });
       if (!isInvited) {
         return NextResponse.json(
@@ -187,6 +205,23 @@ export async function POST(req: NextRequest) {
         { success: false, error: 'Duplicate request: A bid with this ID was already accepted.' },
         { status: 409 }
       );
+    }
+
+    const rulesValue = auction.rules;
+    const rules = rulesValue && typeof rulesValue === 'object' && !Array.isArray(rulesValue) ? rulesValue : {};
+    const configuredBidLimit = Number(rules.bidLimit);
+    const bidLimit = [1, 3, 5].includes(configuredBidLimit) ? configuredBidLimit : 5;
+    const { count: existingBidCount, error: bidCountError } = await supabase
+      .from('auction_bids')
+      .select('id', { count: 'exact', head: true })
+      .eq('auction_id', auctionId)
+      .eq('bidder_uid', callerUid)
+      .eq('status', 'active');
+    if (bidCountError) {
+      return NextResponse.json({ success: false, error: 'Unable to verify your previous bids. Please try again.' }, { status: 500 });
+    }
+    if ((existingBidCount || 0) >= bidLimit) {
+      return NextResponse.json({ success: false, error: `Bid limit reached: this auction allows ${bidLimit} submissions per bidder.` }, { status: 409 });
     }
 
     // Insert bid into auction_bids
@@ -253,7 +288,6 @@ export async function POST(req: NextRequest) {
 
     // Check Anti-Sniping (Auto-Extension): if active bid arrives within final 2 minutes, extend by 3 minutes
     let newEndDateTime: string | null = null;
-    const rules = (auction.rules || {}) as any;
     if (rules.autoExtension && auction.end_date_time) {
       const nowMs = Date.now();
       const closeMs = new Date(auction.end_date_time).getTime();

@@ -233,6 +233,8 @@ export interface RateRow {
   is_owner:       boolean | null;
   is_self_posted: boolean | null;
   status:         string | null;
+  visibility?:    'public' | 'private' | 'restricted' | null;
+  visible_to?:    string[] | null;
   created_at:     string;
   updated_at:     string;
 }
@@ -266,6 +268,9 @@ export interface AuctionRow {
   containers:           Json;
   origin_charges:       Json | null;
   destination_charges:  Json | null;
+  selected_bidders?: Json;
+  blocked_bidders?: Json;
+  rules?: Json;
   created_at:           string;
   updated_at:           string;
 }
@@ -311,6 +316,8 @@ export interface PostRow {
   comments_count:  number | null;
   tags:            string[] | null;
   is_published:    boolean | null;
+  visibility?:     'public' | 'private' | 'restricted' | null;
+  visible_to?:     string[] | null;
   created_at:      string;
   updated_at:      string;
 }

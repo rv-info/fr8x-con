@@ -44,22 +44,67 @@ function mapToDbAuction(a: any): any {
     blocked_bidders: Array.isArray(a.blockedBidders ?? a.blocked_bidders)
       ? (a.blockedBidders ?? a.blocked_bidders)
       : [],
+    rules: a.rules && typeof a.rules === 'object' ? a.rules : {},
     updated_at: new Date().toISOString(),
   };
 }
 
-export async function getAuctions(): Promise<AuctionRow[]> {
+export async function getAuctions(options: { offset?: number; limit?: number } = {}): Promise<AuctionRow[]> {
+  const offset = Math.max(0, Math.trunc(options.offset || 0));
+  const limit = Math.min(Math.max(Math.trunc(options.limit || 50), 1), 100);
   const supabase = getDbClient();
   const { data, error } = await supabase
     .from('auctions')
     .select('*')
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false })
+    .range(offset, offset + limit - 1);
 
   if (error) {
     console.error('[lib/db/auctions] getAuctions error:', error.message);
     throw new Error(`Failed to get auctions: ${error.message}`);
   }
   return data || [];
+}
+
+export function mapAuctionRowToItem(row: AuctionRow, status = row.status || 'Draft'): Record<string, unknown> {
+  return {
+    ...row,
+    creatorUid: row.creator_uid || '',
+    creatorName: row.creator_name || '',
+    creatorCompany: row.creator_company || '',
+    auctionType: row.auction_type || 'Specific bidder',
+    startDate: row.start_date || '',
+    startTime: row.start_time || '00:00',
+    durationMinutes: row.duration_minutes || 120,
+    endDateTime: row.end_date_time || '',
+    timezone: row.timezone || 'UTC',
+    status,
+    rank: row.rank || 'Pending',
+    timeLeft: row.time_left || '',
+    isPublished: Boolean(row.is_published),
+    publishedAt: row.published_at || undefined,
+    competitionCeiling: row.competition_ceiling ?? undefined,
+    bidsSubmittedCount: row.bids_submitted_count || 0,
+    paymentStatus: row.payment_status || 'unpaid',
+    postingFeeINR: row.posting_fee_inr ?? 300,
+    shipment: row.shipment || {},
+    containers: row.containers || [],
+    originCharges: row.origin_charges || {},
+    destinationCharges: row.destination_charges || {},
+    selectedBidders: row.selected_bidders || [],
+    blockedBidders: row.blocked_bidders || [],
+    rules: row.rules || {},
+    bids: [],
+  };
+}
+
+export async function updateAuctionLifecycleStatus(id: string, status: string): Promise<void> {
+  const supabase = getDbClient();
+  const { error } = await supabase
+    .from('auctions')
+    .update({ status, updated_at: new Date().toISOString() })
+    .eq('id', id);
+  if (error) throw new Error(`Failed to update auction lifecycle: ${error.message}`);
 }
 
 export async function getAuctionById(id: string): Promise<AuctionRow | null> {

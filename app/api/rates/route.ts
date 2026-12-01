@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getRateDirectoryPage, getRateById, mapRateRowToItem, saveRate, deleteRate } from '@/lib/db/rates';
 import { authenticateUserSession, authenticateGodfatherOperator } from '@/lib/auth-guard';
 import { redis } from '@/lib/redis';
+import { getBlockedUserIds, isBlockedAuthor } from '@/lib/shared-content-access';
 
 export async function GET(req: NextRequest) {
   const userAuth = authenticateUserSession(req, { allowUnverified: true });
@@ -21,10 +22,20 @@ export async function GET(req: NextRequest) {
     const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(Math.trunc(requestedLimit), 1), 100) : 50;
     const offset = Number.isFinite(requestedOffset) ? Math.min(Math.max(Math.trunc(requestedOffset), 0), 100000) : 0;
 
-    const rows = await getRateDirectoryPage({ pol, pod, sp, offset, limit });
+    const rows = await getRateDirectoryPage({
+      pol,
+      pod,
+      sp,
+      offset,
+      limit,
+      viewerUid: userAuth.user?.uid,
+      isOperator: gfAuth.authenticated,
+    });
+    const blockedUids = await getBlockedUserIds(userAuth.user?.uid || gfAuth.operator?.uid);
+    const visibleRows = rows.filter((row) => !isBlockedAuthor(row.owner_uid || row.created_by, blockedUids));
     const hasMore = rows.length > limit;
-    const rates = rows.slice(0, limit).map((row) => mapRateRowToItem(row, userAuth.user?.uid));
-    return NextResponse.json({ success: true, rates, limit, offset, nextOffset: offset + rates.length, hasMore }, { status: 200 });
+    const rates = visibleRows.slice(0, limit).map((row) => mapRateRowToItem(row, userAuth.user?.uid));
+    return NextResponse.json({ success: true, rates, limit, offset, nextOffset: offset + Math.min(rows.length, limit), hasMore }, { status: 200 });
   } catch (err: any) {
     console.error('[API/rates] GET error:', err);
     return NextResponse.json(
@@ -57,7 +68,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const body = await req.json().catch(() => null);
+    let body = await req.json().catch(() => null);
     if (!body || !body.id) {
       return NextResponse.json(
         { success: false, error: 'Valid rate payload with id is required' },
@@ -78,6 +89,11 @@ export async function POST(req: NextRequest) {
             { status: 403 }
           );
         }
+        body = { ...existing, ...body };
+      }
+      if (existing) {
+        body.visibility ??= existing.visibility || 'public';
+        body.visibleTo ??= existing.visible_to || [];
       }
       body.createdBy = userAuth.user!.uid;
       body.ownerUid = userAuth.user!.uid;
