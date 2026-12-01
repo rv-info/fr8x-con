@@ -2484,6 +2484,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
       }).then(() => {}).catch(() => {});
     } catch {}
 
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      queueAction('submit_bid', { auctionId, bid: newBid }, user.uid);
+    }
+
     eventBus.recordEvent({
       eventType: 'auction_bid',
       actorId: user.uid,

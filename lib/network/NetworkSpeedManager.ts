@@ -364,6 +364,14 @@ class NetworkSpeedManager {
           if (item.payload && item.payload.id) {
             await auctionDbService.upsertAuction(item.payload);
           }
+        } else if (item.actionType === 'submit_bid') {
+          if (item.payload && item.payload.auctionId && item.payload.bid) {
+            await fetch('/api/auctions/bid', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(item.payload),
+            }).catch(() => {});
+          }
         } else if (item.actionType === 'create_rate' || item.actionType === 'update_rate') {
           if (item.payload && item.payload.id) {
             await rateDbService.upsertRate(item.payload);

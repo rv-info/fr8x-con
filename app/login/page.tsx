@@ -1604,6 +1604,19 @@ export default function LoginPage() {
             padding: max(16px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)) !important;
             box-sizing: border-box !important;
           }
+          .login-page-shell .login-card {
+            background: rgba(255, 255, 255, 0.10) !important;
+            background-color: rgba(255, 255, 255, 0.10) !important;
+            border-color: rgba(255, 255, 255, 0.56) !important;
+            backdrop-filter: blur(6px) saturate(135%);
+            -webkit-backdrop-filter: blur(6px) saturate(135%);
+          }
+          .login-page-shell .login-card-header,
+          .login-page-shell .login-card-body,
+          .login-page-shell .login-card-footer {
+            background: transparent !important;
+            background-color: transparent !important;
+          }
           .login-composition { max-width: 440px !important; padding: 0 !important; gap: 0 !important; }
           .login-card { border-radius: 12px !important; box-shadow: 0 12px 38px -18px rgba(15, 23, 42, 0.32) !important; }
           .login-card-body { padding: 16px !important; }
