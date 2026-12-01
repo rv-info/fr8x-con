@@ -105,6 +105,14 @@ export function getAuthorizedOperatorEmail(): string {
   );
 }
 
+export function isAuthorizedOperatorEmail(email: string): boolean {
+  const normalized = email.trim().toLowerCase();
+  return (
+    normalized === DEFAULT_GODFATHER_OPERATOR_EMAIL ||
+    normalized === getAuthorizedOperatorEmail().toLowerCase()
+  );
+}
+
 /**
  * Validates candidate password using multi-layer verification:
  * 1. Runtime-updated credentials (from recent password reset)

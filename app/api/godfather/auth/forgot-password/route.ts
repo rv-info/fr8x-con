@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
-import { getAuthorizedOperatorEmail } from '@/lib/godfather/operator-store';
+import { isAuthorizedOperatorEmail } from '@/lib/godfather/operator-store';
 import {
   createRecoveryChallenge,
   hashRecoveryOtp,
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
 
     // Look up existing Supabase Auth user via profiles or generateLink
     let targetUserId: string | null = null;
-    let isAuthorized = normalizedEmail === getAuthorizedOperatorEmail().toLowerCase();
+    let isAuthorized = isAuthorizedOperatorEmail(normalizedEmail);
 
     const { data: profileRow } = await admin
       .from('profiles')
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    if (!targetUserId || !isAuthorized) {
+    if (!isAuthorized) {
       // Do not reveal whether unrelated accounts exist
       return NextResponse.json({
         success: true,
@@ -122,7 +122,7 @@ export async function POST(req: NextRequest) {
     const expiresAt = new Date(Date.now() + ttlSeconds * 1000).toISOString();
 
     const created = await createRecoveryChallenge(admin, {
-      userId: targetUserId,
+      userId: targetUserId || '',
       email: normalizedEmail,
       otpSalt: salt,
       otpHash: hash,

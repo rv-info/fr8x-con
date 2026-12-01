@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
-import { getAuthorizedOperatorEmail, updateOperatorPassword } from '@/lib/godfather/operator-store';
+import { isAuthorizedOperatorEmail, updateOperatorPassword } from '@/lib/godfather/operator-store';
 import {
   getLatestActiveChallenge,
   saveOperatorCredentialHash,
@@ -156,8 +156,8 @@ export async function POST(req: NextRequest) {
     }
 
     // Verify administrator authorization
-    const authorizedEmail = getAuthorizedOperatorEmail().toLowerCase();
-    let isAuthorized = email === authorizedEmail;
+    const isOperator = isAuthorizedOperatorEmail(email);
+    let isAuthorized = isOperator;
     if (!isAuthorized && challenge.user_id) {
       const { data: profile } = await admin
         .from('profiles')
@@ -213,7 +213,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Persist salted PBKDF2-HMAC-SHA512 credential hash durably for operator login
-    if (email === authorizedEmail) {
+    if (isOperator) {
       const { salt, hash } = hashPassword(newPassword);
       await saveOperatorCredentialHash(admin, email, salt, hash, correlationId);
       updateOperatorPassword(newPassword);

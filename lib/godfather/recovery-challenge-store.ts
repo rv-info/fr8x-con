@@ -65,38 +65,40 @@ export async function createRecoveryChallenge(
   const maxAttempts = params.maxAttempts ?? 5;
   const nowIso = new Date().toISOString();
 
-  // 1. Try primary table
-  const { error: invalidateError } = await admin
-    .from('godfather_recovery_challenges')
-    .update({ invalidated_at: nowIso })
-    .eq('email', normalizedEmail)
-    .is('used_at', null)
-    .is('invalidated_at', null);
-
-  if (!invalidateError) {
-    const { data: inserted, error: insertErr } = await admin
+  // 1. Try primary table (requires valid UUID user_id)
+  if (params.userId) {
+    const { error: invalidateError } = await admin
       .from('godfather_recovery_challenges')
-      .insert({
-        user_id: params.userId,
-        email: normalizedEmail,
-        otp_salt: params.otpSalt,
-        otp_hash: params.otpHash,
-        attempts: 0,
-        max_attempts: maxAttempts,
-        expires_at: params.expiresAt,
-        correlation_id: params.correlationId,
-      })
-      .select('id')
-      .single();
+      .update({ invalidated_at: nowIso })
+      .eq('email', normalizedEmail)
+      .is('used_at', null)
+      .is('invalidated_at', null);
 
-    if (!insertErr && inserted?.id) {
-      return { ok: true, challengeId: inserted.id, storage: 'table' };
+    if (!invalidateError) {
+      const { data: inserted, error: insertErr } = await admin
+        .from('godfather_recovery_challenges')
+        .insert({
+          user_id: params.userId,
+          email: normalizedEmail,
+          otp_salt: params.otpSalt,
+          otp_hash: params.otpHash,
+          attempts: 0,
+          max_attempts: maxAttempts,
+          expires_at: params.expiresAt,
+          correlation_id: params.correlationId,
+        })
+        .select('id')
+        .single();
+
+      if (!insertErr && inserted?.id) {
+        return { ok: true, challengeId: inserted.id, storage: 'table' };
+      }
+      if (!isMissingChallengeTableError(insertErr)) {
+        return { ok: false, error: insertErr?.message || 'challenge_insert_failed' };
+      }
+    } else if (!isMissingChallengeTableError(invalidateError)) {
+      return { ok: false, error: invalidateError.message || 'prior_challenge_invalidation_failed' };
     }
-    if (!isMissingChallengeTableError(insertErr)) {
-      return { ok: false, error: insertErr?.message || 'challenge_insert_failed' };
-    }
-  } else if (!isMissingChallengeTableError(invalidateError)) {
-    return { ok: false, error: invalidateError.message || 'prior_challenge_invalidation_failed' };
   }
 
   // 2. Fallback to audit_logs (always present in production schema)

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
-import { getAuthorizedOperatorEmail, verifyOperatorPassword } from '@/lib/godfather/operator-store';
+import { isAuthorizedOperatorEmail, verifyOperatorPassword } from '@/lib/godfather/operator-store';
 import { getLatestOperatorCredentialHash } from '@/lib/godfather/recovery-challenge-store';
 import { createAdminClient, getDbClient } from '@/lib/supabase/server';
 import { createSignedSessionToken, generateSecureToken, verifyPassword } from '@/lib/crypto';
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
       process.env.SUPABASE_PUBLISHABLE_KEY ||
       process.env.SUPABASE_ANON_KEY;
-    const authorizedEmail = getAuthorizedOperatorEmail().toLowerCase();
+    const isOperator = isAuthorizedOperatorEmail(email);
     let uid = '';
     let isAuthorizedAdmin = false;
     let role = '';
@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({ email, password });
       if (!authError && authData.user && authData.session?.access_token) {
         uid = authData.user.id;
-        isAuthorizedAdmin = email === authorizedEmail;
+        isAuthorizedAdmin = isOperator;
         role = isAuthorizedAdmin ? 'godfather_owner' : '';
         displayName = authData.user.user_metadata?.full_name || authData.user.email || 'Administrator';
 
@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
 
     // Fallback: Direct PBKDF2-HMAC-SHA512 hashed operator credential verification
     // for the authorized Godfather operator email.
-    if (!uid && email === authorizedEmail) {
+    if (!uid && isOperator) {
       const admin = createAdminClient();
       let hashMatched = false;
 
