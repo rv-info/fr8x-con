@@ -43,7 +43,7 @@ function hashRecoveryOtp(otp: string): { salt: string; hash: string } {
 export async function POST(req: NextRequest) {
   const correlationId = generateCorrelationId();
   const genericMessage =
-    'If an authorized administrator account exists for this email address, a 6-digit recovery code has been sent to its registered mailbox.';
+    'If an eligible administrator account exists, a recovery code will be sent to its registered mailbox.';
 
   try {
     const body: unknown = await req.json().catch(() => ({}));
@@ -121,12 +121,19 @@ export async function POST(req: NextRequest) {
 
     // Single-active-challenge policy: invalidate any prior unused challenges for this email
     const nowIso = new Date().toISOString();
-    await admin
+    const { error: invalidateError } = await admin
       .from('godfather_recovery_challenges')
       .update({ invalidated_at: nowIso })
       .eq('email', normalizedEmail)
       .is('used_at', null)
       .is('invalidated_at', null);
+    if (invalidateError) {
+      console.error('[GODFATHER_RECOVERY]', { correlationId, stage: 'prior_challenge_invalidation_failed', code: invalidateError.code });
+      return NextResponse.json(
+        { error: 'Recovery service temporarily unavailable. Please try again later.', correlationId },
+        { status: 503 }
+      );
+    }
 
     const otp = generateSecureOtp(6);
     const { salt, hash } = hashRecoveryOtp(otp);
@@ -166,6 +173,12 @@ export async function POST(req: NextRequest) {
     );
 
     if (!delivery.success || delivery.provider === 'MOCK_SANDBOX' || delivery.provider === 'Sandbox_Mock') {
+      await admin
+        .from('godfather_recovery_challenges')
+        .update({ invalidated_at: new Date().toISOString() })
+        .eq('correlation_id', correlationId)
+        .is('used_at', null)
+        .is('invalidated_at', null);
       console.error('[GODFATHER_RECOVERY]', {
         correlationId,
         stage: 'email_dispatch_failed',

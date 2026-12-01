@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
-import { getAuthorizedOperatorEmail, updateOperatorPassword } from '@/lib/godfather/operator-store';
+import { getAuthorizedOperatorEmail } from '@/lib/godfather/operator-store';
 import { sendPasswordChangedConfirmation } from '@/lib/mailer';
 import { createAdminClient } from '@/lib/supabase/server';
 
@@ -101,11 +101,14 @@ export async function POST(req: NextRequest) {
 
     const nowMs = Date.now();
     const expiresMs = new Date(challenge.expires_at).getTime();
-    if (Number.isNaN(expiresMs) || nowMs > expiresMs) {
+    if (Number.isNaN(expiresMs) || nowMs >= expiresMs) {
       await admin
         .from('godfather_recovery_challenges')
         .update({ invalidated_at: new Date().toISOString() })
-        .eq('id', challenge.id);
+        .eq('id', challenge.id)
+        .eq('attempts', challenge.attempts)
+        .is('used_at', null)
+        .is('invalidated_at', null);
       return NextResponse.json(
         { error: 'Recovery code expired. Request a new code.', correlationId },
         { status: 400 }
@@ -116,10 +119,22 @@ export async function POST(req: NextRequest) {
     const maxAttempts = Number(challenge.max_attempts || 5);
 
     if (nextAttempts > maxAttempts) {
-      await admin
+      const { data: invalidatedChallenge, error: invalidateError } = await admin
         .from('godfather_recovery_challenges')
         .update({ invalidated_at: new Date().toISOString() })
-        .eq('id', challenge.id);
+        .eq('id', challenge.id)
+        .eq('attempts', challenge.attempts)
+        .is('used_at', null)
+        .is('invalidated_at', null)
+        .select('id')
+        .maybeSingle();
+      if (invalidateError) {
+        console.error('[GODFATHER_RECOVERY]', { correlationId, stage: 'challenge_lock_update_failed', code: invalidateError.code });
+        return NextResponse.json({ error: 'Recovery service temporarily unavailable. Request a new code later.', correlationId }, { status: 503 });
+      }
+      if (!invalidatedChallenge) {
+        return NextResponse.json({ error: 'Recovery code was already used or replaced. Request a new code.', correlationId }, { status: 409 });
+      }
       return NextResponse.json(
         { error: 'Maximum verification attempts exceeded. Request a new recovery code.', correlationId },
         { status: 429 }
@@ -129,13 +144,26 @@ export async function POST(req: NextRequest) {
     const isMatch = verifyRecoveryOtpHash(otp, challenge.otp_salt, challenge.otp_hash);
     if (!isMatch) {
       const remaining = Math.max(0, maxAttempts - nextAttempts);
-      await admin
+      const { data: updatedChallenge, error: attemptError } = await admin
         .from('godfather_recovery_challenges')
         .update({
           attempts: nextAttempts,
           ...(remaining === 0 ? { invalidated_at: new Date().toISOString() } : {}),
         })
-        .eq('id', challenge.id);
+        .eq('id', challenge.id)
+        .eq('attempts', challenge.attempts)
+        .is('used_at', null)
+        .is('invalidated_at', null)
+        .select('id')
+        .maybeSingle();
+
+      if (attemptError) {
+        console.error('[GODFATHER_RECOVERY]', { correlationId, stage: 'attempt_update_failed', code: attemptError.code });
+        return NextResponse.json({ error: 'Recovery service temporarily unavailable. Request a new code later.', correlationId }, { status: 503 });
+      }
+      if (!updatedChallenge) {
+        return NextResponse.json({ error: 'Recovery code was already used or replaced. Request a new code.', correlationId }, { status: 409 });
+      }
 
       return NextResponse.json(
         {
@@ -170,7 +198,28 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Update existing Supabase Auth user's password
+    // Consume the challenge atomically before changing the password. If the
+    // Auth provider update fails, a new code must be requested; concurrent
+    // requests can never replay the same challenge.
+    const { data: consumedChallenge, error: consumeError } = await admin
+      .from('godfather_recovery_challenges')
+      .update({ used_at: new Date().toISOString(), attempts: nextAttempts })
+      .eq('id', challenge.id)
+      .eq('attempts', challenge.attempts)
+      .is('used_at', null)
+      .is('invalidated_at', null)
+      .select('id')
+      .maybeSingle();
+
+    if (consumeError) {
+      console.error('[GODFATHER_RECOVERY]', { correlationId, stage: 'challenge_consume_failed', code: consumeError.code });
+      return NextResponse.json({ error: 'Recovery service temporarily unavailable. Request a new code later.', correlationId }, { status: 503 });
+    }
+    if (!consumedChallenge) {
+      return NextResponse.json({ error: 'Recovery code was already used or replaced. Request a new code.', correlationId }, { status: 409 });
+    }
+
+    // Supabase Auth remains the sole password authority.
     const { error: updateError } = await admin.auth.admin.updateUserById(challenge.user_id, {
       password: newPassword,
     });
@@ -182,32 +231,14 @@ export async function POST(req: NextRequest) {
         message: updateError.message,
       });
       return NextResponse.json(
-        { error: 'Could not update password in authentication provider. Please try again.', correlationId },
+        { error: 'Password could not be updated. Request a new recovery code and try again.', correlationId },
         { status: 503 }
       );
     }
 
-    // Mark challenge immediately as used (prevent replay)
-    await admin
-      .from('godfather_recovery_challenges')
-      .update({ used_at: new Date().toISOString(), attempts: nextAttempts })
-      .eq('id', challenge.id);
-
-    // Sync operator store fallback if primary operator email
-    if (email === getAuthorizedOperatorEmail().toLowerCase()) {
-      try {
-        updateOperatorPassword(newPassword);
-      } catch {}
-    }
-
-    // Revoke existing sessions globally
-    let sessionsRevoked = false;
-    try {
-      const { error: revokeError } = await admin.auth.admin.signOut(challenge.user_id, 'global');
-      sessionsRevoked = !revokeError;
-    } catch {
-      sessionsRevoked = false;
-    }
+    // Admin signOut requires a session JWT, which an unauthenticated recovery
+    // request does not possess. Never claim these sessions were revoked.
+    const sessionsRevoked = false;
 
     // Immutable audit trail
     const { error: auditError } = await (admin.from('audit_logs') as any).insert({
