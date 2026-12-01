@@ -310,8 +310,8 @@ interface DataContextType {
   hasMoreRates: boolean;
   isLoadingMoreRates: boolean;
   loadMoreRates: () => Promise<void>;
-  addMyRate: (rateData: Omit<RateItem, 'id' | 'isOwner' | 'sp'>) => string;
-  updateMyRate: (rateId: string, updates: Partial<RateItem>) => void;
+  addMyRate: (rateData: Omit<RateItem, 'id' | 'isOwner' | 'sp'>) => Promise<boolean>;
+  updateMyRate: (rateId: string, updates: Partial<RateItem>) => Promise<boolean>;
   deleteMyRate: (rateId: string) => void;
   clearAllMyRates: () => void;
   bulkImportRates: (importedRates: Partial<RateItem>[], sourceFile?: File | null) => Promise<{ count: number; errors: string[] }>;
@@ -2453,13 +2453,14 @@ export function DataProvider({ children }: { children: ReactNode }) {
   };
 
   // Rates
-  const addMyRate = (rateData: Omit<RateItem, 'id' | 'isOwner' | 'sp'>): string => {
-    const id = `IRT-${String(Math.floor(100000 + Math.random() * 900000))}`;
+  const addMyRate = async (rateData: Omit<RateItem, 'id' | 'isOwner' | 'sp'>): Promise<boolean> => {
+    if (!user?.uid || user.uid === 'guest') throw new Error('Sign in before saving a rate.');
+    const id = `IRT-${crypto.randomUUID()}`;
     const now = new Date().toISOString();
     const newRate: RateItem = {
       ...rateData,
       id,
-      sp: user.company || 'My Enterprise Logistics',
+      sp: user.company || '',
       ownerUid: user.uid,
       isOwner: true,
       isSelfPosted: true,
@@ -2468,96 +2469,98 @@ export function DataProvider({ children }: { children: ReactNode }) {
       status: 'active',
       schemaVersion: 2,
     };
-    setMyRates((prev) => {
-      const filtered = prev.filter((r) => r.id !== id);
-      const next = [newRate, ...filtered];
-      try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
-      return next;
-    });
-    setRates((prev) => {
-      const filtered = prev.filter((r) => r.id !== id);
-      const next = [newRate, ...filtered];
-      try { localStorage.setItem('fr8x_rates', JSON.stringify(next)); } catch {}
-      return next;
-    });
-
-    // Server persistence across devices
-    const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
-    const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
-    if (isOnline) {
-      fetch('/api/rates', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
-        },
-        body: JSON.stringify(newRate),
-      }).then(async (response) => {
-        const result = await response.json().catch(() => null);
-        if (!response.ok || result?.success !== true) {
-          setMyRates((prev) => {
-            const next = prev.filter((rate) => rate.id !== id);
-            try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
-            return next;
-          });
-          setRates((prev) => {
-            const next = prev.filter((rate) => rate.id !== id);
-            try { localStorage.setItem('fr8x_rates', JSON.stringify(next)); } catch {}
-            return next;
-          });
-          toast(`Rate ${id} was not published: ${result?.error || 'the server rejected the submission'}.`);
-          return;
-        }
-        toast(`i-Rate ${id} is published and available in the shared rates directory.`);
-      }).catch(() => {
-        queueAction('create_rate', newRate, user.uid);
-        toast(`Rate ${id} is saved offline and will sync when your connection returns.`);
+    const cacheRate = () => {
+      setMyRates((previous) => {
+        const next = [newRate, ...previous.filter((rate) => rate.id !== id)];
+        try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
+        return next;
       });
-    } else {
+      setRates((previous) => {
+        const next = [newRate, ...previous.filter((rate) => rate.id !== id)];
+        try { localStorage.setItem('fr8x_rates', JSON.stringify(next)); } catch {}
+        return next;
+      });
+    };
+
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
       queueAction('create_rate', newRate, user.uid);
-      toast(`Rate ${id} is saved offline and will sync when your connection returns.`);
+      cacheRate();
+      return false;
     }
+
+    let response: Response;
+    try {
+      response = await fetch('/api/rates', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', 'x-fr8x-user-uid': user.uid, 'x-fr8x-session': user.uid },
+        body: JSON.stringify(newRate),
+      });
+    } catch {
+      queueAction('create_rate', newRate, user.uid);
+      cacheRate();
+      return false;
+    }
+
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.success !== true) {
+      throw new Error(result?.error || `Rate ${id} could not be saved.`);
+    }
+    cacheRate();
     eventBus.recordEvent({
       eventType: 'rate_edit',
       actorId: user.uid,
       actorCompany: user.company,
       targetId: id,
     });
-    return id;
+    return true;
   };
 
-  const updateMyRate = (rateId: string, updates: Partial<RateItem>) => {
+  const updateMyRate = async (rateId: string, updates: Partial<RateItem>): Promise<boolean> => {
+    if (!user?.uid || user.uid === 'guest') throw new Error('Sign in before updating a rate.');
     const now = new Date().toISOString();
-    setMyRates((prev) => {
-      const next = prev.map((r) => (r.id === rateId ? { ...r, ...updates, updatedAt: now } : r));
-      try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
-      return next;
-    });
-    setRates((prev) => {
-      const next = prev.map((r) => (r.id === rateId ? { ...r, ...updates, updatedAt: now } : r));
-      try { localStorage.setItem('fr8x_rates', JSON.stringify(next)); } catch {}
-      return next;
-    });
-
-    // Server update; queue to offline outbox only if offline or fetch fails
-    const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
-    const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
-    if (isOnline) {
-      fetch('/api/rates', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {}),
-        },
-        body: JSON.stringify({ id: rateId, ...updates, updatedAt: now }),
-      }).catch(() => {
-        queueAction('update_rate', { id: rateId, ...updates, updatedAt: now }, user.uid);
+    const currentRate = myRates.find((rate) => rate.id === rateId);
+    if (!currentRate || currentRate.ownerUid !== user.uid) throw new Error('Only the rate owner can update this rate.');
+    const updatedRate = { ...currentRate, ...updates, updatedAt: now };
+    const cacheRate = () => {
+      setMyRates((previous) => {
+        const next = previous.map((rate) => rate.id === rateId ? updatedRate : rate);
+        try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
+        return next;
       });
-    } else {
+      setRates((previous) => {
+        const next = previous.map((rate) => rate.id === rateId ? updatedRate : rate);
+        try { localStorage.setItem('fr8x_rates', JSON.stringify(next)); } catch {}
+        return next;
+      });
+    };
+
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
       queueAction('update_rate', { id: rateId, ...updates, updatedAt: now }, user.uid);
+      cacheRate();
+      return false;
     }
-    upsertRateInDB({ id: rateId, ...updates, updatedAt: now } as RateItem).catch(() => {});
-    toast(`i-Rate ${rateId} updated.`);
+
+    let response: Response;
+    try {
+      response = await fetch('/api/rates', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json', 'x-fr8x-user-uid': user.uid, 'x-fr8x-session': user.uid },
+        body: JSON.stringify({ id: rateId, ...updates, updatedAt: now }),
+      });
+    } catch {
+      queueAction('update_rate', { id: rateId, ...updates, updatedAt: now }, user.uid);
+      cacheRate();
+      return false;
+    }
+
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.success !== true) {
+      throw new Error(result?.error || `Rate ${rateId} could not be updated.`);
+    }
+    cacheRate();
+    return true;
   };
 
   const deleteMyRate = (rateId: string) => {
@@ -2679,35 +2682,31 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
     importedRates.forEach((row, index) => {
       const lineNum = index + 2;
-      if (!row.pol || !row.pod) {
-        errors.push(`Row ${lineNum}: Missing POL or POD.`);
-        return;
-      }
-      if (!Number.isFinite(Number(row.d20)) || Number(row.d20) <= 0) {
-        errors.push(`Row ${lineNum}: Invalid 20DV rate.`);
-        return;
-      }
-      if (!Number.isFinite(Number(row.h40)) || Number(row.h40) <= 0) {
-        errors.push(`Row ${lineNum}: Invalid 40HC rate.`);
-        return;
+      const blankFields = [
+        ['Carrier', row.carrier], ['POR', row.por], ['POL', row.pol], ['POD', row.pod], ['FPOD', row.fpod],
+        ['20DV', Number(row.d20) > 0 ? 'present' : ''], ['40HC', Number(row.h40) > 0 ? 'present' : ''],
+        ['Free time', row.ft], ['Validity', row.valid], ['Transit time', row.tt], ['Routing', row.route], ['Remarks', row.remarks || row.remark],
+      ].filter(([, value]) => !String(value || '').trim()).map(([label]) => label);
+      if (blankFields.length) {
+        errors.push(`Row ${lineNum} saved with blank fields: ${blankFields.slice(0, 6).join(', ')}${blankFields.length > 6 ? ', and more' : ''}.`);
       }
 
-      const id = `IRT-${String(Math.floor(100000 + Math.random() * 900000))}`;
+      const id = `IRT-${crypto.randomUUID()}`;
       validRows.push({
         id,
-        sp: user.company,
-        carrier: row.carrier || 'Unknown carrier',
+        sp: user.company || '',
+        carrier: row.carrier || '',
         por: (row.por || '').trim(),
         pol: (row.pol || '').trim(),
         pod: (row.pod || '').trim(),
         fpod: (row.fpod || '').trim(),
-        d20: Number(row.d20),
-        h40: Number(row.h40),
-        ft: row.ft || '14 days',
-        tt: row.tt || '28 days',
-        valid: row.valid || new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10),
-        rateType: row.rateType || 'Direct',
-        route: row.route || 'Direct',
+        d20: Number(row.d20) > 0 ? Number(row.d20) : 0,
+        h40: Number(row.h40) > 0 ? Number(row.h40) : 0,
+        ft: row.ft || '',
+        tt: row.tt || '',
+        valid: row.valid || '',
+        rateType: row.rateType || '',
+        route: row.route || '',
         remark: (row.remarks || row.remark || '').trim(),
         remarks: (row.remarks || row.remark || '').trim(),
         ownerUid: user.uid,

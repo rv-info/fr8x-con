@@ -212,20 +212,23 @@ export type CompanyUpdate  = Partial<CompanyRow>;
 // ─── RATES ───────────────────────────────────────────────────────────────────
 export interface RateRow {
   id:             string;
-  sp:             string;              // Service Provider
-  line:           string;              // Shipping Line
-  por:            string;              // Place of Receipt
-  pol:            string;              // Port of Loading
-  pod:            string;              // Port of Discharge
-  fpod:           string;              // Final Place of Delivery
-  rate20:         number;
-  rate40:         number;
-  rate40hc:       number;
+  sp:             string | null;        // Service Provider
+  line:           string | null;        // Shipping Line
+  por:            string | null;        // Place of Receipt
+  pol:            string | null;        // Port of Loading
+  pod:            string | null;        // Port of Discharge
+  fpod:           string | null;        // Final Place of Delivery
+  rate20:         number | null;
+  rate20_type?:   string | null;
+  rate40:         number | null;
+  rate40hc:       number | null;
+  rate40_type?:   string | null;
   currency:       string | null;
   type:           string | null;
   ft:             number | null;       // Free Time days
-  validity:       string;              // DATE stored as ISO string
+  validity:       string | null;        // DATE stored as ISO string
   transit_time:   string | null;
+  routing?:       string | null;
   remarks?:       string | null;       // Lossless multiline commercial remarks/surcharges
   remark?:        string | null;       // Legacy compatibility alias for remarks
   owner_uid:      string | null;       // UUID → auth.users
@@ -238,7 +241,7 @@ export interface RateRow {
   created_at:     string;
   updated_at:     string;
 }
-export type RateInsert = Partial<RateRow> & { id: string; sp: string; pol: string; pod: string; fpod: string; validity: string };
+export type RateInsert = Partial<RateRow> & { id: string };
 export type RateUpdate  = Partial<RateRow>;
 
 // ─── AUCTIONS ────────────────────────────────────────────────────────────────

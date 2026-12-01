@@ -334,20 +334,24 @@ CREATE TRIGGER set_companies_updated_at
 -- =============================================================================
 CREATE TABLE IF NOT EXISTS public.rates (
   id              TEXT        PRIMARY KEY,
-  sp              TEXT        NOT NULL,          -- Service Provider (forwarder)
-  line            TEXT        NOT NULL,          -- Shipping Line (e.g. MAERSK)
-  por             TEXT        NOT NULL,          -- Place of Receipt
-  pol             TEXT        NOT NULL,          -- Port of Loading
-  pod             TEXT        NOT NULL,          -- Port of Discharge
-  fpod            TEXT        NOT NULL,          -- Final Place of Delivery
-  rate20          NUMERIC     NOT NULL DEFAULT 0,
-  rate40          NUMERIC     NOT NULL DEFAULT 0,
-  rate40hc        NUMERIC     NOT NULL DEFAULT 0,
+  sp              TEXT,                          -- Service Provider (forwarder)
+  line            TEXT,                          -- Shipping Line (e.g. MAERSK)
+  por             TEXT,                          -- Place of Receipt
+  pol             TEXT,                          -- Port of Loading
+  pod             TEXT,                          -- Port of Discharge
+  fpod            TEXT,                          -- Final Place of Delivery
+  rate20          NUMERIC,
+  rate20_type     TEXT,
+  rate40          NUMERIC,
+  rate40hc        NUMERIC,
+  rate40_type     TEXT,
   currency        TEXT        DEFAULT 'USD',
-  type            TEXT        DEFAULT 'Direct Spot',
-  ft              INT         DEFAULT 14,        -- Free Time days
-  validity        DATE        NOT NULL,
+  type            TEXT,
+  ft              INT,                           -- Free Time days
+  validity        DATE,
   transit_time    TEXT,
+  routing         TEXT,
+  remarks         TEXT,
   owner_uid       UUID        REFERENCES auth.users(id) ON DELETE SET NULL,
   created_by      UUID        REFERENCES auth.users(id) ON DELETE SET NULL,
   is_owner        BOOLEAN     DEFAULT TRUE,

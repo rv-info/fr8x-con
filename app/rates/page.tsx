@@ -526,87 +526,62 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
     }
   };
 
-  const handleDuplicateSelected = () => {
-    if (!carrier.trim() || !pol.trim() || !pod.trim() || !d20 || !h40 || !validDate) {
-      toast('Please fill in required fields (Carrier, POL, POD, 20DV, 40HC, Validity) before duplicating.');
-      return;
-    }
-    addMyRate({
+  const handleDuplicateSelected = async () => {
+    try {
+      const persisted = await addMyRate({
       carrier: carrier.trim(),
       por: por.trim(),
       pol: pol.trim(),
       pod: pod.trim(),
       fpod: fpod.trim(),
-      d20: Number(d20),
+      d20: Number(d20) > 0 ? Number(d20) : 0,
       d20Type: d20Type || '20DV',
-      h40: Number(h40),
+      h40: Number(h40) > 0 ? Number(h40) : 0,
       h40Type: h40Type || '40HC',
-      ft: freeTime.trim() || '14 days combined',
-      tt: transitTime.trim() || '28 days',
-      valid: validDate,
+      ft: freeTime.trim(),
+      tt: transitTime.trim(),
+      valid: validDate.trim(),
       rateType: rateType || 'Direct Spot',
-      route: routing.trim() || 'Direct Ocean Service',
+      route: routing.trim(),
       remark: remarks.trim(),
       remarks: remarks.trim(),
     });
-    setEditingRateId(null);
-    toast('Rate duplicated and saved as new distinct i-Rate.');
+      setEditingRateId(null);
+      toast(persisted ? 'Rate duplicated and saved.' : 'Rate duplicated offline and queued to sync. Blank fields were kept blank.');
+    } catch (error) {
+      toast(error instanceof Error ? error.message : 'Rate could not be duplicated.');
+    }
   };
 
-  const handleSaveIRate = () => {
-    if (!carrier.trim()) {
-      toast('Please specify or select an Ocean Carrier.');
-      return;
-    }
-    if (!pol.trim()) {
-      toast('Port of Loading (POL) is required.');
-      return;
-    }
-    if (!pod.trim()) {
-      toast('Port of Discharge (POD) is required.');
-      return;
-    }
-    if (!d20 || Number(d20) <= 0) {
-      toast('Please specify a valid 20DV container rate amount (USD).');
-      return;
-    }
-    if (!h40 || Number(h40) <= 0) {
-      toast('Please specify a valid 40HC container rate amount (USD).');
-      return;
-    }
-    if (!validDate.trim()) {
-      toast('Please select a validity date for this rate quotation.');
-      return;
-    }
-
+  const handleSaveIRate = async () => {
     const payload = {
       carrier: carrier.trim(),
       por: por.trim(),
       pol: pol.trim(),
       pod: pod.trim(),
       fpod: fpod.trim(),
-      d20: Number(d20),
+      d20: Number(d20) > 0 ? Number(d20) : 0,
       d20Type: d20Type || '20DV',
-      h40: Number(h40),
+      h40: Number(h40) > 0 ? Number(h40) : 0,
       h40Type: h40Type || '40HC',
-      ft: freeTime.trim() || '14 days combined',
-      tt: transitTime.trim() || '28 days',
-      valid: validDate,
+      ft: freeTime.trim(),
+      tt: transitTime.trim(),
+      valid: validDate.trim(),
       rateType: rateType || 'Direct Spot',
-      route: routing.trim() || 'Direct Ocean Service',
+      route: routing.trim(),
       remark: remarks.trim(),
       remarks: remarks.trim(),
     };
 
-    if (editingRateId) {
-      updateMyRate(editingRateId, payload);
+    try {
+      const persisted = editingRateId
+        ? await updateMyRate(editingRateId, payload)
+        : await addMyRate(payload);
       setEditingRateId(null);
-      handleClearForm();
-      toast(`Rate ${editingRateId} updated successfully.`);
-    } else {
-      addMyRate(payload);
-      handleClearForm();
-      toast('New custom i-Rate saved to workspace.');
+      handleClearForm(false);
+      toast(persisted ? 'i-Rate saved successfully.' : 'i-Rate saved offline and queued to sync. Blank fields were kept blank.');
+    } catch (error) {
+      toast(error instanceof Error ? error.message : 'i-Rate could not be saved.');
     }
   };
 
@@ -663,41 +638,35 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
 
       for (let i = 1; i < lines.length; i++) {
         const cols = lines[i];
-        if (cols.length < 8) {
-          errors.push(`Row ${i + 1}: Insufficient column fields.`);
-          continue;
-        }
+        if (!cols.some((value) => String(value || '').trim())) continue;
 
         const [sp, cCarrier, cPor, cPol, cPod, cFpod, cD20, cD20Type, cH40, cH40Type, cFt, cValid, cRateType, cTt, cRoute, cRemarks] = cols;
-
-        if (!cPol || !cPod) {
-          errors.push(`Row ${i + 1}: Missing POL or POD.`);
-          continue;
-        }
-
         const parsedD20 = Number(cD20);
         const parsedH40 = Number(cH40);
-        if (!Number.isFinite(parsedD20) || parsedD20 <= 0 || !Number.isFinite(parsedH40) || parsedH40 <= 0) {
-          errors.push(`Row ${i + 1}: 20DV and 40HC rates must be positive numbers.`);
-          continue;
-        }
+        const blankFields = [
+          ['Carrier', cCarrier], ['POR', cPor], ['POL', cPol], ['POD', cPod], ['FPOD', cFpod],
+          ['20DV', cD20 && Number.isFinite(parsedD20) && parsedD20 > 0 ? 'present' : ''],
+          ['40HC', cH40 && Number.isFinite(parsedH40) && parsedH40 > 0 ? 'present' : ''],
+          ['Free time', cFt], ['Validity', cValid], ['Rate type', cRateType], ['Transit time', cTt], ['Routing', cRoute], ['Remarks', cRemarks],
+        ].filter(([, value]) => !String(value || '').trim()).map(([label]) => label);
+        if (blankFields.length) errors.push(`Row ${i + 1} saved with blank fields: ${blankFields.slice(0, 6).join(', ')}${blankFields.length > 6 ? ', and more' : ''}.`);
 
         rows.push({
-          sp: sp || user.company,
-          carrier: cCarrier || 'Maersk',
+          sp: sp?.trim() || user.company || '',
+          carrier: cCarrier?.trim() || '',
           por: cPor ? cPor.trim() : '',
-          pol: cPol.trim(),
-          pod: cPod.trim(),
+          pol: cPol?.trim() || '',
+          pod: cPod?.trim() || '',
           fpod: cFpod ? cFpod.trim() : '',
-          d20: parsedD20,
-          d20Type: cD20Type || 'Dry Standard',
-          h40: parsedH40,
-          h40Type: cH40Type || 'High Cube',
-          ft: cFt || '14 days',
-          valid: cValid || '2026-09-30',
-          rateType: cRateType || 'Direct Spot',
-          tt: cTt || '28 days',
-          route: cRoute || 'Direct EP-X',
+          d20: Number.isFinite(parsedD20) && parsedD20 > 0 ? parsedD20 : 0,
+          d20Type: cD20Type || '',
+          h40: Number.isFinite(parsedH40) && parsedH40 > 0 ? parsedH40 : 0,
+          h40Type: cH40Type || '',
+          ft: cFt || '',
+          valid: cValid || '',
+          rateType: cRateType || '',
+          tt: cTt || '',
+          route: cRoute || '',
           remark: cRemarks || '',
           remarks: cRemarks || '',
         });
@@ -1146,7 +1115,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     Valid Rate Rows Detected: <span style={{ color: 'var(--green)' }}>{parsedRows.length}</span>
                   </b>
                   {validationErrors.length > 0 && (
-                    <span className="badge amber">{validationErrors.length} invalid rows skipped</span>
+                    <span className="badge amber">{validationErrors.length} rows have blank fields; they will still be saved</span>
                   )}
                 </div>
 
@@ -1407,7 +1376,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           visibleTo: rates.find((rate) => rate.id === editingRateId)?.visibleTo?.join(', ') || '',
         }}
         onSave={async (data) => {
-          addMyRate({
+          const persisted = await addMyRate({
             carrier: data.carrier,
             por: data.por,
             pol: data.pol,
@@ -1428,11 +1397,10 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           });
           setEditingRateId(null);
           handleClearForm(false);
-          setShowRatesEditorModal(false);
-          toast('New custom i-Rate saved to workspace.');
+          return persisted;
         }}
         onUpdate={async (rateId, data) => {
-          updateMyRate(rateId, {
+          const persisted = await updateMyRate(rateId, {
             carrier: data.carrier,
             por: data.por,
             pol: data.pol,
@@ -1453,11 +1421,10 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           });
           setEditingRateId(null);
           handleClearForm(false);
-          setShowRatesEditorModal(false);
-          toast(`Rate ${rateId} updated successfully.`);
+          return persisted;
         }}
         onDuplicate={async (data) => {
-          addMyRate({
+          const persisted = await addMyRate({
             carrier: data.carrier,
             por: data.por,
             pol: data.pol,
@@ -1478,8 +1445,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           });
           setEditingRateId(null);
           handleClearForm(false);
-          setShowRatesEditorModal(false);
-          toast('Rate duplicated and saved as new distinct i-Rate.');
+          return persisted;
         }}
       />
 

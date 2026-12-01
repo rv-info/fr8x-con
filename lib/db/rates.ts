@@ -35,12 +35,21 @@ export interface RateItemDto {
   isOwner?: boolean;
   isSelfPosted?: boolean;
   status?: string;
+  routing?: string;
+  rate20_type?: string;
+  rate40_type?: string;
   createdAt?: string;
   updatedAt?: string;
 }
 
 function mapToDbRate(r: any): any {
   const remarksText = (r.remarks || r.remark || '').trim();
+  const freeTime = r.ft === '' || r.ft == null ? null : Number(r.ft);
+  const price = (value: unknown): number | null => {
+    if (value == null || String(value).trim() === '') return null;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+  };
   const visibility = ['private', 'restricted'].includes(String(r.visibility || '').toLowerCase())
     ? String(r.visibility).toLowerCase()
     : 'public';
@@ -49,22 +58,24 @@ function mapToDbRate(r: any): any {
     : [];
   return {
     id: r.id || `rate_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    sp: r.sp || 'Spot Carrier',
-    line: r.line || r.carrier || 'Direct Line',
+    sp: (r.sp || '').trim() || null,
+    line: (r.line || r.carrier || '').trim() || null,
     por: (r.por || '').trim(),
-    pol: (r.pol || '').trim() || 'Origin Port',
-    pod: (r.pod || '').trim() || 'Destination Port',
+    pol: (r.pol || '').trim() || null,
+    pod: (r.pod || '').trim() || null,
     fpod: (r.fpod || '').trim(),
-    rate20: Number(r.rate20 ?? r.d20) || 0,
-    rate40: Number(r.rate40 ?? r.h40) || 0,
-    rate40hc: Number(r.rate40hc ?? r.h40) || Number(r.rate40 ?? r.h40) || 0,
+    rate20: price(r.rate20 ?? r.d20),
+    rate20_type: r.rate20_type || r.d20Type || null,
+    rate40: price(r.rate40 ?? r.h40),
+    rate40hc: price(r.rate40hc ?? r.h40),
+    rate40_type: r.rate40_type || r.h40Type || null,
     currency: r.currency || 'USD',
-    type: r.type || r.rateType || 'Direct Spot',
-    ft: Number(r.ft) || 14,
-    validity: r.validity || r.valid || new Date(Date.now() + 14 * 86400000).toISOString().split('T')[0],
-    transit_time: r.transitTime || r.transit_time || r.tt || '30',
-    remarks: remarksText,
-    remark: remarksText,
+    type: r.type || r.rateType || null,
+    ft: freeTime != null && Number.isFinite(freeTime) ? freeTime : null,
+    validity: r.validity || r.valid || null,
+    transit_time: r.transitTime || r.transit_time || r.tt || null,
+    routing: r.routing || r.route || null,
+    remarks: remarksText || null,
     owner_uid: r.ownerUid || r.owner_uid || null,
     created_by: r.createdBy || r.created_by || null,
     is_owner: r.isOwner !== false,
@@ -155,27 +166,26 @@ export async function getRateDirectoryPage(options: {
 export function mapRateRowToItem(row: RateRow, viewerUid?: string): import('@/lib/types').RateItem {
   const ownerUid = row.owner_uid || row.created_by || undefined;
   const isViewerOwner = Boolean(viewerUid && ownerUid === viewerUid);
-  const freeTime = row.ft ?? 14;
-  const route = '';
+  const freeTime = row.ft;
 
   return {
     id: row.id,
-    sp: row.sp,
-    carrier: row.line,
+    sp: row.sp || '',
+    carrier: row.line || '',
     por: row.por || '',
     pol: row.pol || '',
     pod: row.pod || '',
     fpod: row.fpod || '',
     d20: Number(row.rate20) || 0,
-    d20Type: '20DV',
+    d20Type: row.rate20_type || '20DV',
     h40: Number(row.rate40hc || row.rate40) || 0,
-    h40Type: '40HC',
-    ft: `${freeTime} days`,
+    h40Type: row.rate40_type || '40HC',
+    ft: freeTime == null ? '' : `${freeTime} days`,
     tt: row.transit_time || '',
-    valid: row.validity,
-    validityTo: row.validity,
+    valid: row.validity || '',
+    validityTo: row.validity || undefined,
     rateType: row.type || 'Direct Spot',
-    route,
+    route: row.routing || '',
     remark: row.remarks || row.remark || '',
     remarks: row.remarks || row.remark || '',
     ownerUid,

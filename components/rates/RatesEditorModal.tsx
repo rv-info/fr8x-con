@@ -87,9 +87,9 @@ interface RatesEditorModalProps {
   editingRateId: string | null;
   mode?: 'create' | 'overview' | 'edit';
   initialData?: Partial<RateFormData> | null;
-  onSave: (data: RateFormData) => Promise<void> | void;
-  onUpdate: (rateId: string, data: RateFormData) => Promise<void> | void;
-  onDuplicate: (data: RateFormData) => Promise<void> | void;
+  onSave: (data: RateFormData) => Promise<boolean | void> | boolean | void;
+  onUpdate: (rateId: string, data: RateFormData) => Promise<boolean | void> | boolean | void;
+  onDuplicate: (data: RateFormData) => Promise<boolean | void> | boolean | void;
 }
 
 export function RatesEditorModal({
@@ -278,30 +278,6 @@ export function RatesEditorModal({
   };
 
   const validatePayload = (): RateFormData | null => {
-    if (!carrier.trim()) {
-      toast('Please specify or select an Ocean Carrier.');
-      return null;
-    }
-    if (!pol.trim()) {
-      toast('Port of Loading (POL) is required.');
-      return null;
-    }
-    if (!pod.trim()) {
-      toast('Port of Discharge (POD) is required.');
-      return null;
-    }
-    if (!d20 || Number(d20) <= 0) {
-      toast('Please specify a valid 20DV container rate amount (USD).');
-      return null;
-    }
-    if (!h40 || Number(h40) <= 0) {
-      toast('Please specify a valid 40HC container rate amount (USD).');
-      return null;
-    }
-    if (!validDate.trim()) {
-      toast('Please select a validity date for this rate quotation.');
-      return null;
-    }
     const visibleTo = visibleToText.split(/[\s,;]+/).filter(Boolean);
     const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     if (visibility === 'restricted' && (visibleTo.length === 0 || visibleTo.some((uid) => !uuidPattern.test(uid)))) {
@@ -315,19 +291,45 @@ export function RatesEditorModal({
       pol: pol.trim(),
       pod: pod.trim(),
       fpod: fpod.trim(),
-      d20: Number(d20),
+      d20: Number.isFinite(Number(d20)) && Number(d20) > 0 ? Number(d20) : 0,
       d20Type: d20Type || '20DV',
-      h40: Number(h40),
+      h40: Number.isFinite(Number(h40)) && Number(h40) > 0 ? Number(h40) : 0,
       h40Type: h40Type || '40HC',
-      freeTime: freeTime.trim() || '14 days combined',
-      transitTime: transitTime.trim() || '28 days',
+      freeTime: freeTime.trim(),
+      transitTime: transitTime.trim(),
       validDate: validDate.trim(),
-      routing: routing.trim() || 'Direct Ocean Service',
+      routing: routing.trim(),
       rateType: rateType || 'Direct Spot',
       remarks: remarks.trim(),
       visibility,
       visibleTo: visibleTo.join(','),
     };
+  };
+
+  const getBlankRateFields = (payload: RateFormData): string[] => {
+    const missing = [
+      ['Carrier', payload.carrier],
+      ['POR', payload.por],
+      ['POL', payload.pol],
+      ['POD', payload.pod],
+      ['FPOD', payload.fpod],
+      ['20DV amount', Number(payload.d20) > 0 ? 'present' : ''],
+      ['40HC amount', Number(payload.h40) > 0 ? 'present' : ''],
+      ['Free time', payload.freeTime],
+      ['Validity date', payload.validDate],
+      ['Transit time', payload.transitTime],
+      ['Routing', payload.routing],
+      ['Remarks', payload.remarks],
+    ].filter(([, value]) => !String(value || '').trim()).map(([label]) => label);
+    return missing;
+  };
+
+  const notifySaved = (payload: RateFormData, persisted: boolean | void, verb: string) => {
+    const blanks = getBlankRateFields(payload);
+    const incompleteNotice = blanks.length
+      ? ` Blank fields: ${blanks.slice(0, 5).join(', ')}${blanks.length > 5 ? ` +${blanks.length - 5} more` : ''}.`
+      : '';
+    toast(`${persisted === false ? 'Saved offline and queued to sync.' : `${verb} successfully.`}${incompleteNotice}`);
   };
 
   const handleSave = async () => {
@@ -337,9 +339,10 @@ export function RatesEditorModal({
 
     try {
       setIsSubmitting(true);
-      await onSave(payload);
+      const persisted = await onSave(payload);
       handleClearForm(false);
       onClose();
+      notifySaved(payload, persisted, 'Rate saved');
     } catch (err: any) {
       toast(err.message || 'Failed to save rate');
     } finally {
@@ -358,9 +361,10 @@ export function RatesEditorModal({
 
     try {
       setIsSubmitting(true);
-      await onUpdate(editingRateId, payload);
+      const persisted = await onUpdate(editingRateId, payload);
       handleClearForm(false);
       onClose();
+      notifySaved(payload, persisted, 'Rate updated');
     } catch (err: any) {
       toast(err.message || 'Failed to update rate');
     } finally {
@@ -375,9 +379,10 @@ export function RatesEditorModal({
 
     try {
       setIsSubmitting(true);
-      await onDuplicate(payload);
+      const persisted = await onDuplicate(payload);
       handleClearForm(false);
       onClose();
+      notifySaved(payload, persisted, 'Rate duplicated');
     } catch (err: any) {
       toast(err.message || 'Failed to duplicate rate');
     } finally {
