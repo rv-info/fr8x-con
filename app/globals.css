@@ -4900,7 +4900,6 @@ hr, .divider, .separator, .border-t, .border-b, .border-l, .border-r {
   }
 }
 
-
 /* SAAS UI KIT SIDEBAR & NAVIGATION SYSTEM */
 .side, .sidebar-wrapper, .gf-sidebar {
   background-color: var(--sidebar-bg, #FFFFFF) !important;
@@ -6462,3 +6461,114 @@ button:disabled,
   }
 }
 
+/* Godfather shell layout guard: keep the desktop navigation beside the workspace.
+   These scoped, late rules protect the console from broad application resets. */
+.gf-app-layout {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  overflow: clip;
+}
+
+.gf-sidebar-container {
+  display: block !important;
+  flex: 0 0 264px !important;
+  width: 264px !important;
+  min-width: 264px !important;
+  max-width: 264px !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  position: sticky !important;
+  top: 0 !important;
+  align-self: flex-start !important;
+  overflow: hidden !important;
+  z-index: 40;
+}
+
+.gf-sidebar {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.gf-sidebar-nav {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+.gf-main-container {
+  display: flex !important;
+  flex: 1 1 0% !important;
+  flex-direction: column !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+}
+
+.gf-content-viewport {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.gf-nav-link {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 34px;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+}
+
+.gf-nav-link svg,
+.gf-nav-link .lucide {
+  width: 15px !important;
+  height: 15px !important;
+  flex: 0 0 15px !important;
+}
+
+.gf-mobile-backdrop {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .gf-app-layout {
+    overflow: visible;
+  }
+
+  .gf-sidebar-container {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: min(300px, 86vw) !important;
+    min-width: 0 !important;
+    max-width: 300px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    transform: translateX(-105%) !important;
+    transition: transform 180ms ease !important;
+    box-shadow: 0 16px 48px rgba(15, 23, 42, 0.2);
+  }
+
+  .gf-sidebar-container.mobile-visible {
+    transform: translateX(0) !important;
+  }
+
+  .gf-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    background: rgba(15, 23, 42, 0.42);
+  }
+
+  .gf-main-container {
+    width: 100% !important;
+  }
+}
