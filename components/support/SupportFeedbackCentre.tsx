@@ -209,7 +209,7 @@ export function SupportFeedbackCentre({ isOpen, onClose, user }: { isOpen: boole
                       <label>Related module <span>(optional)</span><input value={relatedModule} onChange={(event) => setRelatedModule(event.target.value)} placeholder="e.g. Rates, Nexus, Auctions" maxLength={100} /></label>
                     </div>
                     <label>Subject <span>(optional)</span><input value={subject} onChange={(event) => setSubject(event.target.value)} placeholder="A short summary" maxLength={200} /></label>
-                    <label>Description <span>(required)</span><textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder={requestType === 'complaint' ? 'Describe what happened and what you need help with…' : 'Describe the improvement you would like to see…'} rows={5} maxLength={10000} required /></label>
+                    <label>Description <span>(required)</span><textarea value={description} onChange={(event) => { setDescription(event.target.value); if (error) setError(''); }} placeholder={requestType === 'complaint' ? 'Describe what happened and what you need help with…' : 'Describe the improvement you would like to see…'} rows={5} maxLength={10000} required /></label>
                     <div className="support-form-bottom">
                       <label className="support-attachment"><Paperclip size={15} /><span>{attachment ? attachment.name : 'Attach PDF, JPG or PNG (optional)'}</span><input type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" onChange={(event) => setAttachment(event.target.files?.[0] || null)} /></label>
                       <span>{description.length}/10,000</span>

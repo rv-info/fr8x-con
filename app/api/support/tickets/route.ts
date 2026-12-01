@@ -180,6 +180,17 @@ export async function POST(req: NextRequest) {
     }, { status: 201 });
   } catch (error) {
     console.error('[support/tickets] create failed', error);
-    return NextResponse.json({ success: false, error: 'Your support request was not saved. Please try again.' }, { status: 503 });
+    const databaseCode = error && typeof error === 'object' && 'code' in error ? String(error.code) : '';
+    const message = error instanceof Error ? error.message : '';
+    const schemaUnavailable = ['PGRST202', 'PGRST205', '42P01', '42883'].includes(databaseCode)
+      || /could not find (?:the )?(?:function|table)|schema cache.*(?:create_support_ticket|support_tickets)/i.test(message);
+    const storageUnavailable = /Shared database access is unavailable|SUPABASE_SECRET_KEY|SUPABASE_SERVICE_ROLE_KEY/i.test(message);
+    const responseError = schemaUnavailable
+      ? 'Support ticket storage is not installed in the database yet. Please contact your FR8X administrator to apply the support ticket migration.'
+      : storageUnavailable
+        ? 'Support ticket storage is not configured for this server. Please contact the FR8X administrator.'
+        : 'Your support request could not be saved. Please try again, or contact support if this keeps happening.';
+    const code = schemaUnavailable ? 'SUPPORT_SCHEMA_UNAVAILABLE' : storageUnavailable ? 'SUPPORT_STORAGE_UNAVAILABLE' : 'SUPPORT_SAVE_FAILED';
+    return NextResponse.json({ success: false, code, error: responseError }, { status: 503 });
   }
 }
