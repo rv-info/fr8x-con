@@ -230,25 +230,7 @@ export default function DedicatedGodfatherLoginPage() {
         return;
       }
 
-      // If first-time login verification is required: transition to OTP screen
-      if (data.firstLoginRequired) {
-        setFirstLoginChallengeToken(data.challengeToken);
-        setFirstLoginCountdown(data.expiresIn || 300);
-        setFirstLoginOtp('');
-        setMode('first_login_otp');
-        setIsSubmitting(false);
-        return;
-      }
-
-      if (data.requiresPasswordChange) {
-        setInitialNewPassword('');
-        setInitialConfirmPassword('');
-        setMode('change_initial_password');
-        setIsSubmitting(false);
-        return;
-      }
-
-      // Existing verified operator: direct session established
+      // Direct session established — enter Godfather Command Centre
       if (rememberDevice) {
         rememberOperator(email);
       } else {

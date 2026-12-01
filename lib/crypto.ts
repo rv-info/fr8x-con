@@ -239,11 +239,17 @@ const EPHEMERAL_SESSION_SECRET = crypto.randomBytes(32).toString('hex');
 const EPHEMERAL_CSRF_SECRET = crypto.randomBytes(32).toString('hex');
 
 function getSessionSecret(): string {
-  return (
+  const explicit =
     process.env.GODFATHER_SESSION_SECRET?.trim() ||
-    process.env.GODFATHER_KMS_ENCRYPTION_KEY?.trim() ||
-    EPHEMERAL_SESSION_SECRET
-  );
+    process.env.GODFATHER_KMS_ENCRYPTION_KEY?.trim();
+  if (explicit) return explicit;
+  const serverKey =
+    process.env.SUPABASE_SECRET_KEY?.trim() ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (serverKey) {
+    return crypto.createHmac('sha256', serverKey).update('fr8x-godfather-session-v1').digest('hex');
+  }
+  return EPHEMERAL_SESSION_SECRET;
 }
 
 /**
@@ -310,12 +316,18 @@ export const activeOtpStore = new Map<string, { salt: string; hash: string; expi
  * Set CSRF_SECRET in Cloudflare environment variables for production.
  */
 function getCsrfSecret(): string {
-  return (
+  const explicit =
     process.env.CSRF_SECRET?.trim() ||
     process.env.GODFATHER_SESSION_SECRET?.trim() ||
-    process.env.GODFATHER_KMS_ENCRYPTION_KEY?.trim() ||
-    EPHEMERAL_CSRF_SECRET
-  );
+    process.env.GODFATHER_KMS_ENCRYPTION_KEY?.trim();
+  if (explicit) return explicit;
+  const serverKey =
+    process.env.SUPABASE_SECRET_KEY?.trim() ||
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (serverKey) {
+    return crypto.createHmac('sha256', serverKey).update('fr8x-godfather-csrf-v1').digest('hex');
+  }
+  return EPHEMERAL_CSRF_SECRET;
 }
 
 /**
