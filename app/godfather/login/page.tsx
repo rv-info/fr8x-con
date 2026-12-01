@@ -22,45 +22,6 @@ import {
 import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
 import { createClient } from '@/lib/supabase/client';
 
-/* ─── Live IST Clock ────────────────────────────────────────────────────── */
-function LiveClock() {
-  const [time, setTime] = useState('');
-  useEffect(() => {
-    const tick = () => {
-      const now = new Date();
-      setTime(
-        now.toLocaleTimeString('en-IN', {
-          hour: '2-digit', minute: '2-digit', second: '2-digit',
-          hour12: true, timeZone: 'Asia/Kolkata',
-        }) + ' IST'
-      );
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return <span className="gfl-clock-live">{time}</span>;
-}
-
-function RuntimeHealth() {
-  const [uptime, setUptime] = useState(0);
-  const [latency, setLatency] = useState<number | null>(null);
-  useEffect(() => {
-    const started = performance.now();
-    const update = () => {
-      setUptime(Math.floor((performance.now() - started) / 1000));
-      const connection = (navigator as Navigator & { connection?: { rtt?: number } }).connection;
-      setLatency(connection?.rtt ?? null);
-    };
-    update();
-    const id = window.setInterval(update, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <div className="gfl-runtime-health" aria-label="Runtime health">
-    <span><i /> Runtime online</span><span>Session {String(Math.floor(uptime / 60)).padStart(2, '0')}:{String(uptime % 60).padStart(2, '0')}</span><span>{latency ? `${latency} ms` : 'Network ready'}</span>
-  </div>;
-}
-
 export default function DedicatedGodfatherLoginPage() {
   const router = useRouter();
   const { validateCredentials, loginOperator, logoutOperator, loadRememberedOperator, rememberOperator, forgetOperator } = useGodfatherAuth();
@@ -496,36 +457,47 @@ export default function DedicatedGodfatherLoginPage() {
 
   return (
     <div className="gfl-clean-root">
-      {/* Top clean status bar */}
-      <header className="gfl-clean-topbar">
-        <div className="gfl-topbar-brand">
-          <span className="gfl-status-pill">
-            <span className="gfl-status-indicator" />
-            SECURED OPERATOR CONSOLE
-          </span>
-          <span className="gfl-topbar-divider">·</span>
-          <span className="gfl-topbar-node">NODE: MUM-SEC-01</span>
-        </div>
-        <div className="gfl-topbar-clock">
-          <LiveClock />
-          <RuntimeHealth />
-        </div>
-      </header>
-
-      {/* Main Container */}
       <main className="gfl-clean-wrapper">
-        <div className="gfl-clean-card">
-          {/* Top Brand Stripe */}
-          <div className="gfl-clean-card-stripe" />
-
-          {/* Brand Header */}
-          <div className="gfl-clean-brand-header">
-            <div className="gfl-clean-logo-badge">
-              <ShieldCheck className="w-8 h-8 text-blue-600" strokeWidth={1.75} />
+        <aside className="gfl-brand-panel" aria-label="FR8X Godfather administration">
+          <div className="gfl-brand-lockup">
+            <img src="/ART/LOGOS/logo_primary.svg" alt="" aria-hidden="true" />
+            <div>
+              <strong>FR8X</strong>
+              <span>CONTROL SYSTEMS</span>
             </div>
-            <h1 className="gfl-clean-title">GODFATHER</h1>
-            <p className="gfl-clean-subtitle">FR8X SOVEREIGN CONTROL PLANE</p>
           </div>
+
+          <div className="gfl-brand-message">
+            <span className="gfl-brand-eyebrow"><i /> AUTHORIZED ADMINISTRATORS</span>
+            <h2>Godfather<br />Command Centre</h2>
+            <p>Secure access to the tools that manage FR8X operations, marketplace activity, and platform governance.</p>
+
+            <div className="gfl-brand-capabilities" aria-label="Console areas">
+              <div><span>01</span><strong>Operations &amp; marketplace</strong></div>
+              <div><span>02</span><strong>Rates, feeds &amp; auctions</strong></div>
+              <div><span>03</span><strong>Access &amp; governance</strong></div>
+            </div>
+          </div>
+
+          <div className="gfl-brand-footnote">
+            <ShieldCheck aria-hidden="true" />
+            <span>RESTRICTED ACCESS · FR8X ADMINISTRATION</span>
+          </div>
+        </aside>
+
+        <section className="gfl-auth-panel" aria-label="Godfather sign in">
+          <div className="gfl-clean-card">
+            <div className="gfl-clean-brand-header">
+              <p className="gfl-auth-eyebrow">FR8X ADMINISTRATION</p>
+              <h1 className="gfl-clean-title">
+                {mode === 'login' && 'Sign in to Godfather'}
+                {mode === 'first_login_otp' && 'Verify your sign-in'}
+                {mode === 'change_initial_password' && 'Set a new passphrase'}
+                {mode === 'forgot' && 'Account recovery'}
+                {mode === 'success' && 'Access verified'}
+              </h1>
+              <p className="gfl-clean-subtitle">Secure access for authorized FR8X administrators.</p>
+            </div>
 
           {/* Alerts */}
           {sessionNotice && !errorMessage && (
@@ -1119,25 +1091,20 @@ export default function DedicatedGodfatherLoginPage() {
             </div>
           )}
 
-          {/* Footer inside card */}
-          <div className="gfl-clean-card-footer">
-            <button
-              type="button"
-              onClick={() => setIsAccessRequestOpen(true)}
-              className="gfl-clean-footer-action"
-            >
-              <HelpCircle className="w-3.5 h-3.5" />
-              <span>Need Access Clearance?</span>
-              <ChevronRight className="w-3 h-3" />
-            </button>
+            <div className="gfl-clean-card-footer">
+              <button
+                type="button"
+                onClick={() => setIsAccessRequestOpen(true)}
+                className="gfl-clean-footer-action"
+              >
+                <HelpCircle className="w-3.5 h-3.5" />
+                <span>Request administrator access</span>
+                <ChevronRight className="w-3 h-3" />
+              </button>
+            </div>
           </div>
-        </div>
+        </section>
       </main>
-
-      {/* Page Watermark */}
-      <footer className="gfl-clean-page-footer">
-        <span>FR8X GODFATHER · SOVEREIGN EDITION · CON.FR8X.IN</span>
-      </footer>
 
       {/* Access Request Clearance Modal */}
       {isAccessRequestOpen && (
@@ -1763,6 +1730,331 @@ export default function DedicatedGodfatherLoginPage() {
           .gfl-clean-form { padding: 18px 18px 20px; }
           .gfl-clean-brand-header { padding: 20px 18px 14px; }
           .gfl-clean-card-footer { padding: 12px 18px; }
+        }
+
+        /* Full-height split layout: brand context at left, focused auth at right. */
+        .gfl-clean-root {
+          min-height: 100vh;
+          min-height: 100dvh;
+          display: block;
+          background: #eef2f6;
+          color: #12243a;
+          font-family: Arial, "Segoe UI", sans-serif;
+        }
+        .gfl-clean-wrapper {
+          width: 100%;
+          min-height: 100vh;
+          min-height: 100dvh;
+          display: grid;
+          grid-template-columns: minmax(0, 1.08fr) minmax(410px, 0.92fr);
+          gap: 16px;
+          align-items: stretch;
+          padding: 16px;
+        }
+        .gfl-brand-panel {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          min-height: calc(100dvh - 32px);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: clamp(28px, 4.2vw, 64px);
+          border-radius: 22px;
+          color: #f7fbff;
+          background:
+            radial-gradient(ellipse at 8% 92%, rgba(37, 114, 174, 0.38), transparent 43%),
+            linear-gradient(145deg, #0b1c30 0%, #102d49 58%, #163e64 100%);
+        }
+        .gfl-brand-panel::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          opacity: 0.07;
+          background-image: url('/ART/LOGOS/logo_primary.svg');
+          background-repeat: no-repeat;
+          background-position: 105% 91%;
+          background-size: min(42vw, 520px);
+          filter: brightness(0) invert(1);
+          pointer-events: none;
+        }
+        .gfl-brand-lockup {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          width: fit-content;
+        }
+        .gfl-brand-lockup img {
+          width: 36px;
+          height: 36px;
+          object-fit: contain;
+          filter: brightness(0) invert(1);
+        }
+        .gfl-brand-lockup div { display: grid; gap: 2px; }
+        .gfl-brand-lockup strong {
+          font-size: 14px;
+          line-height: 1;
+          letter-spacing: 0.14em;
+        }
+        .gfl-brand-lockup span {
+          color: #9db6ce;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+        }
+        .gfl-brand-message {
+          width: min(100%, 580px);
+          margin: 56px 0 48px;
+        }
+        .gfl-brand-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          color: #b8cbe0;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.16em;
+        }
+        .gfl-brand-eyebrow i {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #4f9ed4;
+          box-shadow: 0 0 0 4px rgba(79, 158, 212, 0.12);
+        }
+        .gfl-brand-message h2 {
+          margin: 22px 0 16px;
+          color: #fff;
+          font-size: clamp(34px, 4.3vw, 60px);
+          font-weight: 650;
+          letter-spacing: -0.045em;
+          line-height: 1.04;
+        }
+        .gfl-brand-message > p {
+          max-width: 440px;
+          margin: 0;
+          color: #c0d0df;
+          font-size: 15px;
+          line-height: 1.7;
+        }
+        .gfl-brand-capabilities {
+          display: grid;
+          max-width: 480px;
+          margin-top: 42px;
+          border-top: 1px solid rgba(204, 220, 235, 0.18);
+        }
+        .gfl-brand-capabilities > div {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          min-height: 52px;
+          border-bottom: 1px solid rgba(204, 220, 235, 0.14);
+        }
+        .gfl-brand-capabilities span {
+          color: #7f9cb8;
+          font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+        .gfl-brand-capabilities strong {
+          color: #e6eef6;
+          font-size: 12px;
+          font-weight: 550;
+          letter-spacing: 0.01em;
+        }
+        .gfl-brand-footnote {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          color: #9db2c8;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.11em;
+        }
+        .gfl-brand-footnote svg { width: 15px; height: 15px; color: #8cb7d6; }
+        .gfl-auth-panel {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: clamp(26px, 5vw, 72px);
+          border: 1px solid #e0e6ed;
+          border-radius: 22px;
+          background: #fff;
+          box-shadow: 0 12px 36px rgba(18, 36, 58, 0.045);
+        }
+        .gfl-clean-card {
+          width: 100%;
+          max-width: 430px;
+          overflow: visible;
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+          box-shadow: none;
+        }
+        .gfl-clean-card-stripe { display: none; }
+        .gfl-clean-brand-header {
+          padding: 0 0 8px;
+          border: 0;
+          text-align: left;
+        }
+        .gfl-auth-eyebrow {
+          margin: 0 0 10px;
+          color: #53718e;
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.14em;
+        }
+        .gfl-clean-title {
+          color: #10243b;
+          font-size: clamp(24px, 2.2vw, 30px);
+          font-weight: 650;
+          letter-spacing: -0.035em;
+          line-height: 1.15;
+        }
+        .gfl-clean-subtitle {
+          margin-top: 8px;
+          color: #64788d;
+          font-size: 13px;
+          font-weight: 400;
+          letter-spacing: 0;
+          line-height: 1.55;
+        }
+        .gfl-clean-alert { margin: 18px 0 0; }
+        .gfl-clean-form {
+          gap: 16px;
+          padding: 24px 0 0;
+        }
+        .gfl-clean-field { gap: 7px; }
+        .gfl-clean-label { color: #263d54; font-size: 12px; font-weight: 650; }
+        .gfl-clean-text-link { color: #1769aa; font-size: 12px; }
+        .gfl-clean-input-box { min-height: 48px; }
+        .gfl-clean-input {
+          height: 48px !important;
+          border-color: #ccd6e0 !important;
+          border-radius: 9px !important;
+          background: #fbfcfd !important;
+          font-size: 14px !important;
+          transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+        }
+        .gfl-clean-input:focus {
+          outline: none;
+          border-color: #2878ad !important;
+          background: #fff !important;
+          box-shadow: 0 0 0 3px rgba(40, 120, 173, 0.13);
+        }
+        .gfl-clean-btn {
+          min-height: 48px;
+          border-radius: 9px;
+          font-size: 13px;
+          transition: transform 150ms ease, background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+        }
+        .gfl-clean-btn:active { transform: translateY(1px); }
+        .gfl-clean-btn-primary {
+          background: #1769aa;
+          box-shadow: 0 5px 13px rgba(23, 105, 170, 0.16);
+        }
+        .gfl-clean-btn-primary:hover:not(:disabled) {
+          background: #10598f;
+          box-shadow: 0 7px 18px rgba(23, 105, 170, 0.22);
+        }
+        .gfl-clean-btn-outline, .gfl-clean-btn-google {
+          border-color: #d4dde6;
+          border-radius: 9px;
+        }
+        .gfl-clean-btn-outline:hover:not(:disabled), .gfl-clean-btn-google:hover:not(:disabled) {
+          border-color: #9fb4c7;
+          background: #f7f9fb;
+        }
+        .gfl-clean-divider { margin: 1px 0; color: #8797a7; font-size: 10px; letter-spacing: 0.08em; }
+        .gfl-clean-divider::before, .gfl-clean-divider::after { background: #e4e9ee; }
+        .gfl-clean-checkbox-label { color: #53677b; font-size: 12px; }
+        .gfl-clean-checkbox { width: 15px; height: 15px; accent-color: #1769aa; }
+        .gfl-clean-card-footer {
+          justify-content: flex-start;
+          margin-top: 24px;
+          padding: 16px 0 0;
+          border-top: 1px solid #e6ebf0;
+          background: transparent;
+        }
+        .gfl-clean-footer-action { color: #526b82; font-size: 11px; }
+        .gfl-clean-footer-action:hover { color: #1769aa; }
+        .gfl-clean-success-pane { padding: 32px 0 12px; }
+        .gfl-clean-success-title { color: #10243b; }
+        .gfl-clean-success-sub { color: #64788d; }
+        .gfl-recovery-title { color: #10243b; font-size: 15px; }
+        .gfl-recovery-desc { color: #61768b; }
+        .gfl-clean-info-banner { border-color: #d4e4f1; background: #f3f8fc; color: #315b7c; }
+        .gfl-clean-input:focus-visible, .gfl-clean-btn:focus-visible, .gfl-clean-text-link:focus-visible,
+        .gfl-clean-footer-action:focus-visible, .gfl-clean-eye-btn:focus-visible {
+          outline: 3px solid rgba(40, 120, 173, 0.35);
+          outline-offset: 2px;
+        }
+        @media (max-width: 920px) and (min-width: 761px) {
+          .gfl-clean-wrapper { grid-template-columns: minmax(0, 0.78fr) minmax(390px, 1fr); }
+          .gfl-brand-panel { padding: 30px; }
+          .gfl-brand-message h2 { font-size: 38px; }
+          .gfl-brand-message > p { font-size: 13px; }
+          .gfl-brand-capabilities { margin-top: 28px; }
+        }
+        @media (max-width: 760px) {
+          .gfl-clean-root { background: #fff; }
+          .gfl-clean-wrapper {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 0;
+            padding: 0;
+          }
+          .gfl-brand-panel {
+            min-height: 0;
+            padding: 18px 22px 19px;
+            border-radius: 0;
+          }
+          .gfl-brand-panel::before {
+            background-position: 110% 70%;
+            background-size: 210px;
+            opacity: 0.045;
+          }
+          .gfl-brand-lockup { gap: 9px; }
+          .gfl-brand-lockup img { width: 29px; height: 29px; }
+          .gfl-brand-lockup strong { font-size: 12px; }
+          .gfl-brand-lockup span { font-size: 8px; }
+          .gfl-brand-message { margin: 22px 0 0; }
+          .gfl-brand-eyebrow { font-size: 9px; }
+          .gfl-brand-message h2 { margin: 11px 0 7px; font-size: 25px; line-height: 1.08; }
+          .gfl-brand-message h2 br { display: none; }
+          .gfl-brand-message > p { max-width: 520px; font-size: 12px; line-height: 1.5; }
+          .gfl-brand-capabilities, .gfl-brand-footnote { display: none; }
+          .gfl-auth-panel {
+            min-height: 0;
+            align-items: flex-start;
+            padding: 30px 22px 34px;
+            border: 0;
+            border-radius: 0;
+            background: #fff;
+            box-shadow: none;
+          }
+          .gfl-clean-card { max-width: 480px; margin: 0 auto; }
+          .gfl-clean-title { font-size: 25px; }
+          .gfl-clean-form { gap: 15px; padding-top: 20px; }
+          .gfl-clean-input { height: 48px !important; font-size: 16px !important; }
+          .gfl-clean-alert { margin-top: 16px; }
+          .gfl-clean-card-footer { margin-top: 22px; }
+        }
+        @media (max-width: 380px) {
+          .gfl-brand-panel { padding-right: 17px; padding-left: 17px; }
+          .gfl-auth-panel { padding-right: 17px; padding-left: 17px; }
+          .gfl-brand-message h2 { font-size: 23px; }
+        }
+        @media (max-height: 680px) and (min-width: 761px) {
+          .gfl-clean-wrapper { padding: 10px; gap: 10px; }
+          .gfl-brand-panel { min-height: calc(100dvh - 20px); padding-top: 28px; padding-bottom: 28px; }
+          .gfl-brand-message { margin: 28px 0; }
+          .gfl-brand-capabilities { margin-top: 22px; }
+          .gfl-auth-panel { padding-top: 26px; padding-bottom: 26px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .gfl-clean-btn, .gfl-clean-input { transition: none; }
         }
       `}</style>
     </div>

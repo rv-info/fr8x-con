@@ -44,6 +44,17 @@ export async function POST(req: NextRequest) {
     const { data: authData, error: authError } = await supabase.auth.signInWithPassword({ email, password });
 
     if (authError || !authData.user || !authData.session?.access_token) {
+      // Log only provider diagnostics and the correlation ID. Never log the
+      // submitted email, password, tokens, or raw provider error message.
+      console.warn('[GodfatherAuthAPI]', {
+        correlationId,
+        stage: 'supabase_password_login_rejected',
+        providerErrorCode: authError?.code || null,
+        providerStatus: authError?.status || null,
+        providerErrorName: authError?.name || null,
+        userReturned: Boolean(authData.user),
+        sessionReturned: Boolean(authData.session?.access_token),
+      });
       return NextResponse.json(
         { error: 'Unable to sign in. Please check your credentials.', correlationId },
         { status: 401 }
