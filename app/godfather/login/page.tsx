@@ -904,7 +904,7 @@ export default function DedicatedGodfatherLoginPage() {
                             type={showForgotNewPass ? 'text' : 'password'}
                             value={forgotNewPassword}
                             onChange={(e) => setForgotNewPassword(e.target.value)}
-                            placeholder="Minimum 8 characters"
+                            placeholder="Min. 12 chars (upper, lower, number)"
                             className="gfl-clean-input gfl-clean-input-pr"
                           />
                           <button
@@ -1567,6 +1567,72 @@ export default function DedicatedGodfatherLoginPage() {
           width: 100%;
           background: #16a34a;
           animation: gflProgress 0.4s ease-out;
+        }
+        .gfl-recovery-header {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+        .gfl-recovery-title {
+          margin: 0;
+          font-size: 14px;
+          font-weight: 700;
+          color: #0f172a;
+        }
+        .gfl-recovery-desc {
+          margin: 0;
+          font-size: 12px;
+          line-height: 1.45;
+          color: #475569;
+        }
+        .gfl-clean-info-banner {
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+          padding: 10px 12px;
+          border-radius: 10px;
+          background: #eff6ff;
+          border: 1px solid #bfdbfe;
+          color: #1e40af;
+          font-size: 12px;
+          line-height: 1.45;
+        }
+        .gfl-clean-info-banner svg {
+          width: 16px;
+          height: 16px;
+          flex-shrink: 0;
+          margin-top: 1px;
+        }
+        .gfl-recovery-actions {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          margin: 4px 0 8px;
+        }
+        .gfl-clean-resend-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: transparent;
+          border: none;
+          padding: 4px 0;
+          font-size: 12px;
+          font-weight: 600;
+          color: #1d4ed8;
+          cursor: pointer;
+        }
+        .gfl-clean-resend-link:hover:not(:disabled) {
+          color: #1e3a8a;
+          text-decoration: underline;
+        }
+        .gfl-clean-resend-link:disabled {
+          opacity: 0.55;
+          cursor: not-allowed;
+        }
+        .gfl-clean-resend-link svg {
+          width: 14px;
+          height: 14px;
+          flex-shrink: 0;
         }
         @keyframes gflSpin {
           to { transform: rotate(360deg); }

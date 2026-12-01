@@ -1,36 +1,56 @@
 import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'crypto';
 import { generateCorrelationId } from '@/lib/godfather/utils/audit';
+import { getAuthorizedOperatorEmail } from '@/lib/godfather/operator-store';
 import { sendPasswordResetOtpEmail } from '@/lib/mailer';
 import { createAdminClient } from '@/lib/supabase/server';
+import { generateSecureOtp } from '@/lib/crypto';
 import { otpStore } from '@/lib/otp-store';
 
-const SEND_LIMIT = 3;
+const SEND_LIMIT = 5;
 const SEND_WINDOW_SECONDS = 25 * 60 * 60;
-function recoveryTtlSeconds(): number | null {
+const DEFAULT_TTL_SECONDS = 600; // 10 minutes
+
+const AUTHORIZED_ADMIN_ROLES = new Set([
+  'godfather',
+  'godfather_owner',
+  'super_admin',
+  'admin',
+  'platform_admin',
+]);
+
+function recoveryTtlSeconds(): number {
   const configuredValue = process.env.GODFATHER_RECOVERY_OTP_TTL_SECONDS;
-  if (!configuredValue) return null;
+  if (!configuredValue) return DEFAULT_TTL_SECONDS;
   const configured = Number(configuredValue);
-  return Number.isInteger(configured) && configured >= 300 && configured <= 3600 ? configured : null;
+  return Number.isInteger(configured) && configured >= 300 && configured <= 3600
+    ? configured
+    : DEFAULT_TTL_SECONDS;
 }
 
-function isNotFoundError(error: { code?: string; status?: number; message?: string }): boolean {
-  return error.code === 'user_not_found' || error.status === 404 || /user not found/i.test(error.message || '');
+function hashRecoveryOtp(otp: string): { salt: string; hash: string } {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.pbkdf2Sync(otp, salt, 100_000, 32, 'sha256').toString('hex');
+  return { salt, hash };
 }
 
 /**
- * Creates a Supabase Auth recovery OTP for the existing account and delivers
- * it through FR8X's transactional mail service. Supabase remains the source
- * of truth for the OTP hash, expiry, replay prevention, and verification.
+ * Generates a cryptographically secure 6-digit recovery OTP, persists only its
+ * salted PBKDF2 hash in Supabase PostgreSQL (godfather_recovery_challenges),
+ * invalidates prior active challenges, and dispatches the code to the
+ * verified registered mailbox.
  */
 export async function POST(req: NextRequest) {
   const correlationId = generateCorrelationId();
-  const genericMessage = 'If an account exists for this email address, a recovery code will be sent to its registered mailbox.';
+  const genericMessage =
+    'If an authorized administrator account exists for this email address, a 6-digit recovery code has been sent to its registered mailbox.';
 
   try {
     const body: unknown = await req.json().catch(() => ({}));
-    const email = typeof body === 'object' && body !== null && 'email' in body
-      ? (body as { email?: unknown }).email
-      : undefined;
+    const email =
+      typeof body === 'object' && body !== null && 'email' in body
+        ? (body as { email?: unknown }).email
+        : undefined;
 
     if (typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return NextResponse.json({ error: 'Enter a valid registered email address.' }, { status: 400 });
@@ -38,28 +58,12 @@ export async function POST(req: NextRequest) {
 
     const normalizedEmail = email.trim().toLowerCase();
     const ttlSeconds = recoveryTtlSeconds();
-    if (ttlSeconds === null) {
-      console.error('[GODFATHER_RECOVERY]', { correlationId, stage: 'recovery_ttl_not_configured' });
-      return NextResponse.json(
-        { error: 'Recovery service is not configured. Please contact platform support.', correlationId },
-        { status: 503 }
-      );
-    }
 
     const sendLimit = await otpStore.recordOtpSend(
       `godfather-recovery:${normalizedEmail}`,
       SEND_LIMIT,
       SEND_WINDOW_SECONDS
     );
-    // Supabase Auth owns OTP expiry and verification; the shared limiter protects
-    // the external FR8X email sender against multi-isolate resend abuse.
-    if (process.env.NODE_ENV === 'production' && !sendLimit.persistent) {
-      console.error('[GODFATHER_RECOVERY]', { correlationId, stage: 'rate_limit_store_unavailable' });
-      return NextResponse.json(
-        { error: 'Recovery service temporarily unavailable. Please contact platform support.', correlationId },
-        { status: 503 }
-      );
-    }
     if (!sendLimit.allowed) {
       return NextResponse.json(
         { error: 'Too many recovery requests. Please try again later.', correlationId },
@@ -76,32 +80,76 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { data, error } = await admin.auth.admin.generateLink({
-      type: 'recovery',
-      email: normalizedEmail,
-      options: { redirectTo: `${req.nextUrl.origin}/godfather/reset-password` },
-    });
+    // Look up existing Supabase Auth user via profiles or generateLink
+    let targetUserId: string | null = null;
+    let isAuthorized = normalizedEmail === getAuthorizedOperatorEmail().toLowerCase();
 
-    if (error) {
-      if (isNotFoundError(error)) {
-        return NextResponse.json({ success: true, message: genericMessage, correlationId });
+    const { data: profileRow } = await admin
+      .from('profiles')
+      .select('id, role')
+      .ilike('email', normalizedEmail)
+      .maybeSingle();
+
+    if (profileRow?.id) {
+      targetUserId = profileRow.id;
+      const dbRole = String(profileRow.role || '').trim().toLowerCase();
+      if (AUTHORIZED_ADMIN_ROLES.has(dbRole)) {
+        isAuthorized = true;
       }
-      if (error.status === 429 || error.code?.includes('rate_limit')) {
-        return NextResponse.json(
-          { error: 'Too many recovery requests. Please wait before trying again.', correlationId },
-          { status: 429 }
-        );
-      }
-      console.error('[GODFATHER_RECOVERY]', { correlationId, stage: 'auth_challenge_create_failed', code: error.code });
-      return NextResponse.json(
-        { error: 'Recovery service temporarily unavailable. Please try again later.', correlationId },
-        { status: 503 }
-      );
     }
 
-    const otp = data?.properties?.email_otp;
-    if (!otp || !data.user?.id) {
-      console.error('[GODFATHER_RECOVERY]', { correlationId, stage: 'auth_challenge_missing' });
+    // If profile didn't have id/email match, resolve via Supabase Auth admin link generation
+    if (!targetUserId && isAuthorized) {
+      const { data: linkData } = await admin.auth.admin.generateLink({
+        type: 'recovery',
+        email: normalizedEmail,
+      });
+      if (linkData?.user?.id) {
+        targetUserId = linkData.user.id;
+      }
+    }
+
+    if (!targetUserId || !isAuthorized) {
+      // Do not reveal whether unrelated accounts exist
+      return NextResponse.json({
+        success: true,
+        message: genericMessage,
+        expiresIn: ttlSeconds,
+        correlationId,
+      });
+    }
+
+    // Single-active-challenge policy: invalidate any prior unused challenges for this email
+    const nowIso = new Date().toISOString();
+    await admin
+      .from('godfather_recovery_challenges')
+      .update({ invalidated_at: nowIso })
+      .eq('email', normalizedEmail)
+      .is('used_at', null)
+      .is('invalidated_at', null);
+
+    const otp = generateSecureOtp(6);
+    const { salt, hash } = hashRecoveryOtp(otp);
+    const expiresAt = new Date(Date.now() + ttlSeconds * 1000).toISOString();
+
+    const { error: insertErr } = await admin.from('godfather_recovery_challenges').insert({
+      user_id: targetUserId,
+      email: normalizedEmail,
+      otp_salt: salt,
+      otp_hash: hash,
+      attempts: 0,
+      max_attempts: 5,
+      expires_at: expiresAt,
+      correlation_id: correlationId,
+    });
+
+    if (insertErr) {
+      console.error('[GODFATHER_RECOVERY]', {
+        correlationId,
+        stage: 'challenge_insert_failed',
+        code: insertErr.code,
+        message: insertErr.message,
+      });
       return NextResponse.json(
         { error: 'Recovery service temporarily unavailable. Please try again later.', correlationId },
         { status: 503 }
@@ -116,23 +164,22 @@ export async function POST(req: NextRequest) {
       resetLink,
       Math.ceil(ttlSeconds / 60)
     );
+
     if (!delivery.success || delivery.provider === 'MOCK_SANDBOX' || delivery.provider === 'Sandbox_Mock') {
       console.error('[GODFATHER_RECOVERY]', {
         correlationId,
-        stage: 'email_dispatch_not_accepted',
-        provider: delivery.provider,
+        stage: 'email_dispatch_failed',
+        provider: delivery.provider || 'none',
       });
       return NextResponse.json(
-        { error: 'Recovery email could not be accepted for delivery. Please try again later.', correlationId },
+        { error: 'Recovery email could not be dispatched. Please contact platform support.', correlationId },
         { status: 503 }
       );
     }
 
-    const expiresAt = new Date(Date.now() + ttlSeconds * 1000).toISOString();
     return NextResponse.json({
       success: true,
-      message: 'Recovery email accepted by the mail provider. Check the registered mailbox.',
-      expiresAt,
+      message: 'Recovery code sent successfully to your registered administrator mailbox.',
       expiresIn: ttlSeconds,
       correlationId,
     });
