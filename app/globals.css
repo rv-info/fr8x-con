@@ -6258,7 +6258,53 @@ button:disabled,
 
 /* ==========================================================================
    GODFATHER COMMAND CENTRE SHELL & NAVIGATION LAYOUT
+   GLOBAL STANDARD: Calibri Light, 11px across every corner of Godfather
    ========================================================================== */
+.gf-app-layout,
+.gf-app-layout *,
+.gfl-clean-root,
+.gfl-clean-root *,
+.gf-modal-overlay,
+.gf-modal-overlay * {
+  font-family: 'Calibri Light', 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif !important;
+  font-size: 11px !important;
+}
+
+.gf-app-layout,
+.gfl-clean-root,
+.gf-modal-overlay {
+  font-weight: 300;
+}
+
+.gf-app-layout h1,
+.gf-app-layout h2,
+.gf-app-layout h3,
+.gf-app-layout th,
+.gf-app-layout strong,
+.gf-app-layout .gf-btn,
+.gfl-clean-root h1,
+.gfl-clean-root h2,
+.gfl-clean-root .gfl-clean-btn {
+  font-weight: 600;
+}
+
+.gf-app-layout table svg,
+.gf-app-layout .gf-btn svg,
+.gf-app-layout .gf-nav-link svg,
+.gf-modal-overlay svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0;
+}
+
+.gf-app-layout table td button,
+.gf-app-layout table td a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
 .gf-app-layout {
   display: flex;
   min-height: 100vh;
@@ -6515,6 +6561,7 @@ button:disabled,
 
 .gf-table td:last-child {
   border-right: none;
+  white-space: nowrap;
 }
 
 .gf-table td .gf-btn {
