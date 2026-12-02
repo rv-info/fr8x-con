@@ -18,6 +18,7 @@ import { UserAvatar } from '@/components/ui/UserAvatar';
 import { parseRichText } from '@/lib/utils';
 import { RichPostEditor } from '@/components/posts/RichPostEditor';
 import { sanitizeRichTextPost } from '@/lib/security/input-validation';
+import { createClient } from '@/lib/supabase/client';
 import Image from 'next/image';
 import { JobCreateModal } from '@/components/jobs/JobCreateModal';
 import { JobDetailsModal } from '@/components/jobs/JobDetailsModal';
@@ -728,9 +729,10 @@ export default function FeedsPage() {
       finally { pending = false; }
     };
     void loadLiveAds();
-    const timer = window.setInterval(() => { void loadLiveAds(); }, 45000);
+    const supabase = createClient();
+    const channel = supabase.channel('feeds_ad_campaigns_live').on('postgres_changes', { event: '*', schema: 'public', table: 'ad_campaigns' }, () => { void loadLiveAds(); }).subscribe();
     window.addEventListener('focus', loadLiveAds);
-    return () => { window.clearInterval(timer); window.removeEventListener('focus', loadLiveAds); };
+    return () => { window.removeEventListener('focus', loadLiveAds); void supabase.removeChannel(channel); };
   }, []);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
@@ -2495,8 +2497,9 @@ export default function FeedsPage() {
               </article>
 
               {/* Show only database-backed, paid/waived campaigns approved by Godfather. */}
-              {((postIndex + 1) % 10 === 0) && liveCampaignAds.length > 0 && (() => {
-                const ad = liveCampaignAds[(Math.floor((postIndex + 1) / 10) - 1) % liveCampaignAds.length];
+              {(postIndex === 1 || (postIndex + 1) % 6 === 0) && liveCampaignAds.length > 0 && (() => {
+                const slotIdx = postIndex === 1 ? 0 : Math.floor((postIndex + 1) / 6);
+                const ad = liveCampaignAds[slotIdx % liveCampaignAds.length];
                 const card: BookedAd = {
                   id: ad.id, businessName: ad.businessName, contactEmail: ad.contactEmail,
                   contactPhone: ad.contactPhone, isWhatsApp: Boolean(ad.whatsappNumber),
@@ -2669,7 +2672,7 @@ export default function FeedsPage() {
         {bookedSlot2 && renderBookedAdCard(bookedSlot2, 2)}
 
         {/* Unified Single Sponsor Ad Booking Card (Never duplicate identical placeholder cards) */}
-        {!bookedSlot1 && !bookedSlot2 && liveCampaignAds.slice(0, 2).map((campaign, index) => renderBookedAdCard({
+        {liveCampaignAds.slice(0, 2).map((campaign, index) => renderBookedAdCard({
           id: campaign.id, businessName: campaign.businessName, contactEmail: campaign.contactEmail,
           contactPhone: campaign.contactPhone, isWhatsApp: Boolean(campaign.whatsappNumber),
           headline: campaign.headline, description: campaign.description, destUrl: campaign.destUrl,

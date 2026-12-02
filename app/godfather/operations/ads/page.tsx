@@ -40,6 +40,7 @@ import {
   AdAuditLog,
 } from '@/lib/db/ads';
 import { Modal } from '@/components/ui/Modal';
+import { createClient } from '@/lib/supabase/client';
 
 export default function GodfatherAdsManagerPage() {
   const { toast } = useToast();
@@ -68,13 +69,21 @@ export default function GodfatherAdsManagerPage() {
   useEffect(() => {
     void loadCampaigns();
     const refreshVisible = () => { if (document.visibilityState === 'visible') void loadCampaigns(); };
-    const timer = window.setInterval(refreshVisible, 45000);
     window.addEventListener('focus', refreshVisible);
     document.addEventListener('visibilitychange', refreshVisible);
+
+    const supabase = createClient();
+    const channel = supabase
+      .channel('gf_ad_campaigns_live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'ad_campaigns' }, () => {
+        void loadCampaigns();
+      })
+      .subscribe();
+
     return () => {
-      window.clearInterval(timer);
       window.removeEventListener('focus', refreshVisible);
       document.removeEventListener('visibilitychange', refreshVisible);
+      void supabase.removeChannel(channel);
     };
   }, [loadCampaigns]);
 
@@ -123,14 +132,16 @@ export default function GodfatherAdsManagerPage() {
     event.preventDefault();
     setIsCreating(true);
     setCreateError('');
+    const rawDest = officialAd.destUrl.trim();
+    const normalizedDest = rawDest ? (/^https?:\/\//i.test(rawDest) ? rawDest : `https://${rawDest}`) : '';
     try {
       const response = await fetch('/api/ads', {
         method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          id: `ad-gf-${crypto.randomUUID()}`, ...officialAd,
+          id: `ad-gf-${crypto.randomUUID()}`, ...officialAd, destUrl: normalizedDest,
           targetAudience: 'FR8X members', geoScope: 'worldwide', targetContinents: [], targetCountries: [],
           isWorldwideRequested: false, duration: '30days', durationDays: 30, timezone: 'UTC',
-          ctaButtons: [{ id: `cta-${crypto.randomUUID()}`, type: 'visit_website', label: 'Learn more', destination: officialAd.destUrl, style: 'primary', position: 'bottom_bar', visible: true }],
+          ctaButtons: [{ id: `cta-${crypto.randomUUID()}`, type: 'visit_website', label: 'Learn more', destination: normalizedDest, style: 'primary', position: 'bottom_bar', visible: true }],
           buttonLayout: 'horizontal', costINR: 0, paymentStatus: 'waived_promotional', status: 'active',
         }),
       });

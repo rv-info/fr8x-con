@@ -893,13 +893,22 @@ export function DataProvider({ children }: { children: ReactNode }) {
         // Retain the last successfully loaded list during temporary network failures.
       } finally { inFlight = false; }
     };
-    const interval = window.setInterval(() => { void syncJobs(); }, 45000);
+    void syncJobs();
     window.addEventListener('focus', syncJobs);
     document.addEventListener('visibilitychange', syncJobs);
+
+    const supabase = createClient();
+    const jobsChannel = supabase
+      .channel('fr8x_jobs_live_sync')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'jobs' }, () => {
+        void syncJobs();
+      })
+      .subscribe();
+
     return () => {
-      window.clearInterval(interval);
       window.removeEventListener('focus', syncJobs);
       document.removeEventListener('visibilitychange', syncJobs);
+      void supabase.removeChannel(jobsChannel);
     };
   }, [user?.uid]);
 

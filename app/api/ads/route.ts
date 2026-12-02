@@ -30,12 +30,25 @@ export async function POST(req: NextRequest) {
     if (!body.id || !body.headline?.trim() || !body.businessName?.trim() || !body.destUrl?.trim()) {
       return NextResponse.json({ success: false, error: 'Campaign ID, business, headline, and destination are required.' }, { status: 400 });
     }
+    const rawDest = body.destUrl.trim();
+    const normalizedDest = /^https?:\/\//i.test(rawDest) ? rawDest : `https://${rawDest}`;
     let destination: URL;
-    try { destination = new URL(body.destUrl); } catch { return NextResponse.json({ success: false, error: 'A valid destination URL is required.' }, { status: 400 }); }
+    try { destination = new URL(normalizedDest); } catch { return NextResponse.json({ success: false, error: 'A valid destination URL is required.' }, { status: 400 }); }
     if (!['http:', 'https:'].includes(destination.protocol)) return NextResponse.json({ success: false, error: 'Destination must use HTTP or HTTPS.' }, { status: 400 });
+    const normalizedCtas = Array.isArray(body.ctaButtons)
+      ? body.ctaButtons.map((cta) => {
+          const d = String(cta.destination || '').trim();
+          if (cta.type === 'visit_website' || cta.type === 'learn_more' || cta.type === 'apply_now') {
+            return { ...cta, destination: d ? (/^https?:\/\//i.test(d) ? d : `https://${d}`) : destination.toString() };
+          }
+          return cta;
+        })
+      : [];
     const now = new Date().toISOString();
     const campaign = {
       ...body,
+      destUrl: destination.toString(),
+      ctaButtons: normalizedCtas,
       id: String(body.id),
       userId: admin.authenticated ? (admin.operator?.uid || 'godfather') : user.user!.uid,
       status: admin.authenticated ? 'active' : body.isWorldwideRequested ? 'pending_godfather_approval' : 'submitted',
