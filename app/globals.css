@@ -6556,6 +6556,13 @@ button:disabled,
   z-index: 40;
 }
 
+.gf-sidebar-container.collapsed {
+  flex: 0 0 68px !important;
+  width: 68px !important;
+  min-width: 68px !important;
+  max-width: 68px !important;
+}
+
 .gf-sidebar {
   display: flex !important;
   flex-direction: column !important;
@@ -6602,6 +6609,51 @@ button:disabled,
   flex: 0 0 15px !important;
 }
 
+/* Data table baseline shared across Godfather modules. */
+.gf-app-layout :has(> table.gf-table) {
+  max-width: 100%;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+
+.gf-app-layout table.gf-table {
+  min-width: 680px;
+  width: 100%;
+  border-collapse: separate !important;
+  border-spacing: 0;
+  color: #243447;
+  font-size: 12px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.gf-app-layout table.gf-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #F3F6FA;
+  color: #334155;
+  border-bottom: 1px solid #DCE3EC;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.gf-app-layout table.gf-table tbody td {
+  border-bottom: 1px solid #E8EDF3;
+  vertical-align: middle;
+}
+
+.gf-app-layout table.gf-table tbody tr:hover td {
+  background-color: #F5F9FE;
+}
+
+.gf-app-layout table.gf-table :is(th, td) {
+  box-sizing: border-box;
+}
+
 .gf-mobile-backdrop {
   display: none;
 }
@@ -6628,6 +6680,18 @@ button:disabled,
     transform: translateX(0) !important;
   }
 
+  .gf-sidebar-container.collapsed {
+    flex-basis: min(300px, 86vw) !important;
+  }
+
+  .gf-sidebar-container.collapsed .gf-nav-link span {
+    display: inline !important;
+  }
+
+  .gf-sidebar-container.collapsed .gf-nav-section-header {
+    display: flex !important;
+  }
+
   .gf-mobile-backdrop {
     display: block;
     position: fixed;
@@ -6638,5 +6702,16 @@ button:disabled,
 
   .gf-main-container {
     width: 100% !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .gf-content-viewport {
+    padding: 12px !important;
+  }
+
+  .gf-app-layout table.gf-table {
+    min-width: 640px;
+    font-size: 11px;
   }
 }

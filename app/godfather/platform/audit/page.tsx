@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { Eye, Lock, RefreshCw } from 'lucide-react';
-import { useGodfatherData } from '@/lib/godfather/context/GodfatherDataContext';
 import {
   EnterpriseDataTable,
   EnterpriseColumn,
@@ -24,19 +23,36 @@ interface ActivityRow {
 }
 
 export default function AuditLogsPage() {
-  const { auditLogs } = useGodfatherData();
   const [dbRecords, setDbRecords] = useState<any[]>([]);
+  const [totalRows, setTotalRows] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
+  const [moduleFilter, setModuleFilter] = useState('');
+  const [search, setSearch] = useState('');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(50);
+  const [sortBy, setSortBy] = useState('created_at');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
   const [selectedRow, setSelectedRow] = useState<ActivityRow | null>(null);
 
   const loadLedger = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/godfather/records?table=audit_logs&limit=100', {
+      const params = new URLSearchParams({
+        table: 'audit_logs',
+        page: String(page),
+        limit: String(pageSize),
+        sortBy,
+        sortDir,
+      });
+      if (search.trim()) params.set('q', search.trim());
+      if (moduleFilter) params.set('module', moduleFilter);
+      if (dateFrom) params.set('dateFrom', dateFrom);
+      if (dateTo) params.set('dateTo', dateTo);
+      const res = await fetch(`/api/godfather/records?${params.toString()}`, {
         credentials: 'include',
       });
       const json = await res.json().catch(() => ({}));
@@ -44,20 +60,21 @@ export default function AuditLogsPage() {
         setError(json.error || 'Failed to load Supabase audit ledger.');
       } else {
         setDbRecords(Array.isArray(json.records) ? json.records : []);
+        setTotalRows(Number(json.total) || 0);
       }
     } catch (e: any) {
       setError(e?.message || 'Network error loading audit ledger.');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [page, pageSize, search, moduleFilter, dateFrom, dateTo, sortBy, sortDir]);
 
   useEffect(() => {
     void loadLedger();
   }, [loadLedger]);
 
   const rows: ActivityRow[] = useMemo(() => {
-    const dbMapped: ActivityRow[] = dbRecords.map((r) => {
+    return dbRecords.map((r) => {
       const nd = (r.new_data || {}) as Record<string, any>;
       return {
         id: String(r.id || ''),
@@ -69,52 +86,16 @@ export default function AuditLogsPage() {
         recordRef: String(r.target_id || r.entity_id || '—'),
         description: String(nd.reason || nd.targetLabel || nd.correlation_id || r.action || 'Recorded event'),
         ipSession: String(r.ip_address || nd.correlation_id || '—'),
-        status: 'SUCCESS',
+        status: 'RECORDED',
         raw: r,
       };
     });
-
-    const seen = new Set(dbMapped.map((x) => x.id));
-    const localMapped: ActivityRow[] = auditLogs
-      .filter((l) => !seen.has(l.actionId))
-      .map((l) => ({
-        id: l.actionId,
-        createdAt: l.createdAt,
-        actor: l.actorEmail || l.actorName,
-        actorRole: l.actorRole,
-        module: l.targetType || 'godfather',
-        activityType: l.actionType,
-        recordRef: l.targetLabel || l.targetId,
-        description: l.reason || l.actionType,
-        ipSession: l.correlationId || '—',
-        status: 'SUCCESS',
-        raw: l,
-      }));
-
-    return [...dbMapped, ...localMapped].filter((row) => {
-      if (!dateFrom && !dateTo) return true;
-      const t = new Date(row.createdAt).getTime();
-      if (Number.isNaN(t)) return false;
-      if (dateFrom && t < new Date(dateFrom).getTime()) return false;
-      if (dateTo && t > new Date(`${dateTo}T23:59:59`).getTime()) return false;
-      return true;
-    });
-  }, [dbRecords, auditLogs, dateFrom, dateTo]);
-
-  const filterOptions = useMemo(() => {
-    const modules = Array.from(new Set(rows.map((r) => r.module))).slice(0, 12);
-    return modules.map((m) => ({
-      label: `Module: ${m}`,
-      value: m,
-      predicate: (r: ActivityRow) => r.module === m,
-    }));
-  }, [rows]);
+  }, [dbRecords]);
 
   const columns: EnterpriseColumn<ActivityRow>[] = [
     {
       key: 'id',
       label: 'ACTIVITY ID',
-      sortable: true,
       render: (r) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{r.id.slice(0, 14)}</span>,
     },
     {
@@ -173,7 +154,7 @@ export default function AuditLogsPage() {
     },
     {
       key: 'status',
-      label: 'STATUS',
+      label: 'LEDGER STATE',
       align: 'center',
       render: (r) => <span className="gf-badge gf-badge-green">{r.status}</span>,
     },
@@ -199,7 +180,7 @@ export default function AuditLogsPage() {
           <input
             type="date"
             value={dateFrom}
-            onChange={(e) => setDateFrom(e.target.value)}
+            onChange={(e) => { setDateFrom(e.target.value); setPage(1); }}
             className="gf-input"
             aria-label="From date"
             style={{ height: '32px', padding: '0 8px' }}
@@ -208,11 +189,26 @@ export default function AuditLogsPage() {
           <input
             type="date"
             value={dateTo}
-            onChange={(e) => setDateTo(e.target.value)}
+            onChange={(e) => { setDateTo(e.target.value); setPage(1); }}
             className="gf-input"
             aria-label="To date"
             style={{ height: '32px', padding: '0 8px' }}
           />
+          <select
+            value={moduleFilter}
+            onChange={(e) => {
+              setModuleFilter(e.target.value);
+              setPage(1);
+            }}
+            className="gf-select"
+            aria-label="Filter activity module"
+            style={{ height: '32px', padding: '0 8px' }}
+          >
+            <option value="">All modules</option>
+            {['users', 'companies', 'rates', 'auctions', 'jobs', 'payments', 'support', 'security', 'platform'].map((module) => (
+              <option key={module} value={module}>{module}</option>
+            ))}
+          </select>
           <button type="button" onClick={loadLedger} className="gf-btn gf-btn-primary">
             <RefreshCw size={13} /> Refresh
           </button>
@@ -224,7 +220,31 @@ export default function AuditLogsPage() {
         columns={columns}
         getRowId={(r) => r.id}
         searchPlaceholder="Search activity ID, user, module, action type, record ref..."
-        filterOptions={filterOptions}
+        serverMode
+        serverPage={page}
+        serverTotalRows={totalRows}
+        onServerPageChange={setPage}
+        onServerPageSizeChange={(nextSize) => {
+          setPageSize(nextSize);
+          setPage(1);
+        }}
+        onServerSearchChange={(nextSearch) => {
+          setSearch((current) => current === nextSearch ? current : nextSearch);
+          setPage(1);
+        }}
+        onServerSortChange={(key, direction) => {
+          const sortColumns: Record<string, string> = {
+            createdAt: 'created_at',
+            actor: 'actor_uid',
+            module: 'target_entity',
+            activityType: 'action',
+            recordRef: 'target_id',
+          };
+          setSortBy((key && sortColumns[key]) || 'created_at');
+          setSortDir(direction);
+          setPage(1);
+        }}
+        defaultPageSize={50}
         exportFilename="FR8X_Activity_Audit_Ledger"
         storageKey="gf_audit_ledger"
         loading={loading}

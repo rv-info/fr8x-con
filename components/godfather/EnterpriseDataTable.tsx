@@ -64,6 +64,13 @@ export interface EnterpriseDataTableProps<T> {
   defaultPageSize?: number;
   storageKey?: string;
   toolbarRight?: React.ReactNode;
+  serverMode?: boolean;
+  serverPage?: number;
+  serverTotalRows?: number;
+  onServerPageChange?: (page: number) => void;
+  onServerPageSizeChange?: (pageSize: number) => void;
+  onServerSearchChange?: (search: string) => void;
+  onServerSortChange?: (sortKey: string | null, sortDirection: 'asc' | 'desc') => void;
 }
 
 const DENSITY_PADDING: Record<TableDensity, string> = {
@@ -119,6 +126,13 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
   defaultPageSize = 25,
   storageKey,
   toolbarRight,
+  serverMode = false,
+  serverPage,
+  serverTotalRows,
+  onServerPageChange,
+  onServerPageSizeChange,
+  onServerSearchChange,
+  onServerSortChange,
 }: EnterpriseDataTableProps<T>) {
   const [search, setSearch] = useState('');
   const [activeFilter, setActiveFilter] = useState('ALL');
@@ -138,13 +152,13 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
         setDensity(savedDensity);
       }
       const savedSize = Number(localStorage.getItem(`${storageKey}:pageSize`));
-      if ([10, 25, 50, 100].includes(savedSize)) {
+      if (!serverMode && [10, 25, 50, 100].includes(savedSize)) {
         setPageSize(savedSize);
       }
     } catch {
       // ignore storage failures
     }
-  }, [storageKey]);
+  }, [storageKey, serverMode]);
 
   const handleDensityChange = (next: TableDensity) => {
     setDensity(next);
@@ -158,6 +172,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
   const handlePageSizeChange = (next: number) => {
     setPageSize(next);
     setPage(1);
+    if (serverMode) onServerPageSizeChange?.(next);
     if (storageKey && typeof window !== 'undefined') {
       try {
         localStorage.setItem(`${storageKey}:pageSize`, String(next));
@@ -172,6 +187,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
   };
 
   const filtered = useMemo(() => {
+    if (serverMode) return data;
     let rows = data;
     if (filterOptions && activeFilter !== 'ALL') {
       const opt = filterOptions.find((f) => f.value === activeFilter);
@@ -185,9 +201,10 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
       });
     }
     return rows;
-  }, [data, filterOptions, activeFilter, search, searchAccessor]);
+  }, [serverMode, data, filterOptions, activeFilter, search, searchAccessor]);
 
   const sorted = useMemo(() => {
+    if (serverMode) return filtered;
     if (!sortKey) return filtered;
     const col = columns.find((c) => c.key === sortKey);
     if (!col) return filtered;
@@ -205,25 +222,34 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
       return 0;
     });
     return copy;
-  }, [filtered, sortKey, sortDir, columns]);
+  }, [serverMode, filtered, sortKey, sortDir, columns]);
 
-  const totalPages = Math.max(1, Math.ceil(sorted.length / pageSize));
-  const safePage = Math.min(page, totalPages);
+  const rowCount = serverMode ? (serverTotalRows ?? data.length) : sorted.length;
+  const totalPages = Math.max(1, Math.ceil(rowCount / pageSize));
+  const safePage = Math.min(serverMode ? (serverPage ?? page) : page, totalPages);
   const paged = useMemo(() => {
+    if (serverMode) return data;
     const start = (safePage - 1) * pageSize;
     return sorted.slice(start, start + pageSize);
-  }, [sorted, safePage, pageSize]);
+  }, [serverMode, data, sorted, safePage, pageSize]);
 
   useEffect(() => {
+    if (serverMode) {
+      const timeout = window.setTimeout(() => onServerSearchChange?.(search.trim()), 250);
+      return () => window.clearTimeout(timeout);
+    }
     setPage(1);
-  }, [search, activeFilter]);
+  }, [search, activeFilter, serverMode, onServerSearchChange]);
 
   const toggleSort = (key: string) => {
     if (sortKey === key) {
-      setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+      const next = sortDir === 'asc' ? 'desc' : 'asc';
+      setSortDir(next);
+      if (serverMode) onServerSortChange?.(key, next);
     } else {
       setSortKey(key);
       setSortDir('asc');
+      if (serverMode) onServerSortChange?.(key, 'asc');
     }
   };
 
@@ -332,7 +358,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               style={{ height: '32px', padding: '0 10px', fontSize: '12px', minWidth: '140px' }}
               aria-label="Filter records"
             >
-              <option value="ALL">All Records ({data.length})</option>
+              <option value="ALL">All Records ({rowCount})</option>
               {filterOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
                   {opt.label}
@@ -636,9 +662,9 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
         <div>
           Showing{' '}
           <strong>{sorted.length === 0 ? 0 : (safePage - 1) * pageSize + 1}</strong>–
-          <strong>{Math.min(safePage * pageSize, sorted.length)}</strong> of{' '}
-          <strong>{sorted.length}</strong> records
-          {sorted.length !== data.length ? ` (filtered from ${data.length})` : ''}
+          <strong>{Math.min(safePage * pageSize, rowCount)}</strong> of{' '}
+          <strong>{rowCount}</strong> records
+          {!serverMode && sorted.length !== data.length ? ` (filtered from ${data.length})` : ''}
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -661,7 +687,11 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
           <button
             type="button"
             disabled={safePage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            onClick={() => {
+              const next = Math.max(1, safePage - 1);
+              setPage(next);
+              if (serverMode) onServerPageChange?.(next);
+            }}
             className="gf-btn gf-btn-secondary"
             style={{ height: '26px', padding: '0 8px', fontSize: '11.5px' }}
           >
@@ -673,7 +703,11 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
           <button
             type="button"
             disabled={safePage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            onClick={() => {
+              const next = Math.min(totalPages, safePage + 1);
+              setPage(next);
+              if (serverMode) onServerPageChange?.(next);
+            }}
             className="gf-btn gf-btn-secondary"
             style={{ height: '26px', padding: '0 8px', fontSize: '11.5px' }}
           >

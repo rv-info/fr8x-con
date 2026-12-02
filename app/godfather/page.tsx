@@ -20,12 +20,14 @@ import {
 } from '@/components/godfather/EnterpriseDataTable';
 
 export default function GodfatherCommandCentrePage() {
-  const { users, companies, auctions, auditLogs, cases } = useGodfatherData();
+  const { users, companies, auctions, cases } = useGodfatherData();
   const { operator, environment } = useGodfatherAuth();
 
   const [activeTab, setActiveTab] = useState<'activity' | 'users' | 'companies' | 'commerce'>('activity');
   const [transactions, setTransactions] = useState<any[]>([]);
   const [dbAuditLogs, setDbAuditLogs] = useState<any[]>([]);
+  const [dbAuditTotal, setDbAuditTotal] = useState(0);
+  const [auditError, setAuditError] = useState<string | null>(null);
   const [securityStats, setSecurityStats] = useState({
     blockedAccountsCount: 0,
     securityEventsCount: 0,
@@ -40,23 +42,27 @@ export default function GodfatherCommandCentrePage() {
       const [txRes, secRes, auditRes] = await Promise.all([
         fetch('/api/billing/transactions?scope=all', { credentials: 'include' }).catch(() => null),
         fetch('/api/godfather/security', { credentials: 'include' }).catch(() => null),
-        fetch('/api/godfather/records?table=audit_logs&limit=100', { credentials: 'include' }).catch(() => null),
+        fetch('/api/godfather/records?table=audit_logs&limit=8', { credentials: 'include' }).catch(() => null),
       ]);
       const txJson = txRes && txRes.ok ? await txRes.json().catch(() => null) : null;
       if (txJson?.success && Array.isArray(txJson.transactions)) {
         setTransactions(txJson.transactions);
       }
       const secJson = secRes && secRes.ok ? await secRes.json().catch(() => null) : null;
-      if (secJson?.success && secJson.stats) {
+      if (secJson?.success && secJson.summary) {
         setSecurityStats({
-          blockedAccountsCount: Number(secJson.stats.blockedAccountsCount || 0),
-          securityEventsCount: Number(secJson.stats.securityEventsCount || 0),
-          criticalEventsCount: Number(secJson.stats.criticalEventsCount || 0),
+          blockedAccountsCount: Number(secJson.summary.blockedAccountsCount || 0),
+          securityEventsCount: Number(secJson.summary.securityEventsCount || 0),
+          criticalEventsCount: Number(secJson.summary.criticalEventsCount || 0),
         });
       }
       const auditJson = auditRes && auditRes.ok ? await auditRes.json().catch(() => null) : null;
       if (auditJson?.success && Array.isArray(auditJson.records)) {
         setDbAuditLogs(auditJson.records);
+        setDbAuditTotal(Number(auditJson.total) || 0);
+        setAuditError(null);
+      } else {
+        setAuditError(auditJson?.error || 'Could not load the Supabase audit stream.');
       }
       setLastSynced(new Date().toLocaleTimeString('en-IN', { hour12: false }));
     } finally {
@@ -84,17 +90,7 @@ export default function GodfatherCommandCentrePage() {
     [transactions]
   );
 
-  const mergedActivities = useMemo(() => {
-    if (dbAuditLogs.length > 0) return dbAuditLogs;
-    return auditLogs.map((l: any) => ({
-      id: l.actionId || l.id,
-      created_at: l.createdAt || l.timestamp,
-      action: l.actionType || l.action,
-      target_entity: l.targetType || 'system',
-      target_id: l.targetId || '—',
-      new_data: { email: l.actorEmail, reason: l.reason, targetLabel: l.targetLabel },
-    }));
-  }, [dbAuditLogs, auditLogs]);
+  const mergedActivities = dbAuditLogs;
 
   const activityColumns: EnterpriseColumn<any>[] = [
     {
@@ -343,7 +339,7 @@ export default function GodfatherCommandCentrePage() {
         </Link>
         <Link href="/godfather/platform/audit" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
           <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>AUDIT ENTRIES</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{mergedActivities.length}</div>
+          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{dbAuditTotal}</div>
         </Link>
       </div>
 
@@ -387,6 +383,8 @@ export default function GodfatherCommandCentrePage() {
           exportFilename="FR8X_Command_Activity"
           storageKey="gf_cmd_activity"
           loading={loading}
+          error={auditError}
+          emptyMessage="No audit events have been recorded yet."
           renderExpandedRow={(r) => (
             <pre style={{ margin: 0, fontSize: '11px', fontFamily: 'monospace', color: '#1E293B', whiteSpace: 'pre-wrap' }}>
               {JSON.stringify(r.new_data || r, null, 2)}

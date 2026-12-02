@@ -93,30 +93,53 @@ export async function DELETE(req: NextRequest) {
     const body = await req.json().catch(() => ({}));
     const { searchParams } = new URL(req.url);
     const id = String(body?.id || body?.companyId || searchParams.get('id') || '').trim();
-    const reason = String(body?.reason || 'Removed from corporate registry by Godfather').trim();
+    const reason = String(body?.reason || '').trim();
+    if (body?.confirmId !== id || reason.length < 10) {
+      return NextResponse.json(
+        { success: false, error: 'Confirm the company ID and provide a reason of at least 10 characters.' },
+        { status: 400 }
+      );
+    }
 
     if (!id) {
       return NextResponse.json({ success: false, error: 'Company ID is required.' }, { status: 400 });
     }
 
-    await deleteCompany(id);
-
     const admin = createAdminClient();
-    if (admin) {
-      await (admin.from('audit_logs') as any).insert({
-        actor_uid: operator.uid,
-        action: 'GODFATHER_COMPANY_DELETED',
-        target_entity: 'companies',
-        target_id: id,
-        entity: 'companies',
-        entity_id: id,
-        new_data: { id, reason, deletedBy: operator.email, deletedAt: new Date().toISOString() },
-      });
+    if (!admin) {
+      return NextResponse.json({ success: false, error: 'Company archive service is unavailable.' }, { status: 503 });
+    }
+
+    const { data: archived, error: archiveError } = await admin
+      .from('companies')
+      .update({ status: 'inactive', is_verified: false, verified: false, kyc_status: 'archived' })
+      .eq('id', id)
+      .select('id,name,legal_name,status')
+      .maybeSingle();
+    if (archiveError) throw archiveError;
+    if (!archived) return NextResponse.json({ success: false, error: 'Company record not found.' }, { status: 404 });
+
+    const { error: auditError } = await (admin.from('audit_logs') as any).insert({
+      actor_uid: /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(operator.uid) ? operator.uid : null,
+      user_id: operator.uid,
+      action: 'GODFATHER_COMPANY_ARCHIVED',
+      target_entity: 'companies',
+      target_id: id,
+      entity: 'companies',
+      entity_id: id,
+      new_data: { id, companyName: archived.legal_name || archived.name, status: 'inactive', reason, archivedBy: operator.email, archivedAt: new Date().toISOString() },
+    });
+    if (auditError) {
+      console.error('[API/godfather/companies] Company archived but audit append failed:', auditError.message);
+      return NextResponse.json(
+        { success: false, error: 'Company was archived, but the audit record could not be saved. Contact support before retrying.' },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({
       success: true,
-      message: `Company ${id} deleted from records.`,
+      message: `Company ${id} archived and removed from active verification.`,
       id,
     });
   } catch (error: any) {

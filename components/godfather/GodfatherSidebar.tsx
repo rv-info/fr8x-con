@@ -108,7 +108,7 @@ export function GodfatherSidebar({
   // Keep navigation calm: expand only the section containing the current page.
   useEffect(() => {
     const activeSection = NAV_SECTIONS.find((section) => section.items.some((item) => pathname === item.href || pathname.startsWith(`${item.href}/`)));
-    if (activeSection) setOpenSections((prev) => ({ ...prev, [activeSection.title]: true }));
+    setOpenSections(activeSection ? { [activeSection.title]: true } : {});
   }, [pathname]);
 
   return (
@@ -253,7 +253,7 @@ export function GodfatherSidebar({
         {NAV_SECTIONS.map((section) => {
           const visibleItems = section.items.filter((item) => item.href !== '/godfather/support/desk' || Boolean(ROLE_PERMISSIONS[operator.role]?.canManageSupport));
           if (!visibleItems.length) return null;
-          const isOpen = openSections[section.title] ?? true;
+          const isOpen = openSections[section.title] ?? false;
           return (
             <div key={section.title} style={{ marginTop: '10px' }}>
               <button
