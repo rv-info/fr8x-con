@@ -35,3 +35,34 @@
 ## Current Position
 
 Phase 1 implementation is underway. TypeScript and production build pass; mandatory test gate and screenshot evidence are still outstanding. No production deployment is claimed.
+
+## Wave 2 Summary
+
+**Objective:** Establish a measurable source inventory, repair an unbounded/inaccurate Godfather health screen, and apply shared compact table/login contrast corrections.
+
+**Changes:**
+- Added a source-level audit register for 43 Godfather page routes, 36 sidebar destinations, 20 Godfather API handlers, 28 table elements and route-source control markers.
+- Replaced Data Health browser-side unbounded profile reads and unsupported Auth/KYC/document claims with a custom-session-protected, service-role server query capped at 50 records per page, exact count, and honest profile completeness results.
+- Removed the misleading “Safe Repair” that only changed `updated_at`.
+- Applied 20px row/header styling, 10.5–11px table typography, no-wrap cells and #E2E5E9 gridlines to all Godfather `gf-table` elements; brought 3 table elements into the shared class contract.
+- Added explicit high-contrast colors for the Godfather login brand-panel text.
+
+**Verification:**
+- `node node_modules/typescript/bin/tsc --noEmit`: passed.
+- `npm run build`: exit 0; Next compiled and generated 140/140 static pages; existing lint warnings and Google Fonts fetch warning remain.
+- `git diff --check`: passed, line-ending normalization warnings only.
+- `npm test`: not completed; `tsx` is absent locally and `npx -y tsx` produced no output before being stopped.
+- Local preview/API checks could not connect to localhost from the available browser/shell surfaces.
+- Production browser inspection reached only the login screen; no privileged workflows were submitted.
+
+**Risks / Debt:**
+- Production-mode build warns `GODFATHER_KMS_ENCRYPTION_KEY` is absent and source uses an ephemeral fallback. Deployed env state is unknown; release is blocked pending safe key/config verification and migration/rotation planning.
+- 43 routes/36 sidebar destinations/20 APIs are source-inventoried, not runtime inspected. Control outcomes, Supabase table mappings, RLS and role checks remain incomplete.
+- Security event/block/password-reset surfaces rely on a process-local store; durable persistence is unverified.
+- No production deploy or end-to-end verification is claimed.
+
+**Next Wave TODO:**
+- Obtain authorized authenticated production/staging access and inspect every route, modal, submenu, table and interactive outcome.
+- Complete API → table → RLS → role mapping and remove unbounded reads / simulated control behavior throughout the remaining modules.
+- Resolve KMS environment risk with the platform owner and safe rotation planning before production release.
+- Run the architectural test gate after making `tsx` available, add targeted auth/API/UI tests, and capture responsive screenshots.

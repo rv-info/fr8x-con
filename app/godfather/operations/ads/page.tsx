@@ -365,7 +365,7 @@ export default function GodfatherAdsManagerPage() {
 
       {/* PHASE 6.2: CAMPAIGNS MANAGEMENT TABLE */}
       <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', overflow: 'hidden', boxShadow: '2px 2px 8px rgba(0,0,0,0.03)' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '12px' }}>
+        <table className="gf-table gf-excel-20" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '12px' }}>
           <thead>
             <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>
               <th style={{ padding: '10px 12px' }}>Campaign &amp; Creative</th>

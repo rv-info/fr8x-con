@@ -530,7 +530,7 @@ export default function GodfatherPromotionsPage() {
 
         {/* User Validity Enforcement Table */}
         <div className="tablewrap">
-          <table className="table">
+          <table className="table gf-table gf-excel-20">
             <thead>
               <tr>
                 <th>Member / Company</th>
@@ -768,7 +768,7 @@ export default function GodfatherPromotionsPage() {
 
         {/* Audit Table */}
         <div className="tablewrap">
-          <table className="table">
+          <table className="table gf-table gf-excel-20">
             <thead>
               <tr>
                 <th>Audit ID</th>

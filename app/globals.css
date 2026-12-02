@@ -6833,3 +6833,46 @@ button:disabled,
     font-size: 11px;
   }
 }
+
+/* Godfather compact data-grid contract: fixed 20px rows and visible gridlines. */
+.gf-app-layout table.gf-table,
+.gf-app-layout table.gf-table :is(th, td) {
+  border-color: #E2E5E9 !important;
+}
+
+.gf-app-layout table.gf-table thead tr,
+.gf-app-layout table.gf-table tbody tr {
+  height: 20px !important;
+}
+
+.gf-app-layout table.gf-table thead th {
+  height: 20px !important;
+  padding: 0 5px !important;
+  font-size: 11px !important;
+  line-height: 18px !important;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.gf-app-layout table.gf-table tbody td {
+  height: 20px !important;
+  padding: 0 5px !important;
+  font-size: 10.5px !important;
+  line-height: 18px !important;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.gf-app-layout table.gf-table :is(th, td) > :is(span, a, div) {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.gf-app-layout table.gf-table td :is(button, a, input, select) {
+  max-width: 100%;
+  min-height: 24px;
+  min-width: 24px;
+  font-size: 10.5px !important;
+}

@@ -1766,6 +1766,25 @@ export default function DedicatedGodfatherLoginPage() {
             radial-gradient(ellipse at 8% 92%, rgba(37, 114, 174, 0.38), transparent 43%),
             linear-gradient(145deg, #0b1c30 0%, #102d49 58%, #163e64 100%);
         }
+        /* Keep the dark brand surface readable even under global console typography rules. */
+        .gfl-brand-panel .gfl-brand-lockup strong,
+        .gfl-brand-panel .gfl-brand-message h2,
+        .gfl-brand-panel .gfl-brand-capabilities strong {
+          color: #ffffff !important;
+          opacity: 1 !important;
+          text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+        }
+        .gfl-brand-panel .gfl-brand-lockup span,
+        .gfl-brand-panel .gfl-brand-eyebrow,
+        .gfl-brand-panel .gfl-brand-message > p,
+        .gfl-brand-panel .gfl-brand-footnote {
+          color: #d5e5f3 !important;
+          opacity: 1 !important;
+        }
+        .gfl-brand-panel .gfl-brand-capabilities span {
+          color: #a9c7df !important;
+          opacity: 1 !important;
+        }
         .gfl-brand-panel::before {
           content: '';
           position: absolute;
