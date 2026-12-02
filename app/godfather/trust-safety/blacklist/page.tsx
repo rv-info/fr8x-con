@@ -102,7 +102,7 @@ export default function BlacklistManagementPage() {
       align: 'center',
       sortable: true,
       render: (b) => (
-        <span className={`gf-badge ${b.status === 'published' ? 'gf-badge-blue' : 'gf-badge-gray'}`}>
+        <span className={`gf-badge ${b.status === 'active' ? 'gf-badge-blue' : 'gf-badge-gray'}`}>
           {String(b.status || 'pending').toUpperCase()}
         </span>
       ),
@@ -201,7 +201,7 @@ export default function BlacklistManagementPage() {
           emptyMessage="No company blacklist cases currently on record."
           renderRowActions={(item) => (
             <>
-              {item.status !== 'published' ? (
+              {item.status !== 'active' ? (
                 <button
                   type="button"
                   onClick={() => handlePublishBlacklist(item)}
