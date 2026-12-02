@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getJobs, saveJob, deleteJob } from '@/lib/db/jobs';
+import { getJobById, getJobs, saveJob, deleteJob } from '@/lib/db/jobs';
 import { authenticateUserSession, authenticateGodfatherOperator } from '@/lib/auth-guard';
 
 export const dynamic = 'force-dynamic';
@@ -46,8 +46,7 @@ export async function POST(req: NextRequest) {
     const callerUid = userAuth.user?.uid || gfAuth.operator?.uid;
 
     if (userAuth.authenticated && !gfAuth.authenticated) {
-      const allJobs = await getJobs();
-      const existing = allJobs.find((j) => j.id === body.id);
+      const existing = await getJobById(String(body.id));
       if (existing) {
         const isOwner =
           (existing.company_id && existing.company_id === userAuth.user?.companyId) ||
@@ -97,8 +96,7 @@ export async function DELETE(req: NextRequest) {
     }
 
     if (userAuth.authenticated && !gfAuth.authenticated) {
-      const allJobs = await getJobs();
-      const existing = allJobs.find((j) => j.id === id);
+      const existing = await getJobById(id);
       if (!existing) {
         return NextResponse.json(
           { success: false, error: 'Job not found' },

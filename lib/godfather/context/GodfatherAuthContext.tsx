@@ -61,14 +61,13 @@ export const INITIAL_GODFATHER_OPERATORS: GodfatherOperator[] = [
   },
 ];
 
-export type PlatformEnvironment = 'Production' | 'Staging' | 'Local Emulator';
+export type PlatformEnvironment = string;
 
 interface GodfatherAuthContextType {
   operator: GodfatherOperator;
   operatorsList: GodfatherOperator[];
   switchOperator: (uid: string) => void;
   environment: PlatformEnvironment;
-  setEnvironment: (env: PlatformEnvironment) => void;
   /** false by default — requires full credential + MFA flow */
   isAuthenticated: boolean;
   authLoading: boolean;
@@ -104,7 +103,7 @@ const GodfatherAuthContext = createContext<GodfatherAuthContextType | undefined>
 export function GodfatherAuthProvider({ children }: { children: ReactNode }) {
   const [operatorsList] = useState<GodfatherOperator[]>(INITIAL_GODFATHER_OPERATORS);
   const [operator, setOperator] = useState<GodfatherOperator>(INITIAL_GODFATHER_OPERATORS[0]);
-  const [environment, setEnvironment] = useState<PlatformEnvironment>('Production');
+  const environment: PlatformEnvironment = process.env.NEXT_PUBLIC_DEPLOYMENT_ENV || 'Unspecified';
 
   // ✅ CRITICAL FIX: default to false — must complete full auth flow
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -167,8 +166,6 @@ export function GodfatherAuthProvider({ children }: { children: ReactNode }) {
             } catch {}
           }
         }
-        const savedEnv = localStorage.getItem('fr8x_godfather_env') as PlatformEnvironment;
-        if (savedEnv) setEnvironment(savedEnv);
       } catch {}
       finally {
         setAuthLoading(false);
@@ -254,11 +251,6 @@ export function GodfatherAuthProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(GF_LAST_ACTIVITY_KEY, now);
       } catch {}
     }
-  };
-
-  const setEnvWithPersistence = (env: PlatformEnvironment) => {
-    setEnvironment(env);
-    try { localStorage.setItem('fr8x_godfather_env', env); } catch {}
   };
 
   const loadRememberedOperator = (): string | null => loadOperatorFromDevice();
@@ -380,7 +372,6 @@ export function GodfatherAuthProvider({ children }: { children: ReactNode }) {
         operatorsList,
         switchOperator,
         environment,
-        setEnvironment: setEnvWithPersistence,
         isAuthenticated,
         authLoading,
         loadRememberedOperator,

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   TrendingUp,
   Eye,
@@ -21,7 +21,6 @@ import {
   Zap,
   Globe,
   BarChart3,
-  Calendar,
   AlertTriangle,
   ExternalLink,
   Mail,
@@ -33,23 +32,78 @@ import {
   History,
   Check,
   X,
+  Plus,
 } from 'lucide-react';
 import { useToast } from '@/lib/context/ToastContext';
 import {
   AdCampaignRecord,
-  AdStatus,
   AdAuditLog,
-  getStoredAds,
-  saveAd,
-  getAuditLogs,
-  recordAdAuditLog,
 } from '@/lib/db/ads';
 import { Modal } from '@/components/ui/Modal';
 
 export default function GodfatherAdsManagerPage() {
   const { toast } = useToast();
-  const [ads, setAds] = useState<AdCampaignRecord[]>(() => getStoredAds());
-  const [auditLogs, setAuditLogs] = useState<AdAuditLog[]>(() => getAuditLogs());
+  const [ads, setAds] = useState<AdCampaignRecord[]>([]);
+  const [auditLogs, setAuditLogs] = useState<AdAuditLog[]>([]);
+  const [loadError, setLoadError] = useState('');
+  const [busyId, setBusyId] = useState('');
+
+  const loadCampaigns = useCallback(async () => {
+    try {
+      const [campaignRes, auditRes] = await Promise.all([
+        fetch('/api/ads', { credentials: 'include', cache: 'no-store' }),
+        fetch('/api/ads?audit=1', { credentials: 'include', cache: 'no-store' }),
+      ]);
+      const campaignData = await campaignRes.json();
+      const auditData = await auditRes.json();
+      if (!campaignRes.ok || !campaignData.success) throw new Error(campaignData.error || 'Unable to load campaigns.');
+      setAds(Array.isArray(campaignData.ads) ? campaignData.ads : []);
+      setAuditLogs(auditRes.ok && Array.isArray(auditData.auditLogs) ? auditData.auditLogs : []);
+      setLoadError('');
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : 'Unable to load campaigns.');
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadCampaigns();
+    const refreshVisible = () => { if (document.visibilityState === 'visible') void loadCampaigns(); };
+    const timer = window.setInterval(refreshVisible, 45000);
+    window.addEventListener('focus', refreshVisible);
+    document.addEventListener('visibilitychange', refreshVisible);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', refreshVisible);
+      document.removeEventListener('visibilitychange', refreshVisible);
+    };
+  }, [loadCampaigns]);
+
+  const runCampaignAction = async (ad: AdCampaignRecord, action: string, reason?: string) => {
+    setBusyId(ad.id);
+    try {
+      const response = await fetch('/api/ads', { method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: ad.id, action, reason }) });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || 'Campaign update failed.');
+      await loadCampaigns();
+      toast(`Campaign ${ad.id} updated.`);
+      setSelectedAdForInspect(null);
+      return true;
+    } catch (error) { toast(error instanceof Error ? error.message : 'Campaign update failed.'); return false; }
+    finally { setBusyId(''); }
+  };
+
+  const removeCampaign = async (ad: AdCampaignRecord) => {
+    if (!window.confirm(`Delete campaign ${ad.id} from the directory?`)) return;
+    setBusyId(ad.id);
+    try {
+      const response = await fetch(`/api/ads?id=${encodeURIComponent(ad.id)}`, { method: 'DELETE', credentials: 'include' });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.error || 'Campaign delete failed.');
+      await loadCampaigns();
+      toast('Campaign removed and recorded in the audit trail.');
+    } catch (error) { toast(error instanceof Error ? error.message : 'Campaign delete failed.'); }
+    finally { setBusyId(''); }
+  };
 
   // Filter & Search states
   const [searchQuery, setSearchQuery] = useState('');
@@ -59,9 +113,36 @@ export default function GodfatherAdsManagerPage() {
   const [selectedAdForInspect, setSelectedAdForInspect] = useState<AdCampaignRecord | null>(null);
   const [rejectingAd, setRejectingAd] = useState<AdCampaignRecord | null>(null);
   const [rejectReason, setRejectReason] = useState('');
-  const [extendingAd, setExtendingAd] = useState<AdCampaignRecord | null>(null);
-  const [extraDays, setExtraDays] = useState(7);
   const [showAuditModal, setShowAuditModal] = useState(false);
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [isCreating, setIsCreating] = useState(false);
+  const [createError, setCreateError] = useState('');
+  const [officialAd, setOfficialAd] = useState({ businessName: '', contactPerson: '', contactEmail: '', contactPhone: '', headline: '', description: '', destUrl: '', category: '' });
+
+  const createOfficialAd = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setIsCreating(true);
+    setCreateError('');
+    try {
+      const response = await fetch('/api/ads', {
+        method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: `ad-gf-${crypto.randomUUID()}`, ...officialAd,
+          targetAudience: 'FR8X members', geoScope: 'worldwide', targetContinents: [], targetCountries: [],
+          isWorldwideRequested: false, duration: '30days', durationDays: 30, timezone: 'UTC',
+          ctaButtons: [{ id: `cta-${crypto.randomUUID()}`, type: 'visit_website', label: 'Learn more', destination: officialAd.destUrl, style: 'primary', position: 'bottom_bar', visible: true }],
+          buttonLayout: 'horizontal', costINR: 0, paymentStatus: 'waived_promotional', status: 'active',
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || 'Could not publish advertisement.');
+      await loadCampaigns();
+      setShowCreateModal(false);
+      setOfficialAd({ businessName: '', contactPerson: '', contactEmail: '', contactPhone: '', headline: '', description: '', destUrl: '', category: '' });
+      toast('Official advertisement saved to Supabase and published to Feeds.');
+    } catch (error) { setCreateError(error instanceof Error ? error.message : 'Could not publish advertisement.'); }
+    finally { setIsCreating(false); }
+  };
 
   // 10 Key KPI Calculations (Phase 6.1)
   const totalAds = ads.length;
@@ -76,54 +157,10 @@ export default function GodfatherAdsManagerPage() {
   const totalRevenueINR = ads.reduce((acc, a) => acc + (a.paymentStatus === 'paid' ? a.costINR : 0), 0);
 
   // Administrative Actions (Phase 6.2)
-  const handleApprove = (ad: AdCampaignRecord) => {
-    const prevStatus = ad.status;
-    const updated: AdCampaignRecord = {
-      ...ad,
-      status: 'active',
-      worldwideApprovalStatus: ad.isWorldwideRequested ? 'approved' : ad.worldwideApprovalStatus,
-    };
-    saveAd(updated);
-    setAds(getStoredAds());
-
-    recordAdAuditLog({
-      campaignId: ad.id,
-      adminId: 'godfather_admin',
-      adminEmail: 'godfather@fr8x.in',
-      action: 'approved',
-      previousStatus: prevStatus,
-      newStatus: 'active',
-      reason: 'Administrative verification passed. Ad creative & destination link compliant.',
-    });
-    setAuditLogs(getAuditLogs());
-    toast(`✓ Campaign ${ad.id} APPROVED and set to ACTIVE!`);
-    setSelectedAdForInspect(null);
-  };
+  const handleApprove = (ad: AdCampaignRecord) => { void runCampaignAction(ad, 'approve', 'Administrative review passed.'); };
 
   const handleApproveWorldwide = (ad: AdCampaignRecord) => {
-    const prevStatus = ad.status;
-    const updated: AdCampaignRecord = {
-      ...ad,
-      status: 'active',
-      isWorldwideRequested: true,
-      worldwideApprovalStatus: 'approved',
-      geoScope: 'worldwide',
-    };
-    saveAd(updated);
-    setAds(getStoredAds());
-
-    recordAdAuditLog({
-      campaignId: ad.id,
-      adminId: 'godfather_admin',
-      adminEmail: 'godfather@fr8x.in',
-      action: 'worldwide_approved',
-      previousStatus: prevStatus,
-      newStatus: 'active',
-      reason: 'Explicit Worldwide distribution scope granted by Godfather Administration.',
-    });
-    setAuditLogs(getAuditLogs());
-    toast(`🛡️ WORLDWIDE Targeting APPROVED for ${ad.id}!`);
-    setSelectedAdForInspect(null);
+    void runCampaignAction(ad, 'approve_worldwide', 'Worldwide distribution approved by Godfather Administration.');
   };
 
   const handleRejectConfirm = (e: React.FormEvent) => {
@@ -134,79 +171,14 @@ export default function GodfatherAdsManagerPage() {
       return;
     }
 
-    const prevStatus = rejectingAd.status;
-    const updated: AdCampaignRecord = {
-      ...rejectingAd,
-      status: 'rejected',
-      worldwideApprovalStatus: rejectingAd.isWorldwideRequested ? 'rejected' : undefined,
-    };
-    saveAd(updated);
-    setAds(getStoredAds());
-
-    recordAdAuditLog({
-      campaignId: rejectingAd.id,
-      adminId: 'godfather_admin',
-      adminEmail: 'godfather@fr8x.in',
-      action: 'rejected',
-      previousStatus: prevStatus,
-      newStatus: 'rejected',
-      reason: rejectReason.trim(),
-    });
-    setAuditLogs(getAuditLogs());
-    toast(`✕ Campaign ${rejectingAd.id} REJECTED.`);
+    void runCampaignAction(rejectingAd, 'reject', rejectReason.trim());
     setRejectingAd(null);
     setRejectReason('');
     setSelectedAdForInspect(null);
   };
 
   const handleTogglePause = (ad: AdCampaignRecord) => {
-    const prevStatus = ad.status;
-    const nextStatus: AdStatus = ad.status === 'active' ? 'paused' : 'active';
-    const updated: AdCampaignRecord = { ...ad, status: nextStatus };
-    saveAd(updated);
-    setAds(getStoredAds());
-
-    recordAdAuditLog({
-      campaignId: ad.id,
-      adminId: 'godfather_admin',
-      adminEmail: 'godfather@fr8x.in',
-      action: nextStatus === 'paused' ? 'paused' : 'resumed',
-      previousStatus: prevStatus,
-      newStatus: nextStatus,
-      reason: `Ad campaign status toggled to ${nextStatus.toUpperCase()} by Godfather operator.`,
-    });
-    setAuditLogs(getAuditLogs());
-    toast(`Campaign ${ad.id} is now ${nextStatus.toUpperCase()}`);
-    if (selectedAdForInspect?.id === ad.id) {
-      setSelectedAdForInspect(updated);
-    }
-  };
-
-  const handleExtendDuration = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!extendingAd) return;
-
-    const updated: AdCampaignRecord = {
-      ...extendingAd,
-      durationDays: extendingAd.durationDays + extraDays,
-      status: 'active',
-    };
-    saveAd(updated);
-    setAds(getStoredAds());
-
-    recordAdAuditLog({
-      campaignId: extendingAd.id,
-      adminId: 'godfather_admin',
-      adminEmail: 'godfather@fr8x.in',
-      action: 'extended',
-      previousStatus: extendingAd.status,
-      newStatus: 'active',
-      reason: `Authorized extension of ${extraDays} additional days added to campaign runtime.`,
-    });
-    setAuditLogs(getAuditLogs());
-    toast(`✓ Campaign ${extendingAd.id} extended by ${extraDays} days.`);
-    setExtendingAd(null);
-    setSelectedAdForInspect(null);
+    void runCampaignAction(ad, ad.status === 'active' ? 'pause' : 'resume');
   };
 
   // Filtered dataset
@@ -249,6 +221,7 @@ export default function GodfatherAdsManagerPage() {
         </div>
 
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <button type="button" className="btn primary sm" onClick={() => setShowCreateModal(true)} style={{ height: '32px', fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Plus size={13} /> Create official ad</button>
           <button
             type="button"
             className="btn secondary sm"
@@ -261,9 +234,7 @@ export default function GodfatherAdsManagerPage() {
             type="button"
             className="btn secondary sm"
             onClick={() => {
-              setAds(getStoredAds());
-              setAuditLogs(getAuditLogs());
-              toast('Live advertising catalog synced with Supabase storage.');
+              void loadCampaigns();
             }}
             style={{ height: '32px', fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px' }}
           >
@@ -271,6 +242,8 @@ export default function GodfatherAdsManagerPage() {
           </button>
         </div>
       </div>
+
+      {loadError && <div role="alert" style={{ padding: '8px 10px', border: '1px solid #fecaca', background: '#fef2f2', color: '#991b1b', borderRadius: 6, fontSize: 12 }}>{loadError}</div>}
 
       {/* PHASE 6.1: 10 KEY PERFORMANCE INDICATORS */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
@@ -365,7 +338,7 @@ export default function GodfatherAdsManagerPage() {
 
       {/* PHASE 6.2: CAMPAIGNS MANAGEMENT TABLE */}
       <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', overflow: 'hidden', boxShadow: '2px 2px 8px rgba(0,0,0,0.03)' }}>
-        <table className="gf-table gf-excel-20" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '12px' }}>
+        <div style={{ overflowX: 'auto' }}><table className="gf-table gf-excel-20" style={{ width: '100%', minWidth: '900px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '11px' }}>
           <thead>
             <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>
               <th style={{ padding: '10px 12px' }}>Campaign &amp; Creative</th>
@@ -392,8 +365,8 @@ export default function GodfatherAdsManagerPage() {
                     <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
                       <div
                         style={{
-                          width: '44px',
-                          height: '44px',
+                          width: '18px',
+                          height: '18px',
                           borderRadius: '4px',
                           background: 'var(--surface-secondary, #F9FAFB)',
                           border: '1px solid var(--border-default, #D9DEE5)',
@@ -512,6 +485,9 @@ export default function GodfatherAdsManagerPage() {
                       >
                         Inspect &amp; Preview
                       </button>
+                      <button type="button" disabled={busyId === ad.id} onClick={() => void removeCampaign(ad)} style={{ height: '26px', padding: '0 8px', fontSize: '10.5px', background: '#fff', border: '1px solid #fecaca', color: '#b91c1c', borderRadius: '4px', cursor: 'pointer' }}>
+                        Delete
+                      </button>
 
                       {ad.status === 'submitted' || ad.status === 'pending_godfather_approval' ? (
                         <>
@@ -556,8 +532,20 @@ export default function GodfatherAdsManagerPage() {
               ))
             )}
           </tbody>
-        </table>
+        </table></div>
       </div>
+
+      <Modal isOpen={showCreateModal} onClose={() => setShowCreateModal(false)} title="Create official advertisement" maxWidth="700px">
+        <form onSubmit={createOfficialAd} className="gf-form-table" style={{ display: 'grid', gridTemplateColumns: '150px minmax(0,1fr)', gap: '8px 12px', alignItems: 'center' }}>
+          {createError && <div role="alert" style={{ gridColumn: '1 / -1', padding: 8, color: '#991b1b', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 5 }}>{createError}</div>}
+          {([
+            ['Business name', 'businessName'], ['Contact person', 'contactPerson'], ['Contact email', 'contactEmail'],
+            ['Contact phone', 'contactPhone'], ['Headline', 'headline'], ['Category', 'category'], ['Destination URL', 'destUrl'],
+          ] as const).map(([label, key]) => <React.Fragment key={key}><label htmlFor={`official-ad-${key}`} style={{ fontSize: 11, fontWeight: 600 }}>{label} *</label><input id={`official-ad-${key}`} required type={key === 'contactEmail' ? 'email' : key === 'destUrl' ? 'url' : 'text'} value={officialAd[key]} onChange={(event) => setOfficialAd((value) => ({ ...value, [key]: event.target.value }))} className="gf-input" /></React.Fragment>)}
+          <label htmlFor="official-ad-description" style={{ fontSize: 11, fontWeight: 600 }}>Description</label><textarea id="official-ad-description" rows={3} value={officialAd.description} onChange={(event) => setOfficialAd((value) => ({ ...value, description: event.target.value }))} className="gf-textarea" />
+          <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 8 }}><button type="button" className="gf-btn gf-btn-secondary" onClick={() => setShowCreateModal(false)}>Cancel</button><button type="submit" className="gf-btn gf-btn-primary" disabled={isCreating}>{isCreating ? 'Saving…' : 'Publish to Feeds'}</button></div>
+        </form>
+      </Modal>
 
       {/* INSPECTOR & LIVE PREVIEW MODAL */}
       {selectedAdForInspect && (
@@ -617,13 +605,6 @@ export default function GodfatherAdsManagerPage() {
                   style={{ height: '30px', padding: '0 12px', background: 'var(--surface-primary, #FFFFFF)', color: '#DC2626', border: '1px solid #DC2626', borderRadius: '4px', fontSize: '11px', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Reject with Reason
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setExtendingAd(selectedAdForInspect)}
-                  style={{ height: '30px', padding: '0 12px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', fontSize: '11px', fontWeight: 600, cursor: 'pointer' }}
-                >
-                  Extend Duration
                 </button>
               </div>
             </div>
@@ -749,52 +730,6 @@ export default function GodfatherAdsManagerPage() {
                 style={{ height: '30px', padding: '0 14px', background: '#DC2626', color: '#FFFFFF', border: 'none', borderRadius: '4px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}
               >
                 Confirm Rejection
-              </button>
-            </div>
-          </form>
-        </Modal>
-      )}
-
-      {/* EXTEND DURATION MODAL */}
-      {extendingAd && (
-        <Modal
-          isOpen={Boolean(extendingAd)}
-          onClose={() => setExtendingAd(null)}
-          title={`Extend Campaign: ${extendingAd.id}`}
-          maxWidth="440px"
-        >
-          <form onSubmit={handleExtendDuration} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
-              Add additional active days to <strong>{extendingAd.headline}</strong> ({extendingAd.businessName}).
-            </p>
-            <div>
-              <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '3px' }}>
-                Extra Runtime (Days)
-              </label>
-              <select
-                value={extraDays}
-                onChange={(e) => setExtraDays(parseInt(e.target.value, 10))}
-                style={{ width: '100%', height: '32px', fontSize: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', padding: '0 8px' }}
-              >
-                <option value={3}>+3 Days</option>
-                <option value={7}>+7 Days (1 Week)</option>
-                <option value={14}>+14 Days (2 Weeks)</option>
-                <option value={30}>+30 Days (1 Month)</option>
-              </select>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
-              <button
-                type="button"
-                className="btn secondary sm"
-                onClick={() => setExtendingAd(null)}
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                style={{ height: '30px', padding: '0 14px', background: '#075B5B', color: '#FFFFFF', border: 'none', borderRadius: '4px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}
-              >
-                Grant Extension
               </button>
             </div>
           </form>

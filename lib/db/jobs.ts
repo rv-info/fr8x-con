@@ -112,6 +112,13 @@ export async function getJobs(): Promise<any[]> {
   return (data || []).map(unpackJobData);
 }
 
+export async function getJobById(id: string): Promise<any | null> {
+  const supabase = getDbClient();
+  const { data, error } = await supabase.from('jobs').select('*').eq('id', id).maybeSingle();
+  if (error) throw new Error(`Failed to get job: ${error.message}`);
+  return data ? unpackJobData(data) : null;
+}
+
 export async function saveJob(job: any): Promise<any> {
   const supabase = getDbClient();
   const packedDescription = packJobDescription(job);

@@ -11,7 +11,7 @@ import {
   AlertOctagon, LayoutDashboard, Search, Lock, UserX,
   KeyRound, Smartphone, ShieldAlert, History, Sparkles, TrendingUp, Send,
 } from 'lucide-react';
-import { useGodfatherAuth, PlatformEnvironment } from '@/lib/godfather/context/GodfatherAuthContext';
+import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
 import { ROLE_PERMISSIONS } from '@/lib/godfather/utils/audit';
 
 interface NavSection {
@@ -97,7 +97,7 @@ export function GodfatherSidebar({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentTab = searchParams?.get('tab');
-  const { operator, operatorsList, switchOperator, environment, setEnvironment } = useGodfatherAuth();
+  const { operator, operatorsList, switchOperator, environment } = useGodfatherAuth();
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
   const [isRoleDropdownOpen, setIsRoleDropdownOpen] = useState(false);
 
@@ -201,9 +201,9 @@ export function GodfatherSidebar({
               fontSize: '10px',
               fontWeight: 800,
               fontFamily: 'Consolas, monospace',
-              color: environment === 'Production' ? '#15803d' : '#b45309',
-              background: environment === 'Production' ? '#dcfce7' : '#fef3c7',
-              border: `1px solid ${environment === 'Production' ? '#86efac' : '#fcd34d'}`,
+              color: environment.toLowerCase() === 'production' ? '#15803d' : '#475569',
+              background: environment.toLowerCase() === 'production' ? '#dcfce7' : '#f1f5f9',
+              border: `1px solid ${environment.toLowerCase() === 'production' ? '#86efac' : '#cbd5e1'}`,
               padding: '1px 5px',
               borderRadius: '3px',
               display: 'flex',
@@ -212,27 +212,8 @@ export function GodfatherSidebar({
             }}
           >
             <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'currentColor' }} />
-            {environment === 'Production' ? 'PROD' : environment === 'Staging' ? 'STAGING' : 'LOCAL'}
+            {environment === 'Unspecified' ? 'ENV UNSPECIFIED' : environment.toUpperCase()}
           </span>
-          <select
-            value={environment}
-            onChange={(e) => setEnvironment(e.target.value as PlatformEnvironment)}
-            style={{
-              background: 'var(--surface-primary, #FFFFFF)',
-              border: '1px solid var(--border-default, #D9DEE5)',
-              borderRadius: '4px',
-              padding: '2px 4px',
-              fontSize: '10.5px',
-              fontWeight: 700,
-              color: 'var(--text-primary, #1F2937)',
-              outline: 'none',
-              cursor: 'pointer',
-            }}
-          >
-            <option value="Production">Prod Node</option>
-            <option value="Staging">Staging</option>
-            <option value="Local Emulator">Emulator</option>
-          </select>
         </div>
         )}
       </div>

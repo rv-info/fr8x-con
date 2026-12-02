@@ -24,7 +24,7 @@ import {
 import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/lib/context/ToastContext';
 import { useAuth } from '@/lib/context/AuthContext';
-import { AdCampaignRecord, AdCtaButton, CtaType, GeoScope, saveAd } from '@/lib/db/ads';
+import { AdCampaignRecord, AdCtaButton, CtaType, GeoScope } from '@/lib/db/ads';
 import { PaymentCheckoutModal } from '@/components/ui/PaymentCheckoutModal';
 
 export interface AdBookingModalProps {
@@ -196,7 +196,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
     );
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!businessName.trim()) {
@@ -259,10 +259,14 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
 
     if (isWorldwide) {
       // Phase 5.1: Worldwide requires Godfather administration review first!
-      saveAd(record);
-      toast('🛡️ Worldwide targeting requested! Campaign saved and routed to Godfather administration for review.');
-      if (onSuccess) onSuccess(record);
-      onClose();
+      try {
+        const response = await fetch('/api/ads', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(record) });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.error || 'Could not save your campaign.');
+        toast('Worldwide campaign request saved for administrator review.');
+        onSuccess?.(result.ad);
+        onClose();
+      } catch (error) { toast(error instanceof Error ? error.message : 'Could not save your campaign.'); }
     } else {
       setPendingAdRecord(record);
       setShowCheckout(true);
@@ -957,18 +961,22 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
           itemType="ad"
           itemTitle={pendingAdRecord.headline}
           amount={totalCost}
-          onPaymentSuccess={(details) => {
+          onPaymentSuccess={async (details) => {
             const confirmed: AdCampaignRecord = {
               ...pendingAdRecord,
               paymentStatus: details.paymentStatus === 'paid' ? 'paid' : 'pending_verification',
               paymentReference: details.paymentReference,
-              status: details.paymentStatus === 'paid' ? 'active' : 'submitted',
+              status: 'submitted',
             };
-            saveAd(confirmed);
-            setShowCheckout(false);
-            toast(`🎉 Sponsored ad campaign booked and activated! Status: ${confirmed.status.toUpperCase()}`);
-            if (onSuccess) onSuccess(confirmed);
-            onClose();
+            try {
+              const response = await fetch('/api/ads', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(confirmed) });
+              const result = await response.json();
+              if (!response.ok || !result.success) throw new Error(result.error || 'Could not save your campaign.');
+              setShowCheckout(false);
+              toast('Campaign request saved. It will appear after payment and administrator verification.');
+              onSuccess?.(result.ad);
+              onClose();
+            } catch (error) { toast(error instanceof Error ? error.message : 'Could not save your campaign.'); }
           }}
         />
       )}

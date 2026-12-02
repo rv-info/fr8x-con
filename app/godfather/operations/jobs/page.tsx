@@ -24,6 +24,7 @@ import { useGodfatherData } from '@/lib/godfather/context/GodfatherDataContext';
 import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
 import { ActionConfirmModal } from '@/components/godfather/ActionConfirmModal';
 import { useData } from '@/lib/context/DataContext';
+import { useToast } from '@/lib/context/ToastContext';
 import { EnterpriseDataTable, EnterpriseColumn } from '@/components/godfather/EnterpriseDataTable';
 
 interface JobListing {
@@ -44,12 +45,14 @@ interface JobListing {
   requirements: string[];
   skills: string[];
   contactEmail: string;
+  paymentStatus: 'paid' | 'pending_verification' | 'pending_payment' | 'waived_promotional' | 'unpaid';
 }
 
 const INITIAL_JOBS: JobListing[] = [];
 
 export default function JobsModerationPage() {
-  const { jobs: dataJobs, verifyJobPayment } = useData();
+  const { jobs: dataJobs } = useData();
+  const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<'all' | 'active' | 'pending' | 'suspended'>('all');
   const [jobs, setJobs] = useState<JobListing[]>(INITIAL_JOBS);
@@ -61,19 +64,20 @@ export default function JobsModerationPage() {
       title: j.title,
       company: j.company,
       location: j.location,
-      packageDetails: j.packageDetails || 'Standard Package',
+      packageDetails: j.packageDetails || '',
       status: j.status === 'active' ? 'active' : j.status === 'pending' ? 'pending' : 'suspended',
       postedBy: j.postedBy || j.posterName || 'Platform User',
-      posterEmail: j.posterEmail || 'user@fr8x.in',
-      posterKyc: true,
-      postedDate: j.postedDate || new Date().toISOString().slice(0, 10),
+      posterEmail: j.posterEmail || '',
+      posterKyc: Boolean((j as any).posterKyc),
+      postedDate: j.postedDate || '',
       employmentType: (j.employmentType as any) || 'Full-time',
-      experience: j.experience || '3–5 yrs',
-      department: 'Logistics Procurement',
-      description: j.requirements || 'Trade opportunity',
-      requirements: [j.requirements || 'Relevant experience'],
+      experience: j.experience || '',
+      department: (j as any).department || '',
+      description: (j as any).description || j.requirements || '',
+      requirements: Array.isArray(j.requirements) ? j.requirements : j.requirements ? [j.requirements] : [],
       skills: j.skills || [],
-      contactEmail: j.posterEmail || 'jobs@fr8x.in',
+      contactEmail: j.posterEmail || '',
+      paymentStatus: j.paymentStatus || 'unpaid',
     }));
     const liveIds = new Set(liveMapped.map((l) => l.id));
     setJobs([...liveMapped, ...INITIAL_JOBS.filter((ij) => !liveIds.has(ij.id))]);
@@ -85,6 +89,8 @@ export default function JobsModerationPage() {
 
   // Create Job modal state
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [publishError, setPublishError] = useState('');
   const [newJobForm, setNewJobForm] = useState<Partial<JobListing>>({
     title: '',
     company: '',
@@ -126,6 +132,10 @@ export default function JobsModerationPage() {
   };
 
   const handleApproveJob = (job: JobListing) => {
+    if (!['paid', 'waived_promotional'].includes(job.paymentStatus)) {
+      toast('Payment must be verified in Payments & Reconciliation before this job can go live.');
+      return;
+    }
     setModalConfig({
       isOpen: true,
       title: 'Approve & Publish Freight Job Listing',
@@ -134,10 +144,24 @@ export default function JobsModerationPage() {
       targetId: job.id,
       isDestructive: false,
       onConfirm: () => {
-        verifyJobPayment(job.id, 'Godfather Operations');
-        setJobs((prev) => prev.map((j) => (j.id === job.id ? { ...j, status: 'active' } : j)));
-        if (selectedJob?.id === job.id) setSelectedJob({ ...selectedJob, status: 'active' });
-        setModalConfig(null);
+        void (async () => {
+          try {
+            const response = await fetch('/api/jobs', {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ...job, status: 'active' }),
+            });
+            const result = await response.json().catch(() => null);
+            if (!response.ok || !result?.success) throw new Error(result?.error || 'Could not publish this job.');
+            setJobs((prev) => prev.map((item) => item.id === job.id ? { ...item, status: 'active' } : item));
+            if (selectedJob?.id === job.id) setSelectedJob({ ...selectedJob, status: 'active' });
+            toast('Job saved and published.');
+            setModalConfig(null);
+          } catch (error) {
+            toast(error instanceof Error ? error.message : 'Could not publish this job.');
+          }
+        })();
       },
     });
   };
@@ -150,10 +174,23 @@ export default function JobsModerationPage() {
       targetLabel: `${job.id} · ${job.title}`,
       targetId: job.id,
       isDestructive: true,
-      onConfirm: () => {
-        setJobs((prev) => prev.map((j) => (j.id === job.id ? { ...j, status: 'suspended' } : j)));
-        if (selectedJob?.id === job.id) setSelectedJob({ ...selectedJob, status: 'suspended' });
-        setModalConfig(null);
+      onConfirm: async () => {
+        try {
+          const response = await fetch('/api/jobs', {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...job, status: 'suspended' }),
+          });
+          const result = await response.json().catch(() => null);
+          if (!response.ok || !result?.success) throw new Error(result?.error || 'Could not suspend this job.');
+          setJobs((prev) => prev.map((item) => item.id === job.id ? { ...item, status: 'suspended' } : item));
+          if (selectedJob?.id === job.id) setSelectedJob({ ...selectedJob, status: 'suspended' });
+          toast('Job suspended from the public board.');
+          setModalConfig(null);
+        } catch (error) {
+          toast(error instanceof Error ? error.message : 'Could not suspend this job.');
+        }
       },
     });
   };
@@ -166,49 +203,78 @@ export default function JobsModerationPage() {
       targetLabel: `${job.id} · ${job.title}`,
       targetId: job.id,
       isDestructive: true,
-      onConfirm: () => {
-        setJobs((prev) => prev.filter((j) => j.id !== job.id));
-        setIsDetailModalOpen(false);
-        setModalConfig(null);
+      onConfirm: async () => {
+        try {
+          const response = await fetch(`/api/jobs?id=${encodeURIComponent(job.id)}`, {
+            method: 'DELETE', credentials: 'include',
+          });
+          const result = await response.json().catch(() => null);
+          if (!response.ok || !result?.success) throw new Error(result?.error || 'Could not delete this job.');
+          setJobs((prev) => prev.filter((item) => item.id !== job.id));
+          setIsDetailModalOpen(false);
+          toast('Job deleted from the database.');
+          setModalConfig(null);
+        } catch (error) {
+          toast(error instanceof Error ? error.message : 'Could not delete this job.');
+        }
       },
     });
   };
 
-  const handleCreateJob = (e: React.FormEvent) => {
+  const handleCreateJob = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isPublishing) return;
+    setPublishError('');
+    setIsPublishing(true);
     const newEntry: JobListing = {
-      id: `JOB-2026-${Math.floor(100 + Math.random() * 900)}`,
-      title: newJobForm.title || 'Logistics Executive',
-      company: newJobForm.company || 'Verified Carrier Partner',
-      location: newJobForm.location || 'Pan-India',
-      packageDetails: newJobForm.packageDetails || 'Competitive Market Rate',
+      id: `job_gf_${crypto.randomUUID()}`,
+      title: newJobForm.title?.trim() || '',
+      company: newJobForm.company?.trim() || '',
+      location: newJobForm.location?.trim() || '',
+      packageDetails: newJobForm.packageDetails?.trim() || '',
       status: 'active',
-      postedBy: 'Godfather Operations Team',
-      posterEmail: 'ops.lead@con.fr8x.in',
-      posterKyc: true,
+      postedBy: 'FR8X Godfather Administration',
+      posterEmail: newJobForm.contactEmail?.trim() || '',
+      posterKyc: false,
       postedDate: new Date().toISOString().split('T')[0],
       employmentType: newJobForm.employmentType || 'Full-time',
-      experience: newJobForm.experience || '3+ Years',
-      department: newJobForm.department || 'Operations',
-      description: newJobForm.description || 'Verified freight job posting approved by platform administrators.',
-      requirements: ['Valid industry experience', 'Freight documentation proficiency'],
-      skills: ['Ocean Freight', 'Logistics Operations'],
-      contactEmail: newJobForm.contactEmail || 'careers@fr8x.in',
+      experience: newJobForm.experience?.trim() || '',
+      department: newJobForm.department?.trim() || '',
+      description: newJobForm.description?.trim() || '',
+      requirements: [],
+      skills: [],
+      contactEmail: newJobForm.contactEmail?.trim() || '',
+      paymentStatus: 'waived_promotional',
     };
-
-    setJobs([newEntry, ...jobs]);
-    setIsCreateModalOpen(false);
-    setNewJobForm({
-      title: '',
-      company: '',
-      location: '',
-      packageDetails: '',
-      employmentType: 'Full-time',
-      experience: '',
-      department: '',
-      description: '',
-      contactEmail: '',
-    });
+    try {
+      const response = await fetch('/api/jobs', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...newEntry, companyName: newEntry.company, salaryRange: newEntry.packageDetails, jobType: newEntry.employmentType, paymentStatus: 'waived_promotional', status: 'active' }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.success || !result.job) throw new Error(result?.error || 'Database did not confirm the job posting.');
+      const saved = result.job;
+      const mapped: JobListing = {
+        ...newEntry,
+        id: String(saved.id),
+        title: saved.title,
+        company: saved.company || saved.company_name || newEntry.company,
+        location: saved.location || newEntry.location,
+        packageDetails: saved.packageDetails || saved.salary_range || newEntry.packageDetails,
+        status: saved.status === 'active' ? 'active' : 'pending',
+        postedDate: saved.postedDate || newEntry.postedDate,
+      };
+      setJobs((prev) => [mapped, ...prev.filter((item) => item.id !== mapped.id)]);
+      setIsCreateModalOpen(false);
+      setNewJobForm({ title: '', company: '', location: '', packageDetails: '', employmentType: 'Full-time', experience: '', department: '', description: '', contactEmail: '' });
+      toast('Official job saved to the database and published.');
+    } catch (error) {
+      setPublishError(error instanceof Error ? error.message : 'The job could not be saved.');
+    } finally {
+      setIsPublishing(false);
+    }
   };
 
   return (
@@ -354,26 +420,7 @@ export default function JobsModerationPage() {
             )}
             <button
               type="button"
-              onClick={() => {
-                setModalConfig({
-                  isOpen: true,
-                  title: `Permanently Delete Job ${job.id}`,
-                  actionType: 'GODFATHER_JOB_DELETED',
-                  targetLabel: `${job.title} (${job.company})`,
-                  targetId: job.id,
-                  isDestructive: true,
-                  onConfirm: async (reason) => {
-                    await fetch('/api/godfather/records', {
-                      method: 'DELETE',
-                      credentials: 'include',
-                      headers: { 'Content-Type': 'application/json' },
-                      body: JSON.stringify({ table: 'jobs', id: job.id, reason }),
-                    });
-                    setJobs((prev) => prev.filter((x) => x.id !== job.id));
-                    setModalConfig(null);
-                  },
-                });
-              }}
+              onClick={() => handleDeleteJob(job)}
               className="gf-btn"
               style={{ background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA' }}
             >
@@ -563,19 +610,20 @@ export default function JobsModerationPage() {
       {/* CREATE NEW JOB MODAL */}
       {isCreateModalOpen && (
         <div className="gf-modal-overlay" onClick={() => setIsCreateModalOpen(false)}>
-          <div className="gf-modal-card max-w-2xl" onClick={(e) => e.stopPropagation()}>
+          <div className="gf-modal-card max-w-2xl" role="dialog" aria-modal="true" aria-labelledby="create-job-title" onClick={(e) => e.stopPropagation()}>
             <div className="gf-modal-header">
               <div className="flex items-center gap-2">
                 <Plus className="lucide w-5 h-5 text-sky-600" />
-                <h3 className="gf-modal-title">Post New Official Freight Job</h3>
+                <h3 id="create-job-title" className="gf-modal-title">Post New Official Freight Job</h3>
               </div>
               <button onClick={() => setIsCreateModalOpen(false)} className="gf-modal-close-btn">
                 <X className="lucide w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateJob}>
+            <form onSubmit={handleCreateJob} aria-busy={isPublishing}>
               <div className="gf-modal-body space-y-3.5 max-h-[72vh] overflow-y-auto">
+                {publishError && <div className="gf-alert gf-alert-error" role="alert">{publishError}</div>}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="gf-form-label">Job Title *</label>
@@ -688,8 +736,8 @@ export default function JobsModerationPage() {
                 >
                   Cancel
                 </button>
-                <button type="submit" className="gf-btn gf-btn-primary">
-                  Publish Verified Job
+                <button type="submit" className="gf-btn gf-btn-primary" disabled={isPublishing}>
+                  {isPublishing ? 'Saving…' : 'Publish Verified Job'}
                 </button>
               </div>
             </form>

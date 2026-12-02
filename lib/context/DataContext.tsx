@@ -690,16 +690,10 @@ export function DataProvider({ children }: { children: ReactNode }) {
           fetch('/api/jobs', { headers: authHeaders })
             .then((res) => res.json())
             .then((data) => {
-              if (data?.success && Array.isArray(data.jobs) && data.jobs.length > 0) {
+              if (data?.success && Array.isArray(data.jobs)) {
                 const apiJobs = data.jobs.filter((j: JobPost) => !isDummyJob(j));
-                setJobs((prev) => {
-                  const map = new Map<string, JobPost>();
-                  prev.filter((j) => !isDummyJob(j)).forEach((j) => map.set(j.id, j));
-                  apiJobs.forEach((j: JobPost) => map.set(j.id, j));
-                  const merged = Array.from(map.values());
-                  try { localStorage.setItem('fr8x_jobs', JSON.stringify(merged)); } catch {}
-                  return merged;
-                });
+                setJobs(apiJobs);
+                try { localStorage.setItem('fr8x_jobs', JSON.stringify(apiJobs)); } catch {}
               }
             })
             .catch(() => {});
@@ -877,6 +871,37 @@ export function DataProvider({ children }: { children: ReactNode }) {
       clearInterval(interval);
     };
   }, [user?.uid, refreshNotifications]);
+
+  // Supabase Realtime Listener for Connections & Notifications
+  // Keep the shared jobs directory current across users without requiring a page reload.
+  // Requests are bounded by the /api/jobs query limit and run only for visible tabs.
+  useEffect(() => {
+    if (!user?.uid) return;
+    let inFlight = false;
+    const syncJobs = async () => {
+      if (inFlight || document.visibilityState !== 'visible') return;
+      inFlight = true;
+      try {
+        const response = await fetch('/api/jobs', { credentials: 'include', cache: 'no-store', headers: getClientAuthHeaders(user.uid) });
+        const result = await response.json();
+        if (response.ok && result?.success && Array.isArray(result.jobs)) {
+          const freshJobs = result.jobs.filter((job: JobPost) => !isDummyJob(job));
+          setJobs(freshJobs);
+          try { localStorage.setItem('fr8x_jobs', JSON.stringify(freshJobs)); } catch {}
+        }
+      } catch {
+        // Retain the last successfully loaded list during temporary network failures.
+      } finally { inFlight = false; }
+    };
+    const interval = window.setInterval(() => { void syncJobs(); }, 45000);
+    window.addEventListener('focus', syncJobs);
+    document.addEventListener('visibilitychange', syncJobs);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', syncJobs);
+      document.removeEventListener('visibilitychange', syncJobs);
+    };
+  }, [user?.uid]);
 
   // Supabase Realtime Listener for Connections & Notifications
   useEffect(() => {

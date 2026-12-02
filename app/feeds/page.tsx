@@ -23,6 +23,7 @@ import { JobCreateModal } from '@/components/jobs/JobCreateModal';
 import { JobDetailsModal } from '@/components/jobs/JobDetailsModal';
 import { AdBookingModal } from '@/components/ads/AdBookingModal';
 import { FeedPost, JobPost, PostType, FeedSurface } from '@/lib/types';
+import type { AdCampaignRecord } from '@/lib/db/ads';
 import { feedRankingEngine } from '@/lib/ranking/engine';
 import {
   Send,
@@ -163,7 +164,6 @@ interface InFeedJobAd {
 }
 
 const IN_FEED_COMPANY_ADS: InFeedCompanyAd[] = [];
-
 const IN_FEED_JOB_ADS: InFeedJobAd[] = [];
 
 // ── AI Job Requirements Suggestion Component ─────────────────────────────────
@@ -711,6 +711,27 @@ export default function FeedsPage() {
   // Booked Ads Storage (Slot 1 and Slot 2)
   const [bookedSlot1, setBookedSlot1] = useState<BookedAd | null>(null);
   const [bookedSlot2, setBookedSlot2] = useState<BookedAd | null>(null);
+  const [liveCampaignAds, setLiveCampaignAds] = useState<AdCampaignRecord[]>([]);
+
+  useEffect(() => {
+    let pending = false;
+    const loadLiveAds = async () => {
+      if (pending || document.visibilityState !== 'visible') return;
+      pending = true;
+      try {
+        const response = await fetch('/api/ads', { credentials: 'include', cache: 'no-store' });
+        const result = await response.json();
+        if (response.ok && result.success && Array.isArray(result.ads)) {
+          setLiveCampaignAds(result.ads.filter((ad: AdCampaignRecord) => ad.status === 'active' && ['paid', 'waived_promotional'].includes(ad.paymentStatus)));
+        }
+      } catch { /* keep the last successful feed ads */ }
+      finally { pending = false; }
+    };
+    void loadLiveAds();
+    const timer = window.setInterval(() => { void loadLiveAds(); }, 45000);
+    window.addEventListener('focus', loadLiveAds);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', loadLiveAds); };
+  }, []);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -1169,6 +1190,9 @@ export default function FeedsPage() {
           isOpen={showBookAdModal}
           onClose={() => setShowBookAdModal(false)}
           onSuccess={(ad) => {
+            if (ad.status === 'active' && ['paid', 'waived_promotional'].includes(ad.paymentStatus)) {
+              setLiveCampaignAds((previous) => [ad, ...previous.filter((item) => item.id !== ad.id)].slice(0, 50));
+            }
             const mappedBookedAd: BookedAd = {
               id: ad.id,
               businessName: ad.businessName,
@@ -1185,10 +1209,9 @@ export default function FeedsPage() {
               paymentStatus: ad.paymentStatus,
               paymentReference: ad.paymentReference,
             };
-            if (activeAdSlot === 1) {
-              setBookedSlot1(mappedBookedAd);
-            } else {
-              setBookedSlot2(mappedBookedAd);
+            if (ad.status === 'active' && ['paid', 'waived_promotional'].includes(ad.paymentStatus)) {
+              if (activeAdSlot === 1) setBookedSlot1(mappedBookedAd);
+              else setBookedSlot2(mappedBookedAd);
             }
           }}
         />
@@ -2471,291 +2494,18 @@ export default function FeedsPage() {
                 )}
               </article>
 
-              {/* In-Feed Ads Injection Algorithm: Shows Company or Job Ad after every 10 posts */}
-              {((postIndex + 1) % 10 === 0) && (() => {
-                const adIndex = Math.floor((postIndex + 1) / 10) - 1;
-                const isCompany = adIndex % 2 === 0;
-
-                if (isCompany) {
-                  if (IN_FEED_COMPANY_ADS.length === 0) return null;
-                  const companyAd = IN_FEED_COMPANY_ADS[adIndex % IN_FEED_COMPANY_ADS.length];
-                  if (!companyAd) return null;
-                  const adTitle = (adIndex === 0 && bookedSlot1) ? bookedSlot1.headline : companyAd.headline;
-                  const adCompany = (adIndex === 0 && bookedSlot1) ? bookedSlot1.businessName : companyAd.companyName;
-                  const adBody = (adIndex === 0 && bookedSlot1) ? (bookedSlot1.description || companyAd.body) : companyAd.body;
-
-                  return (
-                    <div
-                      key={`ad-comp-${postIndex}`}
-                      className="card in-feed-ad-card"
-                      style={{
-                        marginBottom: '16px',
-                        padding: '16px 18px',
-                        background: 'var(--surface-primary, #FFFFFF)',
-                        border: '1px solid var(--border-default, #D9DEE5)',
-                        borderRadius: '10px',
-                        boxShadow: 'var(--shadow-card, 0 1px 3px rgba(0, 0, 0, 0.05))',
-                        position: 'relative',
-                      }}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '6px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span
-                            style={{
-                              background: 'var(--accent-primary, #006B68)',
-                              color: '#ffffff',
-                              fontSize: '9px',
-                              fontWeight: 800,
-                              letterSpacing: '0.06em',
-                              padding: '2px 7px',
-                              borderRadius: '4px',
-                              textTransform: 'uppercase',
-                            }}
-                          >
-                            Sponsored Partner Showcase
-                          </span>
-                          <span style={{ fontSize: '10.5px', color: 'var(--accent-primary, #006B68)', fontWeight: 600 }}>
-                            ✦ Verified Freight Enterprise
-                          </span>
-                        </div>
-                        <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>
-                          Ad · Direct Liner Placement
-                        </span>
-                      </div>
-
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                        <div
-                          style={{
-                            width: '36px',
-                            height: '36px',
-                            borderRadius: '8px',
-                            background: 'var(--glass-primary, var(--accent-primary, #006B68))',
-                            color: '#ffffff',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontWeight: 800,
-                            fontSize: '13px',
-                            flexShrink: 0,
-                          }}
-                        >
-                          {adCompany.slice(0, 2).toUpperCase()}
-                        </div>
-                        <div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                            <b style={{ fontSize: '13.5px', color: 'var(--text-primary, #1F2937)' }}>{adCompany}</b>
-                            <GoldenTick size={14} />
-                          </div>
-                          <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
-                            {companyAd.sponsorName} · {companyAd.sponsorRole}
-                          </div>
-                        </div>
-                      </div>
-
-                      <b style={{ display: 'block', fontSize: '13px', color: 'var(--text-primary, #1F2937)', marginBottom: '5px', lineHeight: 1.35 }}>
-                        {adTitle}
-                      </b>
-                      <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.45, marginBottom: '10px' }}>
-                        {adBody}
-                      </p>
-
-                      <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', marginBottom: '10px' }}>
-                        {companyAd.tradeLanes.map((lane) => (
-                          <span
-                            key={lane}
-                            style={{
-                              background: 'var(--surface-elevated, #F8FAFC)',
-                              color: 'var(--text-primary, #1F2937)',
-                              fontSize: '10px',
-                              fontWeight: 600,
-                              padding: '2px 8px',
-                              borderRadius: '4px',
-                              border: '1px solid var(--border-subtle, #E5E7EB)',
-                            }}
-                          >
-                            {lane}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div
-                        style={{
-                          display: 'grid',
-                          gridTemplateColumns: 'repeat(3, 1fr)',
-                          gap: '8px',
-                          background: 'var(--surface-elevated, #F8FAFC)',
-                          border: '1px solid var(--border-subtle, #E5E7EB)',
-                          borderRadius: '6px',
-                          padding: '8px 10px',
-                          marginBottom: '12px',
-                          textAlign: 'center',
-                        }}
-                      >
-                        {companyAd.metrics.map((m) => (
-                          <div key={m.label}>
-                            <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--accent-primary, #006B68)' }}>{m.value}</div>
-                            <div style={{ fontSize: '9px', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>{m.label}</div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-                        <button
-                          type="button"
-                          className="btn primary sm"
-                          style={{
-                            fontSize: '11px',
-                            padding: '5px 12px',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '5px',
-                          }}
-                          onClick={() => {
-                            openChatWith(companyAd.contactUid, {
-                              type: 'company',
-                              id: companyAd.id,
-                              title: `Inquiry: ${adCompany}`,
-                            });
-                          }}
-                        >
-                          <MessageCircle size={12} /> Connect on Trade Chat
-                        </button>
-                        <button
-                          type="button"
-                          className="btn secondary sm"
-                          style={{ fontSize: '11px', padding: '5px 12px' }}
-                          onClick={() => {
-                            toast(`Rate allocation inquiry sent to ${adCompany}. Priority spot response enabled.`);
-                          }}
-                        >
-                          Request Route Allocation
-                        </button>
-                      </div>
-                    </div>
-                  );
-                } else {
-                  if (IN_FEED_JOB_ADS.length === 0) return null;
-                  const jobAd = IN_FEED_JOB_ADS[adIndex % IN_FEED_JOB_ADS.length];
-                  if (!jobAd) return null;
-                  return (
-                    <div
-                      key={`ad-job-${postIndex}`}
-                      className="card in-feed-ad-card"
-                      style={{
-                        marginBottom: '16px',
-                        padding: '16px 18px',
-                        background: 'var(--surface-primary, #FFFFFF)',
-                        border: '1px solid var(--border-default, #D9DEE5)',
-                        borderRadius: '10px',
-                        boxShadow: 'var(--shadow-card, 0 1px 3px rgba(0, 0, 0, 0.05))',
-                        position: 'relative',
-                      }}
-                    >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '6px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span
-                            style={{
-                              background: '#ea580c',
-                              color: '#ffffff',
-                              fontSize: '9px',
-                              fontWeight: 800,
-                              letterSpacing: '0.06em',
-                              padding: '2px 7px',
-                              borderRadius: '4px',
-                              textTransform: 'uppercase',
-                            }}
-                          >
-                            Sponsored Maritime Career
-                          </span>
-                          <span style={{ fontSize: '10.5px', color: '#ea580c', fontWeight: 600 }}>
-                            ⚡ Hot Hiring Opening
-                          </span>
-                        </div>
-                        <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>
-                          Ad · Verified Employer
-                        </span>
-                      </div>
-
-                      <div style={{ marginBottom: '6px' }}>
-                        <b style={{ fontSize: '13.5px', color: 'var(--text-primary, #1F2937)', display: 'block' }}>{jobAd.jobTitle}</b>
-                        <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                          <b>{jobAd.companyName}</b>
-                          <span>·</span>
-                          <span>{jobAd.location}</span>
-                          <span>·</span>
-                          <span className="badge green" style={{ fontSize: '9px', padding: '1px 5px' }}>{jobAd.employmentType}</span>
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: '8px 0', flexWrap: 'wrap' }}>
-                        <span style={{ background: 'rgba(5, 150, 105, 0.1)', border: '1px solid rgba(5, 150, 105, 0.3)', color: '#059669', fontSize: '11px', fontWeight: 800, padding: '3px 8px', borderRadius: '4px' }}>
-                          💰 {jobAd.salaryPackage}
-                        </span>
-                        <span style={{ background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-secondary, #64748B)', fontSize: '10.5px', fontWeight: 600, padding: '3px 8px', borderRadius: '4px' }}>
-                          ⏳ {jobAd.experience}
-                        </span>
-                      </div>
-
-                      <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.45, marginBottom: '8px' }}>
-                        {jobAd.headline}
-                      </p>
-
-                      <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', marginBottom: '12px' }}>
-                        {(Array.isArray(jobAd.skills)
-                          ? jobAd.skills
-                          : typeof jobAd.skills === 'string'
-                            ? (jobAd.skills as string).split(',').map((s) => s.trim()).filter(Boolean)
-                            : []
-                        ).map((skill) => (
-                          <span
-                            key={skill}
-                            style={{
-                              background: 'var(--surface-elevated, #F8FAFC)',
-                              color: 'var(--text-primary, #1F2937)',
-                              fontSize: '10px',
-                              fontWeight: 600,
-                              padding: '2px 7px',
-                              borderRadius: '4px',
-                              border: '1px solid var(--border-subtle, #E5E7EB)',
-                            }}
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-                        <button
-                          type="button"
-                          className="btn primary sm"
-                          style={{
-                            fontSize: '11px',
-                            padding: '5px 14px',
-                          }}
-                          onClick={() => {
-                            toast(`Application submitted successfully for ${jobAd.jobTitle} at ${jobAd.companyName}!`);
-                          }}
-                        >
-                          Quick Apply via FR8X
-                        </button>
-                        <button
-                          type="button"
-                          className="btn secondary sm"
-                          style={{ fontSize: '11px', padding: '5px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
-                          onClick={() => {
-                            openChatWith(jobAd.contactUid, {
-                              type: 'job',
-                              id: jobAd.id,
-                              title: `Job Inquiry: ${jobAd.jobTitle}`,
-                            });
-                          }}
-                        >
-                          <MessageCircle size={12} /> Chat with Recruiter
-                        </button>
-                      </div>
-                    </div>
-                  );
-                }
+              {/* Show only database-backed, paid/waived campaigns approved by Godfather. */}
+              {((postIndex + 1) % 10 === 0) && liveCampaignAds.length > 0 && (() => {
+                const ad = liveCampaignAds[(Math.floor((postIndex + 1) / 10) - 1) % liveCampaignAds.length];
+                const card: BookedAd = {
+                  id: ad.id, businessName: ad.businessName, contactEmail: ad.contactEmail,
+                  contactPhone: ad.contactPhone, isWhatsApp: Boolean(ad.whatsappNumber),
+                  headline: ad.headline, description: ad.description, destUrl: ad.destUrl,
+                  creativeUrl: ad.creativeUrl, duration: ad.duration, cost: ad.costINR,
+                  buttonLayout: ad.buttonLayout, paymentStatus: ad.paymentStatus,
+                  paymentReference: ad.paymentReference,
+                };
+                return <div key={`live-campaign-${ad.id}-${postIndex}`}>{renderBookedAdCard(card, postIndex)}</div>;
               })()}
             </React.Fragment>
           );
@@ -2919,7 +2669,15 @@ export default function FeedsPage() {
         {bookedSlot2 && renderBookedAdCard(bookedSlot2, 2)}
 
         {/* Unified Single Sponsor Ad Booking Card (Never duplicate identical placeholder cards) */}
-        {!bookedSlot1 && !bookedSlot2 && (
+        {!bookedSlot1 && !bookedSlot2 && liveCampaignAds.slice(0, 2).map((campaign, index) => renderBookedAdCard({
+          id: campaign.id, businessName: campaign.businessName, contactEmail: campaign.contactEmail,
+          contactPhone: campaign.contactPhone, isWhatsApp: Boolean(campaign.whatsappNumber),
+          headline: campaign.headline, description: campaign.description, destUrl: campaign.destUrl,
+          creativeUrl: campaign.creativeUrl, duration: campaign.duration, cost: campaign.costINR,
+          buttonLayout: campaign.buttonLayout, paymentStatus: campaign.paymentStatus, paymentReference: campaign.paymentReference,
+        }, index + 1))}
+
+        {!bookedSlot1 && !bookedSlot2 && liveCampaignAds.length === 0 && (
           <div className="card side-card" style={{ background: 'var(--surface-primary, #ffffff)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', textAlign: 'center', padding: '16px 14px' }}>
             <h3 style={{ fontSize: '13.5px', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary, #1F2937)' }}>
               Promote your business with us
