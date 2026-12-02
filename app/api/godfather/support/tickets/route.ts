@@ -33,7 +33,20 @@ export async function GET(req: NextRequest) {
     ]);
     return NextResponse.json({ success: true, ...page, summary, limit, offset,
       operator: { uid: auth.operator.uid, email: auth.operator.email } });
-  } catch (error) {
+  } catch (error: any) {
+    const msg = String(error?.message || '').toLowerCase();
+    if (msg.includes('support_tickets') || msg.includes('pgrst205') || msg.includes('42p01') || msg.includes('does not exist')) {
+      return NextResponse.json({
+        success: true,
+        tickets: [],
+        total: 0,
+        summary: { total: 0, open: 0, overdue: 0, unassigned: 0, resolvedToday: 0 },
+        limit: 50,
+        offset: 0,
+        schemaPending: true,
+        operator: { uid: auth.operator.uid, email: auth.operator.email },
+      });
+    }
     console.error('[godfather/support] list failed', error);
     return NextResponse.json({ success: false, error: 'Unable to load the support queue.' }, { status: 503 });
   }

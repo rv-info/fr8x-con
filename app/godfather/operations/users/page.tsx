@@ -25,6 +25,7 @@ import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
 import { UserProfile } from '@/lib/types';
 import { ActionConfirmModal } from '@/components/godfather/ActionConfirmModal';
 import { BlockScope } from '@/lib/godfather/types';
+import { EnterpriseDataTable, EnterpriseColumn } from '@/components/godfather/EnterpriseDataTable';
 
 export default function UsersGovernancePage() {
   const {
@@ -435,273 +436,205 @@ export default function UsersGovernancePage() {
         </button>
       </div>
 
-      {/* Filter & Search Bar */}
-      <div className="gf-card">
-        {/* Excel Formula Bar Toolbar */}
-        <div className="gf-excel-toolbar">
-          <div className="gf-excel-formula-bar">
-            <span className="gf-excel-formula-fx">fx</span>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search or filter operators by name, email, company, GSTN..."
-              className="gf-excel-formula-input"
-            />
+      {/* Excel-like Users & Profiles Table */}
+      <EnterpriseDataTable
+        title="Operator & Member Directory"
+        subtitle={`Showing ${activeTab.toUpperCase()} view across ${users.length} total Supabase records`}
+        data={displayedUsers}
+        getRowId={(u) => u.uid}
+        selectable
+        isRowSelectable={(u) => !isProtectedOperator(u)}
+        selectedIds={selectedUids}
+        onSelectionChange={setSelectedUids}
+        bulkActions={[
+          {
+            label: 'Delete Selected',
+            variant: 'danger',
+            icon: <Trash2 style={{ width: '13px', height: '13px' }} />,
+            onClick: () => handleBulkDeleteSelected(),
+          },
+        ]}
+        searchPlaceholder="Search operators by name, email, company, GSTN, role..."
+        searchAccessor={(u) =>
+          `${u.displayName || ''} ${u.email || ''} ${u.company || ''} ${u.gstn || ''} ${u.role || ''} ${u.city || ''}`
+        }
+        exportFilename="FR8X_Users_Directory"
+        storageKey="gf_users_directory"
+        renderExpandedRow={(u) => (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', fontSize: '11.5px' }}>
+            <div><strong>UID:</strong> <span style={{ fontFamily: 'monospace' }}>{u.uid}</span></div>
+            <div><strong>Email:</strong> {u.email}</div>
+            <div><strong>Mobile:</strong> {u.mobile || u.phone || '—'}</div>
+            <div><strong>Company ID:</strong> {u.companyId || '—'}</div>
+            <div><strong>GSTIN:</strong> {u.gstn || '—'}</div>
+            <div><strong>PAN:</strong> {u.pan || '—'}</div>
+            <div><strong>Created:</strong> {u.createdAt ? new Date(u.createdAt).toLocaleString('en-IN') : '—'}</div>
           </div>
-
-          <div className="flex items-center gap-3 text-xs text-slate-600 font-mono">
-            <span>SHOWING: <strong className="text-slate-900">{displayedUsers.length}</strong> / {users.length} ROWS</span>
-          </div>
-        </div>
-
-        {/* Users Dense Table in Excel Grid */}
-        <div className="gf-excel-sheet border-t-0 rounded-t-none">
-          <table className="gf-table">
-            <thead>
-              <tr>
-                <th style={{ width: '34px', textAlign: 'center' }}>
-                  <input
-                    type="checkbox"
-                    aria-label="Select all deletable users"
-                    checked={
-                      displayedUsers.some((u) => !isProtectedOperator(u)) &&
-                      displayedUsers
-                        .filter((u) => !isProtectedOperator(u))
-                        .every((u) => selectedUids.includes(u.uid))
-                    }
-                    onChange={(e) => {
-                      if (e.target.checked) {
-                        setSelectedUids(displayedUsers.filter((u) => !isProtectedOperator(u)).map((u) => u.uid));
-                      } else {
-                        setSelectedUids([]);
-                      }
-                    }}
-                  />
-                </th>
-                <th className="col-index">#</th>
-                <th className="text-left">OPERATOR &amp; IDENTITY</th>
-                <th className="text-left">COMPANY &amp; TAX IDS</th>
-                <th className="text-left">LOCATION &amp; TIMEZONE</th>
-                <th className="text-center">PLAN &amp; VERIFICATION</th>
-                <th className="text-center">PRIVILEGES</th>
-                <th className="text-right">GOVERNANCE ACTIONS</th>
-              </tr>
-            </thead>
-            <tbody>
-              {displayedUsers.map((u, idx) => {
-                return (
-                  <tr key={u.uid}>
-                    {/* Select checkbox */}
-                    <td style={{ textAlign: 'center' }}>
-                      <input
-                        type="checkbox"
-                        disabled={isProtectedOperator(u)}
-                        aria-label={`Select ${u.email}`}
-                        checked={selectedUids.includes(u.uid)}
-                        onChange={(e) => {
-                          if (e.target.checked) {
-                            setSelectedUids((prev) => [...prev, u.uid]);
-                          } else {
-                            setSelectedUids((prev) => prev.filter((id) => id !== u.uid));
-                          }
-                        }}
-                      />
-                    </td>
-
-                    {/* Index */}
-                    <td className="col-index">{idx + 1}</td>
-
-                    {/* Identity */}
-                    <td className="text-left">
-                      <div className="font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
-                        {u.displayName}
-                        {u.hasGoldenTick && (
-                          <span className="text-amber-500 font-bold" title="Premium Gold Tick Verified">
-                            ★
-                          </span>
-                        )}
-                        {isUserBlocked(u.uid) ? (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-rose-100 text-rose-700 border border-rose-200">
-                            BLOCKED
-                          </span>
-                        ) : u.isPlanExpired ? (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                            EXPIRED
-                          </span>
-                        ) : (
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" /> ACTIVE
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-[11px] text-slate-500 font-mono">{u.email}</div>
-                      <div className="text-[10px] text-slate-400">{u.designation}</div>
-                    </td>
-
-                    {/* Company */}
-                    <td className="text-left">
-                      <div className="font-semibold text-slate-800">{u.company}</div>
-                      <div className="text-[11px] text-slate-500 font-mono">
-                        GST: {u.gstn ? <span className="text-sky-700 font-bold">{u.gstn}</span> : 'Not Provided'}
-                      </div>
-                      {u.pan && <div className="text-[10px] text-slate-400 font-mono">PAN: {u.pan}</div>}
-                    </td>
-
-                    {/* Location & Timezone Clock */}
-                    <td className="text-left">
-                      <div className="flex items-center gap-1 text-slate-700">
-                        <MapPin className="lucide w-3 h-3 text-slate-400" />
-                        <span>{u.city}, {u.country}</span>
-                      </div>
-                      <div className="flex items-center gap-1 text-[11px] text-slate-500 mt-0.5">
-                        <Clock className="lucide w-3 h-3 text-slate-400" />
-                        <span className="font-mono text-slate-600 px-1 py-0.5 rounded border border-slate-200 bg-slate-100 text-[10px]">
-                          {u.timezone}
-                        </span>
-                      </div>
-                    </td>
-
-                    {/* Plan & Verification */}
-                    <td className="text-center">
-                      <div className="flex items-center justify-center gap-1.5 mb-1">
-                        <span className={`gf-badge ${u.plan === 'premium' ? 'gf-badge-gold' : u.plan === 'professional' ? 'gf-badge-blue' : 'gf-badge-gray'} text-[10px] uppercase font-bold`}>
-                          {u.plan}
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-center gap-1">
-                        {u.isVerified ? (
-                          <span className="gf-badge gf-badge-green text-[10px]">
-                            <CheckCircle2 className="lucide w-3 h-3 mr-1" /> Verified
-                          </span>
-                        ) : (
-                          <span className="gf-badge gf-badge-amber text-[10px]">
-                            Pending Verification
-                          </span>
-                        )}
-                      </div>
-                    </td>
-
-                    {/* Privileges */}
-                    <td className="text-center">
-                      <span className="text-[11px] font-mono text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">
-                        {u.role}
-                      </span>
-                    </td>
-
-                    {/* Actions */}
-                    <td className="text-right" style={{ whiteSpace: 'nowrap' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '5px' }}>
-                        {/* Grant Promotional 100% Free Access */}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setTrialUserTarget(u);
-                            setTrialReason('100% Fee-Waiver Promotional Access authorized by Godfather Super Admin');
-                            setIsTrialModalOpen(true);
-                          }}
-                          className="gf-btn"
-                          style={{
-                            fontSize: '11px',
-                            padding: '3px 8px',
-                            height: '26px',
-                            background: 'rgba(16, 185, 129, 0.1)',
-                            color: '#059669',
-                            border: '1px solid rgba(16, 185, 129, 0.35)',
-                            fontWeight: 800,
-                          }}
-                          title="Grant 100% Free Promotional Period (Internal Override)"
-                        >
-                          🎁 Promo Access
-                        </button>
-
-                        {/* Edit Profile */}
-                        <button
-                          type="button"
-                          onClick={() => handleOpenEdit(u)}
-                          className="gf-btn gf-btn-secondary"
-                          style={{ fontSize: '11px', padding: '3px 7px', height: '26px' }}
-                          title="Correct Profile Data"
-                        >
-                          <Edit style={{ width: '13px', height: '13px', color: 'var(--text-secondary, #64748B)' }} />
-                        </button>
-
-                        {/* Toggle Verification */}
-                        <button
-                          type="button"
-                          onClick={() => handleToggleVerification(u)}
-                          className={`gf-btn ${u.isVerified ? 'gf-btn-secondary' : 'gf-btn-success'}`}
-                          style={{ fontSize: '11px', padding: '3px 8px', height: '26px' }}
-                          title={u.isVerified ? 'Revoke Verification' : 'Verify Member'}
-                        >
-                          {u.isVerified ? 'Unverify' : 'Verify'}
-                        </button>
-
-                        {/* Toggle Gold Tick */}
-                        <button
-                          type="button"
-                          onClick={() => handleToggleGoldTick(u)}
-                          className={`gf-btn ${u.hasGoldenTick ? 'gf-btn-secondary' : 'gf-btn-warning'}`}
-                          style={{ fontSize: '11px', padding: '3px 8px', height: '26px' }}
-                          title="Toggle Premium Gold Tick"
-                        >
-                          ★ Gold
-                        </button>
-
-                        {/* Block Scopes */}
-                        <button
-                          type="button"
-                          onClick={() => handleOpenBlockModal(u)}
-                          className="gf-btn gf-btn-danger"
-                          style={{ fontSize: '11px', padding: '3px 7px', height: '26px' }}
-                          title="Apply Feature / Login Block"
-                        >
-                          <Lock style={{ width: '13px', height: '13px' }} />
-                        </button>
-
-                        {/* Force Logout */}
-                        <button
-                          type="button"
-                          onClick={() => handleForceLogout(u)}
-                          className="gf-btn gf-btn-secondary"
-                          style={{ fontSize: '11px', padding: '3px 7px', height: '26px' }}
-                          title="Force Session Revocation"
-                        >
-                          <LogOut style={{ width: '13px', height: '13px' }} />
-                        </button>
-
-                        {/* Delete User */}
-                        {!isProtectedOperator(u) && (
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteUser(u)}
-                            className="gf-btn"
-                            style={{
-                              fontSize: '11px',
-                              padding: '3px 7px',
-                              height: '26px',
-                              background: '#FEF2F2',
-                              color: '#DC2626',
-                              border: '1px solid #FECACA',
-                            }}
-                            title="Permanently Delete User From Records"
-                          >
-                            <Trash2 style={{ width: '13px', height: '13px' }} />
-                          </button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-          <div className="gf-excel-status-bar">
-            <span>● OPERATOR DIRECTORY</span>
-            <span>Total Rows: {displayedUsers.length} of {users.length} | Selected: 0 | Auto-Filter: {activeTab.toUpperCase()}</span>
-          </div>
-        </div>
-      </div>
+        )}
+        columns={[
+          {
+            key: 'displayName',
+            label: 'OPERATOR & IDENTITY',
+            sortable: true,
+            exportValue: (u) => `${u.displayName || ''} (${u.email || ''})`,
+            render: (u) => (
+              <div>
+                <div style={{ fontWeight: 700, color: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                  <span>{u.displayName}</span>
+                  {u.hasGoldenTick && <span style={{ color: '#F59E0B' }} title="Premium Gold Tick Verified">★</span>}
+                  {isUserBlocked(u.uid) ? (
+                    <span className="gf-badge" style={{ background: '#FFE4E6', color: '#BE123C', borderColor: '#FECDD3' }}>BLOCKED</span>
+                  ) : u.isPlanExpired ? (
+                    <span className="gf-badge" style={{ background: '#FEF3C7', color: '#92400E', borderColor: '#FDE68A' }}>EXPIRED</span>
+                  ) : (
+                    <span className="gf-badge gf-badge-green">ACTIVE</span>
+                  )}
+                </div>
+                <div style={{ fontSize: '11px', color: '#475569' }}>{u.email}</div>
+              </div>
+            ),
+          },
+          {
+            key: 'company',
+            label: 'COMPANY & TAX IDS',
+            sortable: true,
+            exportValue: (u) => `${u.company || ''} ${u.gstn || ''}`,
+            render: (u) => (
+              <div>
+                <div style={{ fontWeight: 600, color: '#1E293B' }}>{u.company || '—'}</div>
+                <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'monospace' }}>
+                  {u.gstn || u.pan || 'No Tax ID'}
+                </div>
+              </div>
+            ),
+          },
+          {
+            key: 'location',
+            label: 'LOCATION',
+            sortable: true,
+            exportValue: (u) => u.location || u.city || 'India',
+            render: (u) => (
+              <span style={{ fontSize: '11.5px', color: '#334155' }}>
+                {u.location || [u.city, u.country].filter(Boolean).join(', ') || '—'}
+              </span>
+            ),
+          },
+          {
+            key: 'plan',
+            label: 'PLAN & KYC',
+            align: 'center',
+            sortable: true,
+            exportValue: (u) => `${u.plan || 'trial'} (${u.isVerified ? 'Verified' : 'Pending'})`,
+            render: (u) => (
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px' }}>
+                <span className="gf-badge gf-badge-blue" style={{ textTransform: 'uppercase' }}>{u.plan || 'trial'}</span>
+                <span className={`gf-badge ${u.isVerified ? 'gf-badge-green' : 'gf-badge-gray'}`}>
+                  {u.isVerified ? 'Verified' : 'Pending'}
+                </span>
+              </div>
+            ),
+          },
+          {
+            key: 'role',
+            label: 'PRIVILEGES',
+            align: 'center',
+            sortable: true,
+            render: (u) => (
+              <span className="gf-badge gf-badge-gray" style={{ fontFamily: 'monospace' }}>
+                {u.role}
+              </span>
+            ),
+          },
+        ] as EnterpriseColumn<UserProfile>[]}
+        renderRowActions={(u) => (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setTrialUserTarget(u);
+                setTrialReason('100% Fee-Waiver Promotional Access authorized by Godfather Super Admin');
+                setIsTrialModalOpen(true);
+              }}
+              className="gf-btn"
+              style={{
+                fontSize: '11px',
+                padding: '3px 7px',
+                height: '26px',
+                background: 'rgba(16, 185, 129, 0.1)',
+                color: '#059669',
+                border: '1px solid rgba(16, 185, 129, 0.35)',
+                fontWeight: 700,
+              }}
+              title="Grant 100% Free Promotional Period"
+            >
+              Promo
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpenEdit(u)}
+              className="gf-btn gf-btn-secondary"
+              style={{ fontSize: '11px', padding: '3px 7px', height: '26px' }}
+              title="Edit Profile"
+            >
+              <Edit style={{ width: '13px', height: '13px' }} />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleToggleVerification(u)}
+              className={`gf-btn ${u.isVerified ? 'gf-btn-secondary' : 'gf-btn-primary'}`}
+              style={{ fontSize: '11px', padding: '3px 8px', height: '26px' }}
+              title={u.isVerified ? 'Revoke Verification' : 'Verify Member'}
+            >
+              {u.isVerified ? 'Unverify' : 'Verify'}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleToggleGoldTick(u)}
+              className="gf-btn gf-btn-secondary"
+              style={{ fontSize: '11px', padding: '3px 7px', height: '26px', color: u.hasGoldenTick ? '#B45309' : '#64748B' }}
+              title="Toggle Premium Gold Tick"
+            >
+              ★
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpenBlockModal(u)}
+              className="gf-btn gf-btn-secondary"
+              style={{ fontSize: '11px', padding: '3px 7px', height: '26px', color: '#DC2626' }}
+              title="Apply Feature / Login Block"
+            >
+              <Lock style={{ width: '13px', height: '13px' }} />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleForceLogout(u)}
+              className="gf-btn gf-btn-secondary"
+              style={{ fontSize: '11px', padding: '3px 7px', height: '26px' }}
+              title="Force Session Revocation"
+            >
+              <LogOut style={{ width: '13px', height: '13px' }} />
+            </button>
+            {!isProtectedOperator(u) && (
+              <button
+                type="button"
+                onClick={() => handleDeleteUser(u)}
+                className="gf-btn"
+                style={{
+                  fontSize: '11px',
+                  padding: '3px 7px',
+                  height: '26px',
+                  background: '#FEF2F2',
+                  color: '#DC2626',
+                  border: '1px solid #FECACA',
+                }}
+                title="Permanently Delete User From Records"
+              >
+                <Trash2 style={{ width: '13px', height: '13px' }} />
+              </button>
+            )}
+          </>
+        )}
+      />
 
       {/* Edit Profile Modal */}
       {isEditModalOpen && selectedUser && (

@@ -13,6 +13,7 @@ import {
   ChevronRight as ChevronRightIcon,
   AlertTriangle,
   Inbox,
+  Columns,
 } from 'lucide-react';
 
 export type TableDensity = 'compact' | 'comfortable' | 'expanded';
@@ -143,6 +144,8 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
   const [density, setDensity] = useState<TableDensity>('comfortable');
   const [internalSelected, setInternalSelected] = useState<string[]>([]);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const [hiddenCols, setHiddenCols] = useState<string[]>([]);
+  const [isColsMenuOpen, setIsColsMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!storageKey || typeof window === 'undefined') return;
@@ -155,10 +158,32 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
       if (!serverMode && [10, 25, 50, 100].includes(savedSize)) {
         setPageSize(savedSize);
       }
+      const savedHidden = localStorage.getItem(`${storageKey}:hiddenCols`);
+      if (savedHidden) {
+        const parsed = JSON.parse(savedHidden);
+        if (Array.isArray(parsed)) setHiddenCols(parsed);
+      }
     } catch {
       // ignore storage failures
     }
   }, [storageKey, serverMode]);
+
+  const toggleColumnVisibility = (key: string) => {
+    setHiddenCols((prev) => {
+      const next = prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key];
+      if (storageKey && typeof window !== 'undefined') {
+        try {
+          localStorage.setItem(`${storageKey}:hiddenCols`, JSON.stringify(next));
+        } catch {}
+      }
+      return next;
+    });
+  };
+
+  const visibleColumns = useMemo(
+    () => columns.filter((c) => !hiddenCols.includes(c.key)),
+    [columns, hiddenCols]
+  );
 
   const handleDensityChange = (next: TableDensity) => {
     setDensity(next);
@@ -255,9 +280,10 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
 
   const handleExportCsv = () => {
     if (!exportFilename) return;
-    const header = columns.map((c) => `"${c.label.replace(/"/g, '""')}"`).join(',');
+    const colsToExport = visibleColumns.length > 0 ? visibleColumns : columns;
+    const header = colsToExport.map((c) => `"${c.label.replace(/"/g, '""')}"`).join(',');
     const lines = sorted.map((row) =>
-      columns
+      colsToExport
         .map((c) => {
           const val = c.exportValue ? c.exportValue(row) : (row[c.key] ?? '');
           return `"${String(val).replace(/"/g, '""')}"`;
@@ -429,6 +455,63 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
             ))}
           </div>
 
+          {/* Column Visibility Selector */}
+          <div style={{ position: 'relative' }}>
+            <button
+              type="button"
+              onClick={() => setIsColsMenuOpen((o) => !o)}
+              className="gf-btn gf-btn-secondary"
+              style={{ height: '30px', fontSize: '11.5px' }}
+              title="Show / hide table columns"
+            >
+              <Columns style={{ width: '13px', height: '13px' }} />
+              <span>Columns</span>
+            </button>
+            {isColsMenuOpen && (
+              <div
+                style={{
+                  position: 'absolute',
+                  right: 0,
+                  top: '34px',
+                  zIndex: 50,
+                  background: '#FFFFFF',
+                  border: '1px solid #CBD5E1',
+                  borderRadius: '8px',
+                  boxShadow: '0 8px 24px rgba(15, 23, 42, 0.14)',
+                  padding: '8px 10px',
+                  minWidth: '190px',
+                  maxHeight: '260px',
+                  overflowY: 'auto',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                }}
+              >
+                {columns.map((c) => (
+                  <label
+                    key={c.key}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '7px',
+                      fontSize: '11.5px',
+                      color: '#1E293B',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={!hiddenCols.includes(c.key)}
+                      disabled={!hiddenCols.includes(c.key) && visibleColumns.length <= 1}
+                      onChange={() => toggleColumnVisibility(c.key)}
+                    />
+                    <span>{c.label}</span>
+                  </label>
+                ))}
+              </div>
+            )}
+          </div>
+
           {exportFilename && (
             <button
               type="button"
@@ -505,7 +588,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                   </th>
                 )}
                 {renderExpandedRow && <th style={{ width: '30px', padding: cellPad }} />}
-                {columns.map((col) => (
+                {visibleColumns.map((col) => (
                   <th
                     key={col.key}
                     style={{
@@ -589,7 +672,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                           </button>
                         </td>
                       )}
-                      {columns.map((col) => (
+                      {visibleColumns.map((col) => (
                         <td
                           key={col.key}
                           style={{
@@ -621,7 +704,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                       <tr>
                         <td
                           colSpan={
-                            columns.length +
+                            visibleColumns.length +
                             (selectable ? 1 : 0) +
                             (renderRowActions ? 1 : 0) +
                             1

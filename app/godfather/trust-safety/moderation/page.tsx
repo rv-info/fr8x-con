@@ -1,41 +1,42 @@
 'use client';
 
-import React, { useState } from 'react';
-import {
-  AlertOctagon,
-  Search,
-  CheckCircle2,
-  XCircle,
-  EyeOff,
-  Eye,
-  ShieldAlert,
-  MessageSquare,
-  Shield,
-  Clock,
-  UserX,
-  FileText,
-} from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { EyeOff, Eye, Trash2, RefreshCw } from 'lucide-react';
 import { useGodfatherData } from '@/lib/godfather/context/GodfatherDataContext';
-import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
 import { ActionConfirmModal } from '@/components/godfather/ActionConfirmModal';
+import {
+  EnterpriseDataTable,
+  EnterpriseColumn,
+  formatEnterpriseDate,
+} from '@/components/godfather/EnterpriseDataTable';
 
 export default function ContentModerationPage() {
   const { resolveReport } = useGodfatherData();
-  const { requestStepUpVerification } = useGodfatherAuth();
-
   const [posts, setPosts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  // Load real posts from DBMS feed API
-  React.useEffect(() => {
-    fetch('/api/feed')
-      .then((r) => r.json())
-      .then((data) => {
-        if (Array.isArray(data?.posts)) {
-          setPosts(data.posts);
-        }
-      })
-      .catch(() => {});
+  const loadPosts = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/feed', { credentials: 'include' });
+      const data = await res.json().catch(() => ({}));
+      if (Array.isArray(data?.posts)) {
+        setPosts(data.posts);
+      } else {
+        setPosts([]);
+      }
+    } catch (e: any) {
+      setError(e?.message || 'Unable to load moderation feed.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void loadPosts();
+  }, [loadPosts]);
 
   const [modalConfig, setModalConfig] = useState<{
     isOpen: boolean;
@@ -47,14 +48,14 @@ export default function ContentModerationPage() {
     onConfirm: (reason: string) => void;
   } | null>(null);
 
-  const handleAction = (post: any, action: 'hide_content' | 'restore' | 'warn_author' | 'escalate') => {
+  const handleAction = (post: any, action: 'hide_content' | 'restore') => {
     setModalConfig({
       isOpen: true,
-      title: `Moderation Action: ${action.replace('_', ' ').toUpperCase()}`,
+      title: `Moderation Action: ${action === 'hide_content' ? 'Hide Content' : 'Restore Content'}`,
       actionType: `MODERATION_${action.toUpperCase()}`,
-      targetLabel: `${post.id} (${post.author})`,
+      targetLabel: `${post.id} (${post.author || post.authorName || 'Author'})`,
       targetId: post.id,
-      isDestructive: action === 'hide_content' || action === 'escalate',
+      isDestructive: action === 'hide_content',
       onConfirm: async (reason) => {
         await resolveReport(post.id, action as any, reason);
         setPosts((prev) =>
@@ -65,97 +66,148 @@ export default function ContentModerationPage() {
     });
   };
 
+  const handleDeletePost = (post: any) => {
+    setModalConfig({
+      isOpen: true,
+      title: 'Permanently Delete Feed Post',
+      actionType: 'GODFATHER_POST_DELETED',
+      targetLabel: `${post.id} (${post.author || post.authorName || 'Author'})`,
+      targetId: post.id,
+      isDestructive: true,
+      onConfirm: async (reason) => {
+        const res = await fetch('/api/godfather/records', {
+          method: 'DELETE',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ table: 'posts', id: post.id, reason }),
+        });
+        if (res.ok) {
+          setPosts((prev) => prev.filter((p) => p.id !== post.id));
+        }
+        setModalConfig(null);
+      },
+    });
+  };
+
+  const columns: EnterpriseColumn<any>[] = [
+    {
+      key: 'id',
+      label: 'POST ID',
+      sortable: true,
+      render: (p) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{String(p.id).slice(0, 12)}</span>,
+    },
+    {
+      key: 'author',
+      label: 'AUTHOR & COMPANY',
+      sortable: true,
+      render: (p) => (
+        <div>
+          <div style={{ fontWeight: 700 }}>{p.author || p.authorName || 'Member'}</div>
+          <div style={{ fontSize: '11px', color: '#64748B' }}>{p.authorCompany || '—'}</div>
+        </div>
+      ),
+    },
+    {
+      key: 'content',
+      label: 'CONTENT PREVIEW',
+      render: (p) => (
+        <span style={{ maxWidth: '340px', display: 'inline-block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          {p.content || p.title || '—'}
+        </span>
+      ),
+    },
+    {
+      key: 'status',
+      label: 'STATUS',
+      align: 'center',
+      sortable: true,
+      render: (p) => (
+        <span className={`gf-badge ${p.status === 'hidden' ? 'gf-badge-gray' : 'gf-badge-green'}`}>
+          {String(p.status || 'active').toUpperCase()}
+        </span>
+      ),
+    },
+    {
+      key: 'createdAt',
+      label: 'CREATED',
+      sortable: true,
+      render: (p) => formatEnterpriseDate(p.createdAt || p.created_at),
+    },
+  ];
+
   return (
-    <div className="space-y-6">
-      {/* Header */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div className="gf-page-header">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="gf-badge gf-badge-red text-[11px] font-bold">TRUST & SAFETY</span>
-            <span className="gf-badge gf-badge-amber text-[11px]">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+            <span className="gf-badge gf-badge-blue">TRUST &amp; SAFETY</span>
+            <span className="gf-badge gf-badge-gray">
               {posts.filter((p) => p.status === 'hidden').length} Hidden Items
             </span>
           </div>
-          <h1 className="gf-page-title">Content Moderation & Thread Governance</h1>
+          <h1 className="gf-page-title">Content Moderation &amp; Thread Governance</h1>
           <p className="gf-page-subtitle">
-            Moderate feed posts, threaded comments, spam solicitations, and preserve compliance evidence
+            Moderate feed posts, threaded comments, spam solicitations, and preserve compliance evidence.
           </p>
         </div>
+
+        <button type="button" onClick={loadPosts} className="gf-btn gf-btn-primary">
+          <RefreshCw size={13} /> Refresh Feed
+        </button>
       </div>
 
-      {/* Posts Moderation Workspace */}
-      <div className="space-y-4">
-        {posts.map((post) => (
-          <div key={post.id} className="gf-card p-4 space-y-3">
-            <div className="flex items-start justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-slate-100 border border-slate-300 text-slate-700 font-bold flex items-center justify-center text-xs">
-                  {post.author.charAt(0)}
-                </div>
-                <div>
-                  <div className="font-bold text-slate-900 text-xs flex items-center gap-2">
-                    {post.author}
-                    <span className="text-[11px] text-slate-500 font-normal">({post.authorCompany})</span>
-                    <span className={`gf-badge gf-badge-${post.status === 'active' ? 'green' : 'red'} text-[10px] uppercase font-bold`}>
-                      {post.status}
-                    </span>
-                  </div>
-                  <div className="text-[10px] text-slate-500 font-mono mt-0.5">Post ID: {post.id} · {post.createdAt}</div>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-1.5">
-                {post.status === 'active' ? (
-                  <button
-                    type="button"
-                    onClick={() => handleAction(post, 'hide_content')}
-                    className="gf-btn gf-btn-danger text-[11px] py-1 px-2.5 flex items-center gap-1 font-bold"
-                  >
-                    <EyeOff className="lucide w-3 h-3" />
-                    Hide Content
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => handleAction(post, 'restore')}
-                    className="gf-btn gf-btn-success text-[11px] py-1 px-2.5 flex items-center gap-1 font-bold"
-                  >
-                    <Eye className="lucide w-3 h-3" />
-                    Restore Content
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => handleAction(post, 'warn_author')}
-                  className="gf-btn gf-btn-secondary text-[11px] py-1 px-2.5 flex items-center gap-1 font-semibold"
-                >
-                  <ShieldAlert className="lucide w-3 h-3 text-amber-600" />
-                  Issue Warning
-                </button>
-              </div>
-            </div>
-
-            {/* Content Text Box */}
-            <div className="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-800 leading-relaxed font-sans font-normal">
-              {post.text}
-            </div>
-
-            {/* Reports Notice if Flagged */}
-            {post.reportsCount > 0 && (
-              <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <AlertOctagon className="lucide w-4 h-4 text-rose-600" />
-                  <span>Flagged by {post.reportsCount} users: <strong>{post.reportCategory}</strong></span>
-                </div>
-                <span className="text-[10px] font-mono uppercase bg-rose-200/80 text-rose-900 border border-rose-300 px-2 py-0.5 rounded-full font-bold">
-                  HIGH SEVERITY
-                </span>
-              </div>
-            )}
+      <EnterpriseDataTable
+        data={posts}
+        columns={columns}
+        getRowId={(p) => String(p.id)}
+        searchPlaceholder="Search posts by ID, author, company, or content..."
+        filterOptions={[
+          { label: 'Active Posts', value: 'active', predicate: (p) => p.status !== 'hidden' },
+          { label: 'Hidden Posts', value: 'hidden', predicate: (p) => p.status === 'hidden' },
+        ]}
+        exportFilename="FR8X_Content_Moderation"
+        storageKey="gf_moderation_posts"
+        loading={loading}
+        error={error}
+        emptyMessage="No feed posts or flagged content items in moderation queue."
+        renderExpandedRow={(p) => (
+          <div style={{ fontSize: '12px', color: '#1E293B', whiteSpace: 'pre-wrap' }}>
+            {p.content || JSON.stringify(p, null, 2)}
           </div>
-        ))}
-      </div>
+        )}
+        renderRowActions={(p) => (
+          <>
+            {p.status !== 'hidden' ? (
+              <button
+                type="button"
+                onClick={() => handleAction(p, 'hide_content')}
+                className="gf-btn gf-btn-secondary"
+                style={{ fontSize: '11px', padding: '3px 8px' }}
+              >
+                <EyeOff size={12} /> Hide
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => handleAction(p, 'restore')}
+                className="gf-btn gf-btn-primary"
+                style={{ fontSize: '11px', padding: '3px 8px' }}
+              >
+                <Eye size={12} /> Restore
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => handleDeletePost(p)}
+              className="gf-btn"
+              style={{ fontSize: '11px', padding: '3px 7px', background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA' }}
+              title="Permanently Delete Post"
+            >
+              <Trash2 size={12} />
+            </button>
+          </>
+        )}
+      />
 
       {modalConfig && (
         <ActionConfirmModal
