@@ -6448,7 +6448,7 @@ button:disabled,
   gap: 9px;
   padding: 7px 10px;
   border-radius: 7px;
-  font-size: 12px;
+  font-size: 11px !important;
   font-weight: 500;
   color: #334155;
   text-decoration: none;
@@ -6599,6 +6599,7 @@ button:disabled,
   line-height: 16px !important;
 }
 
+.gf-app-layout .gf-table td button,
 .gf-table.gf-excel-20 td button,
 .gf-table.gf-excel-20 td .gf-btn {
   height: 18px !important;
