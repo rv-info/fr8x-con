@@ -6258,7 +6258,7 @@ button:disabled,
 
 /* ==========================================================================
    GODFATHER COMMAND CENTRE SHELL & NAVIGATION LAYOUT
-   GLOBAL STANDARD: Calibri Light, 11px across every corner of Godfather
+   GLOBAL STANDARD: compact Calibri UI with hierarchy preserved
    ========================================================================== */
 .gf-app-layout,
 .gf-app-layout *,
@@ -6266,14 +6266,18 @@ button:disabled,
 .gfl-clean-root *,
 .gf-modal-overlay,
 .gf-modal-overlay * {
-  font-family: 'Calibri Light', 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif !important;
-  font-size: 11px !important;
+  font-family: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif !important;
 }
 
 .gf-app-layout,
-.gfl-clean-root,
 .gf-modal-overlay {
-  font-weight: 300;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.gfl-clean-root {
+  font-size: 11px;
+  font-weight: 400;
 }
 
 .gf-app-layout h1,
@@ -6840,6 +6844,34 @@ button:disabled,
   border-color: #E2E5E9 !important;
 }
 
+.gf-app-layout table.gf-table {
+  border: 1px solid #E2E5E9 !important;
+  border-radius: 4px;
+}
+
+.gf-app-layout table.gf-table :is(th, td) {
+  border-right: 1px solid #E2E5E9 !important;
+  border-bottom: 1px solid #E2E5E9 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.gf-app-layout table.gf-table :is(th, td):last-child {
+  border-right: 0 !important;
+}
+
+.gf-app-layout table.gf-table tbody tr:nth-child(even) td {
+  background-color: #FAFBFC;
+}
+
+.gf-app-layout table.gf-table tbody tr:hover td {
+  background-color: #F1F6FB;
+}
+
+.gf-app-layout table.gf-table :is(th, td):focus-within {
+  outline: 2px solid #4D91C7;
+  outline-offset: -2px;
+}
+
 .gf-app-layout table.gf-table thead tr,
 .gf-app-layout table.gf-table tbody tr {
   height: 20px !important;
@@ -6875,4 +6907,356 @@ button:disabled,
   min-height: 24px;
   min-width: 24px;
   font-size: 10.5px !important;
+}
+
+/*
+ * Godfather pages use Tailwind-style layout tokens, but this project does not
+ * ship a Tailwind compiler. Keep the structural utility subset used by these
+ * pages defined here so grids, flex rows, spacing and responsive breakpoints
+ * render consistently in every production build.
+ */
+.gf-app-layout .flex { display: flex; }
+.gf-app-layout .inline-flex { display: inline-flex; }
+.gf-app-layout .inline-block { display: inline-block; }
+.gf-app-layout .block { display: block; }
+.gf-app-layout .hidden { display: none !important; }
+.gf-app-layout .flex-row { flex-direction: row; }
+.gf-app-layout .flex-col { flex-direction: column; }
+.gf-app-layout .flex-wrap { flex-wrap: wrap; }
+.gf-app-layout .flex-nowrap { flex-wrap: nowrap; }
+.gf-app-layout .flex-1 { flex: 1 1 0%; }
+.gf-app-layout .flex-shrink-0 { flex-shrink: 0; }
+.gf-app-layout .items-start { align-items: flex-start; }
+.gf-app-layout .items-center { align-items: center; }
+.gf-app-layout .items-baseline { align-items: baseline; }
+.gf-app-layout .items-stretch { align-items: stretch; }
+.gf-app-layout .justify-start { justify-content: flex-start; }
+.gf-app-layout .justify-center { justify-content: center; }
+.gf-app-layout .justify-end { justify-content: flex-end; }
+.gf-app-layout .justify-between { justify-content: space-between; }
+.gf-app-layout .grid { display: grid; }
+.gf-app-layout .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.gf-app-layout .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gf-app-layout .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gf-app-layout .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gf-app-layout .col-span-2 { grid-column: span 2 / span 2; }
+.gf-app-layout .gap-1 { gap: 4px; }
+.gf-app-layout .gap-1\.5 { gap: 6px; }
+.gf-app-layout .gap-2 { gap: 8px; }
+.gf-app-layout .gap-2\.5 { gap: 10px; }
+.gf-app-layout .gap-3 { gap: 12px; }
+.gf-app-layout .gap-3\.5 { gap: 14px; }
+.gf-app-layout .gap-4 { gap: 16px; }
+.gf-app-layout .gap-5 { gap: 20px; }
+.gf-app-layout .gap-6 { gap: 24px; }
+.gf-app-layout .overflow-hidden { overflow: hidden; }
+.gf-app-layout .overflow-auto { overflow: auto; }
+.gf-app-layout .overflow-x-auto { overflow-x: auto; }
+.gf-app-layout .overflow-y-auto { overflow-y: auto; }
+.gf-app-layout .whitespace-pre-line { white-space: pre-line; }
+.gf-app-layout .whitespace-pre-wrap { white-space: pre-wrap; }
+.gf-app-layout .text-left { text-align: left; }
+.gf-app-layout .text-center { text-align: center; }
+.gf-app-layout .text-right { text-align: right; }
+.gf-app-layout .w-full { width: 100%; }
+.gf-app-layout .w-fit { width: fit-content; }
+.gf-app-layout .min-w-0 { min-width: 0; }
+.gf-app-layout .min-w-\[130px\] { min-width: 130px; }
+.gf-app-layout .min-w-\[140px\] { min-width: 140px; }
+.gf-app-layout .min-w-\[150px\] { min-width: 150px; }
+.gf-app-layout .min-w-\[210px\] { min-width: 210px; }
+.gf-app-layout .min-w-\[220px\] { min-width: 220px; }
+.gf-app-layout .min-w-\[280px\] { min-width: 280px; }
+.gf-app-layout .max-w-\[160px\] { max-width: 160px; }
+.gf-app-layout .max-w-\[180px\] { max-width: 180px; }
+.gf-app-layout .max-w-\[220px\] { max-width: 220px; }
+.gf-app-layout .max-w-\[240px\] { max-width: 240px; }
+.gf-app-layout .max-w-\[260px\] { max-width: 260px; }
+.gf-app-layout .max-w-\[280px\] { max-width: 280px; }
+.gf-app-layout .max-w-\[320px\] { max-width: 320px; }
+.gf-app-layout .max-w-xs { max-width: 20rem; }
+.gf-app-layout .max-w-md { max-width: 28rem; }
+.gf-app-layout .max-w-lg { max-width: 32rem; }
+.gf-app-layout .max-w-xl { max-width: 36rem; }
+.gf-app-layout .max-w-2xl { max-width: 42rem; }
+.gf-app-layout .max-w-3xl { max-width: 48rem; }
+.gf-app-layout .h-full { height: 100%; }
+.gf-app-layout .w-24 { width: 96px; }
+.gf-app-layout .h-24 { height: 96px; }
+.gf-app-layout .text-left { text-align: left; }
+.gf-app-layout .text-center { text-align: center; }
+.gf-app-layout .text-right { text-align: right; }
+.gf-app-layout .text-xs { font-size: 12px; }
+.gf-app-layout .text-sm { font-size: 14px; }
+.gf-app-layout .text-base { font-size: 16px; }
+.gf-app-layout .text-lg { font-size: 18px; }
+.gf-app-layout .text-xl { font-size: 20px; }
+.gf-app-layout [class~="text-[8px]"] { font-size: 8px; }
+.gf-app-layout [class~="text-[8.5px]"] { font-size: 8.5px; }
+.gf-app-layout [class~="text-[9px]"] { font-size: 9px; }
+.gf-app-layout [class~="text-[9.5px]"] { font-size: 9.5px; }
+.gf-app-layout [class~="text-[10px]"] { font-size: 10px; }
+.gf-app-layout [class~="text-[10.5px]"] { font-size: 10.5px; }
+.gf-app-layout [class~="text-[11px]"] { font-size: 11px; }
+.gf-app-layout [class~="text-[12px]"] { font-size: 12px; }
+.gf-app-layout .font-medium { font-weight: 500; }
+.gf-app-layout .font-semibold { font-weight: 600; }
+.gf-app-layout .font-bold { font-weight: 700; }
+.gf-app-layout .font-extrabold { font-weight: 800; }
+.gf-app-layout .font-mono { font-family: Consolas, 'SFMono-Regular', monospace !important; }
+.gf-app-layout .uppercase { text-transform: uppercase; }
+.gf-app-layout .capitalize { text-transform: capitalize; }
+.gf-app-layout .tracking-wide { letter-spacing: .025em; }
+.gf-app-layout .tracking-wider { letter-spacing: .05em; }
+.gf-app-layout .tracking-widest { letter-spacing: .1em; }
+.gf-app-layout .leading-tight { line-height: 1.25; }
+.gf-app-layout .leading-none { line-height: 1; }
+.gf-app-layout .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gf-app-layout .rounded { border-radius: 4px; }
+.gf-app-layout .rounded-md { border-radius: 6px; }
+.gf-app-layout .rounded-lg { border-radius: 8px; }
+.gf-app-layout .rounded-xl { border-radius: 12px; }
+.gf-app-layout .rounded-full { border-radius: 9999px; }
+.gf-app-layout .border { border: 1px solid #E2E5E9; }
+.gf-app-layout .border-b { border-bottom: 1px solid #E2E5E9; }
+.gf-app-layout .border-t { border-top: 1px solid #E2E5E9; }
+.gf-app-layout .border-l-4 { border-left-width: 4px; border-left-style: solid; }
+.gf-app-layout .border-dashed { border-style: dashed; }
+.gf-app-layout .bg-white { background-color: #fff; }
+.gf-app-layout .bg-slate-50 { background-color: #F8FAFC; }
+.gf-app-layout .bg-slate-100 { background-color: #F1F5F9; }
+.gf-app-layout .bg-sky-50 { background-color: #F0F9FF; }
+.gf-app-layout .bg-purple-50 { background-color: #FAF5FF; }
+.gf-app-layout .bg-amber-50 { background-color: #FFFBEB; }
+.gf-app-layout .bg-emerald-50 { background-color: #ECFDF5; }
+.gf-app-layout .text-slate-400 { color: #94A3B8; }
+.gf-app-layout .text-slate-500 { color: #64748B; }
+.gf-app-layout .text-slate-600 { color: #475569; }
+.gf-app-layout .text-slate-700 { color: #334155; }
+.gf-app-layout .text-slate-800 { color: #1E293B; }
+.gf-app-layout .text-slate-900 { color: #0F172A; }
+.gf-app-layout .text-emerald-700 { color: #047857; }
+.gf-app-layout .text-amber-600 { color: #D97706; }
+.gf-app-layout .text-amber-700 { color: #B45309; }
+.gf-app-layout .text-rose-700 { color: #BE123C; }
+.gf-app-layout .text-sky-700 { color: #0369A1; }
+.gf-app-layout .text-sky-800 { color: #075985; }
+.gf-app-layout .text-sky-600 { color: #0284C7; }
+.gf-app-layout .text-purple-600 { color: #9333EA; }
+.gf-app-layout .text-purple-700 { color: #7E22CE; }
+.gf-app-layout .text-purple-800 { color: #6B21A8; }
+.gf-app-layout .text-indigo-600 { color: #4F46E5; }
+.gf-app-layout .text-indigo-700 { color: #4338CA; }
+.gf-app-layout .text-amber-800 { color: #92400E; }
+.gf-app-layout .text-rose-800 { color: #9F1239; }
+.gf-app-layout .border-slate-100 { border-color: #F1F5F9; }
+.gf-app-layout .border-slate-200 { border-color: #E2E8F0; }
+.gf-app-layout .border-sky-100 { border-color: #E0F2FE; }
+.gf-app-layout .border-emerald-200 { border-color: #A7F3D0; }
+.gf-app-layout .border-l-sky-600 { border-left-color: #0284C7; }
+.gf-app-layout .border-l-amber-500 { border-left-color: #F59E0B; }
+.gf-app-layout .border-l-purple-500 { border-left-color: #A855F7; }
+.gf-app-layout .border-l-emerald-600 { border-left-color: #059669; }
+.gf-app-layout .shadow-sm { box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+.gf-app-layout .mx-auto { margin-left: auto; margin-right: auto; }
+.gf-app-layout .m-0 { margin: 0; }
+.gf-app-layout .mb-0 { margin-bottom: 0; }
+.gf-app-layout .mb-0\.5 { margin-bottom: 2px; }
+.gf-app-layout .mb-1 { margin-bottom: 4px; }
+.gf-app-layout .mb-1\.5 { margin-bottom: 6px; }
+.gf-app-layout .mb-2 { margin-bottom: 8px; }
+.gf-app-layout .mb-3 { margin-bottom: 12px; }
+.gf-app-layout .mt-0\.5 { margin-top: 2px; }
+.gf-app-layout .mt-1 { margin-top: 4px; }
+.gf-app-layout .mt-1\.5 { margin-top: 6px; }
+.gf-app-layout .mt-2 { margin-top: 8px; }
+.gf-app-layout .mt-2\.5 { margin-top: 10px; }
+.gf-app-layout .mt-3 { margin-top: 12px; }
+.gf-app-layout .mt-4 { margin-top: 16px; }
+.gf-app-layout .my-3 { margin-top: 12px; margin-bottom: 12px; }
+.gf-app-layout .ml-1 { margin-left: 4px; }
+.gf-app-layout .ml-2 { margin-left: 8px; }
+.gf-app-layout .mr-1 { margin-right: 4px; }
+.gf-app-layout .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 2px; }
+.gf-app-layout .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 4px; }
+.gf-app-layout .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 6px; }
+.gf-app-layout .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 8px; }
+.gf-app-layout .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 10px; }
+.gf-app-layout .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 12px; }
+.gf-app-layout .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 14px; }
+.gf-app-layout .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 16px; }
+.gf-app-layout .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 20px; }
+.gf-app-layout .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 24px; }
+.gf-app-layout .p-1 { padding: 4px; }
+.gf-app-layout .p-1\.5 { padding: 6px; }
+.gf-app-layout .p-2 { padding: 8px; }
+.gf-app-layout .p-2\.5 { padding: 10px; }
+.gf-app-layout .p-3 { padding: 12px; }
+.gf-app-layout .p-3\.5 { padding: 14px; }
+.gf-app-layout .p-4 { padding: 16px; }
+.gf-app-layout .p-5 { padding: 20px; }
+.gf-app-layout .p-6 { padding: 24px; }
+.gf-app-layout .p-8 { padding: 32px; }
+.gf-app-layout .p-10 { padding: 40px; }
+.gf-app-layout .p-12 { padding: 48px; }
+.gf-app-layout .px-1 { padding-left: 4px; padding-right: 4px; }
+.gf-app-layout .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+.gf-app-layout .px-2 { padding-left: 8px; padding-right: 8px; }
+.gf-app-layout .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+.gf-app-layout .px-3 { padding-left: 12px; padding-right: 12px; }
+.gf-app-layout .px-4 { padding-left: 16px; padding-right: 16px; }
+.gf-app-layout .px-5 { padding-left: 20px; padding-right: 20px; }
+.gf-app-layout .py-0 { padding-top: 0; padding-bottom: 0; }
+.gf-app-layout .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+.gf-app-layout .py-1 { padding-top: 4px; padding-bottom: 4px; }
+.gf-app-layout .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+.gf-app-layout .py-2 { padding-top: 8px; padding-bottom: 8px; }
+.gf-app-layout .py-3 { padding-top: 12px; padding-bottom: 12px; }
+.gf-app-layout .py-4 { padding-top: 16px; padding-bottom: 16px; }
+.gf-app-layout .py-6 { padding-top: 24px; padding-bottom: 24px; }
+.gf-app-layout .py-8 { padding-top: 32px; padding-bottom: 32px; }
+.gf-app-layout .py-10 { padding-top: 40px; padding-bottom: 40px; }
+.gf-app-layout .py-12 { padding-top: 48px; padding-bottom: 48px; }
+.gf-app-layout .pt-1 { padding-top: 4px; }
+.gf-app-layout .pt-1\.5 { padding-top: 6px; }
+.gf-app-layout .pt-2 { padding-top: 8px; }
+.gf-app-layout .pt-2\.5 { padding-top: 10px; }
+.gf-app-layout .pt-3 { padding-top: 12px; }
+.gf-app-layout .pt-4 { padding-top: 16px; }
+.gf-app-layout .pb-1 { padding-bottom: 4px; }
+.gf-app-layout .pb-1\.5 { padding-bottom: 6px; }
+.gf-app-layout .pb-2 { padding-bottom: 8px; }
+.gf-app-layout .pb-3 { padding-bottom: 12px; }
+.gf-app-layout .pb-4 { padding-bottom: 16px; }
+.gf-app-layout .pl-4 { padding-left: 16px; }
+.gf-app-layout .pl-8 { padding-left: 32px; }
+.gf-app-layout .pl-9 { padding-left: 36px; }
+.gf-app-layout .pr-1 { padding-right: 4px; }
+.gf-app-layout .pl-2 { padding-left: 8px; }
+.gf-app-layout .pr-2 { padding-right: 8px; }
+.gf-app-layout .pb-12 { padding-bottom: 48px; }
+.gf-app-layout .mt-5 { margin-top: 20px; }
+.gf-app-layout .mt-6 { margin-top: 24px; }
+.gf-app-layout .mb-4 { margin-bottom: 16px; }
+.gf-app-layout .mb-5 { margin-bottom: 20px; }
+.gf-app-layout .mb-6 { margin-bottom: 24px; }
+.gf-app-layout .mb-auto { margin-bottom: auto; }
+.gf-app-layout .gap-8 { gap: 32px; }
+.gf-app-layout .w-1\/2 { width: 50%; }
+.gf-app-layout .w-1\/3 { width: 33.333333%; }
+.gf-app-layout .w-2\/3 { width: 66.666667%; }
+.gf-app-layout .w-1\/4 { width: 25%; }
+.gf-app-layout .w-3\/4 { width: 75%; }
+.gf-app-layout .w-10 { width: 40px; }
+.gf-app-layout .w-11 { width: 44px; }
+.gf-app-layout .w-12 { width: 48px; }
+.gf-app-layout .w-8 { width: 32px; }
+.gf-app-layout .w-9 { width: 36px; }
+.gf-app-layout .w-7 { width: 28px; }
+.gf-app-layout .w-6 { width: 24px; }
+.gf-app-layout .w-5 { width: 20px; }
+.gf-app-layout .w-4 { width: 16px; }
+.gf-app-layout .w-3 { width: 12px; }
+.gf-app-layout .w-2 { width: 8px; }
+.gf-app-layout .w-2\.5 { width: 10px; }
+.gf-app-layout .w-1\.5 { width: 6px; }
+.gf-app-layout .w-3\.5 { width: 14px; }
+.gf-app-layout .h-1\.5 { height: 6px; }
+.gf-app-layout .h-2 { height: 8px; }
+.gf-app-layout .h-2\.5 { height: 10px; }
+.gf-app-layout .h-3 { height: 12px; }
+.gf-app-layout .h-3\.5 { height: 14px; }
+.gf-app-layout .h-4 { height: 16px; }
+.gf-app-layout .h-5 { height: 20px; }
+.gf-app-layout .h-6 { height: 24px; }
+.gf-app-layout .h-7 { height: 28px; }
+.gf-app-layout .h-8 { height: 32px; }
+.gf-app-layout .h-9 { height: 36px; }
+.gf-app-layout .h-10 { height: 40px; }
+.gf-app-layout .h-11 { height: 44px; }
+.gf-app-layout .h-12 { height: 48px; }
+.gf-app-layout .h-\[24px\] { height: 24px; }
+.gf-app-layout .h-\[26px\] { height: 26px; }
+
+/* Shared summary-card patterns used across admin routes. */
+.gf-app-layout .gf-grid-7 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+.gf-app-layout .gf-grid-5-7 {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 12px;
+}
+.gf-app-layout .gf-stat-box {
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #E2E5E9;
+  border-radius: 7px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+}
+.gf-app-layout .gf-stat-box.active {
+  border-color: #7DB6DF;
+  background: #F1F7FC;
+  box-shadow: inset 0 0 0 1px #D6EAF8;
+}
+.gf-app-layout .gf-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.gf-app-layout .gf-metric-card {
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #E2E5E9;
+  border-radius: 8px;
+  background: #fff;
+}
+.gf-app-layout .gf-metric-title { color: #64748B; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.gf-app-layout .gf-metric-value { margin-top: 3px; color: #102A43; font-size: 20px !important; font-weight: 700; line-height: 1.15; }
+.gf-app-layout .gf-metric-foot { display: flex; align-items: center; gap: 5px; margin-top: 4px; color: #64748B; font-size: 10px; line-height: 1.25; }
+
+@media (min-width: 640px) {
+  .gf-app-layout .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gf-app-layout .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gf-app-layout .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gf-app-layout .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .gf-app-layout .sm\:flex-nowrap { flex-wrap: nowrap; }
+  .gf-app-layout .sm\:col-span-4 { grid-column: span 4 / span 4; }
+  .gf-app-layout .sm\:col-span-8 { grid-column: span 8 / span 8; }
+}
+@media (min-width: 768px) {
+  .gf-app-layout .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gf-app-layout .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gf-app-layout .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gf-app-layout .md\:items-center { align-items: center; }
+  .gf-app-layout .md\:flex-row { flex-direction: row; }
+}
+@media (min-width: 1024px) {
+  .gf-app-layout .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gf-app-layout .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gf-app-layout .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gf-app-layout .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .gf-app-layout .lg\:col-span-1 { grid-column: span 1 / span 1; }
+  .gf-app-layout .lg\:col-span-2 { grid-column: span 2 / span 2; }
+  .gf-app-layout .lg\:col-span-4 { grid-column: span 4 / span 4; }
+  .gf-app-layout .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .gf-app-layout .lg\:col-span-7 { grid-column: span 7 / span 7; }
+  .gf-app-layout .lg\:col-span-8 { grid-column: span 8 / span 8; }
+}
+@media (max-width: 1023px) {
+  .gf-app-layout .gf-grid-7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gf-app-layout .gf-grid-5-7 { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .gf-app-layout .gf-grid-7,
+  .gf-app-layout .gf-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .gf-app-layout .gf-grid-7,
+  .gf-app-layout .gf-metric-grid { grid-template-columns: 1fr; }
 }

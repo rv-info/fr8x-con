@@ -66,3 +66,37 @@ Phase 1 implementation is underway. TypeScript and production build pass; mandat
 - Complete API → table → RLS → role mapping and remove unbounded reads / simulated control behavior throughout the remaining modules.
 - Resolve KMS environment risk with the platform owner and safe rotation planning before production release.
 - Run the architectural test gate after making `tsx` available, add targeted auth/API/UI tests, and capture responsive screenshots.
+
+## Wave 3 Summary
+
+**Objective:** Correct the repeated Godfather page misalignment shown in the user's Master Data, Company Registry, and Sensitive Words screenshots.
+
+**Root cause:** These pages use Tailwind-style structural classes, but the app does not compile Tailwind. The shared CSS was missing flex/grid/gap/spacing utility definitions and the `gf-grid-7` / `gf-metric-*` card contracts. A universal 11px important font declaration also overrode headings and metric values. This produced the vertical stacking and detached summary icons seen across routes.
+
+**Changes:**
+- Added a scoped compatibility layer for the utility classes used across Godfather routes, including responsive grids and flex alignment.
+- Added responsive seven-column Master Data summaries and compact shared metric cards for the affected dashboards.
+- Removed the all-descendant fixed 11px override while keeping the compact 12px console baseline and deliberate table typography.
+- Removed unsupported `150,000+` city and postal-code totals; the directory now shows actual matching results.
+- Added audit findings GF-B-007 (High) and GF-B-008 (Medium).
+
+**Verification:**
+- `node node_modules/typescript/bin/tsc --noEmit`: passed.
+- `npm run build`: exit 0; 140/140 static pages generated. Existing lint/font-fetch warnings remain; production-mode build warns the KMS encryption key is missing/defaulted.
+- `npm test`: stalled in `npx -y tsx`; stopped without a pass result.
+- Browser screenshot verification after this change remains pending; no deployment or complete route coverage is claimed.
+
+## Wave 4 Summary
+
+**Objective:** Apply the compact spreadsheet-style table treatment consistently across the full source inventory of Godfather pages.
+
+**Changes:**
+- Confirmed all 28 JSX table elements across 17 route files use the shared `gf-table` class.
+- Standardized the shared table contract with 20px header and body rows, 11px headings, 10.5px cell text, nowrap/ellipsis handling, horizontally scrollable narrow screens, numeric alignment, and 1px #E2E5E9 gridlines.
+- Added restrained zebra rows, hover feedback and keyboard focus indication while keeping interactive controls usable.
+- Updated the audit register with the 28/28 table coverage result.
+
+**Verification:**
+- `npm run build`: exit 0; generated 140/140 static pages. Build still reports the missing/default KMS key and existing font/lint warnings.
+- Source table-class inventory: 28/28 tables use the shared class.
+- Production browser remains unauthenticated and redirects to sign-in. No authenticated route screenshot or deployment verification is claimed.

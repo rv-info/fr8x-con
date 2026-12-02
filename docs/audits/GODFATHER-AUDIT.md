@@ -9,6 +9,7 @@ Generated from the current repository route and control source inventory. This r
 - Godfather API handler files inventoried: 20 (methods and statically detected table references are listed at the end).
 - Route files containing a <table> element: 17
 - JSX source inventory across the 43 routes: 358 buttons, 198 inputs, 55 selects, 26 textareas, 40 forms, 28 table elements, 28 links and 696 inline interaction-handler attributes.
+- Table styling source audit: all 28 of 28 table elements use the shared `gf-table` class; the global contract applies compact 20px rows/headers, 10.5–11px text, nowrap cells, horizontal overflow on narrow screens, and 1px #E2E5E9 gridlines.
 - These are source counts, not proof of working outcomes; imported child components and runtime overlays need additional inspection.
 - Production UI inspected in browser: login page only (read-only; unauthenticated redirect observed).
 - Production API/network/console and privileged workflows: not accessible in this session.
@@ -115,6 +116,8 @@ Generated from the current repository route and control source inventory. This r
 | GF-B-001 | High | Login brand-panel text contrast is too low in production and harms readability. | Browser screenshot/AX inspection; local CSS mitigation added, production not redeployed/verified. |
 | GF-B-002 | High | Whole-console visual/functional and backend-security coverage is incomplete across 43 inventoried routes and 36 sidebar destinations. | Route source inventory; most production routes require authenticated access and were not inspected. |
 | GF-B-003 | Medium | Shared table presentation has conflicting global rules after initial 20px table styles. | CSS source audit found later row styles overriding the 20px baseline; compact row/header/gridline styles now apply to all 28 Godfather table elements. |
+| GF-B-007 | High | Godfather route pages relied on Tailwind-style layout utilities and metric-card classes that had no compiled definitions; missing flex/grid/spacing rules caused summary content to collapse into vertical stacks with detached icons and large empty regions. A universal 11px `!important` font rule also erased heading/value hierarchy. | Confirmed from the three supplied screenshots and CSS/class-source inspection. Added a scoped compatibility utility layer, responsive grids, shared metric-card styles, and removed the universal forced font size. Build passes; authenticated browser screenshot verification is still pending. |
+| GF-B-008 | Medium | Master Data Management advertised a `150,000+` city directory despite the screen loading a limited matching-result set and having no verified total count. | Replaced the static total with the actual current matching result count and removed the unsupported global count claim. |
 
 ## Remaining verification
 
@@ -123,6 +126,7 @@ Generated from the current repository route and control source inventory. This r
 - Test authorized/unauthorized access and CRUD persistence against staging/production with approved test records.
 - Complete responsive screenshots and keyboard/touch accessibility checks for desktop, laptop, tablet and mobile.
 - `node node_modules/typescript/bin/tsc --noEmit` passed. Next production build compiled and generated 140/140 static pages; Google Fonts were unavailable and existing lint warnings remain. `npm test` was attempted but stalled because `tsx` is not installed locally and `npx -y tsx` did not return output in the restricted environment. Run targeted API/browser tests and production smoke verification.
+- Latest layout pass: `node node_modules/typescript/bin/tsc --noEmit` passed; `npm run build` exited 0 and generated 140/140 static pages. Build emitted the existing missing/default `GODFATHER_KMS_ENCRYPTION_KEY` critical warning. `npm test` again stalled inside `npx -y tsx` and was stopped; no browser screenshot was available after the change.
 - No deployment or end-to-end completion is claimed.
 
 

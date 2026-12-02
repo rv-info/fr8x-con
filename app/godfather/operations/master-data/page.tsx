@@ -1026,9 +1026,11 @@ Kuehne + Nagel (Blue Anchor Line),BANQ,KN,NVOCC,Global Forwarder,Switzerland,430
             <Globe style={{ width: '15px', height: '15px', color: 'var(--accent-primary, #006B68)' }} />
           </div>
           <div style={{ fontSize: '20px', fontWeight: 900, color: 'var(--text-primary, #1F2937)', fontFamily: 'Consolas, monospace', lineHeight: 1.2 }}>
-            150,000+
+            Browse
           </div>
-          <div style={{ fontSize: '10.5px', color: 'var(--text-secondary, #64748B)', fontWeight: 600, marginTop: '2px' }}>250 Countries · Postal/ZIP</div>
+          <div style={{ fontSize: '10.5px', color: 'var(--text-secondary, #64748B)', fontWeight: 600, marginTop: '2px' }}>
+            {globalCountries.length ? `${globalCountries.length} countries · Postal/ZIP` : 'Country and postal lookup'}
+          </div>
         </div>
       </div>
 
@@ -1087,7 +1089,7 @@ Kuehne + Nagel (Blue Anchor Line),BANQ,KN,NVOCC,Global Forwarder,Switzerland,430
           className={`gf-tab-pill ${activeTab === 'cities' ? 'active' : ''}`}
         >
           <Globe style={{ width: '14px', height: '14px' }} />
-          <span>Global Cities & Postal Codes (150,000+)</span>
+          <span>Global Cities &amp; Postal Codes</span>
         </button>
       </div>
 
@@ -1723,8 +1725,12 @@ Kuehne + Nagel (Blue Anchor Line),BANQ,KN,NVOCC,Global Forwarder,Switzerland,430
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                     Global Cities &amp; Postal Codes Directory
-                    <span className="gf-badge gf-badge-blue text-[10px]">150,000+ Cities</span>
-                    <span className="gf-badge gf-badge-green text-[10px]">250 Countries</span>
+                    <span className="gf-badge gf-badge-blue text-[10px]">
+                      {geoCitiesLoading ? 'Loading cities…' : `${geoCities.length} matching results`}
+                    </span>
+                    <span className="gf-badge gf-badge-green text-[10px]">
+                      {globalCountries.length ? `${globalCountries.length} countries` : 'Country directory'}
+                    </span>
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Universal geo database across all nations with ISO codes, states, coordinates, and postal code resolution.
