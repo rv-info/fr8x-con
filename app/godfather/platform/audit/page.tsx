@@ -109,12 +109,13 @@ export default function AuditLogsPage() {
       key: 'actor',
       label: 'ADMINISTRATOR / USER',
       sortable: true,
-      render: (r) => (
-        <div>
-          <div style={{ fontWeight: 600 }}>{r.actor}</div>
-          <div style={{ fontSize: '10.5px', color: '#64748B' }}>{r.actorRole}</div>
-        </div>
-      ),
+      render: (r) => <span style={{ fontWeight: 600 }}>{r.actor}</span>,
+    },
+    {
+      key: 'actorRole',
+      label: 'ROLE',
+      sortable: true,
+      render: (r) => <span style={{ fontSize: '10.5px', color: '#64748B', fontFamily: 'monospace' }}>{r.actorRole}</span>,
     },
     {
       key: 'module',

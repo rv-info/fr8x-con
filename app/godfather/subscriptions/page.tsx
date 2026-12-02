@@ -62,15 +62,15 @@ export default function GodfatherSubscriptionsPage() {
   const columns: EnterpriseColumn<any>[] = [
     {
       key: 'displayName',
-      label: 'MEMBER / EMAIL',
+      label: 'MEMBER',
       sortable: true,
-      exportValue: (u) => `${u.displayName || ''} (${u.email || ''})`,
-      render: (u) => (
-        <div>
-          <div style={{ fontWeight: 700, color: '#0F172A' }}>{u.displayName || 'FR8X Member'}</div>
-          <div style={{ fontSize: '11px', color: '#64748B' }}>{u.email}</div>
-        </div>
-      ),
+      render: (u) => <strong style={{ color: '#0F172A' }}>{u.displayName || 'FR8X Member'}</strong>,
+    },
+    {
+      key: 'email',
+      label: 'EMAIL',
+      sortable: true,
+      render: (u) => <span style={{ color: '#475569' }}>{u.email}</span>,
     },
     {
       key: 'company',

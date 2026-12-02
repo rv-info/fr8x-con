@@ -94,14 +94,15 @@ export default function GodfatherPaymentsPage() {
   const columns: EnterpriseColumn<any>[] = [
     {
       key: 'order_id',
-      label: 'ORDER / PAYMENT REF',
+      label: 'ORDER ID',
       sortable: true,
-      render: (tx) => (
-        <div style={{ fontFamily: 'monospace', fontSize: '11px' }}>
-          <div style={{ fontWeight: 700 }}>{tx.order_id}</div>
-          {tx.payment_id && <div style={{ color: '#64748B' }}>{tx.payment_id}</div>}
-        </div>
-      ),
+      render: (tx) => <span style={{ fontFamily: 'monospace', fontWeight: 700 }}>{tx.order_id}</span>,
+    },
+    {
+      key: 'payment_id',
+      label: 'PAYMENT ID',
+      sortable: true,
+      render: (tx) => <span style={{ fontFamily: 'monospace', color: '#64748B' }}>{tx.payment_id || '—'}</span>,
     },
     {
       key: 'user_email',

@@ -75,9 +75,15 @@ export interface EnterpriseDataTableProps<T> {
 }
 
 const DENSITY_PADDING: Record<TableDensity, string> = {
-  compact: '5px 10px',
-  comfortable: '9px 12px',
-  expanded: '13px 14px',
+  compact: '1px 6px',
+  comfortable: '4px 8px',
+  expanded: '8px 10px',
+};
+
+const DENSITY_ROW_HEIGHT: Record<TableDensity, string> = {
+  compact: '20px',
+  comfortable: '26px',
+  expanded: '34px',
 };
 
 export function formatEnterpriseDate(value?: string | null): string {
@@ -141,7 +147,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(defaultPageSize);
-  const [density, setDensity] = useState<TableDensity>('comfortable');
+  const [density, setDensity] = useState<TableDensity>('compact');
   const [internalSelected, setInternalSelected] = useState<string[]>([]);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const [hiddenCols, setHiddenCols] = useState<string[]>([]);
@@ -309,6 +315,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
   );
 
   const cellPad = DENSITY_PADDING[density];
+  const rowHeight = DENSITY_ROW_HEIGHT[density];
 
   return (
     <div className="gf-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
@@ -567,11 +574,11 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
             <span>{emptyMessage}</span>
           </div>
         ) : (
-          <table className="gf-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <table className="gf-table gf-excel-20" style={{ width: '100%', borderCollapse: 'collapse', border: '1px solid #E2E5E9' }}>
             <thead>
-              <tr>
+              <tr style={{ height: '20px' }}>
                 {selectable && (
-                  <th style={{ width: '36px', textAlign: 'center', padding: cellPad }}>
+                  <th style={{ width: '28px', height: '20px', textAlign: 'center', padding: '1px 4px', borderRight: '1px solid #E2E5E9', borderBottom: '1px solid #E2E5E9', fontSize: '10.5px', background: '#F4F6F8' }}>
                     <input
                       type="checkbox"
                       aria-label="Select all rows on page"
@@ -587,15 +594,22 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                     />
                   </th>
                 )}
-                {renderExpandedRow && <th style={{ width: '30px', padding: cellPad }} />}
+                {renderExpandedRow && <th style={{ width: '24px', height: '20px', padding: '1px 4px', borderRight: '1px solid #E2E5E9', borderBottom: '1px solid #E2E5E9', background: '#F4F6F8' }} />}
                 {visibleColumns.map((col) => (
                   <th
                     key={col.key}
                     style={{
                       textAlign: col.align || 'left',
                       width: col.width,
-                      padding: cellPad,
+                      height: '20px',
+                      padding: '1px 6px',
+                      fontSize: '10.5px',
+                      fontWeight: 700,
                       whiteSpace: 'nowrap',
+                      background: '#F4F6F8',
+                      color: '#1E293B',
+                      borderRight: '1px solid #E2E5E9',
+                      borderBottom: '1px solid #E2E5E9',
                       cursor: col.sortable ? 'pointer' : 'default',
                       userSelect: 'none',
                     }}
@@ -606,18 +620,18 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                       {col.sortable &&
                         (sortKey === col.key ? (
                           sortDir === 'asc' ? (
-                            <ArrowUp style={{ width: '12px', height: '12px', color: '#0F4C81' }} />
+                            <ArrowUp style={{ width: '11px', height: '11px', color: '#0F4C81' }} />
                           ) : (
-                            <ArrowDown style={{ width: '12px', height: '12px', color: '#0F4C81' }} />
+                            <ArrowDown style={{ width: '11px', height: '11px', color: '#0F4C81' }} />
                           )
                         ) : (
-                          <ArrowUpDown style={{ width: '11px', height: '11px', color: '#94A3B8' }} />
+                          <ArrowUpDown style={{ width: '10px', height: '10px', color: '#94A3B8' }} />
                         ))}
                     </span>
                   </th>
                 ))}
                 {renderRowActions && (
-                  <th style={{ textAlign: 'right', padding: cellPad, whiteSpace: 'nowrap' }}>
+                  <th style={{ textAlign: 'right', height: '20px', padding: '1px 6px', fontSize: '10.5px', fontWeight: 700, whiteSpace: 'nowrap', background: '#F4F6F8', color: '#1E293B', borderBottom: '1px solid #E2E5E9' }}>
                     ACTIONS
                   </th>
                 )}
@@ -634,11 +648,12 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                   <React.Fragment key={rowId}>
                     <tr
                       style={{
-                        background: isSelected ? '#EFF6FF' : idx % 2 === 1 ? '#FAFCFF' : '#FFFFFF',
+                        height: rowHeight,
+                        background: isSelected ? '#EFF6FF' : idx % 2 === 1 ? '#FAFBFC' : '#FFFFFF',
                       }}
                     >
                       {selectable && (
-                        <td style={{ textAlign: 'center', padding: cellPad }}>
+                        <td style={{ textAlign: 'center', padding: '1px 4px', height: rowHeight, borderRight: '1px solid #E2E5E9', borderBottom: '1px solid #E2E5E9' }}>
                           <input
                             type="checkbox"
                             disabled={rowDisabled}
@@ -655,19 +670,19 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                         </td>
                       )}
                       {renderExpandedRow && (
-                        <td style={{ textAlign: 'center', padding: cellPad }}>
+                        <td style={{ textAlign: 'center', padding: '1px 4px', height: rowHeight, borderRight: '1px solid #E2E5E9', borderBottom: '1px solid #E2E5E9' }}>
                           <button
                             type="button"
                             onClick={() =>
                               setExpandedIds((prev) => ({ ...prev, [rowId]: !prev[rowId] }))
                             }
                             aria-label="Toggle row details"
-                            style={{ color: '#475569', display: 'inline-flex', alignItems: 'center' }}
+                            style={{ color: '#475569', display: 'inline-flex', alignItems: 'center', minWidth: '18px', minHeight: '18px', justifyContent: 'center' }}
                           >
                             {isExpanded ? (
-                              <ChevronDown style={{ width: '14px', height: '14px' }} />
+                              <ChevronDown style={{ width: '12px', height: '12px' }} />
                             ) : (
-                              <ChevronRightIcon style={{ width: '14px', height: '14px' }} />
+                              <ChevronRightIcon style={{ width: '12px', height: '12px' }} />
                             )}
                           </button>
                         </td>
@@ -678,8 +693,13 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                           style={{
                             textAlign: col.align || 'left',
                             padding: cellPad,
-                            fontSize: '12px',
+                            height: rowHeight,
+                            fontSize: '11px',
+                            lineHeight: '16px',
                             verticalAlign: 'middle',
+                            borderRight: '1px solid #E2E5E9',
+                            borderBottom: '1px solid #E2E5E9',
+                            whiteSpace: 'nowrap',
                           }}
                         >
                           {col.render(row, (safePage - 1) * pageSize + idx)}
@@ -690,11 +710,14 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                           style={{
                             textAlign: 'right',
                             padding: cellPad,
+                            height: rowHeight,
+                            fontSize: '11px',
                             whiteSpace: 'nowrap',
                             verticalAlign: 'middle',
+                            borderBottom: '1px solid #E2E5E9',
                           }}
                         >
-                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                             {renderRowActions(row)}
                           </div>
                         </td>

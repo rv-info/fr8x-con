@@ -474,69 +474,63 @@ export default function UsersGovernancePage() {
         columns={[
           {
             key: 'displayName',
-            label: 'OPERATOR & IDENTITY',
+            label: 'OPERATOR',
             sortable: true,
-            exportValue: (u) => `${u.displayName || ''} (${u.email || ''})`,
+            exportValue: (u) => u.displayName || '',
             render: (u) => (
-              <div>
-                <div style={{ fontWeight: 700, color: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                  <span>{u.displayName}</span>
-                  {u.hasGoldenTick && <span style={{ color: '#F59E0B' }} title="Premium Gold Tick Verified">★</span>}
-                  {isUserBlocked(u.uid) ? (
-                    <span className="gf-badge" style={{ background: '#FFE4E6', color: '#BE123C', borderColor: '#FECDD3' }}>BLOCKED</span>
-                  ) : u.isPlanExpired ? (
-                    <span className="gf-badge" style={{ background: '#FEF3C7', color: '#92400E', borderColor: '#FDE68A' }}>EXPIRED</span>
-                  ) : (
-                    <span className="gf-badge gf-badge-green">ACTIVE</span>
-                  )}
-                </div>
-                <div style={{ fontSize: '11px', color: '#475569' }}>{u.email}</div>
-              </div>
+              <span style={{ fontWeight: 700, color: '#0F172A', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <span>{u.displayName}</span>
+                {u.hasGoldenTick && <span style={{ color: '#F59E0B' }} title="Gold Verified">★</span>}
+                {isUserBlocked(u.uid) && (
+                  <span className="gf-badge" style={{ background: '#FFE4E6', color: '#BE123C', borderColor: '#FECDD3' }}>BLK</span>
+                )}
+              </span>
             ),
           },
           {
-            key: 'company',
-            label: 'COMPANY & TAX IDS',
+            key: 'email',
+            label: 'EMAIL',
             sortable: true,
-            exportValue: (u) => `${u.company || ''} ${u.gstn || ''}`,
-            render: (u) => (
-              <div>
-                <div style={{ fontWeight: 600, color: '#1E293B' }}>{u.company || '—'}</div>
-                <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'monospace' }}>
-                  {u.gstn || u.pan || 'No Tax ID'}
-                </div>
-              </div>
-            ),
+            render: (u) => <span style={{ color: '#334155' }}>{u.email}</span>,
+          },
+          {
+            key: 'company',
+            label: 'COMPANY',
+            sortable: true,
+            render: (u) => u.company || '—',
           },
           {
             key: 'location',
             label: 'LOCATION',
             sortable: true,
             exportValue: (u) => u.location || u.city || 'India',
+            render: (u) => u.location || [u.city, u.country].filter(Boolean).join(', ') || '—',
+          },
+          {
+            key: 'plan',
+            label: 'PLAN',
+            align: 'center',
+            sortable: true,
             render: (u) => (
-              <span style={{ fontSize: '11.5px', color: '#334155' }}>
-                {u.location || [u.city, u.country].filter(Boolean).join(', ') || '—'}
+              <span className="gf-badge gf-badge-blue" style={{ textTransform: 'uppercase' }}>{u.plan || 'trial'}</span>
+            ),
+          },
+          {
+            key: 'isVerified',
+            label: 'KYC',
+            align: 'center',
+            sortable: true,
+            sortValue: (u) => (u.isVerified ? 1 : 0),
+            exportValue: (u) => (u.isVerified ? 'Verified' : 'Pending'),
+            render: (u) => (
+              <span className={`gf-badge ${u.isVerified ? 'gf-badge-green' : 'gf-badge-gray'}`}>
+                {u.isVerified ? 'Verified' : 'Pending'}
               </span>
             ),
           },
           {
-            key: 'plan',
-            label: 'PLAN & KYC',
-            align: 'center',
-            sortable: true,
-            exportValue: (u) => `${u.plan || 'trial'} (${u.isVerified ? 'Verified' : 'Pending'})`,
-            render: (u) => (
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px' }}>
-                <span className="gf-badge gf-badge-blue" style={{ textTransform: 'uppercase' }}>{u.plan || 'trial'}</span>
-                <span className={`gf-badge ${u.isVerified ? 'gf-badge-green' : 'gf-badge-gray'}`}>
-                  {u.isVerified ? 'Verified' : 'Pending'}
-                </span>
-              </div>
-            ),
-          },
-          {
             key: 'role',
-            label: 'PRIVILEGES',
+            label: 'ROLE',
             align: 'center',
             sortable: true,
             render: (u) => (

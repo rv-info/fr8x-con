@@ -24,6 +24,7 @@ import { useGodfatherData } from '@/lib/godfather/context/GodfatherDataContext';
 import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
 import { ActionConfirmModal } from '@/components/godfather/ActionConfirmModal';
 import { useData } from '@/lib/context/DataContext';
+import { EnterpriseDataTable, EnterpriseColumn } from '@/components/godfather/EnterpriseDataTable';
 
 interface JobListing {
   id: string;
@@ -240,165 +241,147 @@ export default function JobsModerationPage() {
         </button>
       </div>
 
-      {/* Main Container */}
-      <div className="gf-card">
-        {/* Filter Bar & Tabs */}
-        <div className="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50/50">
-          <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200">
-            <button
-              onClick={() => setActiveTab('all')}
-              className={`py-1 px-3 rounded text-xs font-bold transition-all ${
-                activeTab === 'all' ? 'bg-white text-sky-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              All Listings ({jobs.length})
-            </button>
-            <button
-              onClick={() => setActiveTab('active')}
-              className={`py-1 px-3 rounded text-xs font-bold transition-all ${
-                activeTab === 'active' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Active ({jobs.filter((j) => j.status === 'active').length})
-            </button>
-            <button
-              onClick={() => setActiveTab('pending')}
-              className={`py-1 px-3 rounded text-xs font-bold transition-all ${
-                activeTab === 'pending' ? 'bg-white text-amber-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Pending Moderation ({jobs.filter((j) => j.status === 'pending').length})
-            </button>
-            <button
-              onClick={() => setActiveTab('suspended')}
-              className={`py-1 px-3 rounded text-xs font-bold transition-all ${
-                activeTab === 'suspended' ? 'bg-white text-rose-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Suspended ({jobs.filter((j) => j.status === 'suspended').length})
-            </button>
-          </div>
-
-          <div className="gf-search-input-wrap max-w-xs">
-            <Search className="lucide w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by title, company, location..."
-              className="gf-search-input font-medium"
-            />
-          </div>
-        </div>
-
-        {/* Jobs Table */}
-        <div className="overflow-x-auto">
-          <table className="gf-table text-xs">
-            <thead>
-              <tr>
-                <th>Job ID & Title</th>
-                <th>Company & Poster</th>
-                <th>Location & Type</th>
-                <th>Compensation Package</th>
-                <th>KYC Verification</th>
-                <th>Status</th>
-                <th className="text-right">Inspection & Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredJobs.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className="p-8 text-center text-slate-500 font-medium text-xs">
-                    No job postings found. Newly published maritime and logistics opportunities will appear here for operational approval.
-                  </td>
-                </tr>
-              ) : (
-                filteredJobs.map((job) => (
-                <tr key={job.id} className="hover:bg-slate-50">
-                  <td>
-                    <div
-                      className="font-bold text-slate-900 cursor-pointer hover:text-sky-700"
-                      onClick={() => handleOpenJobDetail(job)}
-                    >
-                      {job.title}
-                    </div>
-                    <div className="text-[10.5px] text-slate-500 font-mono">
-                      {job.id} · Exp: {job.experience} · {job.department}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="font-semibold text-slate-800">{job.company}</div>
-                    <div className="text-[10.5px] text-slate-500 font-mono">Poster: {job.postedBy}</div>
-                  </td>
-                  <td>
-                    <div className="text-slate-700 font-medium">{job.location}</div>
-                    <div className="text-[10.5px] text-slate-500">{job.employmentType}</div>
-                  </td>
-                  <td className="font-mono text-emerald-800 font-bold">{job.packageDetails}</td>
-                  <td>
-                    {job.posterKyc ? (
-                      <span className="gf-badge gf-badge-green text-[10px] font-bold flex items-center gap-1 w-fit">
-                        <CheckCircle2 className="lucide w-3 h-3" /> KYC Verified
-                      </span>
-                    ) : (
-                      <span className="gf-badge gf-badge-amber text-[10px] font-bold flex items-center gap-1 w-fit">
-                        <AlertTriangle className="lucide w-3 h-3" /> Pending KYC
-                      </span>
-                    )}
-                  </td>
-                  <td>
-                    <span
-                      className={`gf-badge ${
-                        job.status === 'active'
-                          ? 'gf-badge-green'
-                          : job.status === 'pending'
-                          ? 'gf-badge-amber'
-                          : 'gf-badge-red'
-                      } text-[10px] uppercase font-bold`}
-                    >
-                      {job.status}
-                    </span>
-                  </td>
-                  <td className="text-right">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenJobDetail(job)}
-                        className="gf-btn gf-btn-secondary text-[11px] py-1 px-2.5 font-bold flex items-center gap-1"
-                        title="View detailed job post popup"
-                      >
-                        <Eye className="lucide w-3.5 h-3.5 text-sky-600" />
-                        <span>View Details</span>
-                      </button>
-
-                      {job.status !== 'active' ? (
-                        <button
-                          type="button"
-                          onClick={() => handleApproveJob(job)}
-                          className="gf-btn gf-btn-primary text-[11px] py-1 px-2 font-bold"
-                          title="Approve & Publish"
-                        >
-                          Approve
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleSuspendJob(job)}
-                          className="gf-btn gf-btn-danger text-[11px] py-1 px-2 font-bold"
-                          title="Suspend Job"
-                        >
-                          Suspend
-                        </button>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))
-              )}
-            </tbody>
-          </table>
-        </div>
+      {/* Filter Tabs */}
+      <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200 w-fit flex-wrap">
+        <button
+          onClick={() => setActiveTab('all')}
+          className={`py-1 px-3 rounded text-xs font-bold transition-all ${
+            activeTab === 'all' ? 'bg-white text-sky-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          All Listings ({jobs.length})
+        </button>
+        <button
+          onClick={() => setActiveTab('active')}
+          className={`py-1 px-3 rounded text-xs font-bold transition-all ${
+            activeTab === 'active' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          Active ({jobs.filter((j) => j.status === 'active').length})
+        </button>
+        <button
+          onClick={() => setActiveTab('pending')}
+          className={`py-1 px-3 rounded text-xs font-bold transition-all ${
+            activeTab === 'pending' ? 'bg-white text-amber-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          Pending Moderation ({jobs.filter((j) => j.status === 'pending').length})
+        </button>
+        <button
+          onClick={() => setActiveTab('suspended')}
+          className={`py-1 px-3 rounded text-xs font-bold transition-all ${
+            activeTab === 'suspended' ? 'bg-white text-rose-800 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+          }`}
+        >
+          Suspended ({jobs.filter((j) => j.status === 'suspended').length})
+        </button>
       </div>
+
+      {/* Excel-like Jobs Table (20px Ultra-Compact) */}
+      <EnterpriseDataTable
+        title="Freight Jobs & Advertisements Directory"
+        subtitle="Click any row or View to inspect full posting; Create opens in modal."
+        data={filteredJobs}
+        getRowId={(j) => j.id}
+        searchPlaceholder="Search by job ID, title, company, location..."
+        exportFilename="FR8X_Jobs_Moderation"
+        storageKey="gf_jobs_moderation"
+        emptyMessage="No job postings found."
+        columns={[
+          {
+            key: 'id',
+            label: 'JOB ID',
+            sortable: true,
+            render: (j) => <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#0369A1' }}>{j.id}</span>,
+          },
+          {
+            key: 'title',
+            label: 'ROLE TITLE',
+            sortable: true,
+            render: (j) => <strong style={{ cursor: 'pointer' }} onClick={() => handleOpenJobDetail(j)}>{j.title}</strong>,
+          },
+          {
+            key: 'company',
+            label: 'COMPANY',
+            sortable: true,
+            render: (j) => j.company,
+          },
+          {
+            key: 'location',
+            label: 'LOCATION',
+            sortable: true,
+            render: (j) => j.location,
+          },
+          {
+            key: 'employmentType',
+            label: 'TYPE',
+            align: 'center',
+            sortable: true,
+            render: (j) => j.employmentType,
+          },
+          {
+            key: 'packageDetails',
+            label: 'PACKAGE',
+            align: 'right',
+            sortable: true,
+            render: (j) => <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#047857' }}>{j.packageDetails}</span>,
+          },
+          {
+            key: 'status',
+            label: 'STATUS',
+            align: 'center',
+            sortable: true,
+            render: (j) => (
+              <span className={`gf-badge ${j.status === 'active' ? 'gf-badge-green' : 'gf-badge-gray'}`}>
+                {String(j.status).toUpperCase()}
+              </span>
+            ),
+          },
+        ] as EnterpriseColumn<JobListing>[]}
+        renderRowActions={(job) => (
+          <>
+            <button type="button" onClick={() => handleOpenJobDetail(job)} className="gf-btn gf-btn-secondary">
+              View
+            </button>
+            {job.status !== 'active' ? (
+              <button type="button" onClick={() => handleApproveJob(job)} className="gf-btn gf-btn-primary">
+                Approve
+              </button>
+            ) : (
+              <button type="button" onClick={() => handleSuspendJob(job)} className="gf-btn gf-btn-secondary">
+                Suspend
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setModalConfig({
+                  isOpen: true,
+                  title: `Permanently Delete Job ${job.id}`,
+                  actionType: 'GODFATHER_JOB_DELETED',
+                  targetLabel: `${job.title} (${job.company})`,
+                  targetId: job.id,
+                  isDestructive: true,
+                  onConfirm: async (reason) => {
+                    await fetch('/api/godfather/records', {
+                      method: 'DELETE',
+                      credentials: 'include',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ table: 'jobs', id: job.id, reason }),
+                    });
+                    setJobs((prev) => prev.filter((x) => x.id !== job.id));
+                    setModalConfig(null);
+                  },
+                });
+              }}
+              className="gf-btn"
+              style={{ background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA' }}
+            >
+              Delete
+            </button>
+          </>
+        )}
+      />
 
       {/* DETAILED JOB INSPECTION MODAL */}
       {isDetailModalOpen && selectedJob && (

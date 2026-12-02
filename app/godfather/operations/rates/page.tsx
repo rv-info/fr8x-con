@@ -19,6 +19,7 @@ import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
 import { RateItem } from '@/lib/types';
 import { RateImportBatch } from '@/lib/godfather/types';
 import { ActionConfirmModal } from '@/components/godfather/ActionConfirmModal';
+import { EnterpriseDataTable, EnterpriseColumn } from '@/components/godfather/EnterpriseDataTable';
 
 export default function RatesManagementPage() {
   const { rates, rateImports, moderateRate, finalizeRateImport } = useGodfatherData();
@@ -274,78 +275,120 @@ export default function RatesManagementPage() {
         </div>
         )
       ) : (
-        /* Active Rate Inventory View */
-        <div className="gf-card">
-          <div className="gf-filter-bar">
-            <div className="gf-search-input-wrap">
-              <Search className="lucide w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                value={rateSearch}
-                onChange={(e) => setRateSearch(e.target.value)}
-                placeholder="Search active rates by RT-ID, carrier, port..."
-                className="gf-search-input font-medium"
-              />
-            </div>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="gf-table text-xs">
-              <thead>
-                <tr>
-                  <th>Rate ID & Type</th>
-                  <th>Carrier & Provider</th>
-                  <th>Route (POL → POD)</th>
-                  <th>20DV (USD)</th>
-                  <th>40HC (USD)</th>
-                  <th>Free Time</th>
-                  <th>Validity Date</th>
-                  <th className="text-right">Moderation</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredRates.length === 0 ? (
-                  <tr>
-                    <td colSpan={8} className="p-10 text-center text-slate-500 font-medium text-xs">
-                      <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-2 text-slate-400">
-                        <Ship className="w-5 h-5" />
-                      </div>
-                      No carrier freight tariffs currently in active inventory.
-                      <div className="text-[11px] text-slate-400 mt-0.5">Rates published via Freight Matrix or imported via tariff sheets will appear here.</div>
-                    </td>
-                  </tr>
-                ) : (
-                  filteredRates.map((r) => (
-                    <tr key={r.id}>
-                      <td>
-                        <span className="font-mono font-bold text-sky-700">{r.id}</span>
-                        <div className="text-[10px] text-slate-500 font-medium">{r.id.startsWith('IRT') ? 'Self-Posted' : 'Market Rate'}</div>
-                      </td>
-                      <td>
-                        <div className="font-bold text-slate-900">{r.carrier}</div>
-                        <div className="text-[11px] text-slate-500">{r.sp}</div>
-                      </td>
-                      <td className="font-semibold text-slate-800">{r.route}</td>
-                      <td className="font-mono font-bold text-emerald-700">${r.d20}</td>
-                      <td className="font-mono font-bold text-emerald-700">${r.h40}</td>
-                      <td className="text-slate-600">{r.ft}</td>
-                      <td className="font-mono text-slate-700">{r.valid}</td>
-                      <td className="text-right">
-                        <button
-                          type="button"
-                          onClick={() => handleModerateRate(r, 'hide')}
-                          className="gf-btn gf-btn-secondary text-[11px] py-1 px-2.5 text-rose-700 hover:bg-rose-50 border-slate-200 hover:border-rose-300 font-semibold"
-                        >
-                          Moderate / Hide
-                        </button>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        /* Active Rate Inventory View — 20px Excel Grid */
+        <EnterpriseDataTable
+          title="Active Rate Inventory"
+          subtitle="Global Rate Intelligence & i-Rate Matrix records."
+          data={rates}
+          getRowId={(r) => String(r.id)}
+          searchPlaceholder="Search active rates by RT-ID, carrier, provider, port..."
+          exportFilename="FR8X_Rates_Inventory"
+          storageKey="gf_rates_inventory"
+          emptyMessage="No carrier freight tariffs currently in active inventory."
+          columns={[
+            {
+              key: 'id',
+              label: 'RATE ID',
+              sortable: true,
+              render: (r) => <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#0369A1' }}>{r.id}</span>,
+            },
+            {
+              key: 'type',
+              label: 'SOURCE',
+              render: (r) => (
+                <span className="gf-badge gf-badge-gray">
+                  {String(r.id).startsWith('IRT') ? 'Self-Posted' : 'Market'}
+                </span>
+              ),
+            },
+            {
+              key: 'carrier',
+              label: 'CARRIER',
+              sortable: true,
+              render: (r) => <strong>{r.carrier}</strong>,
+            },
+            {
+              key: 'sp',
+              label: 'PROVIDER',
+              sortable: true,
+              render: (r) => r.sp || '—',
+            },
+            {
+              key: 'route',
+              label: 'ROUTE (POL → POD)',
+              sortable: true,
+              render: (r) => <span style={{ fontWeight: 600 }}>{r.route}</span>,
+            },
+            {
+              key: 'd20',
+              label: '20DV (USD)',
+              align: 'right',
+              sortable: true,
+              sortValue: (r) => Number(r.d20 || 0),
+              render: (r) => <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#047857' }}>${r.d20}</span>,
+            },
+            {
+              key: 'h40',
+              label: '40HC (USD)',
+              align: 'right',
+              sortable: true,
+              sortValue: (r) => Number(r.h40 || 0),
+              render: (r) => <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#047857' }}>${r.h40}</span>,
+            },
+            {
+              key: 'ft',
+              label: 'FREE TIME',
+              align: 'center',
+              render: (r) => r.ft || '—',
+            },
+            {
+              key: 'valid',
+              label: 'VALIDITY',
+              sortable: true,
+              render: (r) => <span style={{ fontFamily: 'monospace' }}>{r.valid || '—'}</span>,
+            },
+          ] as EnterpriseColumn<any>[]}
+          renderRowActions={(r) => (
+            <>
+              <button
+                type="button"
+                onClick={() => handleModerateRate(r, 'hide')}
+                className="gf-btn gf-btn-secondary"
+                title="Hide / Moderate Rate"
+              >
+                Hide
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setModalConfig({
+                    isOpen: true,
+                    title: `Permanently Delete Rate ${r.id}`,
+                    actionType: 'GODFATHER_RATE_DELETED',
+                    targetLabel: `${r.id} · ${r.carrier} (${r.route})`,
+                    targetId: r.id,
+                    isDestructive: true,
+                    onConfirm: async (reason) => {
+                      await fetch('/api/godfather/records', {
+                        method: 'DELETE',
+                        credentials: 'include',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ table: 'rates', id: r.id, reason }),
+                      });
+                      await moderateRate(r.id, 'hide', reason);
+                      setModalConfig(null);
+                    },
+                  });
+                }}
+                className="gf-btn"
+                style={{ background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA' }}
+                title="Delete Rate Record"
+              >
+                Delete
+              </button>
+            </>
+          )}
+        />
       )}
 
       {/* Confirmation Modal */}

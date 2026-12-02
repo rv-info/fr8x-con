@@ -153,12 +153,13 @@ export default function GodfatherCommandCentrePage() {
       key: 'displayName',
       label: 'OPERATOR',
       sortable: true,
-      render: (u) => (
-        <div>
-          <div style={{ fontWeight: 700, color: '#0F172A' }}>{u.displayName || 'Member'}</div>
-          <div style={{ fontSize: '11px', color: '#64748B' }}>{u.email}</div>
-        </div>
-      ),
+      render: (u) => <strong style={{ color: '#0F172A' }}>{u.displayName || 'Member'}</strong>,
+    },
+    {
+      key: 'email',
+      label: 'EMAIL',
+      sortable: true,
+      render: (u) => <span style={{ color: '#475569' }}>{u.email}</span>,
     },
     {
       key: 'company',

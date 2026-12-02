@@ -6468,27 +6468,68 @@ button:disabled,
 .gf-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 16px;
+  border: 1px solid #E2E5E9;
 }
 
 .gf-table th {
   text-align: left;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #475569;
-  padding: 9px 12px;
-  border-bottom: 1px solid #E2E8F0;
-  background: #F8FAFC;
+  letter-spacing: 0.03em;
+  color: #1E293B;
+  height: 20px;
+  padding: 1px 6px;
+  border-bottom: 1px solid #E2E5E9;
+  border-right: 1px solid #E2E5E9;
+  background: #F4F6F8;
   position: sticky;
   top: 0;
+  white-space: nowrap;
+}
+
+.gf-table th:last-child {
+  border-right: none;
+}
+
+.gf-table tr {
+  height: 20px;
+}
+
+.gf-table tbody tr:hover {
+  background-color: #EEF4FB !important;
 }
 
 .gf-table td {
-  padding: 9px 12px;
-  border-bottom: 1px solid #F1F5F9;
+  height: 20px;
+  padding: 1px 6px;
+  border-bottom: 1px solid #E2E5E9;
+  border-right: 1px solid #E2E5E9;
   color: #0F172A;
+  font-size: 11px;
+  line-height: 16px;
+  vertical-align: middle;
+}
+
+.gf-table td:last-child {
+  border-right: none;
+}
+
+.gf-table td .gf-btn {
+  height: 18px !important;
+  min-height: 18px !important;
+  padding: 0 6px !important;
+  font-size: 10px !important;
+  line-height: 16px !important;
+  border-radius: 4px !important;
+}
+
+.gf-table td .gf-badge {
+  padding: 0 5px !important;
+  font-size: 9.5px !important;
+  line-height: 15px !important;
 }
 
 /* ==========================================================================
