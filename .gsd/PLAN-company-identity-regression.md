@@ -51,3 +51,29 @@ Stop login/profile hydration and edit fallbacks from presenting or saving a fabr
 - [ ] Logout clears cached profile identity; cache restore requires UID match.
 - [ ] Profile lookup has a bounded email fallback for legacy IDs.
 - [ ] Existing role checks, RLS, account IDs, and unrelated worktree changes remain intact.
+
+---
+
+# Plan 5.2: Make Company Identity Writes Atomic and Auditable
+
+## Objective
+
+Establish one controlled database write path for `profiles.company_name`, preserve existing rows until their correct values are verified, and make every future company-label change attributable.
+
+## Tasks
+
+1. Review production `auth.users` and `profiles` identity mapping and export a non-destructive preflight report for duplicate IDs/emails, profile/Auth mismatches, company IDs without registry matches, and candidate company-name discrepancies.
+2. Prepare an additive migration: create an append-only company-name history table and a security-reviewed RPC that updates the existing profile row in one transaction; log actor, source, prior value, new value, and timestamp.
+3. Change Auth provisioning so conflict handling does not copy company name from Auth metadata over an existing profile.
+4. Route profile self-service and trusted administrative company-name updates through the RPC; remove `company_name` from generic profile update payloads. Keep other profile fields on existing paths.
+5. Make profile UI wait for the confirmed database response before updating the visible value; show a useful error and preserve the previous confirmed value on failure.
+6. Apply the migration only after reviewing the preflight report and production backup; test two accounts, edits, logout/login, refresh, admin edits, and audit records in staging before production.
+
+## Verification / Exit Criteria
+
+- A profile company name can only be changed through the designated write path.
+- Every successful change has exactly one audit entry in the same transaction; failed changes leave both profile and audit unchanged.
+- Auth provisioning of an existing user cannot change the existing company name.
+- No profile or company record is changed by the migration itself.
+- Company name remains stable after logout/login and a fresh session.
+- No production completion claim until the deployed database and app version are verified.

@@ -37,6 +37,26 @@ Ensure a member's company name remains tied to that member's authoritative profi
 - Preserve Supabase Auth, RLS, profile ownership, and existing account IDs.
 - Do not use a fabricated company string as a visual fallback or persistence default.
 
+## Finalized Amendment — Auditable Company-Identity Persistence
+
+### Objective
+
+Prevent company identity from being overwritten silently across profile edits, Auth provisioning, server-side administrative edits, login hydration, and future integrations. Make every change attributable and recoverable without guessing which company name is correct.
+
+### Requirements
+
+1. Keep `profiles.company_name` as the single canonical member-facing company label during the compatibility period; `profiles.company_id` remains a registry reference and must never be rendered as a company name.
+2. Route all company-name mutations through one transactional database function and record old value, new value, actor, source, and timestamp in an append-only audit table.
+3. The Auth user provisioning trigger must not overwrite an existing profile's company name from mutable Auth metadata.
+4. Existing company/profile records are not auto-merged or rewritten by migration. Ambiguous identity values require a reviewed reconciliation report.
+5. Preserve RLS and account identity; no service-role key may be exposed to the client.
+6. The company profile UI must display the database-confirmed value returned by the update, and surface persistence errors rather than showing optimistic success.
+
+### Constraints
+
+- Production DB access is required before any live backfill or restoration of `COGOPORT PRIVATE LIMITED`.
+- The schema proposal and migration draft are not proof that the production migration was applied.
+
 ## Constraints
 
 - Keep database reads bounded and paginated; default page size is 50 and maximum page size is 100.
