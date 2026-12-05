@@ -3,37 +3,31 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/context/AuthContext';
-import { BrandLogo } from '@/components/ui/BrandLogo';
+import { Fr8xMarkLoader, useLoaderLifecycle } from '@/components/ui/LoadingSystem';
 
 export default function RootPage() {
   const router = useRouter();
   const { isAuthenticated, isLoading } = useAuth();
+  const loaderPhase = useLoaderLifecycle(isLoading, 0);
 
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || loaderPhase !== 'idle') return;
 
     if (isAuthenticated) {
       router.replace('/feeds');
     } else {
       router.replace('/login');
     }
-  }, [isAuthenticated, isLoading, router]);
+  }, [isAuthenticated, isLoading, loaderPhase, router]);
 
-  // Fallback watchdog: ensure navigation never hangs indefinitely
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (typeof window !== 'undefined') {
-        if (!isLoading) {
-          if (isAuthenticated) {
-            window.location.href = '/feeds';
-          } else {
-            window.location.href = '/login';
-          }
-        }
-      }
+    if (isLoading || loaderPhase !== 'idle') return;
+    const destination = isAuthenticated ? '/feeds' : '/login';
+    const watchdog = window.setTimeout(() => {
+      if (window.location.pathname === '/') window.location.replace(destination);
     }, 2000);
-    return () => clearTimeout(timer);
-  }, [isLoading, isAuthenticated]);
+    return () => window.clearTimeout(watchdog);
+  }, [isAuthenticated, isLoading, loaderPhase]);
 
   return (
     <div
@@ -47,21 +41,7 @@ export default function RootPage() {
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
-        <BrandLogo size={34} style={{ margin: '0 auto' }} />
-        <div style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--accent-primary, #006B68)', letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1 }}>
-          FR8X
-        </div>
-        <div
-          style={{
-            marginTop: '8px',
-            width: '24px',
-            height: '24px',
-            border: '2px solid #cbd5e1',
-            borderTopColor: 'var(--accent-primary, #006B68)',
-            borderRadius: '50%',
-            animation: 'spin 1s linear infinite',
-          }}
-        />
+        <Fr8xMarkLoader state={loaderPhase === 'exiting' ? 'complete' : 'loading'} label="Loading FR8X Workspace" />
         <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--fr8x-muted, #475569)', letterSpacing: '0.02em', marginTop: '4px' }}>
           Loading <span style={{ fontWeight: 'bold', color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase' }}>FR8X</span> Workspace…
         </span>

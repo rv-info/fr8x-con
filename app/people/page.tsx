@@ -15,14 +15,17 @@
  * Integrates PersonCard and SearchFilters components.
  */
 
-import React, { useEffect, useCallback, Suspense } from 'react';
+import React, { useEffect, useCallback, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { PersonCard } from '@/components/people/PersonCard';
 import { SearchFilters } from '@/components/people/SearchFilters';
+import { Fr8xMarkLoader, useLoaderLifecycle } from '@/components/ui/LoadingSystem';
 
 function PeopleRedirect() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [redirectPending, setRedirectPending] = useState(true);
+  const phase = useLoaderLifecycle(redirectPending, 0);
 
   const handleRedirect = useCallback(() => {
     const tab = searchParams.get('tab');
@@ -42,8 +45,12 @@ function PeopleRedirect() {
   }, [router, searchParams]);
 
   useEffect(() => {
-    handleRedirect();
-  }, [handleRedirect]);
+    setRedirectPending(false);
+  }, []);
+
+  useEffect(() => {
+    if (phase === 'idle') handleRedirect();
+  }, [handleRedirect, phase]);
 
   return (
     <div
@@ -57,7 +64,7 @@ function PeopleRedirect() {
         background: 'var(--surface-primary, #FFFFFF)',
       }}
     >
-      <div className="fr8x-loader" aria-label="Loading Enterprise Network…" role="status" />
+      <Fr8xMarkLoader state={phase === 'exiting' ? 'complete' : 'loading'} label="Loading Enterprise Network" />
       <p style={{ fontSize: '13px', color: '#6B7280', fontWeight: 600 }}>
         Redirecting to Unified Network Directory…
       </p>
@@ -76,7 +83,7 @@ export default function PeoplePage() {
     <Suspense
       fallback={
         <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div className="fr8x-loader" />
+          <Fr8xMarkLoader state="loading" label="Loading Enterprise Network" />
         </div>
       }
     >

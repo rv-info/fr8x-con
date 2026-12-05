@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="80" viewBox="0 0 180 100" role="img" aria-label="FR8X loading" class="fr8x-loader" data-state="loading">
+  <defs>
+    <linearGradient id="trail" x1="1" x2="0" y1="0" y2="0">
+      <stop offset="0" stop-color="#163E64" stop-opacity="0.78"/>
+      <stop offset="0.65" stop-color="#264F78" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#163E64" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .speed-line{stroke:#163E64;stroke-linecap:round;opacity:.88;animation:stream 1.05s linear infinite}
+      .speed-line:nth-of-type(2){stroke:#264F78;animation-delay:-.32s;opacity:.72}
+      .speed-line:nth-of-type(3){stroke:#1B4974;animation-delay:-.68s;opacity:.96}
+      .speed-line:nth-of-type(4){stroke:#3B6791;animation-delay:-.18s;opacity:.66}
+      .speed-line:nth-of-type(5){stroke:#264F78;animation-delay:-.52s;opacity:.82}
+      .rocket{animation:flight 1.05s ease-in-out infinite}
+      .wake{stroke:url(#trail);stroke-linecap:round;opacity:.88;animation:wake 1.05s ease-in-out infinite}
+      [data-state="complete"] .rocket{animation:launch .56s cubic-bezier(.22,.72,.22,1) forwards}
+      [data-state="complete"] .speed-line{animation:fade-lines .2s ease-out forwards}
+      [data-state="complete"] .wake{animation:fade-lines .18s ease-out forwards}
+      @keyframes stream{from{transform:translateX(6px)}to{transform:translateX(-42px)}}
+      @keyframes flight{0%,100%{translate:0 0}50%{translate:4px -1px}}
+      @keyframes wake{0%,100%{opacity:.86;stroke-width:4.2}50%{opacity:1;stroke-width:5}}
+      @keyframes launch{0%{translate:0 0;opacity:1}70%{opacity:1}100%{translate:205px -8px;opacity:0}}
+      @keyframes fade-lines{to{opacity:0}}
+      @media(prefers-reduced-motion:reduce){.speed-line,.rocket,.wake{animation:none}.rocket{translate:0 0}[data-state="complete"] .rocket{animation:launch .28s ease-out forwards}[data-state="complete"] .speed-line,[data-state="complete"] .wake{animation:fade-lines .16s ease-out forwards}}
+    </style>
+  </defs>
+  <g fill="none" aria-hidden="true">
+    <path class="speed-line" d="M18 25h22" stroke-width="3.5"/>
+    <path class="speed-line" d="M6 38h31" stroke-width="3"/>
+    <path class="speed-line" d="M14 50h26" stroke-width="4.2"/>
+    <path class="speed-line" d="M4 63h34" stroke-width="3.2"/>
+    <path class="speed-line" d="M19 75h20" stroke-width="3.6"/>
+    <path class="wake" d="M37 47h20" stroke-width="4.2"/>
+    <path class="wake" d="M41 55h14" stroke-width="3.5"/>
+  </g>
+  <g class="rocket" transform="translate(42 1) scale(.146)">
+    <!-- Original FR8X logo path and fill retained without artwork edits. -->
+    <g transform="translate(-1835 -752)">
+      <path d="M1842.5 755.5 2259.22 755.5 2492.5 1080 2259.22 1404.5 1842.5 1404.5 1947.43 1258.54 2024.98 1258.54C2027.51 1258.54 2029.64 1257.65 2031.35 1255.86 2033.06 1254.08 2033.92 1252 2033.92 1249.62L2033.92 1152.82C2034.07 1150.45 2035.03 1148.44 2036.82 1146.8 2038.61 1145.17 2040.69 1144.35 2043.08 1144.35L2169.28 1144.35C2171.81 1144.35 2173.97 1143.46 2175.76 1141.67 2177.55 1139.89 2178.44 1137.73 2178.44 1135.2L2178.44 1056.92C2178.44 1054.54 2177.55 1052.46 2175.76 1050.68 2173.97 1048.89 2171.81 1048 2169.28 1048L2052.77 1048 2040.27 1030.6 2177.32 1030.6C2180.6 1030.6 2182.83 1030.05 2184.02 1028.93 2185.21 1027.82 2186.55 1025.62 2188.04 1022.35 2188.19 1022.06 2188.34 1021.83 2188.49 1021.68L2219.76 954.329C2221.55 950.166 2222.15 946.635 2221.55 943.735 2220.95 940.836 2218.12 939.386 2213.06 939.386L2212.84 939.386 1974.69 939.386Z" stroke="#163E64" stroke-width="6.875" stroke-miterlimit="8" fill="#163E64" fill-rule="evenodd"/>
+    </g>
+  </g>
+</svg>

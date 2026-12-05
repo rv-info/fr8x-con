@@ -11,7 +11,7 @@ import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { MobileNav } from './MobileNav';
 import { MobileExperienceHost } from '@/mobile/MobileExperienceHost';
-import { OrbLoader, RouteTransitionBar } from '@/components/ui/LoadingSystem';
+import { Fr8xBlockingLoaderOverlay, RouteTransitionBar, useLoaderLifecycle } from '@/components/ui/LoadingSystem';
 import dynamic from 'next/dynamic';
 import { Menu } from 'lucide-react';
 
@@ -37,6 +37,7 @@ function ShellLayout({ children }: { children: ReactNode }) {
   const pathname = rawPathname || '/';
   const router = useRouter();
   const { isAuthenticated, isLoading } = useAuth();
+  const sessionLoaderPhase = useLoaderLifecycle(isLoading, 0);
   // Start signed-in workspaces in compact mode; users can expand it whenever needed.
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
@@ -57,15 +58,15 @@ function ShellLayout({ children }: { children: ReactNode }) {
 
   // Protect app routes if not authenticated
   React.useEffect(() => {
-    if (!isLoading && !isAuthenticated && !isPublicPage && !isGodfather) {
+    if (!isLoading && sessionLoaderPhase === 'idle' && !isAuthenticated && !isPublicPage && !isGodfather) {
       router.replace('/login');
     }
-  }, [isAuthenticated, isLoading, isPublicPage, isGodfather, router]);
+  }, [isAuthenticated, isLoading, isPublicPage, isGodfather, router, sessionLoaderPhase]);
 
   // Fallback watchdog: if stuck on loading/unauthenticated for > 5 seconds on a protected route, force redirect to /login
   React.useEffect(() => {
     if (isGodfather || isPublicPage) return;
-    if (isLoading || !isAuthenticated) {
+    if (!isLoading && sessionLoaderPhase === 'idle' && !isAuthenticated) {
       const timer = setTimeout(() => {
         if (typeof window !== 'undefined') {
           // If cached profile exists, attempt fast fallback before redirecting
@@ -77,7 +78,7 @@ function ShellLayout({ children }: { children: ReactNode }) {
       }, 5000);
       return () => clearTimeout(timer);
     }
-  }, [isLoading, isAuthenticated, isPublicPage, isGodfather]);
+  }, [isLoading, isAuthenticated, isPublicPage, isGodfather, sessionLoaderPhase]);
 
   // Auto-close mobile sidebar when route changes
   React.useEffect(() => {
@@ -108,41 +109,22 @@ function ShellLayout({ children }: { children: ReactNode }) {
     );
   }
 
-  if (isLoading || !isAuthenticated) {
-    return (
-      <div
-        style={{
-          minHeight: '100vh',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: 'var(--app-bg, #FFFFFF)',
-          color: 'var(--text-primary, #1F2937)',
-          padding: '24px 16px',
-        }}
-      >
-        <OrbLoader
-          variant="page"
-          message="Connecting to your workspace…"
-          stage="Verifying FR8X session…"
-          delayMs={0}
-        />
-        <a
-          href="/login"
-          style={{
-            marginTop: '4px',
-            fontSize: '12.5px',
-            color: 'var(--accent-primary, #006B68)',
-            textDecoration: 'none',
-            fontWeight: 600,
-          }}
-        >
-          Taking too long? Click here to sign in
-        </a>
-      </div>
-    );
-  }
+  const isBlockingSession = isLoading || !isAuthenticated;
+
+  const sessionFooter = (
+    <a
+      href="/login"
+      style={{
+        marginTop: '4px',
+        fontSize: '12.5px',
+        color: 'var(--accent-primary, #006B68)',
+        textDecoration: 'none',
+        fontWeight: 600,
+      }}
+    >
+      Taking too long? Click here to sign in
+    </a>
+  );
 
   // Get active page title for header breadcrumb
   let activeTitle = 'Dashboard';
@@ -157,7 +139,16 @@ function ShellLayout({ children }: { children: ReactNode }) {
   else if (pathname.startsWith('/network') || pathname.startsWith('/people') || pathname.startsWith('/connections') || pathname.startsWith('/contacts')) activeTitle = 'Network';
 
   return (
-    <MobileExperienceHost withShellChrome={true} activePageTitle={activeTitle}>
+    <>
+      <Fr8xBlockingLoaderOverlay
+        active={isLoading}
+        message="Connecting to your workspace…"
+        stage="Verifying FR8X session…"
+        delayMs={0}
+        footer={sessionFooter}
+      />
+      {!isBlockingSession && sessionLoaderPhase !== 'exiting' && (
+        <MobileExperienceHost withShellChrome={true} activePageTitle={activeTitle}>
       <RouteTransitionBar />
       <div className={`app ${isSidebarCollapsed ? 'collapsed-sidebar' : ''}`}>
         {/* WCAG 2.4.1 Accessible Skip Link */}
@@ -196,6 +187,8 @@ function ShellLayout({ children }: { children: ReactNode }) {
         <PlanExpiredModal />
       </div>
     </MobileExperienceHost>
+      )}
+    </>
   );
 }
 

@@ -281,6 +281,95 @@
   100% { background-position: -200% 0; }
 }
 
+/* FR8X Brand Mark Loader (/fr8x-loader.svg) — strictly bounded 144 x 80 px */
+.fr8x-mark-loader-box {
+  width: 144px;
+  height: 80px;
+  max-width: 144px;
+  max-height: 80px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.fr8x-mark-loader-box .fr8x-loader-image {
+  width: 144px !important;
+  height: 80px !important;
+  max-width: 144px !important;
+  max-height: 80px !important;
+  display: block;
+  background: transparent;
+  object-fit: contain;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.fr8x-mark-loader-box[data-state="complete"] .fr8x-loader-image {
+  animation: fr8xMarkLaunch 0.56s cubic-bezier(0.22, 0.72, 0.22, 1) forwards;
+}
+
+.fr8x-loader-overlay-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  background: var(--app-bg, #FFFFFF);
+  transition: opacity 0.24s ease-out;
+}
+
+.fr8x-loader-overlay-fixed[data-phase="exiting"] {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease-out 0.24s;
+}
+
+.fr8x-loader-surface-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 28px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(22, 62, 100, 0.12);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+@keyframes fr8xMarkStream {
+  from { transform: translateX(6px); }
+  to { transform: translateX(-42px); }
+}
+
+@keyframes fr8xMarkFlight {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(4px, -1px); }
+}
+
+@keyframes fr8xMarkWake {
+  0%, 100% { opacity: 0.65; stroke-width: 2.6; }
+  50% { opacity: 0.95; stroke-width: 3.4; }
+}
+
+@keyframes fr8xMarkLaunch {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(205px, -8px) scale(0.92); opacity: 0; }
+}
+
+@keyframes fr8xMarkFadeLines {
+  to { opacity: 0; }
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .fr8x-orb-glow,
@@ -288,8 +377,15 @@
   .fr8x-orb-ring-inner,
   .fr8x-orb-core,
   .fr8x-route-bar-indicator,
-  .fr8x-skeleton-shimmer {
-    animation: none !important;
+  .fr8x-skeleton-shimmer,
+  .fr8x-mark-loader-box[data-state="complete"] .fr8x-loader-image {
+    animation-duration: 0.28s;
+    animation-timing-function: ease-out;
+  }
+
+  .fr8x-loader-overlay-fixed[data-phase="exiting"] {
+    transition-duration: 0.1s;
+    transition-delay: 0.18s;
   }
 
   .fr8x-orb-ring-outer {

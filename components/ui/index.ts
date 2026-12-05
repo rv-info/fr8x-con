@@ -20,8 +20,8 @@ export {
   ActionDropdown,
 } from './FormControls';
 export { Modal } from './Modal';
-export { AnimatedOrb, OrbLoader, RouteTransitionBar } from './LoadingSystem';
-export type { AnimatedOrbProps, OrbLoaderProps, OrbSize, OrbLoaderVariant } from './LoadingSystem';
+export { AnimatedOrb, OrbLoader, RouteTransitionBar, Fr8xMarkLoader, Fr8xBlockingLoaderOverlay, useLoaderLifecycle } from './LoadingSystem';
+export type { AnimatedOrbProps, OrbLoaderProps, OrbSize, OrbLoaderVariant, Fr8xMarkLoaderProps, Fr8xBlockingLoaderOverlayProps } from './LoadingSystem';
 export { SkeletonScreen } from './SkeletonScreen';
 export type { SkeletonProps, SkeletonType } from './SkeletonScreen';
 export { useDelayedLoading } from '@/lib/hooks/useDelayedLoading';

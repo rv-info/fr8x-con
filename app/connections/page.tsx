@@ -18,22 +18,29 @@
  * This route permanently redirects to /network with the appropriate tab.
  */
 
-import { useEffect } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Suspense } from 'react';
+import { Fr8xMarkLoader, useLoaderLifecycle } from '@/components/ui/LoadingSystem';
 
 function ConnectionsRedirect() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tab = searchParams.get('tab') ?? 'connections';
+  const [redirectPending, setRedirectPending] = useState(true);
+  const phase = useLoaderLifecycle(redirectPending, 0);
 
   useEffect(() => {
+    setRedirectPending(false);
+  }, []);
+
+  useEffect(() => {
+    if (phase !== 'idle') return;
     if (tab === 'incoming' || tab === 'outgoing' || tab === 'withdrawn') {
       router.replace(`/network?tab=requests&filter=${tab}`);
     } else {
       router.replace(`/network?tab=connections`);
     }
-  }, [router, tab]);
+  }, [router, tab, phase]);
 
   return (
     <div
@@ -47,7 +54,7 @@ function ConnectionsRedirect() {
         background: 'var(--surface-primary, #FFFFFF)',
       }}
     >
-      <div className="fr8x-loader" aria-label="Loading Enterprise Network…" role="status" />
+      <Fr8xMarkLoader state={phase === 'exiting' ? 'complete' : 'loading'} label="Loading Enterprise Network" />
       <p style={{ fontSize: '13px', color: '#6B7280', fontWeight: 600 }}>
         Redirecting to Unified Network…
       </p>
@@ -68,7 +75,7 @@ export default function ConnectionsPage() {
             background: 'var(--surface-primary, #FFFFFF)',
           }}
         >
-          <div className="fr8x-loader" />
+          <Fr8xMarkLoader state="loading" label="Loading Enterprise Network" />
         </div>
       }
     >

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FR8X Loader Preview</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f7f9fc;color:#203044;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(420px,calc(100% - 32px));padding:28px;border:1px solid #dfe5eb;border-radius:14px;background:#fff;text-align:center;box-shadow:0 14px 40px #163e6412}
+    h1{margin:0;font-size:18px}p{margin:8px 0 14px;color:#64748b;font-size:13px}
+    .mark{width:144px;height:80px;margin:18px auto 8px;overflow:hidden;background:transparent}
+    .mark img{display:block;width:144px;height:80px;max-width:144px;max-height:80px;object-fit:contain}
+    .mark.complete img{animation:launch .56s cubic-bezier(.22,.72,.22,1) forwards}
+    @keyframes launch{0%{transform:translateX(0);opacity:1}70%{opacity:1}100%{transform:translateX(160px) scale(.92);opacity:0}}
+    .status{min-height:20px;color:#64748b;font-size:12px}
+    button{min-height:42px;margin-top:16px;padding:0 18px;border:0;border-radius:8px;background:#163e64;color:#fff;font:600 13px system-ui;cursor:pointer}
+    button:focus-visible{outline:3px solid #80b9e8;outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){.mark.complete img{animation-duration:.28s;animation-timing-function:ease-out}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>FR8X Loader Preview</h1>
+    <p>Production SVG asset, displayed at its application size.</p>
+    <div class="mark" id="mark"><img src="/fr8x-loader.svg" width="144" height="80" alt="Animated FR8X loading mark"></div>
+    <div class="status" id="status" aria-live="polite">Loading…</div>
+    <button id="toggle" type="button">Complete loading</button>
+  </main>
+  <script>
+    const mark=document.getElementById('mark'),status=document.getElementById('status'),button=document.getElementById('toggle');
+    button.addEventListener('click',()=>{mark.classList.add('complete');status.textContent='Loading complete';button.disabled=true;});
+  </script>
+</body>
+</html>

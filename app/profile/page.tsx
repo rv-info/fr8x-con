@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/context/AuthContext';
 import { useToast } from '@/lib/context/ToastContext';
@@ -184,6 +184,23 @@ export default function ProfilePage() {
   const [designation, setDesignation] = useState(user.designation || '');
   const [mobile, setMobile] = useState(user.mobile || (user as any).phone || '');
   const [company, setCompany] = useState(user.company || '');
+  // Keep the last confirmed company value for this identity when AuthContext
+  // emits a partial/stale profile object during session refresh.
+  const companyOwnerUidRef = useRef(user.uid);
+  const confirmedCompanyRef = useRef<{ uid: string; value: string } | null>(null);
+  const syncCompanyFromProfile = useCallback((uid: string, ...values: unknown[]) => {
+    const nextCompany = normalizeCompanyName(...values);
+    setCompany((currentCompany) => {
+      if (companyOwnerUidRef.current !== uid) {
+        companyOwnerUidRef.current = uid;
+        confirmedCompanyRef.current = null;
+        return nextCompany;
+      }
+      const lastConfirmed = confirmedCompanyRef.current;
+      if (lastConfirmed?.uid === uid && nextCompany && nextCompany !== lastConfirmed.value) return currentCompany;
+      return nextCompany || currentCompany;
+    });
+  }, []);
   const [summary, setSummary] = useState(user.summary || '');
 
   // Account Deletion & Deactivation State (5 Days Grace Period / Permanent)
@@ -357,7 +374,7 @@ export default function ProfilePage() {
       if (user.lastName) setLastName(user.lastName);
       if (user.designation) setDesignation(user.designation);
       if (user.mobile || (user as any).phone) setMobile(user.mobile || (user as any).phone);
-      setCompany(normalizeCompanyName(user.company, user.companyName));
+      syncCompanyFromProfile(user.uid, user.company, user.companyName);
       if (user.summary) setSummary(user.summary);
       if (user.city) setCity(user.city);
       if (user.state) setStateName(user.state);
@@ -370,7 +387,7 @@ export default function ProfilePage() {
       if (user.iec) setIec(user.iec);
       if (user.mto) setMto(user.mto);
     }
-  }, [user]);
+  }, [user, syncCompanyFromProfile]);
 
   // Profile Tab Navigation State
   const [activeProfileTab, setActiveProfileTab] = useState<'overview' | 'experience' | 'certifications' | 'kyc' | 'privacy'>('overview');
@@ -857,7 +874,7 @@ export default function ProfilePage() {
           if (u.country) setCountry(u.country);
           if (u.formattedAddress) setFormattedAddress(u.formattedAddress);
           if (u.mobile || (u as any).phone) setMobile(u.mobile || (u as any).phone);
-          setCompany(normalizeCompanyName(u.company, u.companyName));
+          syncCompanyFromProfile(user.uid, u.company, u.companyName);
           if (u.summary) setSummary(u.summary);
         }
       }).catch((err) => console.warn('[Profile] Error loading profile from Supabase:', err));
@@ -866,7 +883,7 @@ export default function ProfilePage() {
       isCurrentUser = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user.uid, user.email]);
+  }, [user.uid, user.email, syncCompanyFromProfile]);
 
   // Synchronize component form states whenever the user object in AuthContext changes or reloads
   useEffect(() => {
@@ -875,7 +892,7 @@ export default function ProfilePage() {
     if (user.lastName) setLastName(user.lastName);
     if (user.designation) setDesignation(user.designation);
     if (user.mobile) setMobile(user.mobile);
-    setCompany(normalizeCompanyName(user.company, user.companyName));
+    syncCompanyFromProfile(user.uid, user.company, user.companyName);
     if (user.summary) setSummary(user.summary);
     if (user.city) setCity(user.city);
     if (user.state) setStateName(user.state);
@@ -946,7 +963,7 @@ export default function ProfilePage() {
     setAeoTier((user as any).aeoTier || '');
     setAssociationName((user as any).associationName || '');
     setAssociationId((user as any).associationId || '');
-  }, [user, showEditIdentityModal]);
+  }, [user, showEditIdentityModal, syncCompanyFromProfile]);
 
   const persistExperiences = (newExp: ProfileExperience[]) => {
     setExperiences(newExp);
@@ -1222,6 +1239,7 @@ export default function ProfilePage() {
 
       // 2. Update local state strictly from confirmed database values (without re-persisting)
       const confirmedUser = updateResult.user;
+      confirmedCompanyRef.current = { uid: targetUid, value: normalizeCompanyName(confirmedUser.company, confirmedUser.companyName, company) };
       updateUser(confirmedUser, { skipPersist: true });
 
       setFirstName(confirmedUser.firstName || firstName);
@@ -4157,6 +4175,7 @@ export default function ProfilePage() {
               let newPendingCompany = user.pendingCompany;
               let newPendingEmail = user.pendingEmail;
               let newTransferRequestId = user.transferRequestId;
+              let companyTransferSuccessMessage = '';
               let finalCompany = normalizeCompanyName(editCompany, user.companyName, user.company);
               let finalEmail = editEmail.trim();
               const finalUid = editPersonId.trim() || user.uid;
@@ -4166,8 +4185,7 @@ export default function ProfilePage() {
                   finalCompany = normalizeCompanyName(transferTargetCompany);
                   finalEmail = transferTargetEmail.trim() || editEmail.trim();
                   newCompanyTransferStatus = 'verified';
-                  setCompany(finalCompany);
-                  toast(`✓ Company transferred to ${finalCompany} and login email updated via Domain Self-Link.`);
+                  companyTransferSuccessMessage = `Company transfer to ${finalCompany} was saved and confirmed.`;
                 } else {
                   const ticket = `TRF-CO-${Math.floor(1000 + Math.random() * 9000)}`;
                   newCompanyTransferStatus = 'pending_godfather_approval';
@@ -4270,6 +4288,7 @@ export default function ProfilePage() {
 
                 // Update UI state strictly from confirmed database values (without re-persisting)
                 const confirmedUser = updateResult.user;
+                confirmedCompanyRef.current = { uid: targetUid, value: normalizeCompanyName(confirmedUser.company, confirmedUser.companyName, finalCompany) };
                 updateUser(confirmedUser, { skipPersist: true });
 
                 setFirstName(confirmedUser.firstName || editFirstName);
@@ -4298,7 +4317,7 @@ export default function ProfilePage() {
                   }
                 }
 
-                toast('✓ Profile details, mobile number, designation and location saved successfully.');
+                toast(companyTransferSuccessMessage || '✓ Profile details, mobile number, designation and location saved successfully.');
                 setShowEditIdentityModal(false);
               } catch (err: any) {
                 console.error('[Profile] Profile save error:', err);

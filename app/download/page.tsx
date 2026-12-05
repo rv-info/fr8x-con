@@ -1,15 +1,21 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { Fr8xMarkLoader, useLoaderLifecycle } from '@/components/ui/LoadingSystem';
 
 export default function DownloadRedirect() {
   const router = useRouter();
+  const [redirectPending, setRedirectPending] = useState(true);
+  const phase = useLoaderLifecycle(redirectPending, 0);
 
   useEffect(() => {
-    // 100% Cloud Web Application - No APK downloads required
-    router.replace('/login');
-  }, [router]);
+    setRedirectPending(false);
+  }, []);
+
+  useEffect(() => {
+    if (phase === 'idle') router.replace('/login');
+  }, [phase, router]);
 
   return (
     <div
@@ -21,7 +27,7 @@ export default function DownloadRedirect() {
         background: 'var(--surface-primary, #FFFFFF)',
       }}
     >
-      <div className="fr8x-loader" aria-label="Loading..." role="status" />
+      <Fr8xMarkLoader state={phase === 'exiting' ? 'complete' : 'loading'} label="Loading FR8X" />
     </div>
   );
 }

@@ -256,6 +256,15 @@ function stripMissingSchemaColumn(error: { code?: string; message?: string } | n
   return true;
 }
 
+function companyWriteMismatch(updates: Record<string, any>, row: Record<string, any> | null | undefined): string | null {
+  if (updates.company === undefined && updates.companyName === undefined) return null;
+  const requested = normalizeCompanyName(updates.company, updates.companyName);
+  if (!requested) return null;
+  return normalizeCompanyName(row?.company_name) === requested
+    ? null
+    : 'Company name was not confirmed by the database. Please retry the save; the profile was not reported as saved.';
+}
+
 // ─── USER PROFILE SERVICE ────────────────────────────────────────────────────
 export const profileService = {
   /**
@@ -309,6 +318,8 @@ export const profileService = {
       }
 
       if (!error && data) {
+        const mismatch = companyWriteMismatch(updates, data);
+        if (mismatch) return { success: false, error: mismatch };
         return { success: true, user: mapRowToProfile(data) };
       }
 
@@ -331,6 +342,8 @@ export const profileService = {
             .select('*')
             .maybeSingle();
           if (!byEmail.error && byEmail.data) {
+            const mismatch = companyWriteMismatch(updates, byEmail.data);
+            if (mismatch) return { success: false, error: mismatch };
             return { success: true, user: mapRowToProfile(byEmail.data) };
           }
         }
@@ -352,6 +365,8 @@ export const profileService = {
           .maybeSingle();
 
         if (upsertRes.data) {
+          const mismatch = companyWriteMismatch(updates, upsertRes.data);
+          if (mismatch) return { success: false, error: mismatch };
           return { success: true, user: mapRowToProfile(upsertRes.data) };
         }
         if (upsertRes.error) {
@@ -400,6 +415,8 @@ export const profileService = {
       if (error) {
         return { success: false, error: error.message };
       }
+      const mismatch = companyWriteMismatch(updates, data);
+      if (mismatch) return { success: false, error: mismatch };
       return { success: true, user: mapRowToProfile(data) };
     }
 

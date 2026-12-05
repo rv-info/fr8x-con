@@ -7,6 +7,7 @@ import { GodfatherTopBar } from './GodfatherTopBar';
 import { StepUpModal } from './StepUpModal';
 import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
 import { GodfatherDataProvider } from '@/lib/godfather/context/GodfatherDataContext';
+import { Fr8xBlockingLoaderOverlay, useLoaderLifecycle } from '@/components/ui/LoadingSystem';
 
 interface GodfatherShellProps {
   children: ReactNode;
@@ -20,6 +21,7 @@ export function GodfatherShell({ children }: GodfatherShellProps) {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const [isClientReady, setIsClientReady] = useState(false);
+  const sessionLoaderPhase = useLoaderLifecycle(!isClientReady || authLoading, 0);
 
   useEffect(() => {
     setIsClientReady(true);
@@ -44,54 +46,27 @@ export function GodfatherShell({ children }: GodfatherShellProps) {
 
   // ── Redirect unauthenticated users to login only AFTER session check completes ──
   useEffect(() => {
-    if (!isClientReady || authLoading) return;
+    if (!isClientReady || authLoading || sessionLoaderPhase !== 'idle') return;
     if (isLoginPage) return;
 
     if (!isAuthenticated) {
       router.replace('/godfather/login');
     }
-  }, [isAuthenticated, authLoading, isLoginPage, isClientReady, router]);
+  }, [isAuthenticated, authLoading, isLoginPage, isClientReady, router, sessionLoaderPhase]);
 
   // ── Login page: render children standalone (fully self-contained) ─────────
   if (isLoginPage) {
     return <>{children}</>;
   }
 
-  if (!isClientReady || authLoading || !isAuthenticated) {
+  if (!isClientReady || authLoading || !isAuthenticated || sessionLoaderPhase === 'exiting') {
     return (
-      <div
-        style={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          background: 'linear-gradient(135deg, #090d16 0%, #111827 100%)',
-          color: '#94a3b8',
-        }}
-      >
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-          <div
-            style={{
-              width: '32px',
-              height: '32px',
-              border: '2px solid #334155',
-              borderTopColor: '#38bdf8',
-              borderRadius: '50%',
-              animation: 'spin 0.8s linear infinite',
-            }}
-          />
-          <span style={{ fontSize: '12px', fontFamily: 'monospace', color: '#94a3b8', letterSpacing: '0.05em' }}>
-            Verifying Godfather Session…
-          </span>
-        </div>
-        <style jsx>{`
-          @keyframes spin {
-            to {
-              transform: rotate(360deg);
-            }
-          }
-        `}</style>
-      </div>
+      <Fr8xBlockingLoaderOverlay
+        active={!isClientReady || authLoading}
+        darkBackdrop={true}
+        message="Verifying Godfather Session…"
+        delayMs={0}
+      />
     );
   }
 
