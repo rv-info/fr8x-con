@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { buildRouteMetadata } from '@/config/seo';
 import { Footer } from '@/components/layout/Footer';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import {
   ShieldCheck,
   Lock,
@@ -46,30 +47,29 @@ export default function PrivacyPolicyPage() {
     <div style={{ minHeight: '100vh', background: 'var(--app-bg, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontFamily: 'var(--font-family-primary)' }}>
       {/* Navigation Header */}
       <header
+        className="legal-sticky-header"
         style={{
           position: 'sticky',
           top: 0,
           zIndex: 50,
           borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
-          background: 'var(--surface-primary, #FFFFFF)',
-          padding: '12px 24px',
+          background: 'rgba(255, 255, 255, 0.96)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          padding: '10px 16px',
         }}
       >
-        <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
-          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
-            <img
-              src="/ART/LOGOS/logo_primary.png"
-              alt="FR8X"
-              style={{ width: '28px', height: '28px', objectFit: 'contain' }}
-            />
-            <div style={{ fontSize: '18px', fontWeight: 900, color: 'var(--accent-primary, #006B68)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'nowrap' }}>
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', flexShrink: 0 }}>
+            <BrandLogo size={26} />
+            <div style={{ fontSize: '17px', fontWeight: 900, color: 'var(--accent-primary, #006B68)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
               FR8X
             </div>
           </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px' }}>
+          <div className="legal-header-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', flexShrink: 0 }}>
             <Link
-              href="https://con.fr8x.in/terms"
+              href="/terms"
               style={{
                 color: 'var(--accent-primary, #006B68)',
                 fontWeight: 600,
@@ -77,13 +77,14 @@ export default function PrivacyPolicyPage() {
                 alignItems: 'center',
                 gap: '5px',
                 textDecoration: 'none',
-                padding: '6px 12px',
+                padding: '6px 10px',
                 borderRadius: '6px',
                 border: '1px solid var(--border-default, #D9DEE5)',
                 background: 'var(--surface-primary, #FFFFFF)',
+                whiteSpace: 'nowrap',
               }}
             >
-              <Scale size={14} /> Master Terms of Service
+              <Scale size={14} /> <span className="legal-hide-xs">Master </span>Terms
             </Link>
             <Link
               href="/"
@@ -91,13 +92,14 @@ export default function PrivacyPolicyPage() {
                 color: 'var(--text-primary, #1F2937)',
                 fontWeight: 600,
                 textDecoration: 'none',
-                padding: '6px 12px',
+                padding: '6px 10px',
                 borderRadius: '6px',
                 border: '1px solid var(--border-default, #D9DEE5)',
                 background: 'var(--surface-secondary, #F9FAFB)',
+                whiteSpace: 'nowrap',
               }}
             >
-              ← Back to App
+              ← App
             </Link>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { DEFAULT_PRIVACY_SETTINGS, UserPrivacySettings } from '@/lib/types';
 import { maskEmail, maskPhone, maskStatutory } from '@/lib/connections';
 import { redis } from '@/lib/redis';
 import { resolveDisplayName } from '@/lib/utils';
+import { normalizeCompanyName } from '@/lib/company-identity';
 
 export const dynamic = 'force-dynamic';
 
@@ -268,8 +269,8 @@ export async function POST(req: NextRequest) {
     if (resolvedPostName && resolvedPostName !== 'Freight Professional') {
       dbUpdates.display_name = resolvedPostName;
     }
-    if (body.company !== undefined || body.company_name !== undefined) {
-      dbUpdates.company_name = body.company || body.company_name;
+    if (body.company !== undefined || body.company_name !== undefined || body.companyName !== undefined) {
+      dbUpdates.company_name = normalizeCompanyName(body.company, body.company_name, body.companyName);
     }
     if (body.city !== undefined) dbUpdates.city = body.city ? String(body.city).trim() : null;
     if (body.state !== undefined) dbUpdates.state = body.state ? String(body.state).trim() : null;
@@ -309,12 +310,6 @@ export async function POST(req: NextRequest) {
     if (body.whatsappSameAsMobile !== undefined || body.whatsapp_same_as_mobile !== undefined) {
       dbUpdates.whatsapp_same_as_mobile = body.whatsappSameAsMobile ?? body.whatsapp_same_as_mobile;
     }
-    if (body.preferredContactMethod !== undefined || body.preferred_contact_method !== undefined) {
-      dbUpdates.preferred_contact_method = body.preferredContactMethod || body.preferred_contact_method;
-    }
-    if (body.contactAvailability !== undefined || body.contact_availability !== undefined) {
-      dbUpdates.contact_availability = body.contactAvailability || body.contact_availability;
-    }
     if (body.department !== undefined) dbUpdates.department = body.department;
     if (body.summary !== undefined) dbUpdates.summary = body.summary;
     if (body.bio !== undefined) dbUpdates.bio = body.bio;
@@ -331,26 +326,14 @@ export async function POST(req: NextRequest) {
     if (body.taxId !== undefined || body.tax_id !== undefined) {
       dbUpdates.tax_id = body.taxId || body.tax_id;
     }
-    if (body.taxIdLabel !== undefined || body.tax_id_label !== undefined) {
-      dbUpdates.tax_id_label = body.taxIdLabel || body.tax_id_label;
-    }
     if (body.corporateRegNumber !== undefined || body.corporate_reg_number !== undefined) {
       dbUpdates.corporate_reg_number = body.corporateRegNumber || body.corporate_reg_number;
-    }
-    if (body.corporateRegLabel !== undefined || body.corporate_reg_label !== undefined) {
-      dbUpdates.corporate_reg_label = body.corporateRegLabel || body.corporate_reg_label;
     }
     if (body.tradeCustomsCode !== undefined || body.trade_customs_code !== undefined) {
       dbUpdates.trade_customs_code = body.tradeCustomsCode || body.trade_customs_code;
     }
-    if (body.tradeCustomsLabel !== undefined || body.trade_customs_label !== undefined) {
-      dbUpdates.trade_customs_label = body.tradeCustomsLabel || body.trade_customs_label;
-    }
     if (body.logisticsLicenseNumber !== undefined || body.logistics_license_number !== undefined) {
       dbUpdates.logistics_license_number = body.logisticsLicenseNumber || body.logistics_license_number;
-    }
-    if (body.logisticsLicenseLabel !== undefined || body.logistics_license_label !== undefined) {
-      dbUpdates.logistics_license_label = body.logisticsLicenseLabel || body.logistics_license_label;
     }
     if (body.statutoryCountry !== undefined || body.statutory_country !== undefined) {
       dbUpdates.statutory_country = body.statutoryCountry || body.statutory_country;
@@ -366,12 +349,6 @@ export async function POST(req: NextRequest) {
     }
     if (body.aeoTier !== undefined || body.aeo_tier !== undefined) {
       dbUpdates.aeo_tier = body.aeoTier || body.aeo_tier;
-    }
-    if (body.associationName !== undefined || body.association_name !== undefined) {
-      dbUpdates.association_name = body.associationName || body.association_name;
-    }
-    if (body.associationId !== undefined || body.association_id !== undefined) {
-      dbUpdates.association_id = body.associationId || body.association_id;
     }
     // Security Guard: Verification status, trust indicators, roles, and plans are restricted to Godfather operators
     if (body.kycStatus !== undefined || body.kyc_status !== undefined) {

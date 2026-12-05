@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   X,
   Plus,
@@ -22,6 +22,7 @@ import { useData } from '@/lib/context/DataContext';
 import { useToast } from '@/lib/context/ToastContext';
 import { PaymentCheckoutModal } from '@/components/ui/PaymentCheckoutModal';
 import { AiJobSuggestions } from '@/components/ai/AiJobSuggestions';
+import { normalizeCompanyName } from '@/lib/company-identity';
 
 export interface AdditionalEmail {
   id: string;
@@ -49,7 +50,7 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
 
   // Basic job fields
   const [title, setTitle] = useState('');
-  const [company, setCompany] = useState(user.company || 'COGOPORT PRIVATE LIMITED');
+  const [company, setCompany] = useState(() => normalizeCompanyName(user.company, user.companyName));
   const [location, setLocation] = useState(
     user.city ? `${user.city}, India · On-site` : 'Gurugram (Sikanderpur), India · On-site'
   );
@@ -85,6 +86,10 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
   // Tariff & Commercials
   const [durationDays, setDurationDays] = useState(2);
   const [autoRenew, setAutoRenew] = useState(true);
+
+  useEffect(() => {
+    if (isOpen) setCompany(normalizeCompanyName(user.company, user.companyName));
+  }, [isOpen, user.company, user.companyName]);
 
   // Payment checkout state
   const [showCheckout, setShowCheckout] = useState(false);
@@ -127,6 +132,10 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
       toast('Please enter a job title.');
       return;
     }
+    if (!company.trim()) {
+      toast('Please enter the hiring company name.');
+      return;
+    }
     if (!requirements.trim() && !description.trim()) {
       toast('Please enter the core requirements or job description.');
       return;
@@ -142,7 +151,7 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
 
     const payload = {
       title: title.trim(),
-      company: company.trim() || 'Enterprise Logistics',
+      company: company.trim(),
       companyId: user.companyId || null,
       location: location.trim() || 'Pan-India',
       employmentType,

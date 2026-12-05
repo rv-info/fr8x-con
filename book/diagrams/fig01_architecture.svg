@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" font-family="'Calibri Light', Calibri, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F4C81"/>
+    </marker>
+  </defs>
+  <rect width="860" height="250" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="24" y="28" fill="#0F4C81" font-size="14" font-weight="700">FR8X Connect Platform Architecture</text>
+  <text x="24" y="45" fill="#64748B" font-size="10.5">Verified Stack: Next.js 14.2 (Cloudflare Workers) · Supabase PostgreSQL RLS · Razorpay + UTR · ZeptoMail</text>
+  <rect x="25" y="72" width="185" height="80" rx="6" fill="#EFF6FF" stroke="#0F4C81" stroke-width="1.5"/>
+  <text x="117.5" y="94" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Member Workspace</text>
+  <text x="117.5" y="112" text-anchor="middle" fill="#334155" font-size="10">/rates, /auctions, /nexus</text>
+  <text x="117.5" y="127" text-anchor="middle" fill="#475569" font-size="9.5">/people, /contacts, /jobs</text>
+  <rect x="245" y="72" width="185" height="80" rx="6" fill="#F8FAFC" stroke="#0F4C81" stroke-width="1.5"/>
+  <text x="337.5" y="94" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Next.js Edge APIs</text>
+  <text x="337.5" y="112" text-anchor="middle" fill="#334155" font-size="10">Cloudflare Workers</text>
+  <text x="337.5" y="127" text-anchor="middle" fill="#475569" font-size="9.5">AI Parser &amp; Bounded Queries</text>
+  <rect x="465" y="72" width="185" height="80" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="557.5" y="94" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Supabase PostgreSQL</text>
+  <text x="557.5" y="112" text-anchor="middle" fill="#334155" font-size="10">Row-Level Security (RLS)</text>
+  <text x="557.5" y="127" text-anchor="middle" fill="#475569" font-size="9.5">Auth, OTP &amp; Realtime</text>
+  <rect x="685" y="72" width="150" height="80" rx="6" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="760" y="94" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Billing &amp; Mail</text>
+  <text x="760" y="112" text-anchor="middle" fill="#334155" font-size="10">Razorpay + NEFT UTR</text>
+  <text x="760" y="127" text-anchor="middle" fill="#475569" font-size="9.5">ZeptoMail Dispatch</text>
+  <rect x="245" y="175" width="370" height="58" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="430" y="197" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">Godfather Sovereign Control Plane (/godfather)</text>
+  <text x="430" y="215" text-anchor="middle" fill="#334155" font-size="10">KYB Vetting · Blacklist · Moderation · Audit Trail</text>
+  <text x="430" y="230" text-anchor="middle" fill="#475569" font-size="9.5">20px Excel Grid Governance</text>
+  <line x1="210" y1="112" x2="245" y2="112" stroke="#0F4C81" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="430" y1="112" x2="465" y2="112" stroke="#0F4C81" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="650" y1="112" x2="685" y2="112" stroke="#0F4C81" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

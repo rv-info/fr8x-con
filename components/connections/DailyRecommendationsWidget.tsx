@@ -674,7 +674,7 @@ export function DailyRecommendationsWidget({
                       whiteSpace: 'nowrap',
                     }}
                   >
-                    {u.company || 'Enterprise'}
+                    {u.company || 'Company not provided'}
                   </span>
                   {(u.location || u.city) && (
                     <span

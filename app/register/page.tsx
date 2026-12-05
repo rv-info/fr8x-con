@@ -67,24 +67,31 @@ function calcPasswordStrength(pwd: string): { level: StrengthLevel; score: numbe
 
 // --- Live Clock/Calendar Widget ---
 function LiveClockPanel() {
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
+    setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(t);
   }, []);
   const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const hh = String(now.getHours()).padStart(2,'0');
-  const mm = String(now.getMinutes()).padStart(2,'0');
-  const ss = String(now.getSeconds()).padStart(2,'0');
-  const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
-  const h12 = now.getHours() % 12 || 12;
-  const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
-  const firstDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+  const safeNow = now || new Date(Date.UTC(2026, 9, 17, 10, 0, 0));
+  const hh = now ? String(safeNow.getHours()).padStart(2,'0') : '10';
+  const mm = now ? String(safeNow.getMinutes()).padStart(2,'0') : '00';
+  const ss = now ? String(safeNow.getSeconds()).padStart(2,'0') : '00';
+  const ampm = now ? (safeNow.getHours() >= 12 ? 'PM' : 'AM') : 'AM';
+  const h12 = now ? (safeNow.getHours() % 12 || 12) : 10;
+  const daysInMonth = now ? new Date(safeNow.getFullYear(), safeNow.getMonth()+1, 0).getDate() : 31;
+  const firstDayOfMonth = now ? new Date(safeNow.getFullYear(), safeNow.getMonth(), 1).getDay() : 4;
   const calDays: (number|null)[] = [];
   for (let i = 0; i < firstDayOfMonth; i++) calDays.push(null);
   for (let d = 1; d <= daysInMonth; d++) calDays.push(d);
   while (calDays.length % 7 !== 0) calDays.push(null);
+  const displayDayName = now ? days[now.getDay()] : 'Saturday';
+  const displayMonthName = now ? months[now.getMonth()] : 'October';
+  const displayDateNum = now ? now.getDate() : 17;
+  const displayYearNum = now ? now.getFullYear() : 2026;
+  const displayTodayNum = now ? now.getDate() : 17;
 
   return (
     <div style={{
@@ -96,7 +103,7 @@ function LiveClockPanel() {
       {/* Logo */}
       <div style={{ textAlign: 'center', marginBottom: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px' }}>
         <img
-          src="/ART/LOGOS/logo_primary.png"
+          src="/ART/LOGOS/fr8x.svg"
           alt="FR8X"
           style={{ width: '28px', height: '28px', objectFit: 'contain', display: 'block', margin: '0 auto 2px' }}
         />
@@ -125,7 +132,7 @@ function LiveClockPanel() {
           </div>
         </div>
         <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', marginTop: '6px', letterSpacing: '0.05em' }}>
-          {days[now.getDay()]} · {months[now.getMonth()]} {now.getDate()}, {now.getFullYear()}
+          {displayDayName} · {displayMonthName} {displayDateNum}, {displayYearNum}
         </div>
       </div>
 
@@ -142,7 +149,7 @@ function LiveClockPanel() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '12px' }}>
           <Calendar size={14} color="var(--accent-primary, #006B68)" />
           <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-            {months[now.getMonth()]} {now.getFullYear()}
+            {displayMonthName} {displayYearNum}
           </span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '2px', textAlign: 'center' }}>
@@ -151,9 +158,9 @@ function LiveClockPanel() {
           ))}
           {calDays.map((d, i) => (
             <div key={i} style={{
-              fontSize: '11px', fontWeight: d === now.getDate() ? 800 : 500,
-              color: d === now.getDate() ? '#fff' : d ? 'var(--text-primary, #1F2937)' : 'transparent',
-              background: d === now.getDate() ? 'var(--accent-primary, #006B68)' : 'transparent',
+              fontSize: '11px', fontWeight: d === displayTodayNum ? 800 : 500,
+              color: d === displayTodayNum ? '#fff' : d ? 'var(--text-primary, #1F2937)' : 'transparent',
+              background: d === displayTodayNum ? 'var(--accent-primary, #006B68)' : 'transparent',
               borderRadius: '4px', padding: '3px 0',
               transition: 'all 0.2s',
             }}>{d || ''}</div>
@@ -1083,7 +1090,7 @@ export default function RegisterPage() {
             }}
           >
             <img
-              src="/ART/LOGOS/logo_primary.png"
+              src="/ART/LOGOS/fr8x.svg"
               alt="FR8X"
               style={{
                 width: '32px',

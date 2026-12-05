@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export function Footer() {
   return (
@@ -27,7 +28,7 @@ export function Footer() {
         {/* Brand Column */}
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-            <img src="/ART/LOGOS/logo_primary.png" alt="FR8X" style={{ width: '24px', height: '24px', objectFit: 'contain' }} />
+            <BrandLogo size={24} />
             <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', letterSpacing: '0.04em' }}>
               FR8X CONNECT
             </span>

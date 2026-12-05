@@ -481,7 +481,7 @@ export default function FeedsPage() {
         uid: u.uid,
         name: u.displayName || `${u.firstName || ''} ${u.lastName || ''}`.trim() || u.email || 'Member',
         role: u.designation || 'Freight Professional',
-        company: u.company || 'Enterprise Member',
+      company: u.company || '',
         isOnline: Boolean(
           (u as any).isOnline ||
             u.status === 'active' ||
@@ -3083,7 +3083,7 @@ export default function FeedsPage() {
                                   {req.senderName}
                                 </b>
                                 <small style={{ display: 'block', fontSize: '10.5px', color: 'var(--text-secondary, #64748B)' }}>
-                                  {req.senderRole || 'Freight Member'} · <span style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>{req.senderCompany || 'Enterprise Partner'}</span>
+                                  {req.senderRole || 'Freight Member'} · <span style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>{req.senderCompany || 'Company not provided'}</span>
                                 </small>
                               </div>
                             </div>
@@ -3289,7 +3289,7 @@ export default function FeedsPage() {
                               {c.hasGoldenTick && <GoldenTick size={12} />}
                             </b>
                             <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11px', display: 'block' }}>
-                              {c.role || 'Enterprise Member'} · <span style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>{c.company || 'Enterprise Partner'}</span>
+                              {c.role || 'Freight Professional'} · <span style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>{c.company || 'Company not provided'}</span>
                             </small>
                           </div>
                         </div>
@@ -3429,7 +3429,7 @@ export default function FeedsPage() {
                                 {m.hasGoldenTick && <GoldenTick size={12} />}
                               </b>
                               <small style={{ color: 'var(--fr8x-muted)', fontSize: '11px', display: 'block' }}>
-                                {m.designation || 'Freight Professional'} · <span style={{ fontWeight: 600, color: 'var(--fr8x-text)' }}>{m.company || 'Enterprise'}</span>
+                                {m.designation || 'Freight Professional'} · <span style={{ fontWeight: 600, color: 'var(--fr8x-text)' }}>{m.company || 'Company not provided'}</span>
                                 {m.city ? ` · ${m.city}, ${m.country}` : ''}
                               </small>
                             </div>

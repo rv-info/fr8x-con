@@ -6,6 +6,7 @@ import { GodfatherSidebar } from './GodfatherSidebar';
 import { GodfatherTopBar } from './GodfatherTopBar';
 import { StepUpModal } from './StepUpModal';
 import { useGodfatherAuth } from '@/lib/godfather/context/GodfatherAuthContext';
+import { GodfatherDataProvider } from '@/lib/godfather/context/GodfatherDataContext';
 
 interface GodfatherShellProps {
   children: ReactNode;
@@ -127,33 +128,35 @@ export function GodfatherShell({ children }: GodfatherShellProps) {
   else if (pathname.startsWith('/godfather/support/desk')) activeTitle = 'Complaints, Suggestions & Support Desk';
 
   return (
-    <div className="gf-app-layout">
-      {/* Mobile Backdrop */}
-      {isMobileSidebarOpen && (
-        <div
-          className="gf-mobile-backdrop"
-          onClick={() => setIsMobileSidebarOpen(false)}
-        />
-      )}
+    <GodfatherDataProvider>
+      <div className="gf-app-layout">
+        {/* Mobile Backdrop */}
+        {isMobileSidebarOpen && (
+          <div
+            className="gf-mobile-backdrop"
+            onClick={() => setIsMobileSidebarOpen(false)}
+          />
+        )}
 
-      {/* Sidebar Navigation */}
-      <div className={`gf-sidebar-container ${isSidebarCollapsed ? 'collapsed' : ''} ${isMobileSidebarOpen ? 'mobile-visible' : ''}`}>
-        <React.Suspense fallback={<div className="gf-sidebar" />}>
-          <GodfatherSidebar collapsed={isSidebarCollapsed} onToggleCollapse={toggleSidebarCollapse} />
-        </React.Suspense>
+        {/* Sidebar Navigation */}
+        <div className={`gf-sidebar-container ${isSidebarCollapsed ? 'collapsed' : ''} ${isMobileSidebarOpen ? 'mobile-visible' : ''}`}>
+          <React.Suspense fallback={<div className="gf-sidebar" />}>
+            <GodfatherSidebar collapsed={isSidebarCollapsed} onToggleCollapse={toggleSidebarCollapse} />
+          </React.Suspense>
+        </div>
+
+        {/* Main Workspace View */}
+        <div className="gf-main-container">
+          <GodfatherTopBar
+            activeTitle={activeTitle}
+            onMobileMenuClick={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
+          />
+          <main className="gf-content-viewport">{children}</main>
+        </div>
+
+        {/* Step-Up Verification Modal */}
+        <StepUpModal />
       </div>
-
-      {/* Main Workspace View */}
-      <div className="gf-main-container">
-        <GodfatherTopBar
-          activeTitle={activeTitle}
-          onMobileMenuClick={() => setIsMobileSidebarOpen(!isMobileSidebarOpen)}
-        />
-        <main className="gf-content-viewport">{children}</main>
-      </div>
-
-      {/* Step-Up Verification Modal */}
-      <StepUpModal />
-    </div>
+    </GodfatherDataProvider>
   );
 }

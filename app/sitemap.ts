@@ -4,6 +4,8 @@ import { getDbClient } from '@/lib/supabase/server';
 import { isProfilePubliclyIndexable } from '@/lib/seo/profile-seo';
 import { SITE_URL } from '@/config/site-metadata';
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = Object.values(routeSeoConfigs).filter((r) => !r.noIndex);
   const now = new Date();

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   X,
   Upload,
@@ -26,6 +26,7 @@ import { useToast } from '@/lib/context/ToastContext';
 import { useAuth } from '@/lib/context/AuthContext';
 import { AdCampaignRecord, AdCtaButton, CtaType, GeoScope } from '@/lib/db/ads';
 import { PaymentCheckoutModal } from '@/components/ui/PaymentCheckoutModal';
+import { normalizeCompanyName } from '@/lib/company-identity';
 
 export interface AdBookingModalProps {
   isOpen: boolean;
@@ -71,7 +72,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
   const { toast } = useToast();
 
   // Basic Advertiser Info
-  const [businessName, setBusinessName] = useState(user.company || 'Enterprise Logistics Co.');
+  const [businessName, setBusinessName] = useState(() => normalizeCompanyName(user.company, user.companyName));
   const [contactPerson, setContactPerson] = useState(user.displayName || 'Corporate Marketing Lead');
   const [contactEmail, setContactEmail] = useState(user.email || '');
   const [contactPhone, setContactPhone] = useState(user.mobile || user.phone || '');
@@ -123,6 +124,10 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
   // Payment Checkout
   const [showCheckout, setShowCheckout] = useState(false);
   const [pendingAdRecord, setPendingAdRecord] = useState<AdCampaignRecord | null>(null);
+
+  useEffect(() => {
+    if (isOpen) setBusinessName(normalizeCompanyName(user.company, user.companyName));
+  }, [isOpen, user.company, user.companyName]);
 
   if (!isOpen) return null;
 

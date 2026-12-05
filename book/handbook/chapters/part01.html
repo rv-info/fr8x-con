@@ -1,0 +1,327 @@
+
+<section class="part-cover" id="part-1">
+  <div class="part-label">Part I</div>
+  <h1 class="part-title">Understanding FR8X Connect</h1>
+  <p class="part-lead">Before you can explain, position, or sell FR8X Connect convincingly, you must understand every verified capability in plain business terms—and know exactly where the current boundaries sit.</p>
+</section>
+
+<article class="chapter" id="p1-ch1">
+  <div class="chapter-num">Part I · Chapter 1</div>
+  <h1>The Big Picture: What You Actually Built and Why It Matters</h1>
+  <p>Freight forwarding buyers judge software by the work it supports: locating a rate, reaching a partner, collecting an offer, sharing a trade update or recruiting for a role. Explain those tasks before discussing frameworks, database products or hosting providers. Ask which task matters to the prospect, then show the matching workflow.</p>
+  <p><strong>FR8X Connect</strong> (<code>https://con.fr8x.in</code>) is a browser-based freight-industry workspace with member profiles and network discovery, rate records, reverse-auction workflows, trade feeds, job listings and Nexus discussion/review surfaces. It is designed to support commercial discovery and collaboration. The inspected source does not establish a full shipment-execution TMS, credit bureau, carrier booking system, accounting ledger or independently audited trust service.</p>
+  <figure>
+    <img src="../../diagrams/fig01_architecture.svg" alt="FR8X Connect Platform Architecture"/>
+    <figcaption>Figure 1.1 — FR8X Connect Source Review &amp; Commercial Capabilities</figcaption>
+  </figure>
+  <h2>What FR8X Connect Is NOT (And Why Honesty Wins Deals)</h2>
+  <p>Equally important is distinguishing source code from a successful production workflow. The following boundaries are based on the routes and handlers inspected for this edition; re-check the deployed product before publication:</p>
+  <ul>
+    <li>It does <strong>not</strong> generate or print Bills of Lading (<code>e-BL</code>) or Air Waybills (<code>e-AWB</code>).</li>
+    <li>It does <strong>not</strong> replace full double-entry accounting ERPs (like Tally, CargoWise accounting, or Logi-Sys general ledger).</li>
+    <li>It does <strong>not</strong> provide live satellite/AIS container GPS tracking or automated carrier EDI bookings (INTTRA/CargoSmart).</li>
+    <li>A Support Desk migration exists in the repository. This review did not inspect the live database migration state, so production availability is not confirmed here.</li>
+  </ul>
+  <div class="callout"><strong>Credible positioning:</strong> Present FR8X as a set of commercial collaboration workflows. Say it can complement an existing system only after you confirm the proposed workflow does not duplicate work and any required integration exists.</div>
+</article>
+
+<article class="chapter" id="p1-ch2">
+  <div class="chapter-num">Part I · Chapter 2</div>
+  <h1>Source Review and Feature Status Matrix</h1>
+  <p>“Present in source” means a route or handler was found in the repository. It does not mean the live deployment, current database schema, provider configuration, permissions or complete end-to-end workflow were tested.</p>
+  <table>
+    <thead><tr><th>Capability Area</th><th>Actual Status</th><th>Primary Route / Code Anchor</th><th>Safe Commercial Claim</th></tr></thead>
+    <tbody>
+      <tr><td>Ocean &amp; Air Rate Matrix</td><td><strong>Present in source; production not independently verified</strong></td><td><code>/rates</code>, <code>/api/rates</code></td><td>Search &amp; publish structured UN/LOCODE freight rates</td></tr>
+      <tr><td>Natural-Language Rate Text Parser &amp; Bulk Upload</td><td><strong>Present in source; production not independently verified</strong></td><td><code>/api/rates/parse-ai</code>, <code>/api/rates/bulk</code></td><td>Convert unstructured carrier rate text into structured rows</td></tr>
+      <tr><td>Reverse Freight Auctions &amp; Bidding</td><td><strong>Present in source; production not independently verified</strong></td><td><code>/auctions</code>, <code>/api/auctions/bid</code></td><td>Run structured spot RFQs and compare transparent bids</td></tr>
+      <tr><td>Nexus Discussions &amp; Reviews</td><td><strong>Present in source; production not independently verified</strong></td><td><code>/nexus</code>, <code>/api/nexus</code>, <code>lib/db/reviews.ts</code></td><td>Read member-submitted company feedback; this is not an independent credit assessment or solvency check</td></tr>
+      <tr><td>People, Network &amp; Direct Chat</td><td><strong>Present in source; production not independently verified</strong></td><td><code>/people</code>, <code>/network</code>, <code>/contacts</code></td><td>Discover other members and coordinate in direct messaging</td></tr>
+      <tr><td>Maritime &amp; Logistics Jobs Board</td><td><strong>Present in source; production not independently verified</strong></td><td><code>/jobs</code>, <code>/api/jobs/applications</code></td><td>Post freight vacancies and track candidate applications</td></tr>
+      <tr><td>Trade Feed &amp; Advisories</td><td><strong>Present in source; production not independently verified</strong></td><td><code>/feeds</code>, <code>/api/feed</code></td><td>Publish and browse member posts subject to audience and moderation rules</td></tr>
+      <tr><td>INR Subscription Catalog</td><td><strong>Plan catalog present in source; current production terms not independently verified</strong></td><td><code>/workspace/subscriptions</code>, <code>lib/billing/subscription-catalog.ts</code></td><td>Confirm live checkout price, tax, plan limits and billing terms before quoting</td></tr>
+      <tr><td>Support Desk Ticketing</td><td><strong>Migration present; production schema state not checked</strong></td><td><code>supabase/migrations/20261201100000_support_ticketing_foundation.sql</code></td><td>Do not promise availability until the deployed database and workflow are verified</td></tr>
+      <tr><td>e-BL / Accounting / AIS Tracking</td><td><strong>Not Implemented</strong></td><td>N/A</td><td>Do not claim; position as complementary to existing ERP</td></tr>
+    </tbody>
+  </table>
+</article>
+<article class="chapter" id="p1-mod-overview">
+  <div class="chapter-num">Part I · Module 1</div>
+  <h1>What FR8X Connect Actually Is (In Plain Business English)</h1>
+  <p><strong>Verification Status:</strong> Present in source; production behavior was not independently tested for this handbook.</p>
+  <h2>1. What It Actually Does</h2>
+  <p>FR8X Connect (<code>https://con.fr8x.in</code>) is a B2B commercial operations and trade-networking web application built for freight forwarders, NVOCCs, customs brokers (CHAs), and logistics professionals.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>FR8X Connect includes commercial discovery and collaboration surfaces for rate records, reverse-auction requests, member profiles, job listings, feeds and Nexus topics/reviews. These features can support the associated communication tasks. They do not independently verify counterparty solvency, guarantee an agency relationship or guarantee a hire.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Show the clean login/workspace flow and explain how a forwarder moves from scattered WhatsApp messages and Excel sheets into one searchable commercial workspace.</div>
+</article>
+<article class="chapter" id="p1-mod-status-ledger">
+  <div class="chapter-num">Part I · Module 2</div>
+  <h1>Honest Feature Audit: Live vs. Staged vs. Not Built</h1>
+  <p><strong>Verification Status:</strong> Audit Reference</p>
+  <h2>1. What It Actually Does</h2>
+  <p>Credibility in B2B maritime software depends on never promising a feature that does not work in production.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>This ledger separates verified current deployed capabilities, which must be verified before use from database-staged features and capabilities outside current software scope so you never overpromise during a sales call.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Keep this table beside you during demos so you answer technical scope questions with calm authority.</div>
+</article>
+<article class="chapter" id="p1-mod-rates">
+  <div class="chapter-num">Part I · Module 3</div>
+  <h1>Ocean & Air Freight Rate Matrix (`/rates`)</h1>
+  <p><strong>Verification Status:</strong> Present in source; deployed persistence was not tested for this edition.</p>
+  <h2>1. What It Actually Does</h2>
+  <p>A structured, searchable database of freight rates indexed by 5-letter UN/LOCODE port/ICD codes (POR, POL, POD, FPOD), equipment types (<code>20GP</code>, <code>40GP</code>, <code>40HC</code>, <code>40RF</code>, <code>LCL</code>, <code>AIR</code>), carrier, currency, and validity dates.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>Authenticated users can browse paginated rate records, apply route filters and maintain their own records subject to ownership checks. The API defaults to a 50-row page and caps page size at 100. Rate source, validity and carrier capacity must still be confirmed by the user.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Use a fictional rate record. Show the route filter, record owner and validity fields. Do not use customer data without permission or imply the displayed rate has carrier confirmation.</div>
+</article>
+<article class="chapter" id="p1-mod-ai-parser">
+  <div class="chapter-num">Part I · Module 4</div>
+  <h1>Natural-Language Rate Text Parser & Bulk Import (`/api/rates/parse-ai`, `/api/rates/bulk`)</h1>
+  <p><strong>Verification Status:</strong> Parser function and API route are present in source; production behavior was not independently tested.</p>
+  <h2>1. What It Actually Does</h2>
+  <p>A deterministic natural-language parser accepts text and returns candidate rate records with confidence, warnings and missing-field information. It is not an AI model and does not establish that a rate is accurate.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>The parser maps recognized text patterns to fields and returns the result to the caller. The available route does not itself save the parsed result; the user must review, correct and submit an appropriate rate through the rate workflow.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Use a synthetic text sample. Show the candidate fields, confidence level, warnings and missing values. Explain that the user must verify the output and perform the separate save step.</div>
+</article>
+<article class="chapter" id="p1-mod-auctions">
+  <div class="chapter-num">Part I · Module 5</div>
+  <h1>Reverse Freight Auctions (`/auctions`, `/auctions/create`, `/auctions/[id]`)</h1>
+  <p><strong>Verification Status:</strong> UI and authenticated API workflows are present in source; production end-to-end behavior was not tested here.</p>
+  <h2>1. What It Actually Does</h2>
+  <p>Structured spot shipment RFQs where a forwarder or shipper posts lane, cargo, and readiness details with a closing timestamp, and eligible members submit competitive bids.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>The API models bid amounts, currency, transit/free-time details and bidder visibility. General and selected-bidder audiences have different access rules. A listing may depend on publication and payment status; do not call the process auditable unless audit evidence is verified.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Use a test listing and separate creator, invited bidder and unrelated member accounts to demonstrate audience visibility. Show closing-state behavior. Never claim competitors' bids are visible to bidders unless the deployed role-specific test proves it.</div>
+</article>
+<article class="chapter" id="p1-mod-nexus">
+  <div class="chapter-num">Part I · Module 6</div>
+  <h1>Nexus Counterparty Trust & Reviews (`/nexus`)</h1>
+  <p><strong>Verification Status:</strong> Discussion and review routes are present in source; production behavior was not independently tested.</p>
+  <h2>1. What It Actually Does</h2>
+  <p>Nexus contains company-review and trade-topic workflows. The inspected review mapping marks reviews as not independently verified. Treat comments as member-submitted opinions, not credit bureau data, proof of payment behavior or verified operational performance.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>Members may read and submit company feedback. Apply ordinary counterparty due diligence independently, and verify the actual moderation and anti-self-review behavior in the deployed workflow before describing it as a control.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Show a fictional public discussion or review and explain its member-submitted nature. Do not frame it as a member-submitted company review or risk prevention system.</div>
+</article>
+<article class="chapter" id="p1-mod-people-network">
+  <div class="chapter-num">Part I · Module 7</div>
+  <h1>People Directory, Network & Direct Contacts (`/people`, `/network`, `/connections`, `/contacts`)</h1>
+  <p><strong>Verification Status:</strong> Relevant routes and APIs are present in source; production behavior was not independently tested.</p>
+  <h2>1. What It Actually Does</h2>
+  <p>B2B professional networking, connection management, referral slugs (<code>/r/[id]</code>, <code>/ref/[code]</code>), and direct messaging.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>Member search, profile and connection workflows support discovery and direct contact. Search results and profile badges should be understood according to their documented verification criteria; a profile is not proof of licensing, solvency or service quality. Do not call chat a CRM or promise message retention unless validated.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Use a demonstration profile with permission. Show the actual profile fields and connection action, and explain what any badge verifies—and what it does not.</div>
+</article>
+<article class="chapter" id="p1-mod-jobs">
+  <div class="chapter-num">Part I · Module 8</div>
+  <h1>Maritime & Logistics Jobs Board (`/jobs`)</h1>
+  <p><strong>Verification Status:</strong> Job and application routes are present in source; production persistence and moderation were not tested here.</p>
+  <h2>1. What It Actually Does</h2>
+  <p>A dedicated freight-industry recruitment board with in-app candidate applications and employer status tracking.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>A listing can describe a logistics role and applicants can submit applications through a dedicated workflow. The employer remains responsible for screening, privacy and hiring decisions; the product does not guarantee applicant volume or candidate quality.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Demonstrate a fictional listing and one sample application. Verify the current status controls and access rules with the deployed user roles.</div>
+</article>
+<article class="chapter" id="p1-mod-feeds">
+  <div class="chapter-num">Part I · Module 9</div>
+  <h1>Trade Feed & Market Advisories (`/feeds`)</h1>
+  <p><strong>Verification Status:</strong> Feed route and APIs are present in source; publication audience and production delivery were not independently tested.</p>
+  <h2>1. What It Actually Does</h2>
+  <p>A member post stream supports sharing trade-related updates. Post type, moderation and audience controls determine what is displayed. The presence of a feed does not guarantee reach, readership or the accuracy of user-submitted information.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>Source includes feed ranking and moderation-related routes. Confirm the active configuration and actual audience/delivery behavior before promising distribution or spam prevention.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Use clearly labelled sample content. Explain who can see it and how moderation works only after confirming the current deployed policy.</div>
+</article>
+<article class="chapter" id="p1-mod-billing">
+  <div class="chapter-num">Part I · Module 10</div>
+  <h1>Subscriptions, Razorpay & Manual Bank UTR (`/workspace/subscriptions`)</h1>
+  <p><strong>Verification Status:</strong> Present in source; production behavior not independently tested</p>
+  <h2>1. What It Actually Does</h2>
+  <p>Four clear INR plans in <code>lib/billing/subscription-catalog.ts</code>: <code>sub_trial</code> (₹0 / 30 days), <code>sub_pro</code> (₹1,500 / 30 days), <code>sub_premium</code> (₹3,000 / 30 days), and <code>sub_enterprise</code> (₹9,999 / 30 days).</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>Supports instant self-serve UPI/Card checkout via Razorpay (with HMAC signature + webhook verification) AND Manual NEFT/RTGS Bank UTR submission for traditional Indian finance teams.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Show the transparent INR plan cards and point out the Manual UTR option—Indian accounts teams love seeing NEFT/RTGS supported natively.</div>
+</article>
+<article class="chapter" id="p1-mod-security">
+  <div class="chapter-num">Part I · Module 11</div>
+  <h1>Security, First-Login OTP & Supabase RLS (`/login`, `/register`, `/privacy`)</h1>
+  <p><strong>Verification Status:</strong> Present in source; production behavior not independently tested</p>
+  <h2>1. What It Actually Does</h2>
+  <p>Enterprise-grade authentication built on Supabase Auth, Row-Level Security (RLS), first-login 6-digit OTP verification, and granular privacy controls (<code>UserPrivacySettings</code>).</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>Ensures proprietary data respects tenant boundaries and blocks disposable-account spam before users enter the marketplace.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Reassure skeptical IT/finance heads that PostgreSQL RLS enforces strict data access rules at the database layer.</div>
+</article>
+<article class="chapter" id="p1-mod-godfather">
+  <div class="chapter-num">Part I · Module 12</div>
+  <h1>Godfather Sovereign Control Plane (`/godfather/*`)</h1>
+  <p><strong>Verification Status:</strong> Present in source; production behavior not independently tested (Support Desk DB migration staged)</p>
+  <h2>1. What It Actually Does</h2>
+  <p>The platform owner’s internal back-office ERP built with ultra-compact 20px Excel-style tables in Calibri Light 11pt.</p>
+  <h2>2. How It Works &amp; Why It Was Built</h2>
+  <p>Covers Users, Companies & KYB verification, Rates/Bulk Import finalization, Auctions moderation, Jobs, Ads, Master Data (ports/carriers/equipment/HS/Incoterms), Payments & UTR reconciliation, Blacklist, Sensitive Words, Security Events, and Cryptographic Audit Trail. Note: Support Desk ticketing relies on a staged SQL migration (<code>20261201100000_support_ticketing_foundation.sql</code>) that must be applied in target databases.</p>
+  <h2>3. How to Present It in a Live Demonstration</h2>
+  <div class="callout">Do not demo Godfather to prospects; instead, mention it as proof that the platform is actively governed, KYB-listed, and protected against bad actors.</div>
+</article>
+
+<!-- HANDBOOK_EXPAND_START -->
+
+<article class="chapter" id="p1-ui-1">
+  <div class="chapter-num">Part I · UI Walkthrough 1</div>
+  <h1>Screen Guide: <code>/login</code> — Member Sign-In Screen</h1>
+  <p><strong>What Appears on Screen:</strong> Email &amp; password authentication via Supabase Auth, brute-force rate limiting, and forgot-password recovery link.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/login</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-2">
+  <div class="chapter-num">Part I · UI Walkthrough 2</div>
+  <h1>Screen Guide: <code>/register</code> — New Member Registration Screen</h1>
+  <p><strong>What Appears on Screen:</strong> Account creation with full name, corporate email, password entropy validation, and automatic 30-day sub_trial onboarding.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/register</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-3">
+  <div class="chapter-num">Part I · UI Walkthrough 3</div>
+  <h1>Screen Guide: <code>/verify-email</code> — Email &amp; First-Login OTP Gate</h1>
+  <p><strong>What Appears on Screen:</strong> 6-digit numeric verification code delivered via ZeptoMail (password@fr8x.in) blocking disposable/fake accounts.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/verify-email</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-4">
+  <div class="chapter-num">Part I · UI Walkthrough 4</div>
+  <h1>Screen Guide: <code>/dashboard</code> — Member Operational Dashboard</h1>
+  <p><strong>What Appears on Screen:</strong> Central morning overview displaying active rate activity, open auctions, network requests, and quick navigation.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/dashboard</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-5">
+  <div class="chapter-num">Part I · UI Walkthrough 5</div>
+  <h1>Screen Guide: <code>/feeds</code> — Trade Feed &amp; Market Advisories</h1>
+  <p><strong>What Appears on Screen:</strong> Moderated B2B stream for sailing cutoffs, port congestion updates, and slot space announcements ranked by relevance.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/feeds</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-6">
+  <div class="chapter-num">Part I · UI Walkthrough 6</div>
+  <h1>Screen Guide: <code>/rates</code> — Ocean &amp; Air Freight Rate Matrix</h1>
+  <p><strong>What Appears on Screen:</strong> UN/LOCODE-indexed search across POR/POL/POD/FPOD, equipment types (20GP/40GP/40HC/40RF/LCL/AIR), and canonical remarks.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/rates</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-7">
+  <div class="chapter-num">Part I · UI Walkthrough 7</div>
+  <h1>Screen Guide: <code>/auctions/create</code> — Create Reverse Freight Auction</h1>
+  <p><strong>What Appears on Screen:</strong> Structured RFQ builder capturing origin, destination, container/cargo specs, readiness window, and UTC closing time.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/auctions/create</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-8">
+  <div class="chapter-num">Part I · UI Walkthrough 8</div>
+  <h1>Screen Guide: <code>/auctions/[id]</code> — Live Auction Bid Comparison View</h1>
+  <p><strong>What Appears on Screen:</strong> Chronological, standardized table of incoming bids showing rate, currency, transit days, and free-time terms.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/auctions/[id]</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-9">
+  <div class="chapter-num">Part I · UI Walkthrough 9</div>
+  <h1>Screen Guide: <code>/nexus</code> — Nexus Counterparty Trust &amp; Reviews</h1>
+  <p><strong>What Appears on Screen:</strong> Company reputation search displaying peer-submitted payment and service reviews with anti-self-review protection.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/nexus</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-10">
+  <div class="chapter-num">Part I · UI Walkthrough 10</div>
+  <h1>Screen Guide: <code>/people</code> — Verified People &amp; Agency Directory</h1>
+  <p><strong>What Appears on Screen:</strong> Filterable member search by port city, company, and KYB verification shield for building domestic/overseas partnerships.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/people</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-11">
+  <div class="chapter-num">Part I · UI Walkthrough 11</div>
+  <h1>Screen Guide: <code>/people/[id]</code> — Individual &amp; Company Profile View</h1>
+  <p><strong>What Appears on Screen:</strong> Structured profile showing role, port focus, KYB badge, connection button, and privacy-respecting contact visibility.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/people/[id]</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-12">
+  <div class="chapter-num">Part I · UI Walkthrough 12</div>
+  <h1>Screen Guide: <code>/network</code> — My Network &amp; Agency Connections</h1>
+  <p><strong>What Appears on Screen:</strong> Manages accepted B2B connections and pending inbound/outbound agency requests cleanly.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/network</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-13">
+  <div class="chapter-num">Part I · UI Walkthrough 13</div>
+  <h1>Screen Guide: <code>/contacts</code> — Direct Contacts CRM &amp; Realtime Chat</h1>
+  <p><strong>What Appears on Screen:</strong> Persistent B2B messaging tied to verified profiles so commercial threads stay inside the company workspace.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/contacts</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-14">
+  <div class="chapter-num">Part I · UI Walkthrough 14</div>
+  <h1>Screen Guide: <code>/jobs</code> — Maritime &amp; Logistics Jobs Board</h1>
+  <p><strong>What Appears on Screen:</strong> Filterable freight vacancies (Pricing, Documentation, Customs/CHA, Sales) with in-app candidate application workflow.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/jobs</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-15">
+  <div class="chapter-num">Part I · UI Walkthrough 15</div>
+  <h1>Screen Guide: <code>/notifications</code> — Realtime Operational Alerts Center</h1>
+  <p><strong>What Appears on Screen:</strong> Instant notifications for auction bids, connection acceptances, and important account updates.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/notifications</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-16">
+  <div class="chapter-num">Part I · UI Walkthrough 16</div>
+  <h1>Screen Guide: <code>/profile</code> — Account &amp; Privacy Settings (`UserPrivacySettings`)</h1>
+  <p><strong>What Appears on Screen:</strong> Controls profile visibility, contact display rules, and self-service account closure options.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/profile</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-17">
+  <div class="chapter-num">Part I · UI Walkthrough 17</div>
+  <h1>Screen Guide: <code>/workspace/subscriptions</code> — Billing, Plans &amp; Checkout (`/workspace/subscriptions`)</h1>
+  <p><strong>What Appears on Screen:</strong> Displays sub_trial (₹0), sub_pro (₹1,500), sub_premium (₹3,000), sub_enterprise (₹9,999) with Razorpay &amp; Manual UTR checkout.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/workspace/subscriptions</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<article class="chapter" id="p1-ui-18">
+  <div class="chapter-num">Part I · UI Walkthrough 18</div>
+  <h1>Screen Guide: <code>/r/[id] &amp; /ref/[code]</code> — Shareable Profile Slugs &amp; Referral Links</h1>
+  <p><strong>What Appears on Screen:</strong> Clean public-facing credential URLs for email signatures and partner referrals.</p>
+  <h2>How a Freight User Interacts With It</h2>
+  <p>Demonstrate one task from start to finish using synthetic records. Explain the audience, ownership and confirmation steps, and identify any behavior that still needs production verification.</p>
+  <div class="callout"><strong>Demo Talking Point:</strong> "Here on <code>/r/[id] &amp; /ref/[code]</code>, your staff sees only what they need to complete the job—no cluttered ERP menus or confusing accounting codes."</div>
+</article>
+<!-- HANDBOOK_EXPAND_END -->

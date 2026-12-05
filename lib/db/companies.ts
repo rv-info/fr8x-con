@@ -58,10 +58,12 @@ export async function searchCompanies(queryStr: string): Promise<CompanyRow[]> {
 
 export async function saveCompany(company: Partial<CompanyRow> & { id: string; name?: string; legal_name?: string }): Promise<CompanyRow> {
   const supabase = getDbClient();
+  const companyName = company.name?.trim() || company.legal_name?.trim();
+  if (!companyName) throw new Error('Company name is required.');
   const payload = {
     ...company,
-    name: company.name || company.legal_name || 'Enterprise Company',
-    legal_name: company.legal_name || company.name || 'Enterprise Company',
+    name: company.name?.trim() || companyName,
+    legal_name: company.legal_name?.trim() || companyName,
     updated_at: new Date().toISOString(),
   };
 

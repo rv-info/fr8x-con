@@ -3,6 +3,7 @@ import { serverSecurityStore, verifyHashedPassword } from '@/lib/server-auth-sto
 import { createSignedSessionToken, checkRateLimit, recordFailedAttempt, clearRateLimit } from '@/lib/crypto';
 import { createClient } from '@/lib/supabase/server';
 import { mapRowToProfile } from '@/lib/supabase/db';
+import { normalizeCompanyName } from '@/lib/company-identity';
 import { redis } from '@/lib/redis';
 
 export async function POST(req: NextRequest) {
@@ -78,7 +79,7 @@ export async function POST(req: NextRequest) {
           displayName: secUser.displayName || targetEmail.split('@')[0],
           firstName: secUser.firstName || secUser.displayName?.split(' ')[0] || targetEmail.split('@')[0],
           lastName: secUser.lastName || '',
-          company: secUser.company || secUser.companyName || 'Enterprise Logistics',
+          company: normalizeCompanyName(secUser.companyName, secUser.company),
           companyId: secUser.companyId || '',
           role: secUser.role || 'user',
           status: secUser.status || 'active',
@@ -173,16 +174,19 @@ export async function POST(req: NextRequest) {
     let profileRow: any = null;
     try {
       const supabase = createClient();
-      const profilePromise = supabase
-        .from('profiles')
-        .select('*')
-        .eq('id', userId)
-        .maybeSingle();
-      const profileTimeout = new Promise<{ data: any }>((resolve) =>
-        setTimeout(() => resolve({ data: null }), 8000)
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId);
+      const profilePromise = async () => {
+        if (isUuid) {
+          const byId = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
+          if (byId.data) return byId;
+        }
+        return supabase.from('profiles').select('*').ilike('email', targetEmail).maybeSingle();
+      };
+      const profileTimeout = new Promise<{ data: any; error: Error }>((resolve) =>
+        setTimeout(() => resolve({ data: null, error: new Error('Profile lookup timed out') }), 8000)
       );
-      const { data } = await Promise.race([profilePromise, profileTimeout]);
-      profileRow = data;
+      const profileResult = await Promise.race([profilePromise(), profileTimeout]);
+      profileRow = profileResult.data;
     } catch {
       // continue to fallback
     }
@@ -193,7 +197,7 @@ export async function POST(req: NextRequest) {
       displayName: targetEmail.split('@')[0],
       firstName: targetEmail.split('@')[0],
       lastName: '',
-      company: 'Enterprise Logistics',
+      company: '',
       companyId: '',
       role: 'user',
       status: 'active',
@@ -216,8 +220,14 @@ export async function POST(req: NextRequest) {
       certifications: [],
     });
 
-    // Keep server DBMS in sync
-    serverSecurityStore.updateUserProfile(user.uid, user as any);
+    // Keep the server-side identity cache in sync without replacing an existing company
+    // when no authoritative profile/company value could be read.
+    if (profileRow || normalizeCompanyName(user.companyName, user.company)) {
+      serverSecurityStore.updateUserProfile(user.uid, user as any);
+    } else {
+      const { company: _company, companyName: _companyName, ...profileWithoutCompany } = user;
+      serverSecurityStore.updateUserProfile(user.uid, profileWithoutCompany as any);
+    }
 
     // Generate unique session ID for single-device login enforcement
     const sessionId = `sess_${Date.now()}_${Math.random().toString(36).slice(2, 10)}${Math.random().toString(36).slice(2, 10)}`;
@@ -232,7 +242,7 @@ export async function POST(req: NextRequest) {
       severity: 'INFO',
       userEmail: user.email,
       uid: user.uid,
-      company: user.company || 'Enterprise Logistics',
+      company: normalizeCompanyName(user.companyName, user.company),
       details: `Corporate login authenticated from ${ip}. User affirmed adherence to FR8X Master Terms of Service & Security Policies.`,
       ipAddress: ip,
     });

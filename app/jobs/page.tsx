@@ -615,22 +615,22 @@ export default function JobsPage() {
           </button>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', flex: 1, minWidth: 0, flexWrap: 'wrap' }}>
-          <div className="search-icon-wrap" style={{ position: 'relative', minWidth: '200px', flex: 1, display: 'flex', alignItems: 'center' }}>
-            <Search size={13} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--mut)', pointerEvents: 'none', zIndex: 2 }} />
+        <div className="jobs-filter-controls" style={{ display: 'flex', gap: '8px', flex: '1 1 280px', minWidth: 0, flexWrap: 'wrap' }}>
+          <div className="search-icon-wrap" style={{ position: 'relative', minWidth: '220px', flex: '1 1 220px', display: 'flex', alignItems: 'center' }}>
+            <Search size={13} style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--mut)', pointerEvents: 'none', zIndex: 2 }} />
             <input
               className="input search-input-field has-leading-icon"
-              style={{ paddingLeft: 32, width: '100%', boxSizing: 'border-box' }}
+              style={{ paddingLeft: 38, width: '100%', boxSizing: 'border-box' }}
               placeholder="Search jobs, companies, skills…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <select className="input" style={{ width: 130 }} value={filterType} onChange={(e) => setFilterType(e.target.value)}>
+          <select className="input" style={{ flex: '1 1 130px', minWidth: '130px' }} value={filterType} onChange={(e) => setFilterType(e.target.value)}>
             <option value="">All Types</option>
             {jobTypes.map((t) => <option key={t}>{t}</option>)}
           </select>
-          <select className="input" style={{ width: 160 }} value={filterLocation} onChange={(e) => setFilterLocation(e.target.value)}>
+          <select className="input" style={{ flex: '1 1 150px', minWidth: '150px' }} value={filterLocation} onChange={(e) => setFilterLocation(e.target.value)}>
             <option value="">All Locations</option>
             {locations.map((l) => <option key={l}>{l}</option>)}
           </select>

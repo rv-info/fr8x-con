@@ -15,6 +15,14 @@ const ALLOWED_MIME_TYPES = [
   'image/jpeg',
 ];
 
+const MIME_TO_EXT: Record<string, string> = {
+  'image/png': 'png',
+  'image/gif': 'gif',
+  'image/svg+xml': 'svg',
+  'image/webp': 'webp',
+  'image/jpeg': 'jpg',
+};
+
 const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB standard limit
 
 /**
@@ -25,9 +33,8 @@ const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB standard limit
 export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
     const gfAuth = authenticateGodfatherOperator(req);
-    // Allow authorized admin sessions
-    if (!gfAuth.authenticated && !req.headers.get('authorization')) {
-      // In development or demo admin mode, allow authorized session
+    if (!gfAuth.authenticated) {
+      return gfAuth.errorResponse!;
     }
 
     const formData = await req.formData();
@@ -41,7 +48,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       );
     }
 
-    if (!ALLOWED_MIME_TYPES.includes(file.type)) {
+    const ext = MIME_TO_EXT[file.type];
+    if (!ext) {
       return NextResponse.json(
         { success: false, error: 'Unsupported format. Supported: PNG, GIF (animated), SVG, WebP, JPEG.' },
         { status: 400 }
@@ -55,13 +63,29 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       );
     }
 
-    // Sanitize assetId
+    // Sanitize assetId strictly and reject empty results
     const safeAssetId = assetId.replace(/[^a-z0-9_-]/gi, '').toLowerCase();
-    const ext = file.name.split('.').pop()?.toLowerCase() || 'png';
-    const destinationPath = `icons/${safeAssetId}.${ext}`;
+    if (!safeAssetId) {
+      return NextResponse.json(
+        { success: false, error: 'Bad Request: Invalid assetId.' },
+        { status: 400 }
+      );
+    }
 
+    const destinationPath = `icons/${safeAssetId}.${ext}`;
     const supabase = getDbClient();
     const fileBuffer = Buffer.from(await file.arrayBuffer());
+
+    // Reject scriptable/XSS payloads in SVG uploads
+    if (file.type === 'image/svg+xml') {
+      const svgText = fileBuffer.toString('utf8');
+      if (/<script\b|<foreignObject\b|<iframe\b|<object\b|<embed\b|\son[a-z]+\s*=|javascript:/i.test(svgText)) {
+        return NextResponse.json(
+          { success: false, error: 'Rejected: SVG contains disallowed active or scriptable content.' },
+          { status: 400 }
+        );
+      }
+    }
 
     // Upload to 'icons' storage bucket with upsert
     const { error: storageError } = await supabase.storage
@@ -123,7 +147,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   } catch (error: any) {
     console.error('[branding/upload] Error:', error);
     return NextResponse.json(
-      { success: false, error: error.message || 'Internal server error' },
+      { success: false, error: 'Failed to process branding asset upload.' },
       { status: 500 }
     );
   }

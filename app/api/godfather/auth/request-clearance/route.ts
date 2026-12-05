@@ -26,20 +26,24 @@ export async function POST(req: NextRequest) {
     }
 
     const cleanEmail = email.trim().toLowerCase();
-    const rateKey = `clearance::${cleanEmail}`;
-    const rateCheck = checkRateLimit(rateKey);
+    const ipRateCheck = checkRateLimit(`clearance-ip::${ip}`);
+    const emailRateCheck = checkRateLimit(`clearance::${cleanEmail}`);
 
-    if (!rateCheck.allowed) {
+    if (!ipRateCheck.allowed || !emailRateCheck.allowed) {
+      const retryAfter = Math.max(
+        ipRateCheck.retryAfterSeconds || 0,
+        emailRateCheck.retryAfterSeconds || 0
+      );
       return NextResponse.json(
         {
-          error: `Too many clearance requests submitted. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.`,
+          error: `Too many clearance requests submitted. Please wait ${retryAfter} seconds before trying again.`,
           correlationId,
         },
         { status: 429 }
       );
     }
 
-    const ticketId = `CLR-${Date.now()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+    const ticketId = `CLR-${Date.now()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 
     // Dispatch security clearance notice to tech@fr8x.in / security mailbox
     try {

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" font-family="'Calibri Light', Calibri, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F4C81"/>
+    </marker>
+  </defs>
+  <rect width="860" height="250" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="24" y="28" fill="#0F4C81" font-size="14" font-weight="700">Feature-to-Benefit Translation Value Chain</text>
+  <text x="24" y="45" fill="#64748B" font-size="10.5">Converting Technical Capabilities into Freight Forwarding Commercial Outcomes</text>
+  <rect x="25" y="80" width="180" height="90" rx="6" fill="#EFF6FF" stroke="#0F4C81" stroke-width="1.5"/>
+  <text x="115" y="102" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">1. Verified Feature</text>
+  <text x="115" y="120" text-anchor="middle" fill="#334155" font-size="10">UN/LOCODE Matrix &amp; AI</text>
+  <text x="115" y="135" text-anchor="middle" fill="#475569" font-size="9.5">Auctions, Nexus &amp; Jobs</text>
+  <rect x="235" y="80" width="185" height="90" rx="6" fill="#F8FAFC" stroke="#0F4C81" stroke-width="1.5"/>
+  <text x="327.5" y="102" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">2. Daily Ops Relief</text>
+  <text x="327.5" y="120" text-anchor="middle" fill="#334155" font-size="10">Zero Excel Re-Typing</text>
+  <text x="327.5" y="135" text-anchor="middle" fill="#475569" font-size="9.5">Structured Spot Bids</text>
+  <rect x="450" y="80" width="185" height="90" rx="6" fill="#F0FDF4" stroke="#059669" stroke-width="1.5"/>
+  <text x="542.5" y="102" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">3. Risk &amp; Margin Gain</text>
+  <text x="542.5" y="120" text-anchor="middle" fill="#334155" font-size="10">Faster Quote Turnaround</text>
+  <text x="542.5" y="135" text-anchor="middle" fill="#475569" font-size="9.5">Fewer Bad-Debt Defaults</text>
+  <rect x="665" y="80" width="170" height="90" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="750" y="102" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="700">4. Growth Outcome</text>
+  <text x="750" y="120" text-anchor="middle" fill="#334155" font-size="10">More Won Bookings</text>
+  <text x="750" y="135" text-anchor="middle" fill="#475569" font-size="9.5">Flat INR SaaS ROI</text>
+  <line x1="205" y1="125" x2="235" y2="125" stroke="#0F4C81" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="420" y1="125" x2="450" y2="125" stroke="#0F4C81" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="635" y1="125" x2="665" y2="125" stroke="#0F4C81" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

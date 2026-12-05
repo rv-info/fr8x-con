@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2280" viewBox="0 0 1600 2280" fill="none">
+<defs>
+  <style>
+    .line{stroke:#D2D5D9;stroke-width:2}.thin{stroke:#E3E5E8;stroke-width:2}.block{fill:#E4E6E9}.mid{fill:#C9CDD2}.dark{fill:#ADB3BA}.card{stroke:#E0E3E6;stroke-width:2;fill:none}.round{rx:10}
+  </style>
+</defs>
+<!-- Header -->
+<path class="thin" d="M78 104H1522"/>
+<rect class="mid" x="92" y="35" width="148" height="34" rx="7"/>
+<rect class="block" x="418" y="45" width="86" height="14" rx="7"/><rect class="block" x="536" y="45" width="104" height="14" rx="7"/><rect class="block" x="672" y="45" width="90" height="14" rx="7"/><rect class="block" x="796" y="45" width="84" height="14" rx="7"/><rect class="block" x="914" y="45" width="76" height="14" rx="7"/>
+<rect class="block" x="1190" y="32" width="150" height="40" rx="20"/><rect class="dark" x="1360" y="32" width="148" height="40" rx="20"/>
+<!-- Hero / banner -->
+<rect class="block" x="92" y="145" width="286" height="16" rx="8"/>
+<rect class="mid" x="92" y="197" width="620" height="32" rx="8"/><rect class="mid" x="92" y="240" width="520" height="32" rx="8"/>
+<rect class="block" x="92" y="301" width="595" height="13" rx="6"/><rect class="block" x="92" y="326" width="548" height="13" rx="6"/><rect class="block" x="92" y="351" width="410" height="13" rx="6"/>
+<rect class="dark" x="92" y="402" width="166" height="48" rx="8"/><rect class="block" x="278" y="418" width="118" height="14" rx="7"/>
+<rect class="card" x="874" y="142" width="634" height="358" rx="20"/>
+<rect class="block" x="921" y="181" width="540" height="242" rx="13"/>
+<rect class="mid" x="958" y="216" width="188" height="13" rx="6"/><rect class="block" x="958" y="247" width="332" height="11" rx="5"/><rect class="block" x="958" y="270" width="284" height="11" rx="5"/>
+<rect class="dark" x="958" y="316" width="142" height="42" rx="7"/><rect class="block" x="1120" y="328" width="136" height="12" rx="6"/>
+<rect class="block" x="921" y="444" width="183" height="12" rx="6"/><rect class="block" x="1118" y="444" width="143" height="12" rx="6"/><rect class="block" x="1275" y="444" width="186" height="12" rx="6"/>
+<!-- Section 1: value proposition cards -->
+<rect class="mid" x="92" y="568" width="286" height="23" rx="8"/><rect class="block" x="92" y="606" width="460" height="12" rx="6"/>
+<g>
+ <rect class="card" x="92" y="654" width="456" height="175" rx="13"/><rect class="dark" x="120" y="682" width="42" height="42" rx="12"/><rect class="mid" x="120" y="746" width="218" height="14" rx="7"/><rect class="block" x="120" y="775" width="380" height="10" rx="5"/><rect class="block" x="120" y="797" width="314" height="10" rx="5"/>
+ <rect class="card" x="572" y="654" width="456" height="175" rx="13"/><rect class="dark" x="600" y="682" width="42" height="42" rx="12"/><rect class="mid" x="600" y="746" width="246" height="14" rx="7"/><rect class="block" x="600" y="775" width="380" height="10" rx="5"/><rect class="block" x="600" y="797" width="335" height="10" rx="5"/>
+ <rect class="card" x="1052" y="654" width="456" height="175" rx="13"/><rect class="dark" x="1080" y="682" width="42" height="42" rx="12"/><rect class="mid" x="1080" y="746" width="204" height="14" rx="7"/><rect class="block" x="1080" y="775" width="380" height="10" rx="5"/><rect class="block" x="1080" y="797" width="292" height="10" rx="5"/>
+ <rect class="card" x="92" y="849" width="456" height="175" rx="13"/><rect class="dark" x="120" y="877" width="42" height="42" rx="12"/><rect class="mid" x="120" y="941" width="238" height="14" rx="7"/><rect class="block" x="120" y="970" width="380" height="10" rx="5"/><rect class="block" x="120" y="992" width="325" height="10" rx="5"/>
+ <rect class="card" x="572" y="849" width="456" height="175" rx="13"/><rect class="dark" x="600" y="877" width="42" height="42" rx="12"/><rect class="mid" x="600" y="941" width="214" height="14" rx="7"/><rect class="block" x="600" y="970" width="380" height="10" rx="5"/><rect class="block" x="600" y="992" width="310" height="10" rx="5"/>
+ <rect class="card" x="1052" y="849" width="456" height="175" rx="13"/><rect class="dark" x="1080" y="877" width="42" height="42" rx="12"/><rect class="mid" x="1080" y="941" width="228" height="14" rx="7"/><rect class="block" x="1080" y="970" width="380" height="10" rx="5"/><rect class="block" x="1080" y="992" width="338" height="10" rx="5"/>
+</g>
+<!-- Section 2: workflow strip -->
+<rect class="mid" x="92" y="1092" width="338" height="23" rx="8"/><rect class="block" x="92" y="1131" width="506" height="12" rx="6"/>
+<path class="line" d="M193 1247H1407"/>
+<g>
+ <circle class="block" cx="220" cy="1247" r="40"/><rect class="dark" x="204" y="1231" width="32" height="32" rx="8"/><rect class="mid" x="134" y="1312" width="173" height="14" rx="7"/><rect class="block" x="134" y="1340" width="174" height="10" rx="5"/><rect class="block" x="134" y="1362" width="142" height="10" rx="5"/>
+ <circle class="block" cx="607" cy="1247" r="40"/><rect class="dark" x="591" y="1231" width="32" height="32" rx="8"/><rect class="mid" x="521" y="1312" width="173" height="14" rx="7"/><rect class="block" x="521" y="1340" width="174" height="10" rx="5"/><rect class="block" x="521" y="1362" width="142" height="10" rx="5"/>
+ <circle class="block" cx="994" cy="1247" r="40"/><rect class="dark" x="978" y="1231" width="32" height="32" rx="8"/><rect class="mid" x="908" y="1312" width="173" height="14" rx="7"/><rect class="block" x="908" y="1340" width="174" height="10" rx="5"/><rect class="block" x="908" y="1362" width="142" height="10" rx="5"/>
+ <circle class="block" cx="1381" cy="1247" r="40"/><rect class="dark" x="1365" y="1231" width="32" height="32" rx="8"/><rect class="mid" x="1295" y="1312" width="173" height="14" rx="7"/><rect class="block" x="1295" y="1340" width="174" height="10" rx="5"/><rect class="block" x="1295" y="1362" width="142" height="10" rx="5"/>
+</g>
+<!-- Section 3: editorial split -->
+<rect class="block" x="92" y="1463" width="620" height="12" rx="6"/><rect class="mid" x="92" y="1502" width="445" height="25" rx="8"/><rect class="block" x="92" y="1550" width="620" height="11" rx="5"/><rect class="block" x="92" y="1574" width="590" height="11" rx="5"/><rect class="block" x="92" y="1598" width="536" height="11" rx="5"/><rect class="block" x="92" y="1646" width="600" height="11" rx="5"/><rect class="block" x="92" y="1670" width="548" height="11" rx="5"/>
+<rect class="card" x="840" y="1455" width="668" height="280" rx="16"/><rect class="block" x="878" y="1491" width="592" height="205" rx="12"/><rect class="dark" x="914" y="1530" width="210" height="132" rx="10"/><rect class="mid" x="1149" y="1530" width="282" height="16" rx="8"/><rect class="block" x="1149" y="1561" width="282" height="11" rx="5"/><rect class="block" x="1149" y="1586" width="247" height="11" rx="5"/><rect class="block" x="1149" y="1620" width="196" height="35" rx="7"/>
+<!-- Section 4: logo/client proof -->
+<rect class="mid" x="576" y="1790" width="448" height="24" rx="8"/><rect class="block" x="644" y="1830" width="312" height="12" rx="6"/>
+<g>
+ <rect class="card" x="92" y="1880" width="218" height="100" rx="11"/><rect class="block" x="132" y="1916" width="138" height="28" rx="8"/>
+ <rect class="card" x="330" y="1880" width="218" height="100" rx="11"/><rect class="block" x="370" y="1916" width="138" height="28" rx="8"/>
+ <rect class="card" x="568" y="1880" width="218" height="100" rx="11"/><rect class="block" x="608" y="1916" width="138" height="28" rx="8"/>
+ <rect class="card" x="806" y="1880" width="218" height="100" rx="11"/><rect class="block" x="846" y="1916" width="138" height="28" rx="8"/>
+ <rect class="card" x="1044" y="1880" width="218" height="100" rx="11"/><rect class="block" x="1084" y="1916" width="138" height="28" rx="8"/>
+ <rect class="card" x="1282" y="1880" width="226" height="100" rx="11"/><rect class="block" x="1324" y="1916" width="142" height="28" rx="8"/>
+</g>
+<!-- Closing CTA -->
+<rect class="card" x="92" y="2040" width="1416" height="125" rx="16"/><rect class="mid" x="158" y="2071" width="522" height="24" rx="8"/><rect class="block" x="158" y="2110" width="424" height="12" rx="6"/><rect class="dark" x="1240" y="2077" width="202" height="48" rx="9"/>
+<!-- Footer -->
+<path class="thin" d="M92 2211H1508"/>
+<rect class="mid" x="92" y="2241" width="118" height="20" rx="6"/>
+<rect class="block" x="492" y="2244" width="86" height="12" rx="6"/><rect class="block" x="608" y="2244" width="94" height="12" rx="6"/><rect class="block" x="732" y="2244" width="80" height="12" rx="6"/><rect class="block" x="842" y="2244" width="91" height="12" rx="6"/>
+<circle class="block" cx="1424" cy="2250" r="12"/><circle class="block" cx="1462" cy="2250" r="12"/><circle class="block" cx="1500" cy="2250" r="12"/>
+</svg>

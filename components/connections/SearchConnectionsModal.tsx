@@ -760,7 +760,7 @@ export function SearchConnectionsModal({
 
                         <div style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
                           <span style={{ fontWeight: 600 }}>{candidate.designation || 'Trade Specialist'}</span> ·{' '}
-                          <span style={{ fontWeight: 700, color: 'var(--brand)' }}>{candidate.company || 'Enterprise'}</span>
+                          <span style={{ fontWeight: 700, color: 'var(--brand)' }}>{candidate.company || 'Company not provided'}</span>
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--text-secondary, #64748B)', marginTop: '3px', flexWrap: 'wrap' }}>

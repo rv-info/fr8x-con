@@ -338,7 +338,9 @@ export async function GET(req: NextRequest) {
           company: p.company_name,
           company_name: p.company_name,
           designation: p.designation,
-          headline: p.designation ? `${p.designation} at ${p.company_name || 'Enterprise'}` : (p.company_name ? `Logistics Professional at ${p.company_name}` : 'Logistics Professional'),
+          headline: p.designation
+            ? (p.company_name ? `${p.designation} at ${p.company_name}` : p.designation)
+            : (p.company_name ? `Logistics Professional at ${p.company_name}` : 'Logistics Professional'),
           city: p.city,
           country: p.country,
           avatar_url: p.avatar_url,

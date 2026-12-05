@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifySignedSessionToken, verifyCsrfToken } from '@/lib/crypto';
 import { serverSecurityStore } from '@/lib/server-auth-store';
+import { normalizeCompanyName } from '@/lib/company-identity';
 
 export interface AuthenticatedGodfatherOperator {
   sessionId: string;
@@ -333,16 +334,14 @@ export function authenticateUserSession(
   }
   if (!userRecord && uid) {
     const resolvedEmail = tokenEmail || `${uid}@fr8x.in`;
-    const resolvedCompany = (tokenCompany && !tokenCompany.startsWith('CMP-'))
-      ? tokenCompany
-      : 'SYB INTERNATIONAL';
+    const resolvedCompany = normalizeCompanyName(tokenCompany);
     const updateRes = serverSecurityStore.updateUserProfile(uid, {
       uid,
       email: resolvedEmail,
       displayName: resolvedEmail.split('@')[0] || 'Enterprise Member',
       company: resolvedCompany,
       companyName: resolvedCompany,
-      companyId: tokenCompanyId || 'CMP-75055',
+      companyId: tokenCompanyId || '',
       role: (tokenRole as any) || 'user',
       status: 'active',
       email_verified: true,
@@ -353,7 +352,7 @@ export function authenticateUserSession(
 
   if (userRecord && userRecord.company && /^CMP-\d+$/i.test(userRecord.company)) {
     if (!userRecord.companyId) userRecord.companyId = userRecord.company;
-    userRecord.company = userRecord.companyName || 'SYB INTERNATIONAL';
+    userRecord.company = normalizeCompanyName(userRecord.companyName);
   }
 
   if (!userRecord || userRecord.status === 'blocked') {

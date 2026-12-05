@@ -19,7 +19,14 @@ export async function listAdCampaigns(ownerUid?: string, includePrivate = false)
     else query = query.eq('status', 'active').in('payment_status', ['paid', 'waived_promotional']);
   }
   const { data, error } = await query;
-  if (error) throw new Error(`Unable to load ad campaigns: ${error.message}`);
+  if (error) {
+    const msg = error.message || '';
+    if (error.code === 'PGRST205' || error.code === '42P01' || /schema cache|does not exist/i.test(msg)) {
+      console.warn('[lib/db/ad-campaigns] ad_campaigns table unavailable; returning empty list:', msg);
+      return [];
+    }
+    throw new Error(`Unable to load ad campaigns: ${msg}`);
+  }
   return (data || []).map(fromRow);
 }
 

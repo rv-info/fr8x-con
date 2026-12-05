@@ -129,7 +129,7 @@ function SingleChatBox({
   const cleanCompany =
     contact?.company && !isRawUUIDOrId(contact.company)
       ? contact.company
-      : 'Verified Logistics Provider';
+      : '';
 
   useEffect(() => {
     if (!isMinimized && chatBodyRef.current) {
@@ -543,7 +543,7 @@ export function TradeChat() {
   const filteredContacts = contacts.filter((c) => {
     const cleanName = c.name && !isRawUUIDOrId(c.name) ? c.name : 'Verified Freight Partner';
     const cleanRole = c.role && !isRawUUIDOrId(c.role) ? c.role : 'Forwarding Specialist';
-    const cleanCompany = c.company && !isRawUUIDOrId(c.company) ? c.company : 'Verified Logistics Provider';
+    const cleanCompany = c.company && !isRawUUIDOrId(c.company) ? c.company : '';
     return (cleanName + ' ' + cleanRole + ' ' + cleanCompany).toLowerCase().includes(searchQuery.toLowerCase());
   });
 
@@ -634,7 +634,7 @@ export function TradeChat() {
               filteredContacts.map((c) => {
                 const displayName = c.name && !isRawUUIDOrId(c.name) ? c.name : 'Verified Freight Partner';
                 const displayRole = c.role && !isRawUUIDOrId(c.role) ? c.role : 'Forwarding Specialist';
-                const displayCompany = c.company && !isRawUUIDOrId(c.company) ? c.company : 'Verified Logistics Provider';
+                const displayCompany = c.company && !isRawUUIDOrId(c.company) ? c.company : '';
                 const initials = displayName.split(' ').map((p) => p[0]).filter(Boolean).join('').substring(0, 2).toUpperCase();
 
                 return (

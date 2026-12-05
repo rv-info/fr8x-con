@@ -1112,7 +1112,7 @@ function NetworkPageContent() {
 
                         <td style={{ padding: '10px 14px' }}>
                           <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
-                            {person.company_name || person.company || 'Enterprise Logistics'}
+                            {person.company_name || person.company || 'Company not provided'}
                           </div>
                           <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
                             {person.designation || person.position || 'Logistics Specialist'}
@@ -1280,7 +1280,7 @@ function NetworkPageContent() {
                           {person.has_golden_tick && <GoldenTick />}
                         </div>
                         <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
-                          {person.company_name || person.company || 'Enterprise Logistics'}
+                          {person.company_name || person.company || 'Company not provided'}
                         </div>
                       </div>
                     </div>
@@ -1506,7 +1506,7 @@ function NetworkPageContent() {
 
                         <td style={{ padding: '10px 14px' }}>
                           <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
-                            {prof.company_name || prof.company || 'Enterprise Logistics'}
+                            {prof.company_name || prof.company || 'Company not provided'}
                           </div>
                           <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
                             {prof.designation || 'Freight Procurement'}

@@ -9,9 +9,13 @@
 import { getDbClient } from '@/lib/supabase/server';
 import { TransactionRow } from '@/lib/supabase/types';
 
-export async function getTransactions(filter?: { userId?: string; orderId?: string; status?: string }): Promise<TransactionRow[]> {
+export async function getTransactions(filter?: { userId?: string; orderId?: string; status?: string; limit?: number }): Promise<TransactionRow[]> {
   const supabase = getDbClient();
-  let query = supabase.from('transactions').select('*').order('created_at', { ascending: false });
+  let query = supabase
+    .from('transactions')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(filter?.limit ?? 50);
 
   if (filter?.userId) {
     query = query.eq('user_id', filter.userId);

@@ -5,6 +5,7 @@ import { UserProfile, PlanTier, UserRole } from '@/lib/types';
 import { createClient } from '@/lib/supabase/client';
 import { profileService } from '@/lib/supabase/db';
 import { resolveDisplayName } from '@/lib/utils';
+import { normalizeCompanyName } from '@/lib/company-identity';
 
 export const INITIAL_USERS: UserProfile[] = [];
 
@@ -102,7 +103,7 @@ export interface AuthContextType {
   userStatus: UserStatus;
   setUserStatus: (status: UserStatus) => void;
   switchUser: (uid: string) => void;
-  updateUser: (updatedFields: Partial<UserProfile>) => void;
+  updateUser: (updatedFields: Partial<UserProfile>, options?: { skipPersist?: boolean }) => void;
   upgradePlan: (plan: PlanTier) => void;
   login: (
     identifier: string,
@@ -158,17 +159,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // 1. Initial Session Check with Fast Local Cache & Timeout
     supabase.auth.getSession().then(async ({ data: { session } }: any) => {
       if (!isSubscribed) return;
-      const hasActiveSession = Boolean(typeof window !== 'undefined' && localStorage.getItem(ACTIVE_SESSION_KEY));
+      const activeSessionUid = typeof window !== 'undefined' ? localStorage.getItem(ACTIVE_SESSION_KEY) : null;
+      const hasActiveSession = Boolean(activeSessionUid);
       if ((session?.user || hasActiveSession) && !checkIsSessionExpired()) {
         // Fast restore from localStorage cache so UI renders immediately without waiting for slow network
         try {
           const cachedRaw = localStorage.getItem('fr8x_cached_user_profile');
           if (cachedRaw) {
             const cachedProfile = JSON.parse(cachedRaw);
-            if (cachedProfile && (cachedProfile.uid || cachedProfile.id)) {
-              setCurrentUser(cachedProfile);
-              currentUserRef.current = cachedProfile;
-              setUserStatusState('available');
+            if (cachedProfile && typeof cachedProfile === 'object') {
+              const cachedUid = typeof cachedProfile.uid === 'string'
+                ? cachedProfile.uid
+                : typeof cachedProfile.id === 'string'
+                  ? cachedProfile.id
+                  : '';
+              const expectedUid = session?.user?.id || activeSessionUid;
+              if (!cachedUid || !expectedUid || cachedUid !== expectedUid) {
+                localStorage.removeItem('fr8x_cached_user_profile');
+              } else {
+                setCurrentUser(cachedProfile);
+                currentUserRef.current = cachedProfile;
+                setUserStatusState('available');
+              }
+            } else {
+              localStorage.removeItem('fr8x_cached_user_profile');
             }
           }
         } catch {}
@@ -179,7 +193,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         if (session?.user) {
           try {
-            const fetchPromise = profileService.getProfile(session.user.id);
+            const fetchPromise = profileService.getProfile(session.user.id, session.user.email);
             const timeoutPromise = new Promise<null>((res) => setTimeout(() => res(null), 4000));
             const profile = await Promise.race([fetchPromise, timeoutPromise]);
             if (isSubscribed && profile) {
@@ -219,12 +233,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
         if (session?.user) {
           try {
-            const profile = await profileService.getProfile(session.user.id);
+            const profile = await profileService.getProfile(session.user.id, session.user.email);
             if (isSubscribed) {
               if (profile) {
                 setCurrentUser(profile);
                 currentUserRef.current = profile;
                 setUserStatusState('available');
+                try {
+                  localStorage.setItem('fr8x_cached_user_profile', JSON.stringify(profile));
+                } catch {}
                 setAllUsers((prev) => [profile, ...prev.filter((u) => u.uid !== profile.uid)]);
               }
             }
@@ -239,6 +256,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUserStatusState('offline');
           try {
             localStorage.removeItem(ACTIVE_SESSION_KEY);
+            localStorage.removeItem('fr8x_cached_user_profile');
             localStorage.setItem(STATUS_KEY, 'offline');
           } catch {}
         }
@@ -282,9 +300,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const handleSync = async (data: { type: string; uid?: string | null }) => {
       if (data.type === 'LOGOUT') {
         setCurrentUser(null);
+        currentUserRef.current = null;
         setUserStatusState('offline');
+        try {
+          localStorage.removeItem('fr8x_cached_user_profile');
+        } catch {}
       } else if (data.type === 'LOGIN' && data.uid) {
-        const profile = await profileService.getProfile(data.uid);
+        const emailHint = currentUserRef.current?.uid === data.uid ? currentUserRef.current.email : undefined;
+        const profile = await profileService.getProfile(data.uid, emailHint);
         if (profile) {
           setCurrentUser(profile);
           setUserStatusState('available');
@@ -397,27 +420,52 @@ export function AuthProvider({ children }: { children: ReactNode }) {
    * Writes directly to Supabase PostgreSQL `profiles` table.
    * Updates UI state strictly from confirmed database response.
    */
-  const updateUser = async (updatedFields: Partial<UserProfile>) => {
-    const base = currentUser || GUEST_USER;
+  const updateUser = async (updatedFields: Partial<UserProfile>, options?: { skipPersist?: boolean }) => {
+    const base = currentUserRef.current || currentUser || GUEST_USER;
     const targetUid = base.uid || (typeof window !== 'undefined' ? localStorage.getItem(ACTIVE_SESSION_KEY) : null);
     if (!targetUid) return;
 
-    // Optimistic update for responsiveness
-    const optimistic: UserProfile = { ...base, ...updatedFields };
-    setCurrentUser(optimistic);
+    const prevUser = currentUserRef.current || currentUser;
+
+    // Optimistic / confirmed-state update for responsiveness
+    const nextUser: UserProfile = { ...base, ...updatedFields };
+    setCurrentUser(nextUser);
+    currentUserRef.current = nextUser;
+
+    if (options?.skipPersist) {
+      try {
+        localStorage.setItem('fr8x_cached_user_profile', JSON.stringify(nextUser));
+      } catch {}
+      setAllUsers((list) => {
+        const exists = list.some((u) => u.uid === nextUser.uid);
+        return exists
+          ? list.map((u) => (u.uid === nextUser.uid ? nextUser : u))
+          : [nextUser, ...list];
+      });
+      return;
+    }
 
     try {
       const result = await profileService.updateProfile(targetUid, updatedFields);
       if (result.success && result.user) {
         setCurrentUser(result.user);
+        currentUserRef.current = result.user;
+        try {
+          localStorage.setItem('fr8x_cached_user_profile', JSON.stringify(result.user));
+        } catch {}
         setAllUsers((list) => {
           const exists = list.some((u) => u.uid === result.user!.uid);
           return exists
             ? list.map((u) => (u.uid === result.user!.uid ? result.user! : u))
             : [result.user!, ...list];
         });
+      } else {
+        setCurrentUser(prevUser);
+        currentUserRef.current = prevUser;
       }
     } catch (err) {
+      setCurrentUser(prevUser);
+      currentUserRef.current = prevUser;
       console.error('[AuthContext] updateUser error:', err);
     }
   };
@@ -570,37 +618,47 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
 
       // Fetch confirmed profile from Supabase PostgreSQL
-      let profile = await profileService.getProfile(data.user.id);
+      const profileLookup = await profileService.lookupProfile(data.user.id, data.user.email || cleanEmail);
+      if (profileLookup.status === 'error') {
+        await supabase.auth.signOut();
+        return { success: false, error: 'Your account was authenticated, but its profile could not be loaded. Please retry.' };
+      }
+      let profile = profileLookup.status === 'found' ? profileLookup.profile : null;
 
       if (!profile) {
-        // Self-heal initial profile row
+        // Provision only after a confirmed missing-row response; never turn a read failure into an upsert.
         const metaDisp = resolveDisplayName({
           firstName: data.user.user_metadata?.firstName,
           lastName: data.user.user_metadata?.lastName,
           displayName: data.user.user_metadata?.displayName,
           email: cleanEmail,
         });
+        const metaCompany = normalizeCompanyName(
+          data.user.user_metadata?.company,
+          data.user.user_metadata?.company_name,
+          data.user.user_metadata?.companyName
+        );
 
         const newProfile: Partial<UserProfile> = {
           email: cleanEmail,
           displayName: metaDisp,
           firstName: data.user.user_metadata?.firstName || (metaDisp.split(' ').length > 1 ? metaDisp.split(' ')[0] : metaDisp),
           lastName: data.user.user_metadata?.lastName || (metaDisp.split(' ').length > 1 ? metaDisp.split(' ').slice(1).join(' ') : ''),
-          company: data.user.user_metadata?.company || 'Enterprise Logistics',
+          company: metaCompany,
+          companyName: metaCompany,
           designation: data.user.user_metadata?.designation || 'Freight Procurement Manager',
           role: 'company_admin',
           plan: 'trial',
         };
         const upsertRes = await profileService.updateProfile(data.user.id, newProfile);
-        profile = upsertRes.user || null;
+        if (!upsertRes.success || !upsertRes.user) {
+          await supabase.auth.signOut();
+          return { success: false, error: upsertRes.error || 'Your account profile could not be initialized. Please contact support.' };
+        }
+        profile = upsertRes.user;
       }
 
-      const activeProfile = profile || {
-        ...GUEST_USER,
-        uid: data.user.id,
-        email: cleanEmail,
-        displayName: resolveDisplayName({ email: cleanEmail }),
-      };
+      const activeProfile = profile;
 
       setCurrentUser(activeProfile);
       setUserStatusState('available');
@@ -868,7 +926,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         };
       }
 
-      const confirmedProfile = updateResult.user || (await profileService.getProfile(data.user.id));
+      const confirmedProfile = updateResult.user || (await profileService.getProfile(data.user.id, data.user.email));
       if (confirmedProfile) {
         setCurrentUser(confirmedProfile);
         setUserStatusState('available');
@@ -954,6 +1012,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     setCurrentUser(null);
+    currentUserRef.current = null;
     setUserStatusState('offline');
     clearRememberedEmail();
 
@@ -962,6 +1021,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.removeItem(SESSION_START_KEY);
       localStorage.removeItem(LAST_ACTIVITY_KEY);
       localStorage.removeItem('fr8x_device_session_id');
+      localStorage.removeItem('fr8x_cached_user_profile');
+      // Purge any account-scoped cached keys while preserving device ID
+      for (const k of Object.keys(localStorage)) {
+        if (k.startsWith('fr8x_') && k !== 'fr8x_device_id' && k !== STATUS_KEY) {
+          localStorage.removeItem(k);
+        }
+      }
       localStorage.setItem(STATUS_KEY, 'offline');
       if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
         const bc = new BroadcastChannel('fr8x_auth_sync');

@@ -180,7 +180,7 @@ export default function TokenVerifyEmailPage() {
             }}
           >
             <img
-              src="/ART/LOGOS/logo_primary.png"
+              src="/ART/LOGOS/fr8x.svg"
               alt="FR8X"
               style={{
                 width: '32px',
@@ -325,7 +325,7 @@ export default function TokenVerifyEmailPage() {
                 <div>
                   <div style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px', marginBottom: '2px' }}>Organization</div>
                   <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
-                    {verifiedUser?.company || 'Enterprise Partner'}
+                    {verifiedUser?.company || 'Company not provided'}
                   </div>
                 </div>
 

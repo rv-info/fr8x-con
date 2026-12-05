@@ -112,7 +112,7 @@ export function generateProfileMetadata(profile: ProfileSeoInput | null): Metada
 
   const displayName = getSafeDisplayName(profile);
   const designation = profile.designation || profile.position || 'Freight Logistics Professional';
-  const company = profile.company || profile.company_name || 'Enterprise Logistics';
+  const company = profile.company || profile.company_name || '';
   const location = profile.location || [profile.city, profile.country].filter(Boolean).join(', ') || 'Global';
 
   const canonicalUrl = `${SITE_URL}/people/${profile.id}`;
@@ -180,7 +180,7 @@ export function generateProfileStructuredData(profile: ProfileSeoInput | null): 
 
   const displayName = getSafeDisplayName(profile);
   const designation = profile.designation || profile.position || 'Freight Professional';
-  const company = profile.company || profile.company_name || 'Enterprise Logistics';
+  const company = profile.company || profile.company_name || '';
 
   return {
     '@context': 'https://schema.org',

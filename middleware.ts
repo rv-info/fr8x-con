@@ -227,6 +227,19 @@ export async function middleware(request: NextRequest) {
       c.name === '__Secure-FR8X-Godfather-Session'
   );
 
+  // Fast-path root `/` at the Edge without client-side spinner hydration delay
+  if (pathname === '/') {
+    const hasUserSessionCookie = allCookies.some(
+      (c) => (c.name.startsWith('sb-') && c.name.includes('auth-token')) || c.name === 'fr8x_session'
+    );
+    if (!hasUserSessionCookie) {
+      return applySecurityHeaders(NextResponse.redirect(new URL('/login', request.url)), requestId);
+    }
+    const { user: rootUser } = await updateSession(request);
+    const target = rootUser ? '/feeds' : '/login';
+    return applySecurityHeaders(NextResponse.redirect(new URL(target, request.url)), requestId);
+  }
+
   // Fast-path /login and auth APIs: never block on external Supabase Auth in Edge middleware
   if (pathname === '/login' || pathname.startsWith('/api/auth/')) {
     const res = NextResponse.next();

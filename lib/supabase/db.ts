@@ -10,6 +10,44 @@
 import { createClient } from './client';
 import { UserProfile, RateItem, Auction, SubmittedBid, FeedPost } from '@/lib/types';
 import { resolveDisplayName } from '@/lib/utils';
+import { normalizeCompanyName } from '@/lib/company-identity';
+
+export type ProfileLookupResult =
+  | { status: 'found'; profile: UserProfile }
+  | { status: 'missing' }
+  | { status: 'error'; error: string };
+
+async function lookupProfileByIdentity(userId: string, emailHint?: string): Promise<ProfileLookupResult> {
+  const cleanId = userId.trim();
+  if (!cleanId) return { status: 'missing' };
+
+  const supabase = createClient();
+  let query = supabase.from('profiles').select('*');
+  if (cleanId.includes('@')) {
+    query = query.ilike('email', cleanId.toLowerCase());
+  } else {
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanId);
+    query = isUuid ? query.eq('id', cleanId) : query.eq('uid', cleanId);
+  }
+
+  const { data, error } = await query.maybeSingle();
+  if (error) {
+    console.warn('[profileService] getProfile error:', error.message);
+    return { status: 'error', error: error.message };
+  }
+  if (data) return { status: 'found', profile: mapRowToProfile(data) };
+
+  // Legacy profiles may still be keyed by a historical UID; use the authenticated
+  // email as a bounded fallback before treating the account as genuinely new.
+  const fallbackEmail = emailHint?.trim().toLowerCase();
+  if (!cleanId.includes('@') && fallbackEmail) {
+    const byEmail = await supabase.from('profiles').select('*').ilike('email', fallbackEmail).maybeSingle();
+    if (byEmail.error) return { status: 'error', error: byEmail.error.message };
+    if (byEmail.data) return { status: 'found', profile: mapRowToProfile(byEmail.data) };
+  }
+
+  return { status: 'missing' };
+}
 
 // Map database row (snake_case) to application UserProfile (camelCase)
 export function mapRowToProfile(row: any): UserProfile {
@@ -34,8 +72,8 @@ export function mapRowToProfile(row: any): UserProfile {
     whatsappSameAsMobile: row.whatsapp_same_as_mobile ?? true,
     designation: row.designation || row.position || '',
     position: row.position || row.designation || '',
-    company: row.company_name || 'Enterprise Entity',
-    companyName: row.company_name || 'Enterprise Entity',
+    company: normalizeCompanyName(row.company_name),
+    companyName: normalizeCompanyName(row.company_name),
     companyId: row.company_id || '',
     department: row.department || 'Logistics & Supply Chain',
     city: row.city || '',
@@ -137,7 +175,7 @@ export function mapProfileToRow(updates: Record<string, any>): Record<string, an
   }
 
   if (updates.company !== undefined || updates.companyName !== undefined) {
-    row.company_name = updates.companyName || updates.company;
+    row.company_name = normalizeCompanyName(updates.company, updates.companyName);
   }
   if (updates.companyId !== undefined) row.company_id = updates.companyId;
   if (updates.department !== undefined) row.department = updates.department;
@@ -165,8 +203,6 @@ export function mapProfileToRow(updates: Record<string, any>): Record<string, an
   }
 
   if (updates.timezone !== undefined) row.timezone = updates.timezone;
-  if (updates.preferredContactMethod !== undefined) row.preferred_contact_method = updates.preferredContactMethod;
-  if (updates.contactAvailability !== undefined) row.contact_availability = updates.contactAvailability;
   if (updates.avatarUrl !== undefined || updates.photoURL !== undefined) {
     row.avatar_url = updates.avatarUrl !== undefined ? updates.avatarUrl : updates.photoURL;
   }
@@ -188,20 +224,14 @@ export function mapProfileToRow(updates: Record<string, any>): Record<string, an
   if (updates.plan !== undefined) row.plan = updates.plan;
   if (updates.kycCountry !== undefined) row.kyc_country = updates.kycCountry;
   if (updates.taxId !== undefined) row.tax_id = updates.taxId;
-  if (updates.taxIdLabel !== undefined) row.tax_id_label = updates.taxIdLabel;
   if (updates.corporateRegNumber !== undefined) row.corporate_reg_number = updates.corporateRegNumber;
-  if (updates.corporateRegLabel !== undefined) row.corporate_reg_label = updates.corporateRegLabel;
   if (updates.tradeCustomsCode !== undefined) row.trade_customs_code = updates.tradeCustomsCode;
-  if (updates.tradeCustomsLabel !== undefined) row.trade_customs_label = updates.tradeCustomsLabel;
   if (updates.logisticsLicenseNumber !== undefined) row.logistics_license_number = updates.logisticsLicenseNumber;
-  if (updates.logisticsLicenseLabel !== undefined) row.logistics_license_label = updates.logisticsLicenseLabel;
   if (updates.statutoryCountry !== undefined) row.statutory_country = updates.statutoryCountry;
   if (updates.iataCode !== undefined) row.iata_code = updates.iataCode;
   if (updates.fiataReg !== undefined) row.fiata_reg = updates.fiataReg;
   if (updates.fmcNumber !== undefined) row.fmc_number = updates.fmcNumber;
   if (updates.aeoTier !== undefined) row.aeo_tier = updates.aeoTier;
-  if (updates.associationName !== undefined) row.association_name = updates.associationName;
-  if (updates.associationId !== undefined) row.association_id = updates.associationId;
   if (updates.kycStatus !== undefined) row.kyc_status = updates.kycStatus;
 
   if (updates.specializations !== undefined) row.specializations = updates.specializations;
@@ -216,37 +246,29 @@ export function mapProfileToRow(updates: Record<string, any>): Record<string, an
 }
 
 
+function stripMissingSchemaColumn(error: { code?: string; message?: string } | null | undefined, payload: Record<string, any>): boolean {
+  if (!error) return false;
+  const msg = error.message || '';
+  if (error.code !== 'PGRST204' && !msg.includes('schema cache')) return false;
+  const match = msg.match(/Could not find the '([^']+)' column/);
+  if (!match || !match[1] || !(match[1] in payload)) return false;
+  delete payload[match[1]];
+  return true;
+}
+
 // ─── USER PROFILE SERVICE ────────────────────────────────────────────────────
 export const profileService = {
   /**
    * Fetches profile by Supabase Auth user ID, legacy UID, or email from authoritative PostgreSQL table
    */
-  async getProfile(userId: string): Promise<UserProfile | null> {
-    if (!userId) return null;
-    const cleanId = userId.trim();
-    const supabase = createClient();
+  async getProfile(userId: string, emailHint?: string): Promise<UserProfile | null> {
+    const result = await lookupProfileByIdentity(userId, emailHint);
+    return result.status === 'found' ? result.profile : null;
+  },
 
-    let query = supabase.from('profiles').select('*');
-    if (cleanId.includes('@')) {
-      query = query.ilike('email', cleanId.toLowerCase());
-    } else {
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanId);
-      if (isUuid) {
-        query = query.eq('id', cleanId);
-      } else {
-        query = query.eq('uid', cleanId);
-      }
-    }
-
-    const { data, error } = await query.maybeSingle();
-
-    if (error || !data) {
-      if (error && error.code !== 'PGRST116' && error.code !== 'PGRST205') {
-        console.warn('[profileService] getProfile error:', error.message);
-      }
-      return null;
-    }
-    return mapRowToProfile(data);
+  /** Distinguishes a confirmed missing row from a failed database read. */
+  async lookupProfile(userId: string, emailHint?: string): Promise<ProfileLookupResult> {
+    return lookupProfileByIdentity(userId, emailHint);
   },
 
   /**
@@ -277,6 +299,15 @@ export const profileService = {
         .select('*')
         .maybeSingle();
 
+      for (let attempt = 0; attempt < 5 && error && stripMissingSchemaColumn(error, rowUpdates); attempt++) {
+        ({ data, error } = await supabase
+          .from('profiles')
+          .update(rowUpdates)
+          .eq('id', cleanId)
+          .select('*')
+          .maybeSingle());
+      }
+
       if (!error && data) {
         return { success: true, user: mapRowToProfile(data) };
       }
@@ -289,12 +320,30 @@ export const profileService = {
         };
       }
 
-      // If record not found, perform upsert
+      // Before upserting by UUID, check if a legacy row exists for this email or uid
       if (!data && !error) {
+        const cleanEmail = typeof updates.email === 'string' ? updates.email.trim().toLowerCase() : '';
+        if (cleanEmail) {
+          const byEmail = await supabase
+            .from('profiles')
+            .update(rowUpdates)
+            .ilike('email', cleanEmail)
+            .select('*')
+            .maybeSingle();
+          if (!byEmail.error && byEmail.data) {
+            return { success: true, user: mapRowToProfile(byEmail.data) };
+          }
+        }
+        if (!cleanEmail) {
+          return {
+            success: false,
+            error: 'Profile record not found for this account ID and no email was provided to link it safely.',
+          };
+        }
         const payload = {
           ...rowUpdates,
           id: cleanId,
-          email: (updates.email || '').trim().toLowerCase() || `${cleanId}@fr8x.in`,
+          email: cleanEmail,
         };
         const upsertRes = await supabase
           .from('profiles')
@@ -332,12 +381,21 @@ export const profileService = {
     const targetId = matched?.id;
 
     if (targetId) {
-      const { data, error } = await supabase
+      let { data, error } = await supabase
         .from('profiles')
         .update(rowUpdates)
         .eq('id', targetId)
         .select('*')
         .single();
+
+      for (let attempt = 0; attempt < 5 && error && stripMissingSchemaColumn(error, rowUpdates); attempt++) {
+        ({ data, error } = await supabase
+          .from('profiles')
+          .update(rowUpdates)
+          .eq('id', targetId)
+          .select('*')
+          .single());
+      }
 
       if (error) {
         return { success: false, error: error.message };

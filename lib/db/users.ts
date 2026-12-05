@@ -146,12 +146,13 @@ export async function updateUser(identifier: string, updates: ProfileUpdate): Pr
 
   if (!existing) {
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(identifier);
-    if (isUuid) {
-      // Upsert directly for authenticated user
+    const cleanEmail = typeof updates.email === 'string' ? updates.email.trim().toLowerCase() : '';
+    if (isUuid && cleanEmail) {
+      // Upsert directly for authenticated user only when authoritative email is present
       const payload: ProfileInsert = {
         ...updates,
         id: identifier,
-        email: updates.email || `${identifier}@fr8x.in`,
+        email: cleanEmail,
         updated_at: new Date().toISOString(),
       };
       const { data, error } = await supabase

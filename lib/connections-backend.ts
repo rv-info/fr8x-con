@@ -251,8 +251,8 @@ export function normalizeMemberProfile(raw: any, fallbackId?: string): Normalize
       display_name: 'Freight Professional',
       headline: 'Freight Professional',
       designation: 'Freight Professional',
-      company: 'Enterprise Logistics',
-      company_name: 'Enterprise Logistics',
+      company: '',
+      company_name: '',
       location: 'India',
       city: 'Mumbai',
       country: 'India',
@@ -282,7 +282,7 @@ export function normalizeMemberProfile(raw: any, fallbackId?: string): Normalize
     raw.company_name ||
     raw.company ||
     raw.companyName ||
-    'Enterprise Logistics';
+    '';
 
   const city = raw.city || '';
   const state = raw.state || '';

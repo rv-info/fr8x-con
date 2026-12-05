@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
           email: cleanEmail,
           password: userPassword,
           displayName: user.displayName || cleanEmail,
-          company: user.company || user.companyName || 'Enterprise Member',
+          company: user.company || user.companyName || '',
           companyId: user.companyId || `CMP-${Math.floor(10000 + Math.random() * 90000)}`,
           role: user.role === 'user' ? 'user' : 'company_admin',
           mobile: user.mobile || user.mobileNumber || '',

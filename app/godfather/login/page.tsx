@@ -469,7 +469,7 @@ export default function DedicatedGodfatherLoginPage() {
 
           <div className="gfl-brand-message">
             <span className="gfl-brand-eyebrow"><i /> AUTHORIZED ADMINISTRATORS</span>
-            <h2>Godfather<br />Command Centre</h2>
+            <h2>Godfather <br />Command Centre</h2>
             <p>Secure access to the tools that manage FR8X operations, marketplace activity, and platform governance.</p>
 
             <div className="gfl-brand-capabilities" aria-label="Console areas">
@@ -578,6 +578,7 @@ export default function DedicatedGodfatherLoginPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="tech@fr8x.in"
                     className="gfl-clean-input"
+                    style={{ paddingLeft: '42px' }}
                     autoComplete="username"
                   />
                 </div>
@@ -610,6 +611,7 @@ export default function DedicatedGodfatherLoginPage() {
                     placeholder="••••••••••••••••"
                     autoComplete="current-password"
                     className="gfl-clean-input gfl-clean-input-pr"
+                    style={{ paddingLeft: '42px' }}
                   />
                   <button
                     type="button"
@@ -1411,7 +1413,7 @@ export default function DedicatedGodfatherLoginPage() {
         .gfl-clean-input {
           width: 100%;
           height: 44px !important;
-          padding: 0 14px 0 38px !important;
+          padding: 0 14px 0 42px !important;
           font-size: 13px !important;
           color: #172b4d !important;
           background: #ffffff !important;

@@ -11,7 +11,7 @@
   html,
   body {
     max-width: 100vw !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     font-family: var(--m-font-sans);
     font-size: var(--m-body-size);
     -webkit-text-size-adjust: 100%;
@@ -39,13 +39,13 @@
     margin-left: 0 !important;
     padding-left: 0 !important;
     padding-right: 0 !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
 
   [data-fr8x-mobile-shell="true"] .view {
     padding: 8px 10px calc(var(--m-bottomnav-height) + env(safe-area-inset-bottom, 0px) + 18px) 10px !important;
     max-width: 100vw !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
   }
 
   /* --------------------------------------------------------------------------
@@ -411,13 +411,36 @@
     line-height: 1.4 !important;
   }
 
-  /* Compact high-density inputs & selects so placeholders and filter rows fit cleanly */
-  [data-fr8x-mobile-root="true"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not(.login-input-field):not(.fr8x-m-search-input),
+  /* Compact high-density inputs & selects without clobbering leading-icon left padding */
+  [data-fr8x-mobile-root="true"] input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not(.login-input-field):not(.fr8x-m-search-input):not(.gfl-clean-input):not(.has-leading-icon):not(.search-input-field):not(.port-search-input):not(.carrier-search-input),
   [data-fr8x-mobile-root="true"] select {
     font-size: var(--m-input-size) !important;
     min-height: 36px !important;
     height: 36px !important;
     padding: 6px 10px !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .gfl-clean-input-box > input,
+  [data-fr8x-mobile-root="true"] input.gfl-clean-input {
+    padding-left: 42px !important;
+    padding-right: 42px !important;
+  }
+
+  [data-fr8x-mobile-root="true"] .search-icon-wrap > input,
+  [data-fr8x-mobile-root="true"] .feed-search-box > input,
+  [data-fr8x-mobile-root="true"] .port-search-wrap > input,
+  [data-fr8x-mobile-root="true"] .carrier-search-wrap > input,
+  [data-fr8x-mobile-root="true"] .input-icon-wrap > input,
+  [data-fr8x-mobile-root="true"] .input-with-icon-wrap > input,
+  [data-fr8x-mobile-root="true"] input.has-leading-icon,
+  [data-fr8x-mobile-root="true"] input.search-input-field,
+  [data-fr8x-mobile-root="true"] input.port-search-input,
+  [data-fr8x-mobile-root="true"] input.carrier-search-input {
+    padding-left: 36px !important;
+    min-height: 36px !important;
+    height: 36px !important;
     max-width: 100% !important;
     min-width: 0 !important;
   }
@@ -431,7 +454,7 @@
 
   /* Compact, crisp enterprise buttons instead of bloated 44px bricks */
   [data-fr8x-mobile-root="true"] .btn,
-  [data-fr8x-mobile-root="true"] button:not(.fr8x-m-icon-btn):not(.fr8x-m-bottomnav-item):not(.chatfab):not(.sendbtn):not(.actionicon),
+  [data-fr8x-mobile-root="true"] button:not(.fr8x-m-icon-btn):not(.fr8x-m-bottomnav-item):not(.chatfab):not(.sendbtn):not(.actionicon):not(.gfl-clean-eye-btn):not(.toolbar-btn),
   [data-fr8x-mobile-root="true"] a[role="button"] {
     min-height: 32px !important;
     padding: 5px 10px !important;

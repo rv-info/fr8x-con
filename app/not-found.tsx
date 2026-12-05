@@ -67,7 +67,7 @@ export default function NotFoundPage() {
       >
         <div style={{ marginBottom: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px' }}>
           <img
-            src="/ART/LOGOS/logo_primary.png"
+            src="/ART/LOGOS/fr8x.svg"
             alt="FR8X"
             style={{
               width: '32px',

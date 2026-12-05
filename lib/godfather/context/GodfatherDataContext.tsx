@@ -49,10 +49,7 @@ import { createClient } from '@/lib/supabase/client';
 const getAllCanonicalUsers = async (): Promise<UserProfile[]> => {
   try {
     const res = await fetch('/api/godfather/users', {
-      headers: {
-        'x-godfather-operator-uid': 'gf-op-godfather',
-        'x-godfather-operator-email': 'tech@fr8x.in',
-      },
+      credentials: 'include',
     });
     if (res.ok) {
       const data = await res.json();
@@ -65,7 +62,11 @@ const getAllCanonicalUsers = async (): Promise<UserProfile[]> => {
 const getAllCanonicalCompanies = async (): Promise<any[]> => {
   try {
     const supabase = createClient();
-    const { data } = await supabase.from('companies').select('*');
+    const { data } = await supabase
+      .from('companies')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(50);
     return (data || []).map((c: any) => ({
       companyId: c.id,
       companyName: c.name,

@@ -22,6 +22,7 @@ import {
 export default function GodfatherCommandCentrePage() {
   const { users, companies, auctions, cases } = useGodfatherData();
   const { operator, environment } = useGodfatherAuth();
+  const openReportsCount = (cases || []).filter((c: any) => c.status !== 'resolved' && c.status !== 'closed').length;
 
   const [activeTab, setActiveTab] = useState<'activity' | 'users' | 'companies' | 'commerce'>('activity');
   const [transactions, setTransactions] = useState<any[]>([]);
@@ -332,7 +333,7 @@ export default function GodfatherCommandCentrePage() {
         </Link>
         <Link href="/godfather/support" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
           <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>SUPPORT CASES</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{cases.length}</div>
+          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{openReportsCount}</div>
         </Link>
         <Link href="/godfather/security/events" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
           <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>SECURITY EVENTS</small>

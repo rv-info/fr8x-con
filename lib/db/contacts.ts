@@ -236,7 +236,7 @@ export async function createContact(userId: string, payload: Partial<ContactReco
     name: payload.name?.trim() || 'New Contact',
     email: payload.email?.trim() || null,
     phone: payload.phone?.trim() || null,
-    company: payload.company?.trim() || 'Enterprise Logistics',
+    company: payload.company?.trim() || '',
     designation: payload.designation?.trim() || 'Trade Representative',
     category: payload.category || 'Freight Forwarder',
     status: payload.status || 'offline',

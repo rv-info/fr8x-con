@@ -126,7 +126,7 @@ export async function savePost(post: any): Promise<PostRow> {
     author_uid: authorUid,                            // FK → auth.users (required)
     author_id: authorUid,                             // Legacy alias column
     author_name: post.authorName || post.author_name || post.author || 'FR8X Member',
-    author_company: post.authorCompany || post.author_company || post.company || 'Enterprise',
+    author_company: post.authorCompany || post.author_company || post.company || '',
     title: post.title || null,
     author_avatar: post.authorAvatar || post.author_avatar || null,
     content: post.content || post.text || '',

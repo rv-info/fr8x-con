@@ -68,9 +68,12 @@ export function MobileNav() {
     }
   }, [showMoreSheet, closeMoreSheet, openMoreSheet]);
 
-  // Handle Android Back button (popstate) and Escape key
+  // Handle Android Back button (popstate), Escape key, and background scroll lock
   useEffect(() => {
     if (!showMoreSheet) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const handlePopState = () => {
       setShowMoreSheet(false);
@@ -86,6 +89,7 @@ export function MobileNav() {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener('popstate', handlePopState);
       window.removeEventListener('keydown', handleKeyDown);
     };

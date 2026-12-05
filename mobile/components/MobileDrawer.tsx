@@ -90,7 +90,7 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
                 src="/ART/LOGOS/fr8x.svg"
                 alt="FR8X"
                 onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/ART/LOGOS/logo_primary.png';
+                  (e.currentTarget as HTMLImageElement).src = '/ART/LOGOS/logo_primary.svg';
                 }}
               />
             </div>

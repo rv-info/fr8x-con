@@ -607,7 +607,7 @@ class ServerSecurityStore {
         passwordHash: '',
         salt: '',
         displayName: resolveDisplayName(updates, 'Enterprise Member'),
-        company: updates.company || 'Enterprise Logistics Co.',
+        company: updates.company || '',
         companyId: updates.companyId || `CMP-${Math.floor(10000 + Math.random() * 90000)}`,
         role: 'user',
         status: 'active',

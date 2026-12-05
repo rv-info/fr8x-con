@@ -804,7 +804,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                     Entity Legal Name
                   </div>
                   <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
-                    {profile.company_name || profile.company || 'Enterprise Freight Entity'}
+                    {profile.company_name || profile.company || 'Company not provided'}
                   </div>
                 </div>
 

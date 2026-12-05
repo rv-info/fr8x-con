@@ -63,7 +63,6 @@ import {
   MessageCircle,
   Sparkles,
   Loader2,
-  Menu,
   Plus,
   ArrowRight,
   CornerDownLeft,
@@ -1294,17 +1293,26 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
       )}
 
       <header className="top" style={{ backgroundColor: 'var(--surface-primary, #FFFFFF)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', fontFamily: "var(--font-family-primary)", fontSize: '12px', height: '48px', boxSizing: 'border-box' }}>
-        {/* Left Section: Mobile navigation, breadcrumbs, and global search */}
+        {/* Left Section: Mobile brand link, breadcrumbs, and global search */}
         <div className="top-left-section" style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flexShrink: 1 }}>
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            aria-label="Open navigation menu"
-            title="Open navigation menu"
-            onClick={onMobileMenuClick}
+          <Link
+            href="/"
+            className="mobile-brand-icon-link mobile-only"
+            aria-label="FR8X Connect Home"
+            title="FR8X Connect Home"
           >
-            <Menu size={19} aria-hidden="true" />
-          </button>
+            <img
+              src="/ART/LOGOS/fr8x.svg"
+              alt="FR8X"
+              width={28}
+              height={28}
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = '/ART/LOGOS/logo_primary.svg';
+                // Fallback alias: /FR8X ICON.png
+              }}
+              style={{ display: 'block', objectFit: 'contain' }}
+            />
+          </Link>
 
           {/* Vertical Separator - Desktop */}
           <div className="desktop-only" style={{ width: '1px', height: '18px', background: 'var(--border-subtle, #E5EAF0)', flexShrink: 0 }} />
@@ -2423,7 +2431,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           ) : (
                             <Building2 size={12} style={{ color: 'var(--accent-primary, #1769AA)', flexShrink: 0 }} />
                           )}
-                          <span>{user.company || 'Enterprise Logistics'}</span>
+                          <span>{user.company || user.companyName || 'Company not set'}</span>
                         </small>
                         <div style={{ marginTop: '6px', display: 'flex', gap: '6px', alignItems: 'center' }}>
                           <span

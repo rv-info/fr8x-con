@@ -9,6 +9,7 @@ import { useData } from '@/lib/context/DataContext';
 import { GoldenTick } from '@/components/ui/GoldenTick';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { NavigationIcon, NavIconName } from '@/components/ui/NavigationIcon';
+import { normalizeCompanyName } from '@/lib/company-identity';
 
 interface SidebarProps {
   isCollapsed: boolean;
@@ -149,7 +150,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
               display: 'block',
             }}
             onError={(e) => {
-              (e.currentTarget as HTMLImageElement).src = '/ART/LOGOS/logo_primary.png';
+              (e.currentTarget as HTMLImageElement).src = '/ART/LOGOS/logo_primary.svg';
             }}
           />
           <span
@@ -172,15 +173,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
         <div className="workspace">
           <small>Workspace</small>
           <strong>
-            {(() => {
-              const raw = (user.company || '').trim();
-              if (!raw || /^CMP-\d+$/i.test(raw)) {
-                return (user.companyName && !/^CMP-\d+$/i.test(user.companyName))
-                  ? user.companyName
-                  : 'SYB INTERNATIONAL';
-              }
-              return raw;
-            })()}
+            {normalizeCompanyName(user.company, user.companyName) || 'Company not set'}
           </strong>
         </div>
       )}

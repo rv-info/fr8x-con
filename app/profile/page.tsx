@@ -29,6 +29,7 @@ import {
   maskStatutory,
 } from '@/lib/connections';
 import { resolveDisplayName } from '@/lib/utils';
+import { normalizeCompanyName } from '@/lib/company-identity';
 import { AUTHORITATIVE_SUBSCRIPTION_CATALOG } from '@/lib/billing/subscription-catalog';
 import { normalizeAssociationName } from '@/lib/utils/associations';
 import { profileService } from '@/lib/supabase/db';
@@ -356,7 +357,7 @@ export default function ProfilePage() {
       if (user.lastName) setLastName(user.lastName);
       if (user.designation) setDesignation(user.designation);
       if (user.mobile || (user as any).phone) setMobile(user.mobile || (user as any).phone);
-      if (user.company) setCompany(user.company);
+      setCompany(normalizeCompanyName(user.company, user.companyName));
       if (user.summary) setSummary(user.summary);
       if (user.city) setCity(user.city);
       if (user.state) setStateName(user.state);
@@ -437,7 +438,7 @@ export default function ProfilePage() {
   const [editMobile, setEditMobile] = useState(user.mobile || '');
   const [editWhatsapp, setEditWhatsapp] = useState((user as any).whatsappSameAsMobile !== false);
   const [editCompany, setEditCompany] = useState(
-    user.companyName || (user.company && !user.company.startsWith('CMP-') ? user.company : '') || company || 'SYB INTERNATIONAL'
+    normalizeCompanyName(user.company, user.companyName, company)
   );
   const [editDesignation, setEditDesignation] = useState(user.designation || designation || '');
   const [editAvatarUrl, setEditAvatarUrl] = useState<string | null>(user.avatarUrl ? user.avatarUrl : null);
@@ -503,7 +504,7 @@ export default function ProfilePage() {
     setEditEmail(user.email || '');
     setEditPersonId(user.uid || '');
     setEditCompany(
-      user.companyName || (user.company && !user.company.startsWith('CMP-') ? user.company : '') || company || 'SYB INTERNATIONAL'
+      normalizeCompanyName(user.company, user.companyName, company)
     );
     setEditDepartment((user as any).department || user.department || 'Ocean & Multimodal Freight Operations');
     const initMobile = user.mobile || mobile || (user as any).phone || '';
@@ -797,6 +798,7 @@ export default function ProfilePage() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
+    let isCurrentUser = true;
     const resolvedUid = user.uid || user.email || localStorage.getItem('fr8x_active_user_uid');
     if (!resolvedUid) return;
     const storageKey = resolvedUid;
@@ -840,8 +842,8 @@ export default function ProfilePage() {
 
     // 2. Authoritative live fetch from Supabase PostgreSQL
     if (user.uid) {
-      profileService.getProfile(user.uid).then((u) => {
-        if (u) {
+      profileService.getProfile(user.uid, user.email).then((u) => {
+        if (isCurrentUser && u) {
           if (Array.isArray(u.experiences) && u.experiences.length > 0) setExperiences(u.experiences);
           if (Array.isArray(u.educations) && u.educations.length > 0) setEducations(u.educations);
           if (Array.isArray(u.certifications) && u.certifications.length > 0) setCertifications(u.certifications);
@@ -855,11 +857,14 @@ export default function ProfilePage() {
           if (u.country) setCountry(u.country);
           if (u.formattedAddress) setFormattedAddress(u.formattedAddress);
           if (u.mobile || (u as any).phone) setMobile(u.mobile || (u as any).phone);
-          if (u.company) setCompany(u.company);
+          setCompany(normalizeCompanyName(u.company, u.companyName));
           if (u.summary) setSummary(u.summary);
         }
       }).catch((err) => console.warn('[Profile] Error loading profile from Supabase:', err));
     }
+    return () => {
+      isCurrentUser = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user.uid, user.email]);
 
@@ -870,7 +875,7 @@ export default function ProfilePage() {
     if (user.lastName) setLastName(user.lastName);
     if (user.designation) setDesignation(user.designation);
     if (user.mobile) setMobile(user.mobile);
-    if (user.company) setCompany(user.company);
+    setCompany(normalizeCompanyName(user.company, user.companyName));
     if (user.summary) setSummary(user.summary);
     if (user.city) setCity(user.city);
     if (user.state) setStateName(user.state);
@@ -894,10 +899,7 @@ export default function ProfilePage() {
         setEditPersonId(canonicalUid);
       }
       if ((user as any).department) setEditDepartment((user as any).department);
-      if (user.company || user.companyName) {
-        const c = user.companyName || (user.company && !user.company.startsWith('CMP-') ? user.company : '');
-        if (c) setEditCompany(c);
-      }
+      setEditCompany(normalizeCompanyName(user.company, user.companyName));
       if (user.designation) setEditDesignation(user.designation);
       if (user.city) setEditCity(user.city);
       if (user.state) setEditState(user.state);
@@ -1110,7 +1112,7 @@ export default function ProfilePage() {
     let score = 0;
     const hasFullName = (firstName && lastName) || (user.displayName && user.displayName.trim().length > 3) || Boolean(user.firstName);
     if (hasFullName) score += 15;
-    if ((company || user.company) && (designation || user.designation)) score += 15;
+    if (normalizeCompanyName(company, user.company, user.companyName) && (designation || user.designation)) score += 15;
     const currentAvatar = avatarUrl || user.avatarUrl || (typeof window !== 'undefined' ? (localStorage.getItem(`fr8x_user_avatar_${userStorageKey}`) || localStorage.getItem('fr8x_user_avatar')) : null);
     const currentLogo = companyLogoUrl || user.companyLogoUrl || (typeof window !== 'undefined' ? (localStorage.getItem(`fr8x_user_logo_${userStorageKey}`) || localStorage.getItem('fr8x_user_logo')) : null);
     if (currentAvatar) score += 10;
@@ -1218,12 +1220,14 @@ export default function ProfilePage() {
         return;
       }
 
-      // 2. Update local state strictly from confirmed database values
+      // 2. Update local state strictly from confirmed database values (without re-persisting)
       const confirmedUser = updateResult.user;
-      updateUser(confirmedUser);
+      updateUser(confirmedUser, { skipPersist: true });
 
       setFirstName(confirmedUser.firstName || firstName);
       setLastName(confirmedUser.lastName || lastName);
+      setCompany(normalizeCompanyName(confirmedUser.company, confirmedUser.companyName, company));
+      setEditCompany(normalizeCompanyName(confirmedUser.company, confirmedUser.companyName, company));
       setMobile(confirmedUser.mobile || confirmedUser.phone || mobile);
       setDesignation(confirmedUser.designation || designation);
       setCity(confirmedUser.city || city);
@@ -1259,7 +1263,7 @@ export default function ProfilePage() {
     } else {
       setEditingRecordId(null);
       setExpTitle('');
-      setExpCompany(company || user.company);
+      setExpCompany(normalizeCompanyName(company, user.company, user.companyName));
       setExpLocation(`${city}, ${country}`);
       setExpEmpType('Full-time');
       setExpStart('Jan 2022');
@@ -2076,7 +2080,7 @@ export default function ProfilePage() {
 
       {/* Executive Hero Banner Card with Profile Picture & Company Logo Uploads */}
       <div
-        className="card"
+        className="card profile-hero-card"
         style={{
           padding: '22px 24px',
           background: 'var(--card)',
@@ -2085,11 +2089,11 @@ export default function ProfilePage() {
           borderRadius: '8px',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
+        <div className="profile-hero-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
           {/* Avatar + Background CO Symbol + User Info */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap' }}>
+          <div className="profile-hero-identity" style={{ display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap', minWidth: 0, flex: '1 1 320px' }}>
             {/* DUAL MEDIA CONTROLS: 1. Profile Picture & 2. Company Logo (Identical 88px x 88px Balanced Architecture) */}
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', flexWrap: 'wrap' }}>
+            <div className="profile-hero-media" style={{ display: 'flex', alignItems: 'flex-start', gap: '20px', flexWrap: 'wrap', flexShrink: 0 }}>
               {/* Media Box 1: Profile Picture */}
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
                 <div
@@ -2401,13 +2405,7 @@ export default function ProfilePage() {
                       style={{ width: '16px', height: '16px', objectFit: 'contain', borderRadius: '3px' }}
                     />
                   )}
-                  {(() => {
-                    const c = (company || user.company || '').trim();
-                    if (!c || /^CMP-\d+$/i.test(c)) {
-                      return user.companyName && !/^CMP-\d+$/i.test(user.companyName) ? user.companyName : 'SYB INTERNATIONAL';
-                    }
-                    return c;
-                  })()}
+                  {normalizeCompanyName(company, user.company, user.companyName) || 'Company name not provided'}
                 </span>
                 {(user.department || editDepartment) && (
                   <span className="badge gray" style={{ fontSize: '10.5px', padding: '1px 7px', fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
@@ -2470,12 +2468,12 @@ export default function ProfilePage() {
               </div>
 
               {/* Enterprise Profile Identity Notice */}
-              <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', background: 'var(--surface-secondary, #F9FAFB)', padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--accent-primary, #006B68)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <div className="profile-identity-notice" style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', background: 'var(--surface-secondary, #F9FAFB)', padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
+                <span style={{ fontSize: '11px', color: 'var(--accent-primary, #006B68)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}>
                   <ShieldCheck size={12} color="#0284c7" />
                   <span>Enterprise Profile Identity:</span>
                 </span>
-                <span style={{ fontSize: '11px', color: 'var(--fr8x-muted)' }}>
+                <span style={{ fontSize: '11px', color: 'var(--fr8x-muted)', minWidth: 0 }}>
                   All attributes are directly editable. Click <b>&ldquo;Edit Profile Details&rdquo;</b> above to change your Designation, Mobile / WhatsApp, or Location anytime.
                 </span>
               </div>
@@ -2484,8 +2482,8 @@ export default function ProfilePage() {
           </div>
 
           {/* Profile Completeness Score */}
-          <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
-            <div style={{ minWidth: '190px', background: 'var(--surface-primary, #FFFFFF)', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--fr8x-outline)' }}>
+          <div className="profile-hero-completeness" style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+            <div style={{ minWidth: '190px', width: '100%', background: 'var(--surface-primary, #FFFFFF)', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--fr8x-outline)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--fr8x-text)' }}>Profile Completeness</span>
                 <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--fr8x-text)' }}>{completeness}%</span>
@@ -3503,7 +3501,7 @@ export default function ProfilePage() {
                     {resolveDisplayName({ firstName, lastName, displayName: user.displayName, email: user.email }, 'Enterprise Member')}
                   </div>
                   <div style={{ fontSize: '11px', color: 'var(--fr8x-muted)' }}>
-                    {designation || user.designation} at <b>{company || user.company}</b>
+                    {designation || user.designation} at <b>{normalizeCompanyName(company, user.company, user.companyName) || 'Company name not provided'}</b>
                   </div>
                 </div>
               </div>
@@ -3877,7 +3875,7 @@ export default function ProfilePage() {
                       Registered Company & Statutory Address
                     </span>
                     <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--ink)' }}>
-                      {user.company || 'Enterprise Entity'}
+                      {normalizeCompanyName(user.company, user.companyName) || 'Company name not provided'}
                     </div>
                     <div style={{ fontSize: '11px', color: 'var(--mut)', marginTop: '1px' }}>
                       {formattedAddress || (city ? `${city}, ${stateName || ''} ${country || ''}` : 'Address based on corporate profile')}
@@ -4159,16 +4157,13 @@ export default function ProfilePage() {
               let newPendingCompany = user.pendingCompany;
               let newPendingEmail = user.pendingEmail;
               let newTransferRequestId = user.transferRequestId;
-              let finalCompany = editCompany.trim() || user.companyName || user.company || 'SYB INTERNATIONAL';
-              if (finalCompany.startsWith('CMP-') && user.companyName && !user.companyName.startsWith('CMP-')) {
-                finalCompany = user.companyName;
-              }
+              let finalCompany = normalizeCompanyName(editCompany, user.companyName, user.company);
               let finalEmail = editEmail.trim();
               const finalUid = editPersonId.trim() || user.uid;
 
               if (isChangingCompany && transferTargetCompany.trim()) {
                 if (transferMethod === 'self') {
-                  finalCompany = transferTargetCompany.trim();
+                  finalCompany = normalizeCompanyName(transferTargetCompany);
                   finalEmail = transferTargetEmail.trim() || editEmail.trim();
                   newCompanyTransferStatus = 'verified';
                   setCompany(finalCompany);
@@ -4181,6 +4176,11 @@ export default function ProfilePage() {
                   newTransferRequestId = ticket;
                   toast(`Corporate transfer docket ${ticket} submitted for Godfather Governance review.`);
                 }
+              }
+
+              if (!normalizeCompanyName(finalCompany)) {
+                toast('Enter the registered company name before saving this profile.');
+                return;
               }
 
               setIsSavingIdentity(true);
@@ -4268,14 +4268,14 @@ export default function ProfilePage() {
                   return;
                 }
 
-                // Update UI state strictly from confirmed database values
+                // Update UI state strictly from confirmed database values (without re-persisting)
                 const confirmedUser = updateResult.user;
-                updateUser(confirmedUser);
+                updateUser(confirmedUser, { skipPersist: true });
 
                 setFirstName(confirmedUser.firstName || editFirstName);
                 setLastName(confirmedUser.lastName || editLastName);
-                setCompany(confirmedUser.company || finalCompany);
-                setEditCompany(confirmedUser.company || finalCompany);
+                setCompany(normalizeCompanyName(confirmedUser.company, confirmedUser.companyName, finalCompany));
+                setEditCompany(normalizeCompanyName(confirmedUser.company, confirmedUser.companyName, finalCompany));
                 setMobile(confirmedUser.mobile || confirmedUser.phone || finalMobile);
                 setDesignation(confirmedUser.designation || finalDesig);
                 setCity(confirmedUser.city || editCity);
@@ -4735,12 +4735,12 @@ export default function ProfilePage() {
                     className="input"
                     value={editCompany}
                     onChange={(e) => setEditCompany(e.target.value)}
-                    placeholder="e.g. SYB INTERNATIONAL"
+                    placeholder="Enter your registered company name"
                     required
                     style={{ fontWeight: 600, fontSize: '13px' }}
                   />
                   <small style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', marginTop: '3px', display: 'block' }}>
-                    Enter your verified legal entity name (e.g. SYB INTERNATIONAL). Internal system IDs ({user.companyId || 'CMP-XXXXX'}) are reserved for database indexing.
+                    Enter the legal company name associated with this account. Internal company IDs are used for database relationships and are not displayed as company names.
                   </small>
                 </div>
               </div>

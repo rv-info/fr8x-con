@@ -173,32 +173,39 @@ export async function GET(req: NextRequest) {
       return res;
     }
 
-    let userData = verified.payload;
+    let userData: any = verified.payload;
     try {
-      const latestUser = serverSecurityStore.getUser(verified.payload.uid) || serverSecurityStore.getUserByEmailOrUid(verified.payload.uid);
+      const { getUserByIdentifier } = await import('@/lib/db/users');
+      const { normalizeCompanyName } = await import('@/lib/company-identity');
+      const lookupId = verified.payload.uid || verified.payload.email;
+      const dbUser = lookupId ? await getUserByIdentifier(lookupId).catch(() => null) : null;
+      const latestUser = dbUser || (lookupId ? (serverSecurityStore.getUser(lookupId) || serverSecurityStore.getUserByEmailOrUid(lookupId)) : null);
       if (latestUser) {
         const u = latestUser as any;
+        const resolvedCompany = normalizeCompanyName(u.company_name, u.company, u.companyName, verified.payload.company);
         userData = {
           ...verified.payload,
-          displayName: u.displayName || verified.payload.displayName,
-          firstName: u.firstName || verified.payload.firstName,
-          lastName: u.lastName || verified.payload.lastName,
-          company: u.company || verified.payload.company,
-          companyId: u.companyId || verified.payload.companyId,
+          uid: u.uid || u.id || verified.payload.uid,
+          email: u.email || verified.payload.email,
+          displayName: u.display_name || u.displayName || verified.payload.displayName,
+          firstName: u.first_name || u.firstName || verified.payload.firstName,
+          lastName: u.last_name || u.lastName || verified.payload.lastName,
+          company: resolvedCompany,
+          companyId: u.company_id || u.companyId || verified.payload.companyId || '',
           role: u.role || verified.payload.role,
           mobile: u.mobile || u.phone || '',
           phone: u.mobile || u.phone || '',
           designation: u.designation || '',
-          location: u.location || [u.city, u.state, u.country].filter(Boolean).join(', ') || u.formattedAddress || u.address || '',
-          formattedAddress: u.formattedAddress || u.address || '',
-          address: u.formattedAddress || u.address || '',
+          location: u.location || [u.city, u.state, u.country].filter(Boolean).join(', ') || u.formatted_address || u.formattedAddress || u.address || '',
+          formattedAddress: u.formatted_address || u.formattedAddress || u.address || '',
+          address: u.formatted_address || u.formattedAddress || u.address || '',
           city: u.city || '',
           state: u.state || '',
           country: u.country || '',
           plan: u.plan || verified.payload.plan,
-          avatarUrl: u.avatarUrl || verified.payload.avatarUrl,
-          hasGoldenTick: u.hasGoldenTick,
-          status: u.status,
+          avatarUrl: u.avatar_url || u.avatarUrl || verified.payload.avatarUrl,
+          hasGoldenTick: Boolean(u.has_golden_tick ?? u.hasGoldenTick),
+          status: u.status || verified.payload.status,
         };
       }
     } catch {}

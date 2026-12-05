@@ -4,43 +4,83 @@ import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, ArrowLeft, Scale, Globe, FileText, AlertTriangle, Building2, CreditCard, Lock } from 'lucide-react';
 import { Footer } from '@/components/layout/Footer';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export default function TermsPage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--app-bg, #FFFFFF)', padding: '0 0 80px' }}>
       {/* Header */}
-      <div style={{
-        background: 'var(--surface-primary, #FFFFFF)',
-        borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
-        padding: '18px 0',
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
-        backdropFilter: 'blur(12px)',
-      }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto', padding: '0 24px', display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <Link href="/register" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-secondary, #64748B)', textDecoration: 'none', fontSize: '13px', fontWeight: 600 }}>
-            <ArrowLeft size={16} /> Back to Registration
-          </Link>
-          <div style={{ flex: 1, textAlign: 'center' }}>
-            <div style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary, #1F2937)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+      <header
+        className="legal-sticky-header"
+        style={{
+          background: 'rgba(255, 255, 255, 0.96)',
+          borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
+          padding: '10px 16px',
+          position: 'sticky',
+          top: 0,
+          zIndex: 50,
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+        }}
+      >
+        <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'nowrap' }}>
+          <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', flexShrink: 0 }}>
+            <BrandLogo size={26} />
+            <span style={{ fontSize: '17px', fontWeight: 900, color: 'var(--accent-primary, #006B68)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
               FR8X
-            </div>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--color-success, #15803D)', fontSize: '12px', fontWeight: 700 }}>
-            <ShieldCheck size={14} /> Legally Binding
+            </span>
+          </Link>
+
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', flexShrink: 0 }}>
+            <Link
+              href="/privacy"
+              style={{
+                color: 'var(--accent-primary, #006B68)',
+                fontWeight: 600,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                textDecoration: 'none',
+                padding: '6px 10px',
+                borderRadius: '6px',
+                border: '1px solid var(--border-default, #D9DEE5)',
+                background: 'var(--surface-primary, #FFFFFF)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <Lock size={14} /> Privacy
+            </Link>
+            <Link
+              href="/register"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                color: 'var(--text-primary, #1F2937)',
+                textDecoration: 'none',
+                fontSize: '12px',
+                fontWeight: 600,
+                padding: '6px 10px',
+                borderRadius: '6px',
+                border: '1px solid var(--border-default, #D9DEE5)',
+                background: 'var(--surface-secondary, #F9FAFB)',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <ArrowLeft size={14} /> Back
+            </Link>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Document */}
-      <div style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 24px' }}>
+      <div style={{ maxWidth: '900px', margin: '0 auto', padding: 'clamp(16px, 4vw, 40px) clamp(12px, 3vw, 24px)' }}>
         {/* Title Block */}
         <div style={{
           background: 'var(--surface-primary, #FFFFFF)',
           border: '1px solid var(--border-subtle, #E5E7EB)',
           borderRadius: '16px',
-          padding: '36px 40px',
+          padding: 'clamp(18px, 4vw, 36px) clamp(16px, 4vw, 40px)',
           marginBottom: '32px',
           position: 'relative',
           overflow: 'hidden',

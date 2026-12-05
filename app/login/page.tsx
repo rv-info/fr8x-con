@@ -41,13 +41,13 @@ function LiveClockPanel() {
 
   const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const currentTime = now || new Date(2026, 9, 17, 10, 0, 0);
-  const mm = String(currentTime.getMinutes()).padStart(2,'0');
-  const ss = String(currentTime.getSeconds()).padStart(2,'0');
-  const ampm = currentTime.getHours() >= 12 ? 'PM' : 'AM';
-  const h12 = currentTime.getHours() % 12 || 12;
-  const daysInMonth = new Date(currentTime.getFullYear(), currentTime.getMonth()+1, 0).getDate();
-  const firstDayOfMonth = new Date(currentTime.getFullYear(), currentTime.getMonth(), 1).getDay();
+  const currentTime = mounted && now ? now : new Date(Date.UTC(2026, 9, 17, 10, 0, 0));
+  const mm = mounted && now ? String(currentTime.getMinutes()).padStart(2,'0') : '00';
+  const ss = mounted && now ? String(currentTime.getSeconds()).padStart(2,'0') : '00';
+  const ampm = mounted && now ? (currentTime.getHours() >= 12 ? 'PM' : 'AM') : 'AM';
+  const h12 = mounted && now ? (currentTime.getHours() % 12 || 12) : 10;
+  const daysInMonth = mounted && now ? new Date(currentTime.getFullYear(), currentTime.getMonth()+1, 0).getDate() : 31;
+  const firstDayOfMonth = mounted && now ? new Date(currentTime.getFullYear(), currentTime.getMonth(), 1).getDay() : 4;
   const calDays: (number|null)[] = [];
   for (let i = 0; i < firstDayOfMonth; i++) calDays.push(null);
   for (let d = 1; d <= daysInMonth; d++) calDays.push(d);
@@ -97,7 +97,7 @@ function LiveClockPanel() {
           </div>
         </div>
         <div style={{ fontSize: '11px', color: 'var(--text-secondary, #646E78)', marginTop: '6px' }}>
-          {days[currentTime.getDay()]} · {months[currentTime.getMonth()]} {currentTime.getDate()}, {currentTime.getFullYear()}
+          {mounted && now ? `${days[now.getDay()]} · ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}` : 'Saturday · October 17, 2026'}
         </div>
       </div>
       <div
@@ -113,7 +113,7 @@ function LiveClockPanel() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '10px' }}>
           <Calendar size={13} color="var(--accent-primary, #26313A)" />
           <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #26313A)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-            {months[currentTime.getMonth()]} {currentTime.getFullYear()}
+            {mounted && now ? `${months[now.getMonth()]} ${now.getFullYear()}` : 'October 2026'}
           </span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '2px', textAlign: 'center' }}>
@@ -122,14 +122,16 @@ function LiveClockPanel() {
               {d}
             </div>
           ))}
-          {calDays.map((d, i) => (
+          {calDays.map((d, i) => {
+            const todayNum = mounted && now ? now.getDate() : 17;
+            return (
             <div
               key={i}
               style={{
                 fontSize: '10px',
-                fontWeight: d === currentTime.getDate() ? 700 : 500,
-                color: d === currentTime.getDate() ? '#F8FAFC' : d ? 'var(--text-primary, #26313A)' : 'transparent',
-                background: d === currentTime.getDate() ? 'var(--accent-primary, #26313A)' : 'transparent',
+                fontWeight: d === todayNum ? 700 : 500,
+                color: d === todayNum ? '#F8FAFC' : d ? 'var(--text-primary, #26313A)' : 'transparent',
+                background: d === todayNum ? 'var(--accent-primary, #26313A)' : 'transparent',
                 borderRadius: '6px',
                 padding: '3px 0',
                 transition: 'all 0.2s',
@@ -137,7 +139,8 @@ function LiveClockPanel() {
             >
               {d || ''}
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
@@ -440,7 +443,7 @@ export default function LoginPage() {
             actorRole: 'user',
             targetType: 'user',
             targetId: json.email || id,
-            targetLabel: json.company || 'Enterprise Logistics',
+            targetLabel: json.company || json.companyName || json.email || id,
             actionType: 'USER_LOGIN',
             reason: 'User authenticated into FR8X Workspace. Master Terms & Compliance Policy binding reaffirmed.',
             beforeSnapshot: null,
@@ -747,7 +750,7 @@ export default function LoginPage() {
               src="/ART/LOGOS/fr8x.svg"
               className="login-brand-logo"
               onError={(e) => {
-                e.currentTarget.src = '/ART/LOGOS/logo_primary.png';
+                e.currentTarget.src = '/ART/LOGOS/logo_primary.svg';
                 // Fallback alias: /FR8X ICON.png
               }}
               alt="FR8X"
@@ -1581,7 +1584,7 @@ export default function LoginPage() {
           pointer-events: none;
           width: 100%;
           height: 100%;
-          background: url('/ART/fr8x-login-background.svg') center / contain no-repeat;
+          background: url(/ART/fr8x-login-background.svg) center / contain no-repeat;
           opacity: 0.4;
         }
         .login-page-shell .login-card {

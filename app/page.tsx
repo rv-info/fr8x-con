@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/context/AuthContext';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 export default function RootPage() {
   const router = useRouter();
@@ -46,11 +47,7 @@ export default function RootPage() {
       }}
     >
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
-        <img
-          src="/ART/LOGOS/logo_primary.png"
-          alt="FR8X"
-          style={{ width: '32px', height: '32px', objectFit: 'contain', display: 'block', margin: '0 auto' }}
-        />
+        <BrandLogo size={34} style={{ margin: '0 auto' }} />
         <div style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--accent-primary, #006B68)', letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1 }}>
           FR8X
         </div>

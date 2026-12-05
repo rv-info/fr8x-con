@@ -24,3 +24,12 @@
 - Normalize database post rows into the feed and Nexus UI models before ranking or rendering.
 - Persist Nexus titles and backfill existing topic tags, publish visibility, and rate read policies.
 - Aggregate review rows into the company directory model expected by the Nexus page.
+
+## Phase 5 — Company identity across authentication and profile
+
+- Trace and remove fabricated company-name fallbacks from member identity surfaces.
+- Bind cached profile restoration to the current authenticated UID and clear it on logout.
+- Distinguish profile read errors from missing rows so transient reads cannot create placeholder company data.
+- Resolve legacy member profile rows by the authenticated email when necessary.
+- Prevent profile edits from persisting a fallback or internal company ID as the legal name.
+- Verify the login and profile code paths without changing production records.

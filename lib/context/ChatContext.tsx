@@ -67,7 +67,7 @@ function resolveCleanIdentity(
   providedDetails?: Partial<ChatContact>
 ): { name: string; company: string; role: string; avatarUrl?: string } {
   let name = providedDetails?.name && !isRawUUIDOrId(providedDetails.name) ? providedDetails.name : '';
-  const company = providedDetails?.company && !isRawUUIDOrId(providedDetails.company) ? providedDetails.company : 'Verified Logistics Provider';
+  const company = providedDetails?.company && !isRawUUIDOrId(providedDetails.company) ? providedDetails.company : '';
   const role = providedDetails?.role && !isRawUUIDOrId(providedDetails.role) ? providedDetails.role : 'Forwarding Specialist';
 
   if (!name && context?.title) {
@@ -374,7 +374,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             map.set(key, {
               id: m.uid,
               name: cleanName,
-              company: m.company || 'Verified Logistics Provider',
+              company: m.company || '',
               role: m.designation || 'Freight Specialist',
               avatarUrl: m.avatarUrl || existing?.avatarUrl,
               location: m.location || m.city || 'Global',
@@ -396,7 +396,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             map.set(key, {
               id: rawId,
               name: c.name || existing?.name || 'Verified Partner',
-              company: c.company || existing?.company || 'Verified Logistics Provider',
+              company: c.company || existing?.company || '',
               role: c.designation || existing?.role || 'Freight Specialist',
               avatarUrl: c.avatar_url || existing?.avatarUrl,
               location: c.location || existing?.location || 'Global',

@@ -7,6 +7,7 @@
 
 import { getDbClient } from '@/lib/supabase/server';
 import { JobRow } from '@/lib/supabase/types';
+import { normalizeCompanyName } from '@/lib/company-identity';
 
 export interface ContactEmailItem {
   email: string;
@@ -62,7 +63,7 @@ export function unpackJobData(row: any): any {
     ...extraMeta,
     id: row.id,
     title: row.title,
-    company: row.company_name || extraMeta.company || 'Enterprise Logistics',
+    company: normalizeCompanyName(row.company_name, extraMeta.company),
     companyId: row.company_id || extraMeta.companyId || null,
     location: row.location || 'Pan-India',
     employmentType: row.job_type || extraMeta.employmentType || 'Full-time',
@@ -142,7 +143,7 @@ export async function saveJob(job: any): Promise<any> {
     id: job.id || `job_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
     title: job.title || 'Logistics Opportunity',
     company_id: validCompanyId,
-    company_name: job.companyName || job.company_name || job.company || 'Enterprise Logistics',
+    company_name: normalizeCompanyName(job.companyName, job.company_name, job.company),
     location: job.location || null,
     job_type: job.jobType || job.job_type || job.employmentType || 'Full-time',
     description: packedDescription,
