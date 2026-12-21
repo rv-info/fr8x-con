@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 import { profileService } from '@/lib/supabase/db';
 import { resolveDisplayName } from '@/lib/utils';
 import { normalizeCompanyName } from '@/lib/company-identity';
+import { purgeClientHistoryOnLogout, replaceHistoryWithLogin } from '@/lib/auth/logoutCleanup';
 
 export const INITIAL_USERS: UserProfile[] = [];
 
@@ -302,9 +303,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setCurrentUser(null);
         currentUserRef.current = null;
         setUserStatusState('offline');
-        try {
-          localStorage.removeItem('fr8x_cached_user_profile');
-        } catch {}
+        purgeClientHistoryOnLogout();
       } else if (data.type === 'LOGIN' && data.uid) {
         const emailHint = currentUserRef.current?.uid === data.uid ? currentUserRef.current.email : undefined;
         const profile = await profileService.getProfile(data.uid, emailHint);
@@ -1016,19 +1015,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUserStatusState('offline');
     clearRememberedEmail();
 
+    purgeClientHistoryOnLogout();
+
     try {
-      localStorage.removeItem(ACTIVE_SESSION_KEY);
-      localStorage.removeItem(SESSION_START_KEY);
-      localStorage.removeItem(LAST_ACTIVITY_KEY);
-      localStorage.removeItem('fr8x_device_session_id');
-      localStorage.removeItem('fr8x_cached_user_profile');
-      // Purge any account-scoped cached keys while preserving device ID
-      for (const k of Object.keys(localStorage)) {
-        if (k.startsWith('fr8x_') && k !== 'fr8x_device_id' && k !== STATUS_KEY) {
-          localStorage.removeItem(k);
-        }
-      }
-      localStorage.setItem(STATUS_KEY, 'offline');
       if (typeof window !== 'undefined' && 'BroadcastChannel' in window) {
         const bc = new BroadcastChannel('fr8x_auth_sync');
         bc.postMessage({ type: 'LOGOUT' });
@@ -1036,8 +1025,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     } catch {}
 
-    if (reason && typeof window !== 'undefined' && !window.location.pathname.startsWith('/login') && !window.location.pathname.startsWith('/register')) {
-      window.location.href = `/login?reason=${encodeURIComponent(reason)}`;
+    if (typeof window !== 'undefined' && !window.location.pathname.startsWith('/login') && !window.location.pathname.startsWith('/register')) {
+      const target = reason ? `/login?reason=${encodeURIComponent(reason)}` : '/login';
+      replaceHistoryWithLogin(target);
     }
   };
 

@@ -57,6 +57,7 @@ import {
 } from '@/lib/cache/indexedDBCache';
 import { CONNECTIONS_CHANGED_EVENT, syncConnectionsFromServer, getClientAuthHeaders } from '@/lib/connections';
 import { HardenedRealtimeManager } from '@/lib/supabase/realtime';
+import { FR8XLiveSyncEngine } from '@/lib/sync/FR8XLiveSyncEngine';
 import { resolveAuctionLifecycleStatus } from '@/lib/auctions/lifecycle';
 
 // Supabase DBMS Bridge Functions replacing legacy Firestore helpers
@@ -872,45 +873,134 @@ export function DataProvider({ children }: { children: ReactNode }) {
     };
   }, [user?.uid, refreshNotifications]);
 
-  // Supabase Realtime Listener for Connections & Notifications
-  // Keep the shared jobs directory current across users without requiring a page reload.
-  // Requests are bounded by the /api/jobs query limit and run only for visible tabs.
+  // FR8X LiveSync Engine: unified, zero-polling Realtime sync for feeds, rates, jobs, and nexus.
+  // Uses a single shared WebSocket channel, 600ms event coalescing, visibility gating,
+  // and bounded API refreshes so updates arrive reliably without impacting server load.
   useEffect(() => {
-    if (!user?.uid) return;
-    let inFlight = false;
+    if (!user?.uid) {
+      // Clear in-memory workspace state immediately on logout so a new login never sees stale data.
+      setPosts([]);
+      setRates([]);
+      setMyRates([]);
+      setJobs([]);
+      setTopics([]);
+      setReviews([]);
+      setCases([]);
+      setNotifications([]);
+      setAuctions([]);
+      return;
+    }
+
+    const activeUid = user.uid;
+    const authHeaders = () => getClientAuthHeaders(activeUid);
+
+    const syncFeeds = async () => {
+      const res = await fetch('/api/feed', { credentials: 'include', cache: 'no-store', headers: authHeaders() });
+      const data = res.ok ? await res.json() : null;
+      if (data?.success && Array.isArray(data.posts)) {
+        const apiPosts = data.posts.filter((p: FeedPost) => {
+          const id = String(p.id || '');
+          const author = String(p.author || '');
+          return !/^post-(?:[1-9]|1[0-9]|2[0-2])$/.test(id) && !DUMMY_PERSONAS.has(author);
+        });
+        setPosts((prev) => {
+          const map = new Map<string, FeedPost>();
+          prev
+            .filter((p) => !/^post-(?:[1-9]|1[0-9]|2[0-2])$/.test(String(p.id)) && !DUMMY_PERSONAS.has(String(p.author)) && canViewSharedContent(p, activeUid))
+            .forEach((p) => map.set(String(p.id), p));
+          apiPosts.forEach((p: FeedPost) => map.set(String(p.id), p));
+          const merged = Array.from(map.values());
+          try { localStorage.setItem('fr8x_feed_posts', JSON.stringify(merged)); } catch {}
+          return merged;
+        });
+      }
+    };
+
+    const syncRates = async () => {
+      const res = await fetch('/api/rates?limit=50&offset=0', { credentials: 'include', cache: 'no-store', headers: authHeaders() });
+      const data = res.ok ? await res.json() : null;
+      if (data?.success && Array.isArray(data.rates)) {
+        const apiRates = data.rates.filter((r: RateItem) => !isDummyRate(r));
+        setHasMoreRates(Boolean(data.hasMore));
+        setNextRateOffset(Number(data.nextOffset) || apiRates.length);
+        setRates((prev) => {
+          const merged = new Map<string, RateItem>();
+          prev.filter((r) => !isDummyRate(r) && canViewSharedContent(r, activeUid)).forEach((r) => merged.set(r.id, r));
+          apiRates.forEach((r: RateItem) => merged.set(r.id, r));
+          const result = Array.from(merged.values());
+          try { localStorage.setItem('fr8x_rates', JSON.stringify(result)); } catch {}
+          return result;
+        });
+        setMyRates((prev) => {
+          const myFromApi = apiRates.filter((r: RateItem) => r.ownerUid === activeUid);
+          const merged = new Map<string, RateItem>();
+          prev.filter((r) => !isDummyRate(r) && r.ownerUid === activeUid).forEach((r) => merged.set(r.id, r));
+          myFromApi.forEach((r: RateItem) => merged.set(r.id, r));
+          const result = Array.from(merged.values());
+          try { localStorage.setItem('fr8x_my_rates', JSON.stringify(result)); } catch {}
+          return result;
+        });
+      }
+    };
+
     const syncJobs = async () => {
-      if (inFlight || document.visibilityState !== 'visible') return;
-      inFlight = true;
-      try {
-        const response = await fetch('/api/jobs', { credentials: 'include', cache: 'no-store', headers: getClientAuthHeaders(user.uid) });
-        const result = await response.json();
-        if (response.ok && result?.success && Array.isArray(result.jobs)) {
-          const freshJobs = result.jobs.filter((job: JobPost) => !isDummyJob(job));
-          setJobs(freshJobs);
-          try { localStorage.setItem('fr8x_jobs', JSON.stringify(freshJobs)); } catch {}
+      const response = await fetch('/api/jobs', { credentials: 'include', cache: 'no-store', headers: authHeaders() });
+      const result = response.ok ? await response.json() : null;
+      if (result?.success && Array.isArray(result.jobs)) {
+        const freshJobs = result.jobs.filter((job: JobPost) => !isDummyJob(job));
+        setJobs(freshJobs);
+        try { localStorage.setItem('fr8x_jobs', JSON.stringify(freshJobs)); } catch {}
+      }
+    };
+
+    const syncNexus = async () => {
+      const res = await fetch('/api/nexus', { credentials: 'include', cache: 'no-store', headers: authHeaders() });
+      const data = res.ok ? await res.json() : null;
+      if (data?.success) {
+        if (Array.isArray(data.topics)) {
+          const apiTopics = data.topics.filter((t: NexusTopic) => !isDummyNexusTopic(t));
+          setTopics((prev) => {
+            const map = new Map<string, NexusTopic>();
+            prev.filter((t) => !isDummyNexusTopic(t) && canViewSharedContent(t, activeUid)).forEach((t) => map.set(t.id, t));
+            apiTopics.forEach((t: NexusTopic) => map.set(t.id, t));
+            const merged = Array.from(map.values());
+            try { localStorage.setItem('fr8x_nexus_topics', JSON.stringify(merged)); } catch {}
+            return merged;
+          });
         }
-      } catch {
-        // Retain the last successfully loaded list during temporary network failures.
-      } finally { inFlight = false; }
+        if (Array.isArray(data.reviews)) {
+          const apiReviews = data.reviews.filter((r: CompanyReview) => !isDummyCompanyReview(r));
+          setReviews((prev) => {
+            const map = new Map<string, CompanyReview>();
+            prev.filter((r) => !isDummyCompanyReview(r)).forEach((r) => map.set(r.id, r));
+            apiReviews.forEach((r: CompanyReview) => map.set(r.id, r));
+            const merged = Array.from(map.values());
+            try { localStorage.setItem('fr8x_nexus_reviews', JSON.stringify(merged)); } catch {}
+            return merged;
+          });
+        }
+        if (Array.isArray(data.cases)) {
+          const apiCases = data.cases.filter((c: BlacklistCase) => !isDummyBlacklistCase(c) && canViewPrivateCase(c, activeUid, user?.role));
+          setCases((prev) => {
+            const map = new Map<string, BlacklistCase>();
+            prev.filter((c) => !isDummyBlacklistCase(c) && canViewPrivateCase(c, activeUid, user?.role)).forEach((c) => map.set(c.id, c));
+            apiCases.forEach((c: BlacklistCase) => map.set(c.id, c));
+            const merged = Array.from(map.values());
+            try { localStorage.setItem(userScopedStorageKey('fr8x_nexus_cases', activeUid), JSON.stringify(merged)); } catch {}
+            return merged;
+          });
+        }
+      }
     };
-    void syncJobs();
-    window.addEventListener('focus', syncJobs);
-    document.addEventListener('visibilitychange', syncJobs);
 
-    const supabase = createClient();
-    const jobsChannel = supabase
-      .channel('fr8x_jobs_live_sync')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'jobs' }, () => {
-        void syncJobs();
-      })
-      .subscribe();
-
-    return () => {
-      window.removeEventListener('focus', syncJobs);
-      document.removeEventListener('visibilitychange', syncJobs);
-      void supabase.removeChannel(jobsChannel);
-    };
-  }, [user?.uid]);
+    const liveSync = new FR8XLiveSyncEngine({ debounceMs: 600, focusCooldownMs: 30_000 });
+    return liveSync.start({
+      feeds: syncFeeds,
+      rates: syncRates,
+      jobs: syncJobs,
+      nexus: syncNexus,
+    });
+  }, [user?.uid, user?.role]);
 
   // Supabase Realtime Listener for Connections & Notifications
   useEffect(() => {

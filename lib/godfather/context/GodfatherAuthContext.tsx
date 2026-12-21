@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode } from
 import { GodfatherOperator, GodfatherRole } from '../types';
 import { ROLE_PERMISSIONS } from '../utils/audit';
 import { createClient } from '@/lib/supabase/client';
+import { purgeClientHistoryOnLogout } from '@/lib/auth/logoutCleanup';
 
 // ─── SINGLE AUTHORISED OPERATOR ──────────────────────────────────────────────
 // GODFATHER access is strictly limited to this one operator.
@@ -311,12 +312,7 @@ export function GodfatherAuthProvider({ children }: { children: ReactNode }) {
   const logoutOperator = () => {
     setIsAuthenticated(false);
     setStepUpVerifiedUntil(0);
-    try {
-      localStorage.removeItem('fr8x_godfather_operator_uid');
-      sessionStorage.removeItem('fr8x_godfather_auth');
-      localStorage.removeItem(GF_SESSION_START_KEY);
-      localStorage.removeItem(GF_LAST_ACTIVITY_KEY);
-    } catch {}
+    purgeClientHistoryOnLogout({ includeGodfather: true });
 
     if (typeof window !== 'undefined') {
       const supabase = createClient();
