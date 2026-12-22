@@ -40,8 +40,8 @@ const iconBoxStyle: React.CSSProperties = {
 };
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = 'October 16, 2026';
-  const policyVersion = 'v4.0.0-PROD';
+  const lastUpdated = '22 December 2026';
+  const policyVersion = 'v4.1.0';
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--app-bg, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontFamily: 'var(--font-family-primary)' }}>
@@ -132,10 +132,10 @@ export default function PrivacyPolicyPage() {
             }}
           >
             <ShieldCheck size={14} style={{ color: '#059669' }} />
-            DPDPA 2023 &amp; DPDP Rules 2025 Verified Compliance Architecture
+            Privacy notice designed to comply with DPDPA 2023 &amp; DPDP Rules 2025
           </div>
           <h1 style={{ fontSize: '26px', fontWeight: 900, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.02em', lineHeight: 1.25, margin: '0 0 10px' }}>
-            FR8X Comprehensive Privacy Documentation &amp; Data Governance System
+            FR8X Privacy Policy &amp; Data Governance
           </h1>
           <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: '13px', maxWidth: '780px', lineHeight: 1.55, margin: 0 }}>
             Legal Entity: <strong style={{ color: 'var(--text-primary, #1F2937)' }}>FR8X Technology Private Limited</strong> (Mumbai, Maharashtra, India).
@@ -150,7 +150,7 @@ export default function PrivacyPolicyPage() {
         {/* Policy Section Navigation Quick Links */}
         <div style={cardStyle}>
           <h3 style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-secondary, #64748B)', margin: '0 0 12px' }}>
-            Policy Navigation Directory (12 Statutory Governance Documents)
+            Policy Navigation Directory
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: '8px', fontSize: '12px' }}>
             {[
@@ -195,11 +195,11 @@ export default function PrivacyPolicyPage() {
             </div>
             <div>
               <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: 0 }}>1. Privacy Policy &amp; Data Protection Notice</h2>
-              <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', margin: '2px 0 0' }}>Core Public-Facing Legal Notice under India DPDPA 2023 &amp; Global Data Protection Laws</p>
+              <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', margin: '2px 0 0' }}>Privacy notice under India&rsquo;s Digital Personal Data Protection Act, 2023 (DPDPA)</p>
             </div>
           </div>
           <p style={{ color: 'var(--text-primary, #1F2937)', fontSize: '13px', lineHeight: 1.6, margin: '0 0 16px' }}>
-            FR8X Technology Private Limited operates an enterprise B2B platform connecting cargo shippers, freight forwarders, Non-Vessel Operating Common Carriers (NVOCCs), shipping lines, and logistics professionals. We respect the fundamental digital autonomy of our members and implement strict privacy-by-design principles across every query, API, and storage pipeline.
+            FR8X Technology Private Limited operates an enterprise B2B platform connecting cargo shippers, freight forwarders, Non-Vessel Operating Common Carriers (NVOCCs), shipping lines, and logistics professionals. This notice explains what personal data we process, why we process it, who we share it with, how long we keep it, and the rights you have. Our platform is designed with privacy and access controls in mind.
           </p>
 
           <h3 style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em', margin: '0 0 10px' }}>
@@ -242,14 +242,14 @@ export default function PrivacyPolicyPage() {
                   <td style={{ padding: '10px 12px', fontWeight: 600 }}>Messages &amp; Communications</td>
                   <td style={{ padding: '10px 12px' }}>Direct message text, quotation notes, trade negotiation attachments</td>
                   <td style={{ padding: '10px 12px' }}>Facilitating commercial logistics contracts between connected counterparties</td>
-                  <td style={{ padding: '10px 12px' }}>Strictly private to participants of accepted connections; RLS enforced</td>
+                  <td style={{ padding: '10px 12px' }}>Private to participants of accepted connections, subject to platform access controls</td>
                   <td style={{ padding: '10px 12px' }}>Retained while connection active; purged 90 days after mutual deletion</td>
                 </tr>
                 <tr>
                   <td style={{ padding: '10px 12px', fontWeight: 600 }}>Security &amp; Audit Logs</td>
                   <td style={{ padding: '10px 12px' }}>Hashed session tokens, IP address, user-agent, authentication timestamps, incident logs</td>
                   <td style={{ padding: '10px 12px' }}>Legitimate security interest, CERT-In compliance (Cyber Security Directions 2022)</td>
-                  <td style={{ padding: '10px 12px' }}>Confidential internal security stream; strictly PII-redacted</td>
+                  <td style={{ padding: '10px 12px' }}>Confidential internal security logs, access-restricted</td>
                   <td style={{ padding: '10px 12px' }}>180 Days (CERT-In statutory mandate for ICT logs)</td>
                 </tr>
               </tbody>
@@ -290,22 +290,46 @@ export default function PrivacyPolicyPage() {
             </div>
           </div>
           <p style={{ fontSize: '12.5px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.6, margin: '0 0 12px' }}>
-            FR8X does not use third-party behavioral advertising cookies, cross-site trackers, or data-broker pixels. We utilize only essential and functional state technologies:
+            FR8X does not use advertising cookies, cross-site behavioural trackers, or data-broker pixels. We use essential cookies needed to sign you in and keep the platform secure, functional browser storage for preferences and offline drafts, and a small number of third-party technologies from payment, hosting, font and image providers listed below. Because the cookies we set ourselves are essential to provide the service you request, we do not show a cookie consent banner; this section explains what is used and how you can control it.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
-            <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '12px', background: 'var(--surface-secondary, #F9FAFB)' }}>
-              <div style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px', fontSize: '12.5px' }}>Supabase Auth Session</div>
-              <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.45 }}>Secure, HttpOnly, SameSite=Lax JWT token cookies used exclusively to maintain authenticated platform sessions.</div>
-            </div>
-            <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '12px', background: 'var(--surface-secondary, #F9FAFB)' }}>
-              <div style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px', fontSize: '12.5px' }}>Local Storage (Client State)</div>
-              <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.45 }}>Stores UI preferences (sidebar collapse, dark/light theme, search filters, and client-side audit metadata).</div>
-            </div>
-            <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '12px', background: 'var(--surface-secondary, #F9FAFB)' }}>
-              <div style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px', fontSize: '12.5px' }}>IndexedDB Cache</div>
-              <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.45 }}>Local offline cache for active quotation drafts and trade directory records to improve response latency.</div>
-            </div>
+          <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', marginBottom: '12px' }}>
+            <table className="table" style={{ width: '100%', textAlign: 'left', fontSize: '12px', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--border-default, #D9DEE5)' }}>
+                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Name / Pattern</th>
+                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Provider</th>
+                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Purpose</th>
+                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Type</th>
+                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Duration</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['sb-<project>-auth-token (and related Supabase auth cookies)', 'Supabase (first-party on our domain)', 'Keeps you signed in and refreshes your authentication session', 'Essential', 'Session / until sign-out or token expiry'],
+                  ['fr8x_session', 'FR8X (first-party)', 'Platform session and security checks', 'Essential', 'Up to 2 hours'],
+                  ['fr8x_godfather_session', 'FR8X (first-party)', 'Administrator session for authorised FR8X staff only', 'Essential', 'Session'],
+                  ['Local storage preferences', 'FR8X (first-party, browser storage)', 'UI preferences such as theme, sidebar state and search filters', 'Functional', 'Until you clear browser storage'],
+                  ['IndexedDB cache', 'FR8X (first-party, browser storage)', 'Offline drafts and cached directory/quotation data to improve performance', 'Functional', 'Until cleared by the app or your browser'],
+                  ['Razorpay checkout cookies', 'Razorpay (third-party)', 'Payment processing, fraud prevention and checkout security when you pay', 'Essential for payments', 'Set by Razorpay; see Razorpay\u2019s cookie/privacy policy'],
+                  ['Cloudflare cookies / Web Analytics beacon', 'Cloudflare (third-party)', 'Security, bot management, performance and aggregate usage measurement', 'Essential / functional', 'Set by Cloudflare; typically session to 30 minutes for analytics, security cookies may persist longer'],
+                  ['Google Fonts (no cookie set by FR8X)', 'Google (third-party)', 'Font delivery; your IP address and browser details are sent to Google when fonts load', 'Functional', 'No FR8X cookie; Google may log the request'],
+                  ['Unsplash images (no cookie set by FR8X)', 'Unsplash (third-party)', 'Images displayed on some pages; your IP address is sent to Unsplash when an image loads', 'Functional', 'No FR8X cookie; Unsplash may log the request'],
+                ].map((row) => (
+                  <tr key={row[0]} style={{ borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
+                    {row.map((cell, i) => (
+                      <td key={i} style={{ padding: '10px 12px', fontWeight: i === 0 ? 600 : 400 }}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+          <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6, margin: '0 0 8px' }}>
+            <strong style={{ color: 'var(--text-primary, #1F2937)' }}>About authentication cookies:</strong> Supabase authentication cookies are accessible to FR8X&rsquo;s own browser code by design, because the web app needs them to maintain your session. They are not HttpOnly cookies. They are protected by Secure and SameSite attributes and short-lived access tokens, and you should sign out on shared devices.
+          </p>
+          <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6, margin: 0 }}>
+            <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Your controls:</strong> you can block or delete cookies and site data in your browser settings, and clear local storage / IndexedDB at any time. Blocking essential cookies will prevent sign-in and some platform features from working. To withdraw consent for optional processing, or to object to any processing described here, use your account settings where available or email <code>privacy@fr8x.in</code> (see Section 6).
+          </p>
         </section>
 
         {/* Section 4: Data Retention & Deletion Policy */}
@@ -316,21 +340,21 @@ export default function PrivacyPolicyPage() {
             </div>
             <div>
               <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: 0 }}>4. Data Retention &amp; Deletion Policy</h2>
-              <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', margin: '2px 0 0' }}>Statutory holding schedules and verified account purge workflows</p>
+              <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', margin: '2px 0 0' }}>Retention schedules and account deletion workflows</p>
             </div>
           </div>
           <p style={{ color: 'var(--text-primary, #1F2937)', fontSize: '13px', lineHeight: 1.6, margin: '0 0 12px' }}>
-            FR8X does not retain personal or commercial data indefinitely. We adhere strictly to statutory retention boundaries governed by applicable Indian commercial and international trade legislation:
+            FR8X does not retain personal or commercial data indefinitely. Retention periods below reflect applicable Indian commercial, tax, customs and cybersecurity requirements:
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12.5px', color: 'var(--text-secondary, #64748B)' }}>
             <div style={{ padding: '12px', borderLeft: '4px solid var(--accent-primary, #006B68)', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '0 8px 8px 0', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
               <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Statutory Tax &amp; Customs Records (7 Years):</strong> Invoices, shipping orders, bills of lading references, and GSTN/PAN records are preserved for 7 years pursuant to Section 36 of the Central Goods and Services Tax Act 2017 and Section 43 of the Indian Customs Act 1962.
             </div>
             <div style={{ padding: '12px', borderLeft: '4px solid #d97706', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '0 8px 8px 0', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-              <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Cybersecurity Logs (180 Days):</strong> In compliance with CERT-In directions under Section 70B of the Information Technology Act 2000, system access and authentication logs are retained for 180 days before automated cryptographic sanitization.
+              <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Cybersecurity Logs (180 Days):</strong> In compliance with CERT-In directions under Section 70B of the Information Technology Act 2000, system access and authentication logs are retained for 180 days before deletion or anonymisation.
             </div>
             <div style={{ padding: '12px', borderLeft: '4px solid #059669', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '0 8px 8px 0', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-              <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Account Deletion Workflow:</strong> Members may initiate account closure via Settings or by submitting an authenticated request to <code>privacy@fr8x.in</code>. Personal profile fields, avatars, and direct messaging records are purged within 30 days of verification, subject to mandatory statutory tax preservation.
+              <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Account Deletion Workflow:</strong> Members may initiate account closure via Settings or by submitting an authenticated request to <code>privacy@fr8x.in</code>. Personal profile fields, avatars, and direct messaging records are deleted within 30 days of verification, subject to mandatory statutory tax preservation.
             </div>
           </div>
         </section>
@@ -352,31 +376,31 @@ export default function PrivacyPolicyPage() {
                 <ShieldCheck size={15} style={{ color: '#059669' }} /> Encryption in Transit &amp; At Rest
               </h4>
               <p style={{ color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: 0 }}>
-                All client-server communications are enforced over TLS 1.3 with HSTS enabled. PostgreSQL databases and storage buckets enforce AES-256 at-rest encryption. One-time passcodes and sensitive authentication secrets use PBKDF2 with SHA-256 derivation.
+                Connections to FR8X are encrypted in transit using TLS, with HSTS enabled. Data stored with our infrastructure providers is encrypted at rest by those providers. Passwords and one-time passcodes are handled using industry-standard hashing and are never stored in plain text by FR8X.
               </p>
             </div>
             <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '14px', background: 'var(--surface-secondary, #F9FAFB)' }}>
               <h4 style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Server size={15} style={{ color: 'var(--accent-primary, #006B68)' }} /> PostgreSQL Row-Level Security (RLS)
+                <Server size={15} style={{ color: 'var(--accent-primary, #006B68)' }} /> Access Controls &amp; Row-Level Security
               </h4>
               <p style={{ color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: 0 }}>
-                Every sensitive data table enforces PostgreSQL Row Level Security. Data isolation is verified at the database query engine level, preventing cross-tenant leakage or parameter tampering even in the event of an API proxy misconfiguration.
+                We use authentication, role-based permissions and database access controls (including PostgreSQL Row Level Security where applicable) designed to limit each user to the data they are authorised to access.
               </p>
             </div>
             <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '14px', background: 'var(--surface-secondary, #F9FAFB)' }}>
               <h4 style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <AlertTriangle size={15} style={{ color: '#d97706' }} /> Quarantine &amp; Upload Scanning
+                <AlertTriangle size={15} style={{ color: '#d97706' }} /> Upload Checks
               </h4>
               <p style={{ color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: 0 }}>
-                Uploaded files are initially placed into an isolated quarantine zone (<code>PENDING_SCAN</code>). File bytes are inspected for magic signatures and scanned for malware before being marked <code>CLEAN</code> and accessible.
+                Uploaded files are subject to type, size and security checks before they are made available to other users, and access to uploaded documents is restricted to authorised users.
               </p>
             </div>
             <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '14px', background: 'var(--surface-secondary, #F9FAFB)' }}>
               <h4 style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 6px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <Eye size={15} style={{ color: '#7c3aed' }} /> Zero-Leakage PII Redaction
+                <Eye size={15} style={{ color: '#7c3aed' }} /> Security Logging &amp; Log Minimisation
               </h4>
               <p style={{ color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: 0 }}>
-                Application telemetry and log streams automatically mask PAN, GSTIN, passwords, tokens, and email addresses prior to log persistence, preventing exposure of credentials in monitoring sinks.
+                We keep security and audit logs to operate and protect the platform, limit access to those logs, and aim to avoid recording passwords, tokens and other secrets in logs.
               </p>
             </div>
           </div>
@@ -404,15 +428,18 @@ export default function PrivacyPolicyPage() {
               <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Right to Correction &amp; Erasure:</strong> Rectify inaccurate personal data or request deletion of data that has completed its designated statutory processing purpose.
             </div>
             <div style={{ padding: '12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-              <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Right of Grievance Redressal:</strong> Dedicated redressal mechanism through our appointed Data Protection Grievance Officer with a 72-hour acknowledgment window.
+              <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Right of Grievance Redressal:</strong> You may raise a grievance with our Grievance Officer (contact below); we aim to acknowledge grievances within 72 hours.
+            </div>
+            <div style={{ padding: '12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
+              <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Right to Withdraw Consent:</strong> Where we process your data based on consent, you may withdraw that consent at any time, as easily as you gave it, through your account settings where available or by emailing <code>privacy@fr8x.in</code>. Withdrawal does not affect processing already carried out, and some features may stop working if the data is needed to provide them. We may still retain data where the law requires it (see Section 4).
             </div>
             <div style={{ padding: '12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
               <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Right to Nominate:</strong> Designate a lawful representative to exercise rights on your behalf in the event of death or incapacity.
             </div>
           </div>
           <div style={{ padding: '14px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.55 }}>
-            <strong>Official Privacy Contact &amp; Grievance Office:</strong><br />
-            Attn: Data Protection Officer / Grievance Officer<br />
+            <strong>Privacy Contact &amp; Grievance Officer:</strong><br />
+            Attn: Grievance Officer (Data Protection), FR8X Technology Private Limited<br />
             FR8X Technology Private Limited, Bandra Kurla Complex (BKC), Mumbai, Maharashtra 400051, India.<br />
             Direct Privacy Email: <code>privacy@fr8x.in</code> | Platform Support: <code>support@fr8x.in</code>
           </div>
@@ -430,19 +457,28 @@ export default function PrivacyPolicyPage() {
           <div id="sec-8" style={{ borderTop: '1px solid var(--border-subtle, #E5E7EB)', paddingTop: '16px' }}>
             <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 6px' }}>8. Third-Party Processors &amp; Data Sharing Disclosures</h3>
             <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.55, margin: '0 0 8px' }}>
-              We work only with vetted SOC-2 / ISO-27001 compliant technical infrastructure providers:
+              We share personal data with the service providers below only as needed to operate FR8X, under contracts that require them to protect the data and use it only for the services they provide to us. We do not sell personal data.
             </p>
-            <ul style={{ paddingLeft: '20px', fontSize: '12px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6, margin: 0 }}>
-              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Database &amp; Storage:</strong> Supabase Inc. (AWS Mumbai / Singapore infrastructure with encryption at rest).</li>
-              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Hosting &amp; Edge:</strong> Cloudflare, Inc. (Global Edge Workers routing with global TLS termination).</li>
-              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Transactional Email:</strong> Resend / Nodemailer relay (Strict DKIM/SPF/DMARC authenticated relays for OTPs and security notices).</li>
+            <ul style={{ paddingLeft: '20px', fontSize: '12px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6, margin: '0 0 8px' }}>
+              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Supabase</strong> — database, authentication and file storage. Account, profile, company/KYC, message and platform data.</li>
+              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Razorpay</strong> — payment processing. Name, contact details and transaction/payment data needed to process payments and prevent fraud. FR8X does not store full card details.</li>
+              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Nhost</strong> — GraphQL API hosting (Asia-Pacific, Mumbai region). Account and platform data processed through the API.</li>
+              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Vercel and Cloudflare</strong> — website hosting, content delivery, security and performance. IP address, browser/device details and request logs.</li>
+              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Transactional email providers (including ZeptoMail / SMTP email delivery)</strong> — one-time passcodes, security notices and account emails. Email address and message content.</li>
+              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Google Fonts</strong> — font delivery. IP address and browser details are sent to Google when fonts load.</li>
+              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Unsplash</strong> — images on some pages. IP address and browser details are sent to Unsplash when an image loads.</li>
+              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Exchange-rate data providers</strong> — currency conversion rates. No account data is shared; requests may include IP address.</li>
+              <li><strong style={{ color: 'var(--text-primary, #1F2937)' }}>Cloudflare Web Analytics</strong> — aggregate, privacy-oriented usage measurement. Page views and technical details; not used for advertising.</li>
             </ul>
+            <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.55, margin: 0 }}>
+              <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Where data is processed:</strong> your data may be processed in India and in other countries where our providers operate (for example Singapore, the United States or the European Union for hosting, edge delivery, fonts and support). Cross-border transfers are made in accordance with Section 16 of the DPDPA 2023, unless a transfer is restricted by the Government of India, and subject to contractual safeguards with our providers.
+            </p>
           </div>
 
           <div id="sec-9" style={{ borderTop: '1px solid var(--border-subtle, #E5E7EB)', paddingTop: '16px' }}>
             <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 6px' }}>9. Security Incident &amp; Data Breach Response Procedure</h3>
             <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.55, margin: 0 }}>
-              In the event of a verified cybersecurity incident affecting digital personal data, FR8X executes its Incident Response Protocol: containment within 1 hour, root-cause forensics, mandatory notification to the <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Data Protection Board of India</strong> and <strong style={{ color: 'var(--text-primary, #1F2937)' }}>CERT-In</strong> within 6 hours as prescribed by law, and proactive notification to affected Data Principals.
+              If we become aware of a personal data breach, we will investigate and contain it, and notify the <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Data Protection Board of India</strong>, affected users, and <strong style={{ color: 'var(--text-primary, #1F2937)' }}>CERT-In</strong> where required, within the timelines prescribed by applicable law (including CERT-In&rsquo;s reporting requirements for cybersecurity incidents).
             </p>
           </div>
 
@@ -456,27 +492,27 @@ export default function PrivacyPolicyPage() {
           <div id="sec-11" style={{ borderTop: '1px solid var(--border-subtle, #E5E7EB)', paddingTop: '16px' }}>
             <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 6px' }}>11. Privacy Settings &amp; Communication Preferences</h3>
             <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.55, margin: 0 }}>
-              Members have granular control over presence broadcasts (online/offline indicator), directory searchability, and contact disclosure. Email addresses and mobile phone numbers remain shielded from unconnected members until a connection invitation is mutually accepted.
+              Members can control presence broadcasts (online/offline indicator), directory searchability, and contact disclosure in their settings. Email addresses and mobile phone numbers remain shielded from unconnected members until a connection invitation is mutually accepted. You may withdraw consent for optional processing at any time in settings or by emailing <code>privacy@fr8x.in</code> (see Section 6).
             </p>
           </div>
 
           <div id="sec-12" style={{ borderTop: '1px solid var(--border-subtle, #E5E7EB)', paddingTop: '16px' }}>
             <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 6px' }}>12. Administrator &amp; Internal Data-Access Policy</h3>
             <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.55, margin: 0 }}>
-              FR8X personnel access production environments only under strict principle of least privilege, requiring multi-factor authentication, hardware security keys, and time-bound privileged session authorization. All administrator queries are logged to immutable, tamper-evident audit streams.
+              FR8X personnel access production data only where needed for their role, following least-privilege principles and multi-factor authentication for administrative accounts. Administrative access is logged for security and accountability.
             </p>
           </div>
         </section>
 
-        {/* Section 13: India DPDPA 2023 & DPDP Rules 2025 Compliance Matrix */}
+        {/* Section 13: DPDPA mapping */}
         <section style={cardStyle}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '12px' }}>
             <div style={iconBoxStyle}>
               <Scale size={20} />
             </div>
             <div>
-              <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: 0 }}>India DPDPA 2023 &amp; DPDP Rules 2025 Compliance Matrix</h2>
-              <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', margin: '2px 0 0' }}>Statutory Mapping &amp; Technical Implementation Ledger</p>
+              <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: 0 }}>How this notice maps to DPDPA 2023</h2>
+              <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', margin: '2px 0 0' }}>Summary of key DPDPA requirements and how FR8X addresses them</p>
             </div>
           </div>
           <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px' }}>
@@ -485,46 +521,46 @@ export default function PrivacyPolicyPage() {
                 <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--border-default, #D9DEE5)' }}>
                   <th style={{ padding: '10px 12px', fontWeight: 700 }}>Statutory Clause</th>
                   <th style={{ padding: '10px 12px', fontWeight: 700 }}>Legal Requirement</th>
-                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>FR8X Implementation Status</th>
-                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Technical Verification Proof</th>
+                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>Status</th>
+                  <th style={{ padding: '10px 12px', fontWeight: 700 }}>How this is addressed</th>
                 </tr>
               </thead>
               <tbody>
                 <tr style={{ borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
                   <td style={{ padding: '10px 12px', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>Section 5(1) DPDPA</td>
                   <td style={{ padding: '10px 12px' }}>Notice accompanying or preceding consent request with clear itemized purposes</td>
-                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Fully Enforced</span></td>
-                  <td style={{ padding: '10px 12px' }}>Registration flow renders itemized notice prior to submission with unbundled checkbox</td>
+                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Implemented</span></td>
+                  <td style={{ padding: '10px 12px' }}>Registration presents this notice and asks for acceptance before an account is created</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
                   <td style={{ padding: '10px 12px', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>Section 6 DPDPA</td>
                   <td style={{ padding: '10px 12px' }}>Consent must be free, specific, informed, unconditional, and unambiguous with clear affirmative action</td>
-                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Fully Enforced</span></td>
-                  <td style={{ padding: '10px 12px' }}>Unchecked checkbox required; submit button gated with <code>disabled=&#123;!termsAccepted&#125;</code></td>
+                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Implemented</span></td>
+                  <td style={{ padding: '10px 12px' }}>Acceptance is by an affirmative action at registration; consent can be withdrawn as described in Section 6</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
                   <td style={{ padding: '10px 12px', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>Section 8(4) DPDPA</td>
                   <td style={{ padding: '10px 12px' }}>Reasonable security safeguards to prevent personal data breach</td>
-                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Fully Enforced</span></td>
-                  <td style={{ padding: '10px 12px' }}>PostgreSQL RLS on all tables, TLS 1.3 transit, AES-256 storage, file quarantine scanner</td>
+                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Implemented</span></td>
+                  <td style={{ padding: '10px 12px' }}>Access controls, encrypted connections, provider encryption at rest, upload checks and security logging (Section 5)</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
                   <td style={{ padding: '10px 12px', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>Section 8(6) DPDPA</td>
                   <td style={{ padding: '10px 12px' }}>Mandatory reporting of personal data breach to Data Protection Board and affected users</td>
                   <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--accent-primary, #006B68)', fontWeight: 600 }}>Operational SOP</span></td>
-                  <td style={{ padding: '10px 12px' }}>Breach Response Procedure codified with 6-hour CERT-In / DPB reporting escalation SLA</td>
+                  <td style={{ padding: '10px 12px' }}>Breach response procedure in Section 9, with notification within legally prescribed timelines</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
                   <td style={{ padding: '10px 12px', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>Section 8(7) DPDPA</td>
                   <td style={{ padding: '10px 12px' }}>Erase personal data upon purpose completion unless retention required by law</td>
-                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Fully Enforced</span></td>
-                  <td style={{ padding: '10px 12px' }}>Account purge automated; statutory 7-year records segregated into read-only tax archive</td>
+                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Implemented</span></td>
+                  <td style={{ padding: '10px 12px' }}>Account deletion workflow in Section 4; records the law requires us to keep are retained for the statutory period</td>
                 </tr>
                 <tr>
                   <td style={{ padding: '10px 12px', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>Section 13 DPDPA</td>
                   <td style={{ padding: '10px 12px' }}>Appoint Grievance Officer with published contact details and redressal timeline</td>
-                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Fully Enforced</span></td>
-                  <td style={{ padding: '10px 12px' }}>Official email <code>privacy@fr8x.in</code> published with 72-hour acknowledgment commitment</td>
+                  <td style={{ padding: '10px 12px' }}><span style={{ padding: '2px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontWeight: 600 }}>Implemented</span></td>
+                  <td style={{ padding: '10px 12px' }}>Grievance Officer contact published in Section 6; we aim to acknowledge within 72 hours</td>
                 </tr>
               </tbody>
             </table>
@@ -544,14 +580,14 @@ export default function PrivacyPolicyPage() {
           }}
         >
           <p style={{ margin: '0 0 8px' }}>
-            These documents represent the active data governance policy of <strong style={{ color: 'var(--text-primary, #1F2937)' }}>FR8X Technology Private Limited</strong>.
+            This page is the current privacy and cookie policy of <strong style={{ color: 'var(--text-primary, #1F2937)' }}>FR8X Technology Private Limited</strong>.
             Commercial membership terms, auction rules, and liability limitations are independently governed by the{' '}
             <Link href="https://con.fr8x.in/terms" style={{ color: 'var(--accent-primary, #006B68)', fontWeight: 700, textDecoration: 'underline' }}>
               Master Terms of Service &amp; Commercial Agreement
             </Link>.
           </p>
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
-            FR8X Corporate Registry: Mumbai, MH, India · DPDPA Registration Readiness: Compliant · Document SHA: 8f9b2c3d4e · 2026
+            FR8X Technology Private Limited · Mumbai, Maharashtra, India · Privacy notice under DPDPA 2023 · Last updated 22 December 2026
           </p>
         </div>
       </main>
