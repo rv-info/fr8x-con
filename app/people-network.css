@@ -74,7 +74,7 @@
 }
 
 .fr8x-loader-overlay p {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   font-weight: 600;
   margin: 0;
@@ -86,7 +86,7 @@
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding: 20px 24px 56px;
+  padding: 16px 20px 48px;
   box-sizing: border-box;
 }
 
@@ -105,23 +105,23 @@
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 12px !important;
+  font-size: 12px;
 }
 
 .people-table th {
   background: var(--surface-elevated, #F8FAFC);
   color: var(--text-primary, #1F2937);
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 12px 16px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border-default, #D9DEE5);
   white-space: nowrap;
 }
 
 .people-table td {
-  padding: 14px 16px;
+  padding: 8px 12px;
   border-bottom: 1px solid var(--border-subtle, #E5E7EB);
   vertical-align: middle;
   color: var(--text-primary, #1F2937);
@@ -148,7 +148,7 @@
   background: var(--surface-primary, #FFFFFF);
   color: var(--text-primary, #1F2937);
   border: 1px solid var(--border-subtle, #E5E7EB);
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -161,7 +161,7 @@
   background: var(--surface-primary, #FFFFFF);
   color: var(--text-primary, #1F2937);
   border: 1px solid var(--border-subtle, #E5E7EB);
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -182,7 +182,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   background: var(--surface-primary, #FFFFFF);
   border: 1px solid var(--border-subtle, #E5E7EB) !important;
@@ -207,7 +207,7 @@
 }
 
 .people-tab-badge {
-  font-size: 12px !important;
+  font-size: 12px;
   padding: 1px 7px;
   border-radius: 10px;
   font-weight: 800;
@@ -234,7 +234,7 @@
 }
 
 .people-page-title {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-primary, #1F2937);
   margin: 0;
@@ -242,7 +242,7 @@
 }
 
 .people-page-subtitle {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   margin: 2px 0 0;
 }
@@ -278,14 +278,14 @@
 }
 
 .people-results-count {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   margin: 12px 0 8px;
 }
 
 .people-end-of-results {
   text-align: center;
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   padding: 24px 0;
 }
@@ -341,7 +341,7 @@
   border-radius: 50%;
   background: var(--accent-primary, #006B68);
   color: #fff;
-  font-size: 12px !important;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -353,7 +353,7 @@
 }
 
 .person-name-link {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.005em;
@@ -372,7 +372,7 @@
 .person-designation,
 .person-company,
 .person-location {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.4;
   color: var(--text-secondary, #64748B);
@@ -391,7 +391,7 @@
 }
 
 .person-skill-chip {
-  font-size: 12px !important;
+  font-size: 12px;
   background: var(--surface-primary, #FFFFFF);
   color: var(--text-primary, #1F2937);
   border: 1px solid var(--border-subtle, #E5E7EB);
@@ -407,7 +407,7 @@
 }
 
 .person-mutual {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   display: flex;
   align-items: center;
@@ -453,7 +453,7 @@
 }
 
 .person-headline {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.4;
   color: var(--text-primary, #1F2937);
@@ -468,7 +468,7 @@
 }
 
 .person-meta-item {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   display: flex;
   align-items: center;
@@ -490,7 +490,7 @@
 /* View/Profile buttons */
 .person-view-btn,
 .person-view-btn.full {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-primary, #1F2937);
   background: var(--surface-primary, #FFFFFF);
@@ -522,11 +522,11 @@
 /* Verification badges (inline) */
 .golden-tick-badge {
   color: var(--text-primary, #1F2937);
-  font-size: 12px !important;
+  font-size: 12px;
 }
 .verified-badge {
   color: var(--accent-primary, #006B68);
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -586,7 +586,7 @@
   border: none !important;
   outline: none;
   background: transparent !important;
-  font-size: 12px !important;
+  font-size: 12px;
   padding: 10px 0 !important; box-shadow: none !important;
   color: var(--color-text-primary, #0f172a);
 }
@@ -616,7 +616,7 @@
   align-items: center;
   gap: 5px;
   white-space: nowrap;
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   color: var(--color-text-secondary, #64748b);
   border: 1px solid var(--color-border, #E2E8F0);
@@ -665,7 +665,7 @@
 }
 
 .people-filter-label {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-primary, #1F2937);
   text-transform: uppercase;
@@ -675,7 +675,7 @@
 
 .people-filter-input,
 .people-filter-select {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.4;
   padding: 8px 12px;
@@ -692,7 +692,7 @@
 }
 
 .people-filter-hint {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
 }
 
@@ -706,7 +706,7 @@
   align-items: center;
   gap: 7px;
   cursor: pointer;
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
 }
 
@@ -721,7 +721,7 @@
   align-items: center;
   gap: 5px;
   margin-top: 12px;
-  font-size: 12px !important;
+  font-size: 12px;
   color: #dc2626;
   background: none;
   border: 1px solid rgba(220, 38, 38, 0.35) !important;
@@ -746,7 +746,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px !important;
+  font-size: 12px;
   background: var(--surface-elevated, #F8FAFC);
   color: var(--accent-primary, #006B68);
   border: 1px solid var(--border-default, #D9DEE5);
@@ -771,7 +771,7 @@
 }
 
 .people-filter-chip-clear {
-  font-size: 12px !important;
+  font-size: 12px;
   color: #dc2626;
   background: none;
   border: 1px solid rgba(220, 38, 38, 0.35) !important;
@@ -788,19 +788,19 @@
 }
 
 .people-empty-icon {
-  font-size: 12px !important;
+  font-size: 12px;
   margin-bottom: 12px;
 }
 
 .people-empty-title {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-primary, #1F2937);
   margin: 0 0 8px;
 }
 
 .people-empty-body {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   max-width: 380px;
   margin: 0 auto;
@@ -817,7 +817,7 @@
   justify-content: space-between;
   gap: 12px;
   color: #dc2626;
-  font-size: 12px !important;
+  font-size: 12px;
   margin-top: 12px;
 }
 
@@ -827,7 +827,7 @@
   border: 1px solid #b91c1c !important;
   border-radius: 6px;
   padding: 6px 14px;
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -855,9 +855,9 @@
 
 .connection-btn:active { transform: scale(0.97); }
 
-.connection-btn-sm  { font-size: 12px !important; padding: 6px 12px; height: 30px; }
-.connection-btn-md  { font-size: 12px !important; padding: 7px 14px; height: 34px; }
-.connection-btn-lg  { font-size: 12px !important; padding: 8px 18px; height: 38px; }
+.connection-btn-sm  { font-size: 12px; padding: 6px 12px; height: 30px; }
+.connection-btn-md  { font-size: 12px; padding: 7px 14px; height: 34px; }
+.connection-btn-lg  { font-size: 12px; padding: 8px 18px; height: 38px; }
 
 .connection-btn.connect {
   background: var(--glass-primary, var(--accent-primary, #006B68)) !important;
@@ -934,7 +934,7 @@
   padding: 10px 14px;
   background: none;
   border: none !important;
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-primary, #1F2937);
   cursor: pointer;
   text-align: left;
@@ -967,7 +967,7 @@
   color: #DC2626;
   border-radius: 6px;
   padding: 6px 10px;
-  font-size: 12px !important;
+  font-size: 12px;
   z-index: 200;
   white-space: nowrap;
 }
@@ -983,7 +983,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   text-decoration: none;
   margin-bottom: 16px;
@@ -1015,7 +1015,7 @@
   border-radius: 50%;
   background: var(--accent-primary, #006B68);
   color: #fff;
-  font-size: 12px !important;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1038,7 +1038,7 @@
 }
 
 .profile-hero-name {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 800;
   color: var(--text-primary, #1F2937);
   margin: 0;
@@ -1048,7 +1048,7 @@
 }
 
 .profile-hero-headline {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   margin: 4px 0 0;
 }
@@ -1064,7 +1064,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   background: var(--surface-elevated, #F8FAFC);
   border: 1px solid var(--border-subtle, #E5E7EB);
@@ -1093,7 +1093,7 @@
 }
 
 .profile-section-title {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-secondary, #64748B);
   text-transform: uppercase;
@@ -1102,7 +1102,7 @@
 }
 
 .profile-about {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-primary, #1F2937);
   line-height: 1.65;
   margin: 0;
@@ -1116,7 +1116,7 @@
 }
 
 .profile-tag {
-  font-size: 12px !important;
+  font-size: 12px;
   border-radius: 20px;
   padding: 4px 12px;
   background: rgba(0, 107, 104, 0.1);
@@ -1157,14 +1157,14 @@
 }
 
 .profile-exp-title {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-primary, #1F2937);
   margin: 0;
 }
 
 .profile-exp-company {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   display: flex;
   align-items: center;
@@ -1173,7 +1173,7 @@
 }
 
 .profile-exp-dates {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   margin: 2px 0 0;
 }
@@ -1196,7 +1196,7 @@
 
 .profile-not-found-icon,
 .connections-empty-icon {
-  font-size: 12px !important;
+  font-size: 12px;
   margin-bottom: 12px;
 }
 
@@ -1217,7 +1217,7 @@
 }
 
 .connections-page-title {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-primary, #1F2937);
   margin: 0;
@@ -1244,7 +1244,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-secondary, #64748B);
   background: var(--surface-primary, #FFFFFF);
@@ -1262,7 +1262,7 @@
 }
 
 .connections-tab-count {
-  font-size: 12px !important;
+  font-size: 12px;
   background: var(--accent-primary, #006B68);
   color: #fff;
   border-radius: 20px;
@@ -1302,14 +1302,14 @@
 }
 
 .connections-empty h2 {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-primary, #1F2937);
   margin: 0;
 }
 
 .connections-empty p {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   max-width: 320px;
   line-height: 1.5;
@@ -1348,7 +1348,7 @@
 }
 
 .conn-row-name {
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-primary, #1F2937);
   text-decoration: none;
@@ -1359,7 +1359,7 @@
 .conn-row-name:hover { color: var(--accent-primary, #006B68); }
 
 .conn-row-sub {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   margin: 2px 0 0;
   white-space: nowrap;
@@ -1368,13 +1368,13 @@
 }
 
 .conn-row-location {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   margin: 2px 0 0;
 }
 
 .conn-row-message {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   font-style: italic;
   margin: 4px 0 0;
@@ -1385,7 +1385,7 @@
 }
 
 .conn-row-date {
-  font-size: 12px !important;
+  font-size: 12px;
   color: var(--text-secondary, #64748B);
   margin: 3px 0 0;
 }
@@ -1403,7 +1403,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   padding: 6px 12px;
   border-radius: 6px;
@@ -1427,7 +1427,7 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 20px;
@@ -1447,7 +1447,7 @@
   border: 1px solid var(--accent-primary, #006B68) !important;
   border-radius: 6px;
   padding: 9px 18px;
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -1464,7 +1464,7 @@
   border: 1px solid var(--border-interactive, #D1D5DB);
   border-radius: 6px;
   padding: 7px 16px;
-  font-size: 12px !important;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -1516,7 +1516,65 @@
 
   .connections-tab {
     padding: 8px 10px;
-    font-size: 12px !important;
+    font-size: 12px;
   }
 }
 
+
+/* ==========================================================================
+   TYPE & DENSITY ALIGNMENT (2026-12-22)
+   This file previously forced every text element to 12px !important (67x).
+   Those flags were stripped at source; the rules below align people-network
+   to the global scale in globals.css (11/12/13/14/16/20/24, Inter).
+   Tokens are defined in globals.css :root; fallbacks keep this file sane
+   if it is ever loaded alone.
+   ========================================================================== */
+.people-page { font-size: var(--text-sm, 13px); line-height: var(--leading-body, 1.45); }
+.people-table { font-size: var(--text-sm, 13px); font-variant-numeric: tabular-nums; }
+.people-table th {
+  font-size: var(--text-2xs, 11px);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary, #55677C);
+  padding: 7px 12px;
+}
+.people-table td { font-size: var(--text-sm, 13px); padding: 8px 12px; line-height: var(--leading-snug, 1.35); }
+.people-nav-tab {
+  height: var(--control-height, 32px);
+  padding: 0 14px;
+  font-size: var(--text-sm, 13px);
+  font-weight: var(--weight-medium, 500);
+  letter-spacing: -0.005em;
+}
+.people-search-input, .people-filter-input, .people-filter-select {
+  font-size: var(--text-sm, 13px);
+  line-height: var(--leading-snug, 1.35);
+}
+.people-filter-input, .people-filter-select {
+  height: var(--control-height, 32px);
+  min-height: var(--control-height, 32px);
+  padding: 0 10px;
+  border-radius: 6px;
+}
+.people-filter-label {
+  font-size: var(--text-2xs, 11px);
+  font-weight: var(--weight-semibold, 600);
+  letter-spacing: 0.04em;
+  color: var(--text-secondary, #55677C);
+}
+.people-filter-hint, .people-filter-check-label { font-size: var(--text-xs, 12px); color: var(--text-muted, #64748B); }
+.connection-btn { font-size: var(--text-sm, 13px); font-weight: var(--weight-medium, 500); letter-spacing: -0.005em; }
+.connection-btn-sm { height: var(--control-height-sm, 28px); padding: 0 10px; font-size: var(--text-xs, 12px); }
+.connection-btn-md { height: var(--control-height, 32px); padding: 0 14px; font-size: var(--text-sm, 13px); }
+.connection-btn-lg { height: var(--control-height-lg, 36px); padding: 0 16px; font-size: var(--text-sm, 13px); }
+.conn-status-badge, .people-specialization-pill, .people-trade-pill, .people-tab-badge, .filter-count-badge {
+  font-size: var(--text-2xs, 11px);
+  font-weight: var(--weight-semibold, 600);
+  line-height: 1.4;
+  padding: 1px 7px;
+}
+.person-card { font-size: var(--text-sm, 13px); line-height: var(--leading-snug, 1.35); }
+@media (max-width: 767px) {
+  .people-search-input, .people-filter-input, .people-filter-select { font-size: 16px; min-height: 40px; }
+  .people-page { padding: 12px 12px 40px; }
+}
