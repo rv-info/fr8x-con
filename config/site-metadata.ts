@@ -62,7 +62,7 @@ export const siteMetadata: SiteMetadata = {
   applicationCategory: 'LogisticsApplication',
   language: 'en',
   locale: 'en_IN',
-  themeColor: '#0f172a',
+  themeColor: '#FFFFFF',
   social: {
     twitterHandle: '@fr8x_in',
     twitterUrl: 'https://twitter.com/fr8x_in',
