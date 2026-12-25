@@ -389,10 +389,11 @@ function SingleChatBox({
                       {m.time}
                     </span>
                     {m.me && m.id === latestOutgoingMessageId && m.status === 'sending' && <span aria-label="Sending">…</span>}
-                    {m.me && m.status === 'failed' && <span>Failed</span>}
+                    {m.me && m.status === 'failed' && <span title={m.error || 'Message failed to send.'}>Failed</span>}
                     {m.me && m.status === 'failed' && (
                       <button
                         type="button"
+                        title={m.error ? `Retry (${m.error})` : 'Retry sending message'}
                         onClick={() => retryMessage(contactId, m.id)}
                         style={{
                           display: 'inline-flex',

@@ -762,6 +762,7 @@ export interface ChatMessage {
   time: string;
   createdAt?: string;
   status?: 'sending' | 'sent' | 'delivered' | 'read' | 'failed';
+  error?: string;
   replyToMessageId?: string;
   relatedRecordId?: string;
 }

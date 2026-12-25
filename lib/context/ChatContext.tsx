@@ -172,8 +172,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const [typingByContact, setTypingByContact] = useState<Record<string, boolean>>({});
 
   const clientRef = useRef<NhostChatRealtimeClient | null>(null);
+  const contactsRef = useRef<ChatContact[]>(INITIAL_CONTACTS);
   const conversationIdByPeerRef = useRef<Map<string, string>>(new Map());
   const clearedAtByPeerRef = useRef<Map<string, string>>(new Map());
+  useEffect(() => {
+    contactsRef.current = contacts;
+  }, [contacts]);
   const lastSyncedAtRef = useRef<string>(new Date(Date.now() - 5 * 60_000).toISOString());
   const sessionIdRef = useRef<string>(
     typeof window !== 'undefined' ? `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}` : 'sess_ssr'
@@ -221,6 +225,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             time: formatMessageTime(row.created_at),
             createdAt: row.created_at,
             status: row.read_at ? 'read' : 'sent',
+            error: undefined,
           };
 
           const existingList = nextMap[peerKey] || [];
@@ -776,9 +781,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     async (cleanPeerId: string, canonicalPeerId: string, tempId: string, clientMessageId: string, text: string) => {
       const client = clientRef.current;
       if (!client || !user?.uid) {
+        const reason = !user?.uid ? 'Active user session unavailable' : 'Chat client not initialized';
+        console.error('[FR8X chat] Message send failed:', reason);
         setAllMessages((prev) => {
           const list = prev[cleanPeerId] || [];
-          const updated = list.map((m) => (m.id === tempId ? { ...m, status: 'failed' as const } : m));
+          const updated = list.map((m) => (m.id === tempId ? { ...m, status: 'failed' as const, error: reason } : m));
           safeSaveLocalStorage(CHAT_MESSAGES_KEY, { ...prev, [cleanPeerId]: updated }, user?.uid);
           return { ...prev, [cleanPeerId]: updated };
         });
@@ -789,7 +796,23 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         let convId = conversationIdByPeerRef.current.get(cleanPeerId);
         if (!convId) {
           const directKey = buildDirectKey(user.uid, canonicalPeerId);
-          const contact = getContact(cleanPeerId);
+          // Check existing conversation first so we do not trigger nested member on_conflict
+          // update_permissions checks on the peer row for already-existing threads.
+          const existingRes = await client.executeGraphQL<{ chat_conversations: Array<{ id: string }> }>(
+            QUERY_CONVERSATION_BY_DIRECT_KEY,
+            { directKey }
+          );
+          convId = existingRes.data?.chat_conversations?.[0]?.id;
+          if (convId) conversationIdByPeerRef.current.set(cleanPeerId, convId);
+        }
+
+        if (!convId) {
+          const directKey = buildDirectKey(user.uid, canonicalPeerId);
+          const contact = contactsRef.current.find(
+            (c) =>
+              c.id === canonicalPeerId ||
+              c.id.replace(/^c-/, '').toLowerCase() === cleanPeerId
+          );
           const convRes = await client.executeGraphQL<{ insert_chat_conversations_one: { id: string } }>(
             MUTATION_UPSERT_CONVERSATION,
             {
@@ -823,16 +846,25 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
         mergeServerMessages([saved], user.uid, user.email || '', user.displayName || 'Me');
       } catch (err) {
-        console.error('[FR8X chat] Message send failed:', err instanceof Error ? err.message : err);
+        const errMsg = err instanceof Error ? err.message : String(err);
+        try {
+          const res = await fetch('/api/contacts/chat', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ targetId: canonicalPeerId, content: text }) });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data?.success) {
+            setAllMessages((prev) => { const list = prev[cleanPeerId] || []; const updated = list.map((m) => (m.id === tempId ? { ...m, status: 'sent' as const, error: undefined } : m)); safeSaveLocalStorage(CHAT_MESSAGES_KEY, { ...prev, [cleanPeerId]: updated }, user?.uid); return { ...prev, [cleanPeerId]: updated }; });
+            return;
+          }
+          console.error('[FR8X chat] Backend fallback failed:', res.status, data?.error || '');
+        } catch (fallbackErr) { console.error('[FR8X chat] Backend fallback error:', fallbackErr); }
+        console.error('[FR8X chat] Message send failed:', errMsg);
         setAllMessages((prev) => {
           const list = prev[cleanPeerId] || [];
-          const updated = list.map((m) => (m.id === tempId ? { ...m, status: 'failed' as const } : m));
+          const updated = list.map((m) => (m.id === tempId ? { ...m, status: 'failed' as const, error: errMsg } : m));
           safeSaveLocalStorage(CHAT_MESSAGES_KEY, { ...prev, [cleanPeerId]: updated }, user?.uid);
           return { ...prev, [cleanPeerId]: updated };
         });
       }
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [user?.uid, user?.email, user?.displayName, mergeServerMessages]
   );
 
@@ -874,16 +906,25 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     const contact = getContact(contactId);
     const canonicalPeerId = (contact?.id || contactId).replace(/^c-/, '').trim();
     const cleanPeerId = canonicalPeerId.toLowerCase();
-    const list = allMessages[cleanPeerId] || [];
+    const storageKey = allMessages[cleanPeerId]?.some((m) => m.id === messageId)
+      ? cleanPeerId
+      : allMessages[contactId]?.some((m) => m.id === messageId)
+      ? contactId
+      : cleanPeerId;
+    const list = allMessages[storageKey] || [];
     const target = list.find((m) => m.id === messageId && m.status === 'failed');
     if (!target) return;
 
     const clientMessageId = target.clientMessageId || `cmsg_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     setAllMessages((prev) => {
-      const updated = (prev[cleanPeerId] || []).map((m) =>
-        m.id === messageId ? { ...m, status: 'sending' as const, clientMessageId } : m
+      const source = prev[storageKey] || prev[cleanPeerId] || [];
+      const updated = source.map((m) =>
+        m.id === messageId ? { ...m, status: 'sending' as const, error: undefined, clientMessageId } : m
       );
-      return { ...prev, [cleanPeerId]: updated };
+      const next = { ...prev, [cleanPeerId]: updated };
+      if (storageKey !== cleanPeerId) delete next[storageKey];
+      safeSaveLocalStorage(CHAT_MESSAGES_KEY, next, user?.uid);
+      return next;
     });
 
     await persistMessageToNhost(cleanPeerId, canonicalPeerId, messageId, clientMessageId, target.text);
@@ -894,7 +935,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     if (!currentUserId || currentUserId === 'guest') return false;
     const cleanPeerId = contactId.replace(/^c-/, '').toLowerCase();
     const client = clientRef.current;
-    if (!client) return false;
+    if (!client) {
+      console.error('[FR8X chat] Clear history failed: chat client not initialized');
+      return false;
+    }
     let convId = conversationIdByPeerRef.current.get(cleanPeerId);
 
     try {
@@ -904,17 +948,29 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           QUERY_CONVERSATION_BY_DIRECT_KEY,
           { directKey }
         );
+        if (conversationRes.errors?.length) {
+          console.error('[FR8X chat] Clear history lookup failed:', conversationRes.errors.map((e) => e.message).join('; '));
+          return false;
+        }
         convId = conversationRes.data?.chat_conversations?.[0]?.id;
         if (convId) conversationIdByPeerRef.current.set(cleanPeerId, convId);
       }
 
       const clearedAt = new Date().toISOString();
       if (convId) {
-        const result = await client.executeGraphQL<{ insert_chat_conversation_members_one: { user_id: string } | null }>(
+        const result = await client.executeGraphQL<{ update_chat_conversation_members: { affected_rows: number } }>(
           MUTATION_CLEAR_CONVERSATION_HISTORY,
           { conversationId: convId, userId: currentUserId, clearedAt }
         );
-        if (result.errors?.length || result.data?.insert_chat_conversation_members_one?.user_id !== currentUserId) return false;
+        if (result.errors?.length) {
+          console.error('[FR8X chat] Clear history mutation failed:', result.errors.map((e) => e.message).join('; '));
+          return false;
+        }
+        const affected = result.data?.update_chat_conversation_members?.affected_rows ?? 0;
+        if (affected < 1) {
+          console.error('[FR8X chat] Clear history mutation updated 0 rows for conversation', convId);
+          return false;
+        }
       }
 
       clearedAtByPeerRef.current.set(cleanPeerId, clearedAt);

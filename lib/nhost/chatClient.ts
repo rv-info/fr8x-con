@@ -98,7 +98,8 @@ export class NhostChatRealtimeClient {
         this.tokenExpiresAt = typeof data.expiresAt === 'number' ? data.expiresAt : Date.now() + 14 * 60_000;
         this.scheduleTokenRefresh();
         return this.token;
-      } catch {
+      } catch (err) {
+        console.error('[FR8X chat] Chat token fetch failed:', err instanceof Error ? err.message : err);
         return null;
       } finally {
         this.activeTokenFetch = null;
@@ -252,7 +253,11 @@ export class NhostChatRealtimeClient {
         },
         body: JSON.stringify({ query, variables }),
       });
-      return retryRes.json();
+      const retryJson = await retryRes.json();
+      if (Array.isArray(retryJson?.errors) && retryJson.errors.length) {
+        console.error('[FR8X chat] GraphQL error (after refresh):', retryJson.errors.map((e: any) => e?.message).join('; '));
+      }
+      return retryJson;
     }
 
     const json = await res.json();
@@ -275,7 +280,11 @@ export class NhostChatRealtimeClient {
         },
         body: JSON.stringify({ query, variables }),
       });
-      return retryRes.json();
+      const retryJson = await retryRes.json();
+      if (Array.isArray(retryJson?.errors) && retryJson.errors.length) {
+        console.error('[FR8X chat] GraphQL error (after JWT refresh):', retryJson.errors.map((e: any) => e?.message).join('; '));
+      }
+      return retryJson;
     }
 
     if (Array.isArray(json?.errors) && json.errors.length) {

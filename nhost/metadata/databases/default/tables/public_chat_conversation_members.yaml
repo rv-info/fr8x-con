@@ -23,6 +23,7 @@ insert_permissions:
         - conversation_id
         - user_id
         - last_read_at
+        - cleared_at
 select_permissions: 
   - role: user
     permission: 

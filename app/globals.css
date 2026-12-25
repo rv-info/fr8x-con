@@ -7696,3 +7696,84 @@ input:focus-visible,select:focus-visible,textarea:focus-visible {
   outline:1px solid #BDBDBD !important; outline-offset:0; box-shadow:var(--neu-shadow-pressed) !important;
 }
 [class*="shadow-"] { box-shadow:var(--neu-shadow-card) !important; }
+
+/* ==========================================================================
+   PERFECT NEUMORPHISM v3 (2026-12-25)
+   True neumorphism needs one shared surface tone slightly below white so
+   BOTH shadows are visible: dark shadow bottom-right, white highlight
+   top-left, element and background the SAME colour, no borders.
+   Surface #F5F5F5, raised = dual shadow, pressed/input = inset dual shadow.
+   ========================================================================== */
+:root, [data-theme='dark'], [data-theme='light'] {
+  --neu-bg:#F5F5F5; --neu-surface:#F5F5F5; --neu-line:#E8E8E8; --neu-line-soft:#EEEEEE;
+  --neu-text:#333333; --neu-text-secondary:#666666;
+  --neu-shadow-card:6px 6px 12px rgba(0,0,0,0.08),-6px -6px 12px rgba(255,255,255,0.95);
+  --neu-shadow-floating:8px 8px 16px rgba(0,0,0,0.09),-8px -8px 16px rgba(255,255,255,0.95);
+  --neu-shadow-inset:inset 4px 4px 8px rgba(0,0,0,0.08),inset -4px -4px 8px rgba(255,255,255,0.95);
+  --neu-shadow-pressed:inset 5px 5px 10px rgba(0,0,0,0.10),inset -5px -5px 10px rgba(255,255,255,0.95);
+  --app-bg:#F5F5F5; --sidebar-bg:#F5F5F5; --surface-secondary:#F5F5F5; --surface-recessed:#F5F5F5;
+  --surface-card:#F5F5F5; --surface-primary:#F5F5F5; --surface-elevated:#F5F5F5;
+  --glass-surface:#F5F5F5; --glass-surface-subtle:#F5F5F5; --glass-surface-card:#F5F5F5;
+  --glass-secondary:#F5F5F5; --glass-secondary-hover:#F5F5F5; --glass-primary:#F5F5F5;
+  --neu-surface:#F5F5F5; --m-bg:#F5F5F5; --m-surface:#F5F5F5; --m-surface-muted:#F5F5F5;
+  --shadow-card:var(--neu-shadow-card); --shadow-elevated:var(--neu-shadow-floating);
+  --shadow-floating:var(--neu-shadow-floating); --shadow-popover:var(--neu-shadow-floating);
+  --glass-shadow:var(--neu-shadow-card); --glass-shadow-raised:var(--neu-shadow-floating);
+  --glass-shadow-lg:var(--neu-shadow-floating); --neu-card-shadow:var(--neu-shadow-card);
+  --neu-card-raised:var(--neu-shadow-floating); --neu-btn-shadow:4px 4px 8px rgba(0,0,0,0.08),-4px -4px 8px rgba(255,255,255,0.95);
+  --neu-input-shadow:var(--neu-shadow-inset); --neu-btn-pressed:var(--neu-shadow-pressed);
+}
+html, body, .app, main, .view { background:#F5F5F5 !important; color:#333333; }
+/* Raised surfaces: same tone as page, no border, dual shadow */
+.card,.panel,.gf-card,.widget,.stat-card,.kpi-card,.dashboard-card,.sidebar,.gf-sidebar,
+.topbar,.header,.gf-topbar,.modal-content,.modal-box,.gf-modal-card,.drawer,
+.dropdown-menu,.popover,.tooltip,.toast,.chatbody .msg,.msg,.message-bubble {
+  background:#F5F5F5 !important; background-image:none !important;
+  border:none !important; box-shadow:var(--neu-shadow-card) !important; color:#333333;
+}
+.modal-content,.modal-box,.gf-modal-card,.drawer,.dropdown-menu,.popover,.tooltip,.toast {
+  box-shadow:var(--neu-shadow-floating) !important;
+}
+.sidebar,.gf-sidebar,.topbar,.header,.gf-topbar { box-shadow:none !important; }
+/* Raised controls */
+button,.btn,.ui-btn,.btn-primary,.ui-btn-primary,.btn-secondary,.ui-btn-secondary,
+.btn-outline,.ui-btn-outline,.badge,.chip,.tag,.pill,.gf-badge,.quick button,
+.nav a,.nav button,.sidelink,.gf-nav-link,.tab,.tabs button,.tabs a,
+.pagination a,.pagination button,.actionicon {
+  background:#F5F5F5 !important; background-image:none !important; color:#333333 !important;
+  border:none !important; box-shadow:4px 4px 8px rgba(0,0,0,0.08),-4px -4px 8px rgba(255,255,255,0.95) !important;
+}
+button:hover,.btn:hover,.ui-btn:hover,.quick button:hover,.tab:hover {
+  box-shadow:2px 2px 5px rgba(0,0,0,0.08),-2px -2px 5px rgba(255,255,255,0.95) !important;
+}
+/* Pressed / active / selected: inset */
+button:active,.btn:active,.ui-btn:active,.btn.active,.tab.active,.tab.on,
+[aria-selected="true"],.nav a.on,.nav button.on,.sidelink.active,.gf-nav-link.active,
+.pagination .active {
+  background:#F5F5F5 !important; color:#333333 !important;
+  box-shadow:var(--neu-shadow-pressed) !important;
+}
+button:disabled,.btn:disabled,.ui-btn:disabled {
+  background:#F5F5F5 !important; color:#666666 !important; box-shadow:none !important; opacity:0.65;
+}
+/* Inputs: carved in */
+input:not([type="checkbox"]):not([type="radio"]),select,textarea,.input,.select,
+.gf-input,.gf-select,.search-input {
+  background:#F5F5F5 !important; background-image:none !important; color:#333333;
+  border:none !important; box-shadow:var(--neu-shadow-inset) !important;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:none !important; box-shadow:var(--neu-shadow-pressed) !important;
+}
+:focus-visible { outline:1px solid #BDBDBD !important; outline-offset:2px; }
+/* Tables: flat on the surface, hairline rows only */
+table,.table,.gf-table { background:#F5F5F5 !important; border:none !important; box-shadow:var(--neu-shadow-card) !important; }
+th,td { background:#F5F5F5 !important; border-bottom:1px solid #E8E8E8 !important; border-right:none !important; color:#333333; }
+th { color:#666666 !important; }
+tr:hover td { box-shadow:var(--neu-shadow-inset) !important; }
+.skeleton,[class*="skeleton"],.empty-state {
+  background:#F5F5F5 !important; border:none !important; box-shadow:var(--neu-shadow-inset) !important;
+}
+::-webkit-scrollbar-track { background:#F5F5F5; }
+::-webkit-scrollbar-thumb { background:#E8E8E8; border:2px solid #F5F5F5; }
+::selection { background:#E8E8E8; color:#333333; }
