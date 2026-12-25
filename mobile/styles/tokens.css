@@ -52,8 +52,8 @@
     --m-touch-min: 34px;
     --m-topbar-height: 46px;
     --m-bottomnav-height: 52px;
-    --m-shadow-sm: var(--neu-shadow-card);
-    --m-shadow-md: var(--neu-shadow-card);
-    --m-shadow-sheet: var(--neu-shadow-floating);
+    
+    
+    
   }
 }

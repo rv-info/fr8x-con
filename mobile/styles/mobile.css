@@ -65,7 +65,7 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-bottom: 1px solid #E8E8E8;
-    box-shadow: var(--neu-shadow-card);
+    
     width: 100%;
     max-width: 100vw;
   }
@@ -199,7 +199,7 @@
     background: #FFFFFF;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--neu-shadow-card);
+    
     padding-top: env(safe-area-inset-top, 0px);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     overflow: hidden;
@@ -299,7 +299,7 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-top: 1px solid #E8E8E8;
-    box-shadow: var(--neu-shadow-card);
+    
     padding: 3px 4px calc(3px + env(safe-area-inset-bottom, 0px)) 4px;
   }
 
@@ -358,7 +358,7 @@
     background: #FFFFFF;
     border-radius: var(--m-radius-lg);
     border: 1px solid #E8E8E8;
-    box-shadow: var(--neu-shadow-floating);
+    
     overflow: hidden;
   }
 
@@ -909,7 +909,7 @@
     border: 1px solid #E8E8E8 !important;
     border-radius: 9px !important;
     background: #FFFFFF !important;
-    box-shadow: var(--neu-shadow-card) !important;
+    
   }
 
   [data-fr8x-mobile-root="true"] .mobile-rate-card-header {

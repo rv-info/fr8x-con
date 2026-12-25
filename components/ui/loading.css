@@ -100,7 +100,7 @@
   height: 46%;
   border-radius: 50%;
   background: #FFFFFF;
-  box-shadow: var(--neu-shadow-inset);
+  
   animation: fr8xOrbCoreBreathe 2.8s ease-in-out infinite;
 }
 
@@ -124,7 +124,7 @@
 
 .fr8x-orb--on-dark .fr8x-orb-core {
   background: #FFFFFF;
-  box-shadow: var(--neu-shadow-card);
+  
 }
 
 .fr8x-orb--on-dark .fr8x-orb-glow {
@@ -175,7 +175,7 @@
   border-radius: 9999px;
   background: #FFFFFF;
   border: 1px solid #E8E8E8;
-  box-shadow: var(--neu-shadow-card);
+  
   font-size: 12px;
   font-weight: 600;
   color: #333333;
@@ -325,7 +325,7 @@
   border-radius: 12px;
   background: #FFFFFF;
   border: 1px solid #E8E8E8;
-  box-shadow: var(--neu-shadow-card);
+  
 }
 
 @keyframes fr8xMarkStream {
