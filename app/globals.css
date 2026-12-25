@@ -7978,3 +7978,41 @@ tr:hover td { background:#EEEEEE !important; }
 ::-webkit-scrollbar-track { background:#FFFFFF; }
 ::-webkit-scrollbar-thumb { background:#E8E8E8; border:2px solid #FFFFFF; border-radius:8px; }
 ::selection { background:#EEEEEE; color:#333333; }
+
+/* ==========================================================================
+   EXTREMELY MINIMALISTIC, APPEALING v6 (2026-12-25)
+   Flat white, hairlines, no shadows/neumorphism. Appeal comes from
+   typography, spacing rhythm and quiet micro-interactions only.
+   ========================================================================== */
+html { -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+body { font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:14px; line-height:1.55; letter-spacing:-0.01em; color:#333333; background:#FFFFFF; }
+h1,h2,h3,h4 { color:#1A1A1A; font-weight:600; letter-spacing:-0.02em; line-height:1.25; }
+h1 { font-size:24px; } h2 { font-size:19px; } h3 { font-size:16px; } h4 { font-size:14px; }
+p { color:#333333; }
+small,.muted,.text-secondary,.subtitle,.caption { color:#666666; }
+button,.btn,.ui-btn,.nav a,.nav button,.sidelink,.gf-nav-link,.tab,.tabs button,.tabs a,
+.pagination a,.pagination button,.chip,.badge,.dropdown-item,a {
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease,opacity .15s ease;
+}
+button,.btn,.ui-btn { padding:8px 16px; font-size:13px; font-weight:500; letter-spacing:0; cursor:pointer; }
+.badge,.chip,.tag,.pill,.gf-badge { padding:3px 10px; font-size:11px; font-weight:500; }
+.nav a,.nav button,.sidelink,.gf-nav-link { padding:8px 12px; font-size:13.5px; font-weight:500; }
+.tab,.tabs button,.tabs a { padding:7px 14px; font-size:13px; font-weight:500; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,
+.input,.select,.gf-input,.gf-select,.search-input {
+  padding:9px 12px; font-size:13.5px; line-height:1.45;
+}
+label { font-size:12.5px; font-weight:500; color:#333333; }
+th { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.06em;
+  padding:10px 12px; text-align:left; }
+td { font-size:13.5px; padding:10px 12px; }
+.tooltip { background:#333333 !important; color:#FFFFFF !important; border:none !important;
+  border-radius:6px !important; font-size:12px; padding:5px 9px; }
+.toast { border-left:3px solid #333333 !important; font-size:13px; }
+hr,.divider,.separator { border:none; border-top:1px solid #EEEEEE; margin:16px 0; }
+::placeholder { color:#999999; }
+::-webkit-scrollbar { width:8px; height:8px; }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none !important; animation:none !important; }
+}
