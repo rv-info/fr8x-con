@@ -31,7 +31,7 @@ insert_permissions:
                         - $
                         - recipient_id
       set: 
-        sender_id: x-hasura-User-Id
+        sender_id: x-hasura-user-id
       columns: 
         - conversation_id
         - recipient_id

@@ -7642,3 +7642,57 @@ input[aria-invalid="true"],.input-error { border-color:#B42318 !important; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
 }
+
+/* ==========================================================================
+   NEUMORPHISM CORRECTION v2 (2026-12-25)
+   On pure white the white highlight half of a neumorphic shadow is invisible,
+   so a normal-strength shadow reads as a plain drop shadow. Fix: much softer,
+   wider, lower-alpha depth; hairline #EEEEEE edges do the defining; small
+   controls get no shadow at all; inset only for inputs and pressed states.
+   ========================================================================== */
+:root, [data-theme='dark'], [data-theme='light'] {
+  --neu-shadow-card:6px 6px 18px rgba(0,0,0,0.028),-6px -6px 18px rgba(255,255,255,1);
+  --neu-shadow-floating:6px 6px 18px rgba(0,0,0,0.032),-6px -6px 18px rgba(255,255,255,1),0 10px 30px rgba(0,0,0,0.035);
+  --neu-shadow-inset:inset 2px 2px 5px rgba(0,0,0,0.028),inset -2px -2px 5px rgba(255,255,255,1);
+  --neu-shadow-pressed:inset 3px 3px 7px rgba(0,0,0,0.038),inset -3px -3px 7px rgba(255,255,255,1);
+  --glass-shadow:var(--neu-shadow-card); --glass-shadow-raised:var(--neu-shadow-floating);
+  --glass-shadow-lg:var(--neu-shadow-floating); --shadow-card:var(--neu-shadow-card);
+  --shadow-elevated:var(--neu-shadow-floating); --shadow-floating:var(--neu-shadow-floating);
+  --shadow-popover:var(--neu-shadow-floating); --neu-card-shadow:var(--neu-shadow-card);
+  --neu-card-raised:var(--neu-shadow-floating); --neu-btn-shadow:none;
+  --neu-input-shadow:var(--neu-shadow-inset); --neu-btn-pressed:var(--neu-shadow-pressed);
+}
+/* Large surfaces: hairline edge + barely-there depth */
+.card,.panel,.gf-card,.widget,.stat-card,.kpi-card,.dashboard-card {
+  border:1px solid #EEEEEE !important; box-shadow:var(--neu-shadow-card) !important;
+}
+.modal-content,.modal-box,.gf-modal-card,.drawer,.dropdown-menu,.popover,.tooltip,.toast {
+  border:1px solid #EEEEEE !important; box-shadow:var(--neu-shadow-floating) !important;
+}
+/* Small controls: flat white, hairline only — no shadow */
+button,.btn,.ui-btn,.btn-primary,.ui-btn-primary,.btn-secondary,.ui-btn-secondary,
+.btn-outline,.ui-btn-outline,.badge,.chip,.tag,.pill,.gf-badge,.quick button,
+.nav a,.nav button,.sidelink,.gf-nav-link,.tab,.tabs button,.tabs a,
+.pagination a,.pagination button,.actionicon {
+  box-shadow:none !important; border:1px solid #EEEEEE !important;
+}
+button:hover,.btn:hover,.ui-btn:hover,.quick button:hover,.tab:hover {
+  box-shadow:var(--neu-shadow-inset) !important;
+}
+button:active,.btn:active,.ui-btn:active,.btn.active,.tab.active,.tab.on,
+[aria-selected="true"],.nav a.on,.nav button.on,.sidelink.active,.gf-nav-link.active {
+  box-shadow:var(--neu-shadow-pressed) !important;
+}
+button:disabled,.btn:disabled,.ui-btn:disabled { box-shadow:none !important; }
+/* Chat bubbles and rows: flat, hairline */
+.msg,.chatbody .msg,.message-bubble { box-shadow:none !important; border:1px solid #EEEEEE !important; background:#FFFFFF !important; }
+tr:hover td { box-shadow:none !important; }
+/* Inputs: gentle inset, no heavy focus ring */
+input:not([type="checkbox"]):not([type="radio"]),select,textarea,.input,.select,.gf-input,.gf-select,.search-input {
+  border:1px solid #EEEEEE !important; box-shadow:var(--neu-shadow-inset) !important;
+}
+:focus-visible { outline:1px solid #BDBDBD !important; outline-offset:2px; }
+input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:1px solid #BDBDBD !important; outline-offset:0; box-shadow:var(--neu-shadow-pressed) !important;
+}
+[class*="shadow-"] { box-shadow:var(--neu-shadow-card) !important; }

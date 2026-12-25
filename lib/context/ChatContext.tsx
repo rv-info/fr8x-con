@@ -802,9 +802,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           );
           convId = convRes.data?.insert_chat_conversations_one?.id;
           if (convId) conversationIdByPeerRef.current.set(cleanPeerId, convId);
+          if (!convId) throw new Error(convRes.errors?.[0]?.message || 'Unable to resolve conversation');
         }
 
-        if (!convId) throw new Error('Unable to resolve conversation');
+        if (!convId) throw new Error('Unable to resolve conversation'); 
 
         const insertRes = await client.executeGraphQL<{ insert_chat_messages_one: any }>(
           MUTATION_INSERT_MESSAGE,
@@ -821,7 +822,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         if (!saved?.id) throw new Error(insertRes.errors?.[0]?.message || 'Message insert failed');
 
         mergeServerMessages([saved], user.uid, user.email || '', user.displayName || 'Me');
-      } catch {
+      } catch (err) {
+        console.error('[FR8X chat] Message send failed:', err instanceof Error ? err.message : err);
         setAllMessages((prev) => {
           const list = prev[cleanPeerId] || [];
           const updated = list.map((m) => (m.id === tempId ? { ...m, status: 'failed' as const } : m));

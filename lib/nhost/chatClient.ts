@@ -88,6 +88,7 @@ export class NhostChatRealtimeClient {
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data?.success || !data?.token) {
+          console.error('[FR8X chat] Chat token request failed:', res.status, data?.error || 'no token returned'); 
           this.token = null;
           this.tokenExpiresAt = 0;
           this.setState('AUTHENTICATION_ERROR');
@@ -277,6 +278,9 @@ export class NhostChatRealtimeClient {
       return retryRes.json();
     }
 
+    if (Array.isArray(json?.errors) && json.errors.length) {
+      console.error('[FR8X chat] GraphQL error:', json.errors.map((e: any) => e?.message).join('; '));
+    }
     return json;
   }
 
