@@ -223,7 +223,7 @@ function VerifyEmailContent() {
           background: 'var(--surface-primary, #FFFFFF)',
           borderRadius: '16px',
           border: '1px solid var(--border-subtle, #E5E7EB)',
-          boxShadow: '0 20px 40px -15px rgba(15, 23, 42, 0.08), 0 0 1px 1px rgba(15, 23, 42, 0.02)',
+          boxShadow: 'none',
           padding: '44px 36px',
           textAlign: 'center',
         }}
@@ -447,7 +447,7 @@ function VerifyEmailContent() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 14px rgba(2, 132, 199, 0.28)',
+                boxShadow: 'none',
                 transition: 'all 0.15s ease',
               }}
             >
@@ -571,7 +571,7 @@ function VerifyEmailContent() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '6px',
-                    boxShadow: errorTab === tab.id ? '0 1px 4px rgba(0,0,0,0.08)' : 'none',
+                    boxShadow: 'none',
                     transition: 'all 0.15s ease',
                   }}
                 >

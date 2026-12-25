@@ -312,7 +312,7 @@ export function DailyRecommendationsWidget({
           background: 'linear-gradient(180deg, #ffffff 0%, #f8fbff 100%)',
           border: '1px solid #bfdbfe',
           borderRadius: '10px',
-          boxShadow: '0 2px 10px rgba(17, 104, 215, 0.04)',
+          boxShadow: 'none',
           position: 'relative',
         }}
       >
@@ -445,7 +445,7 @@ export function DailyRecommendationsWidget({
         background: 'linear-gradient(180deg, #ffffff 0%, #f8fbff 100%)',
         border: '1px solid #bfdbfe',
         borderRadius: '10px',
-        boxShadow: '0 2px 10px rgba(17, 104, 215, 0.04)',
+        boxShadow: 'none',
         position: 'relative',
       }}
     >
@@ -570,7 +570,7 @@ export function DailyRecommendationsWidget({
                 gap: '10px',
                 position: 'relative',
                 transition: 'all 0.15s ease',
-                boxShadow: '0 1px 4px rgba(0, 0, 0, 0.03)',
+                boxShadow: 'none',
               }}
             >
               {/* Dismiss button */}

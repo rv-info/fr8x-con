@@ -154,7 +154,7 @@ export default function RatesManagementPage() {
                     key={batch.importId}
                     onClick={() => setSelectedBatch(batch)}
                     className={`gf-card p-4 cursor-pointer transition-all ${
-                      isSelected ? 'border-sky-400 bg-sky-50/70 shadow-sm ring-1 ring-sky-300' : 'hover:border-slate-300 hover:bg-slate-50'
+                      isSelected ? 'border-sky-400 bg-sky-50/70  ring-1 ring-sky-300' : 'hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-start justify-between">

@@ -283,7 +283,7 @@ export default function PlansConfigurationPage() {
           <button
             type="button"
             onClick={handleApplyPromoDecision}
-            className="gf-btn gf-btn-primary flex items-center gap-2 px-5 py-2 text-xs font-bold shadow-sm"
+            className="gf-btn gf-btn-primary flex items-center gap-2 px-5 py-2 text-xs font-bold"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Publish &amp; Enforce Decision</span>
@@ -598,7 +598,7 @@ export default function PlansConfigurationPage() {
               onClick={() => setSelectedPlan(p)}
               className={`gf-card p-5 transition-all flex flex-col justify-between ${
                 isSelected
-                  ? 'border-sky-500 bg-sky-50/40 shadow-sm ring-1 ring-sky-400'
+                  ? 'border-sky-500 bg-sky-50/40  ring-1 ring-sky-400'
                   : 'hover:border-slate-300 hover:bg-slate-50/50'
               }`}
             >

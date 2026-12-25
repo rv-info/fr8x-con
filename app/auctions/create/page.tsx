@@ -665,7 +665,7 @@ export default function CreateReverseAuctionPage() {
                   borderRadius: '10px', padding: '18px 16px', cursor: 'pointer',
                   background: selectedPlan === plan.id ? 'var(--surface-elevated, #F8FAFC)' : 'var(--surface-primary, #FFFFFF)',
                   transition: 'all 0.15s ease',
-                  boxShadow: selectedPlan === plan.id ? 'var(--glass-shadow, 0 2px 10px rgba(0, 107, 104, 0.15))' : 'none',
+                  boxShadow: 'none',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>

@@ -232,7 +232,7 @@ export default function FeesDiscountsPage() {
       </div>
 
       {/* Live Master Switchboard */}
-      <div className="gf-card p-5 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl border border-slate-700 shadow-md">
+      <div className="gf-card p-5 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-xl border border-slate-700">
         <div className="flex items-center justify-between flex-wrap gap-3 pb-4 border-b border-slate-700">
           <div>
             <h2 className="text-base font-bold text-white flex items-center gap-2">
@@ -274,7 +274,7 @@ export default function FeesDiscountsPage() {
                 setAllFreeMode(next);
                 toast(next ? 'ALL-FREE PLATFORM MODE ACTIVATED: Registration pricing cards and platform fees waived!' : 'Commercial billing restored.');
               }}
-              className={`py-2 px-4 rounded-lg text-xs font-bold transition-all shadow-sm ${
+              className={`py-2 px-4 rounded-lg text-xs font-bold transition-all  ${
                 config.allFreeMode
                   ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
                   : 'bg-amber-500 text-slate-950 hover:bg-amber-400'

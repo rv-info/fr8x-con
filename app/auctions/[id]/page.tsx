@@ -587,7 +587,7 @@ export default function BidRoomPage() {
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: '16px',
-          boxShadow: '0 4px 16px rgba(15, 23, 42, 0.15)',
+          boxShadow: 'none',
         }}
       >
         <div style={{ display: 'flex', gap: '20px', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -795,7 +795,7 @@ export default function BidRoomPage() {
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '12px',
-                  boxShadow: 'var(--shadow-subtle, 0 1px 3px rgba(0, 0, 0, 0.04))',
+                  boxShadow: 'none',
                 }}
               >
                 <ShieldCheck size={22} color="var(--accent-primary, #006B68)" style={{ flexShrink: 0, marginTop: '2px' }} />

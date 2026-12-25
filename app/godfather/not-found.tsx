@@ -43,7 +43,7 @@ export default function GodfatherNotFoundPage() {
           background: '#1e293b',
           border: '1px solid #334155',
           borderRadius: '16px',
-          boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
+          boxShadow: 'none',
           overflow: 'hidden',
           textAlign: 'center',
           padding: '36px 28px',
@@ -60,7 +60,7 @@ export default function GodfatherNotFoundPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 6px 20px rgba(2, 132, 199, 0.4)',
+              boxShadow: 'none',
             }}
           >
             <Shield className="w-7 h-7 text-white" />
@@ -106,7 +106,7 @@ export default function GodfatherNotFoundPage() {
               fontSize: '13px',
               fontWeight: 600,
               textDecoration: 'none',
-              boxShadow: '0 2px 8px rgba(2, 132, 199, 0.3)',
+              boxShadow: 'none',
             }}
           >
             <span>Proceed to Operator Login</span>

@@ -131,7 +131,7 @@ export function PlanExpiredModal() {
           background: 'var(--surface-primary, #FFFFFF)',
           borderRadius: '12px',
           border: '1px solid var(--border-default, #D9DEE5)',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
+          boxShadow: 'none',
           overflow: 'hidden',
           animation: 'popIn 0.2s ease forwards',
         }}

@@ -35,7 +35,7 @@ export default function GlobalError({
             background: '#131b2e',
             borderRadius: '16px',
             border: '1px solid #1e293b',
-            boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)',
+            boxShadow: 'none',
             textAlign: 'center',
           }}
         >

@@ -398,7 +398,7 @@ function CompaniesKYCContent() {
           onClick={() => handleTabChange('kyc')}
           className={`px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
             activeTab === 'kyc'
-              ? 'bg-sky-600 text-white shadow-sm'
+              ? 'bg-sky-600 text-white '
               : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
@@ -418,7 +418,7 @@ function CompaniesKYCContent() {
           onClick={() => handleTabChange('master_dbms')}
           className={`px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
             activeTab === 'master_dbms'
-              ? 'bg-slate-900 text-white shadow-sm ring-2 ring-sky-500/20'
+              ? 'bg-slate-900 text-white  ring-2 ring-sky-500/20'
               : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
           }`}
         >
@@ -1249,7 +1249,7 @@ function CompaniesKYCContent() {
             <div className="p-6 bg-slate-800 min-h-[380px] max-h-[500px] overflow-auto flex items-center justify-center">
               <div
                 style={{ transform: `scale(${docZoom / 100})`, transformOrigin: 'center center' }}
-                className="transition-transform p-8 bg-white rounded shadow-lg border border-slate-300 w-full max-w-lg text-slate-900 text-xs space-y-4"
+                className="transition-transform p-8 bg-white rounded border border-slate-300 w-full max-w-lg text-slate-900 text-xs space-y-4"
               >
                 <div className="border-b border-slate-300 pb-3 flex justify-between items-center">
                   <div>
@@ -1374,7 +1374,7 @@ function CompaniesKYCContent() {
       {/* Toast Notification */}
       {toastMessage && (
         <div
-          className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-lg shadow-xl border text-xs font-bold flex items-center gap-2 transition-all ${
+          className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-lg  border text-xs font-bold flex items-center gap-2 transition-all ${
             toastMessage.type === 'success'
               ? 'bg-slate-900 text-emerald-400 border-emerald-500/50 shadow-emerald-950/30'
               : 'bg-slate-900 text-rose-400 border-rose-500/50 shadow-rose-950/30'

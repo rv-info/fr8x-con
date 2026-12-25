@@ -176,7 +176,7 @@ export default function SmartRatePublicPage() {
           border: '1px solid rgba(56, 189, 248, 0.3)',
           borderRadius: '16px',
           overflow: 'hidden',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.6)',
+          boxShadow: 'none',
         }}
       >
         {/* Card Header Strip with Live Status & Validity */}
@@ -469,7 +469,7 @@ export default function SmartRatePublicPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  boxShadow: isExpired ? 'none' : '0 4px 14px rgba(14, 165, 233, 0.35)',
+                  boxShadow: 'none',
                 }}
               >
                 <Sparkles size={14} /> Lock Rate &amp; Request Booking <ArrowRight size={14} />
@@ -502,7 +502,7 @@ export default function SmartRatePublicPage() {
               padding: '28px',
               width: '100%',
               maxWidth: '520px',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.7)',
+              boxShadow: 'none',
             }}
           >
             {bookingSubmitted ? (

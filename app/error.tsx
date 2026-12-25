@@ -71,7 +71,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
           backdropFilter: 'blur(16px)',
           border: '1px solid rgba(56, 189, 248, 0.15)',
           borderRadius: '20px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 20px rgba(14, 165, 233, 0.1)',
+          boxShadow: 'none',
           overflow: 'hidden',
           padding: '40px 32px',
           textAlign: 'center',
@@ -163,7 +163,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
               border: 'none',
               cursor: 'pointer',
               transition: 'all 0.2s ease',
-              boxShadow: '0 4px 14px rgba(2, 132, 199, 0.3)',
+              boxShadow: 'none',
             }}
           >
             <RotateCcw size={16} />

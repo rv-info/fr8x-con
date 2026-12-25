@@ -695,7 +695,7 @@ export function SearchConnectionsModal({
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '10px',
-                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.02)',
+                    boxShadow: 'none',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>

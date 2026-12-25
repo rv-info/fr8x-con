@@ -87,7 +87,7 @@ export default function TokenResetPasswordPage() {
           background: 'var(--surface-primary, #FFFFFF)',
           borderRadius: '12px',
           border: '1px solid var(--border-subtle, #E5E7EB)',
-          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
+          boxShadow: 'none',
           padding: '36px 28px',
         }}
       >
@@ -103,7 +103,7 @@ export default function TokenResetPasswordPage() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(2, 132, 199, 0.3)',
+              boxShadow: 'none',
             }}
           >
             <KeyRound size={24} />

@@ -254,7 +254,7 @@ export default function GodfatherPromotionsPage() {
                 borderRadius: '6px',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: 'var(--sh)',
+                boxShadow: 'none',
               }}
             >
               {/* Feature Header */}
@@ -862,7 +862,7 @@ export default function GodfatherPromotionsPage() {
               borderRadius: '8px',
               border: '1px solid var(--fr8x-outline)',
               background: 'var(--surface-primary, #FFFFFF)',
-              boxShadow: 'var(--sh-md)',
+              boxShadow: 'none',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
@@ -935,7 +935,7 @@ export default function GodfatherPromotionsPage() {
               borderRadius: '8px',
               border: '1px solid var(--fr8x-outline)',
               background: 'var(--surface-primary, #FFFFFF)',
-              boxShadow: 'var(--sh-md)',
+              boxShadow: 'none',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
@@ -1066,7 +1066,7 @@ export default function GodfatherPromotionsPage() {
               background: 'var(--surface-primary, #FFFFFF)',
               borderRadius: '8px',
               border: '1px solid var(--fr8x-outline)',
-              boxShadow: 'var(--sh-lg)',
+              boxShadow: 'none',
               overflow: 'hidden',
             }}
           >

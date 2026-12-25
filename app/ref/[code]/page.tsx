@@ -130,7 +130,7 @@ export default function CompanyReferencePage() {
           border: '1px solid rgba(56, 189, 248, 0.3)',
           borderRadius: '16px',
           overflow: 'hidden',
-          boxShadow: '0 20px 60px rgba(0, 0, 0, 0.6)',
+          boxShadow: 'none',
         }}
       >
         {/* Verification Status Header */}
@@ -374,7 +374,7 @@ export default function CompanyReferencePage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  boxShadow: '0 4px 12px rgba(14, 165, 233, 0.3)',
+                  boxShadow: 'none',
                 }}
               >
                 Trade with {matched.name.split(' ')[0]} <ArrowRight size={14} />

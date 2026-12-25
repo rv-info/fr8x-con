@@ -504,8 +504,8 @@ export function RichPostEditor({
         borderRadius: '8px',
         background: 'var(--surface-primary, #FFFFFF)',
         overflow: 'hidden',
-        boxShadow: 'var(--shadow-subtle, 0 1px 3px rgba(0, 0, 0, 0.04))',
-        transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
+        boxShadow: 'none',
+        transition: 'border-color 0.15s ease',
       }}
     >
       {/* ── Toolbar ───────────────────────────────────────────────────────────── */}
@@ -791,7 +791,7 @@ export function RichPostEditor({
               border: '1px solid var(--border-default, #D9DEE5)',
               borderRadius: '8px',
               background: 'var(--surface-primary, #FFFFFF)',
-              boxShadow: 'var(--shadow-subtle, 0 2px 6px rgba(0, 0, 0, 0.04))',
+              boxShadow: 'none',
               overflow: 'hidden',
             }}
           >
@@ -1052,7 +1052,7 @@ export function RichPostEditor({
                             }}
                             onFocus={(e) => {
                               e.currentTarget.style.borderColor = 'var(--accent-primary, #006B68)';
-                              e.currentTarget.style.boxShadow = '0 0 0 1px var(--accent-primary, #006B68)';
+                              e.currentTarget.style.boxShadow = 'none';
                             }}
                             onBlur={(e) => {
                               e.currentTarget.style.borderColor = 'var(--border-default, #D9DEE5)';
@@ -1164,7 +1164,7 @@ export function RichPostEditor({
               padding: '20px',
               maxWidth: '400px',
               width: '100%',
-              boxShadow: 'var(--glass-shadow-lg, 0 20px 40px rgba(0, 0, 0, 0.25))',
+              boxShadow: 'none',
               border: '1px solid var(--border-default, #D9DEE5)',
             }}
           >
@@ -1261,7 +1261,7 @@ export function RichPostEditor({
               padding: '20px',
               maxWidth: '460px',
               width: '100%',
-              boxShadow: 'var(--glass-shadow-lg, 0 20px 40px rgba(0, 0, 0, 0.25))',
+              boxShadow: 'none',
               border: '1px solid var(--border-default, #D9DEE5)',
             }}
           >

@@ -137,7 +137,7 @@ export function JobDetailsModal({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              boxShadow: '2px 2px 6px rgba(0,0,0,0.03)',
+              boxShadow: 'none',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -223,7 +223,7 @@ export function JobDetailsModal({
             border: '1px solid var(--border-default, #D9DEE5)',
             borderRadius: 8,
             padding: '14px',
-            boxShadow: '3px 3px 8px rgba(0,0,0,0.04), -2px -2px 6px rgba(255,255,255,0.9)',
+            boxShadow: 'none',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-default, #D9DEE5)', paddingBottom: '8px', marginBottom: '10px' }}>
@@ -488,7 +488,7 @@ export function JobDetailsModal({
                   fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  boxShadow: '0 2px 5px rgba(7, 91, 91, 0.25)',
+                  boxShadow: 'none',
                 }}
               >
                 APPLY FOR THIS JOB

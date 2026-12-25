@@ -218,7 +218,7 @@ export default function TermsAndSafetyPage() {
                 onClick={() => setSelectedAgreement(t)}
                 className={`p-4 rounded-xl border transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-sky-50/70 border-sky-400 shadow-sm ring-1 ring-sky-300'
+                    ? 'bg-sky-50/70 border-sky-400  ring-1 ring-sky-300'
                     : 'bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                 }`}
               >

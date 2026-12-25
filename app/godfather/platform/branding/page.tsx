@@ -152,7 +152,7 @@ export default function BrandingManagementPage() {
           borderRadius: '8px',
           padding: '20px 24px',
           marginBottom: '20px',
-          boxShadow: 'var(--shadow-card)',
+          boxShadow: 'none',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px' }}>
@@ -264,7 +264,7 @@ export default function BrandingManagementPage() {
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                boxShadow: 'var(--shadow-card)',
+                boxShadow: 'none',
               }}
             >
               <div>

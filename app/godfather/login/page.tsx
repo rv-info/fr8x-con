@@ -1311,7 +1311,7 @@ export default function DedicatedGodfatherLoginPage() {
           background: #ffffff;
           border: 1px solid #dbe4f0;
           border-radius: 16px;
-          box-shadow: 0 20px 48px -16px rgba(15, 23, 42, 0.14);
+          box-shadow: none;
           overflow: hidden;
         }
         .gfl-clean-card-stripe {
@@ -1485,7 +1485,7 @@ export default function DedicatedGodfatherLoginPage() {
         .gfl-clean-btn-primary {
           background: linear-gradient(135deg, #1769aa 0%, #0e4d82 100%);
           color: #ffffff;
-          box-shadow: 0 4px 12px rgba(23, 105, 170, 0.25);
+          box-shadow: none;
         }
         .gfl-clean-btn-outline {
           background: #ffffff;
@@ -1568,7 +1568,7 @@ export default function DedicatedGodfatherLoginPage() {
           background: #ffffff;
           border-radius: 14px;
           border: 1px solid #e2e8f0;
-          box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+          box-shadow: none;
           overflow: hidden;
         }
         .gfl-modal-header {
@@ -1774,7 +1774,7 @@ export default function DedicatedGodfatherLoginPage() {
         .gfl-brand-panel .gfl-brand-capabilities strong {
           color: #ffffff !important;
           opacity: 1 !important;
-          text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+          text-shadow: none;
         }
         .gfl-brand-panel .gfl-brand-lockup span,
         .gfl-brand-panel .gfl-brand-eyebrow,
@@ -1842,7 +1842,7 @@ export default function DedicatedGodfatherLoginPage() {
           height: 7px;
           border-radius: 50%;
           background: #4f9ed4;
-          box-shadow: 0 0 0 4px rgba(79, 158, 212, 0.12);
+          box-shadow: none;
         }
         .gfl-brand-message h2 {
           margin: 22px 0 16px;
@@ -1900,7 +1900,7 @@ export default function DedicatedGodfatherLoginPage() {
           border: 1px solid #e0e6ed;
           border-radius: 22px;
           background: #fff;
-          box-shadow: 0 12px 36px rgba(18, 36, 58, 0.045);
+          box-shadow: none;
         }
         .gfl-clean-card {
           width: 100%;
@@ -1954,28 +1954,28 @@ export default function DedicatedGodfatherLoginPage() {
           border-radius: 9px !important;
           background: #fbfcfd !important;
           font-size: 14px !important;
-          transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+          transition: border-color 150ms ease, background 150ms ease;
         }
         .gfl-clean-input:focus {
           outline: none;
           border-color: #2878ad !important;
           background: #fff !important;
-          box-shadow: 0 0 0 3px rgba(40, 120, 173, 0.13);
+          box-shadow: none;
         }
         .gfl-clean-btn {
           min-height: 48px;
           border-radius: 9px;
           font-size: 13px;
-          transition: transform 150ms ease, background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+          transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
         }
         .gfl-clean-btn:active { transform: translateY(1px); }
         .gfl-clean-btn-primary {
           background: #1769aa;
-          box-shadow: 0 5px 13px rgba(23, 105, 170, 0.16);
+          box-shadow: none;
         }
         .gfl-clean-btn-primary:hover:not(:disabled) {
           background: #10598f;
-          box-shadow: 0 7px 18px rgba(23, 105, 170, 0.22);
+          box-shadow: none;
         }
         .gfl-clean-btn-outline, .gfl-clean-btn-google {
           border-color: #d4dde6;

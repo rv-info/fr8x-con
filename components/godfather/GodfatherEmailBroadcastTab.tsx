@@ -311,7 +311,7 @@ export function GodfatherEmailBroadcastTab() {
           borderRadius: '12px',
           border: '1px solid var(--border-subtle, #E5E7EB)',
           padding: '20px 24px',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
+          boxShadow: 'none',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
@@ -402,7 +402,7 @@ export function GodfatherEmailBroadcastTab() {
                   fontWeight: isSelected ? 700 : 500,
                   fontSize: '12px',
                   cursor: 'pointer',
-                  boxShadow: isSelected ? '0 2px 4px rgba(0,0,0,0.06)' : 'none',
+                  boxShadow: 'none',
                   transition: 'all 0.15s ease',
                 }}
               >
@@ -444,7 +444,7 @@ export function GodfatherEmailBroadcastTab() {
             borderRadius: '12px',
             border: '1px solid var(--border-subtle, #E5E7EB)',
             padding: '24px',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
+            boxShadow: 'none',
             display: 'flex',
             flexDirection: 'column',
             gap: '18px',
@@ -786,7 +786,7 @@ export function GodfatherEmailBroadcastTab() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 12px rgba(14,165,233,0.35)',
+                boxShadow: 'none',
               }}
             >
               <Send size={15} />
@@ -806,7 +806,7 @@ export function GodfatherEmailBroadcastTab() {
             borderRadius: '12px',
             border: '1px solid var(--border-subtle, #E5E7EB)',
             padding: '24px',
-            boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
+            boxShadow: 'none',
             display: 'flex',
             flexDirection: 'column',
             gap: '14px',
@@ -886,7 +886,7 @@ export function GodfatherEmailBroadcastTab() {
                 background: '#ffffff',
                 border: '1px solid #e2e8f0',
                 borderRadius: '8px',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
+                boxShadow: 'none',
                 overflow: 'hidden',
                 transition: 'all 0.2s ease',
               }}
@@ -980,7 +980,7 @@ export function GodfatherEmailBroadcastTab() {
                         fontWeight: 700,
                         textDecoration: 'none',
                         letterSpacing: '0.02em',
-                        boxShadow: '0 2px 8px rgba(14,165,233,0.3)',
+                        boxShadow: 'none',
                       }}
                     >
                       {actionLabel} &rarr;
@@ -1045,7 +1045,7 @@ export function GodfatherEmailBroadcastTab() {
           borderRadius: '12px',
           border: '1px solid var(--border-subtle, #E5E7EB)',
           padding: '24px',
-          boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
+          boxShadow: 'none',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>

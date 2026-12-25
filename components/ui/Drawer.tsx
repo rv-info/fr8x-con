@@ -65,7 +65,7 @@ export function Drawer({
           background: 'var(--surface-primary, #FFFFFF)',
           borderLeft: side === 'right' ? '1px solid var(--border-default, #E0E1E3)' : undefined,
           borderRight: side === 'left' ? '1px solid var(--border-default, #E0E1E3)' : undefined,
-          boxShadow: 'var(--shadow-floating)',
+          boxShadow: 'none',
           display: 'flex',
           flexDirection: 'column',
           borderRadius: side === 'right' ? '20px 0 0 20px' : '0 20px 20px 0',

@@ -155,7 +155,7 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
               height: '6px',
               borderRadius: '50%',
               background: dotColor,
-              boxShadow: dotGlow,
+              boxShadow: 'none',
               flexShrink: 0,
             }}
           />
@@ -195,7 +195,7 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
             flexDirection: 'column',
             backgroundColor: 'var(--surface-primary, #FFFFFF)',
             borderRadius: '8px',
-            boxShadow: 'var(--glass-shadow-raised, 0 12px 28px -5px rgba(0, 0, 0, 0.18))',
+            boxShadow: 'none',
             border: '1px solid var(--border-default, #E5EAF0)',
             zIndex: 1100,
             padding: '8px',
@@ -351,7 +351,7 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
                     height: '8px',
                     borderRadius: '50%',
                     background: 'var(--accent-primary, #006B68)',
-                    boxShadow: '0 0 5px rgba(0, 107, 104, 0.35)',
+                    boxShadow: 'none',
                     flexShrink: 0,
                   }}
                 />

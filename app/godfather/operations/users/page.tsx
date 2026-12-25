@@ -360,7 +360,7 @@ export default function UsersGovernancePage() {
           onClick={() => setActiveTab('active')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
             activeTab === 'active'
-              ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-500/20'
+              ? 'bg-emerald-600 text-white  ring-2 ring-emerald-500/20'
               : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
           }`}
         >
@@ -376,7 +376,7 @@ export default function UsersGovernancePage() {
           onClick={() => setActiveTab('all')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
             activeTab === 'all'
-              ? 'bg-sky-600 text-white shadow-sm ring-2 ring-sky-500/20'
+              ? 'bg-sky-600 text-white  ring-2 ring-sky-500/20'
               : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
           }`}
         >
@@ -392,7 +392,7 @@ export default function UsersGovernancePage() {
           onClick={() => setActiveTab('verified')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
             activeTab === 'verified'
-              ? 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-500/20'
+              ? 'bg-blue-600 text-white  ring-2 ring-blue-500/20'
               : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
           }`}
         >
@@ -408,7 +408,7 @@ export default function UsersGovernancePage() {
           onClick={() => setActiveTab('gold')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
             activeTab === 'gold'
-              ? 'bg-amber-600 text-white shadow-sm ring-2 ring-amber-500/20'
+              ? 'bg-amber-600 text-white  ring-2 ring-amber-500/20'
               : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
           }`}
         >
@@ -424,7 +424,7 @@ export default function UsersGovernancePage() {
           onClick={() => setActiveTab('blocked')}
           className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
             activeTab === 'blocked'
-              ? 'bg-rose-600 text-white shadow-sm ring-2 ring-rose-500/20'
+              ? 'bg-rose-600 text-white  ring-2 ring-rose-500/20'
               : 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-200'
           }`}
         >

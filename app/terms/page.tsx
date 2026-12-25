@@ -84,7 +84,7 @@ export default function TermsPage() {
           marginBottom: '32px',
           position: 'relative',
           overflow: 'hidden',
-          boxShadow: '0 1px 3px rgba(23,43,77,0.04)',
+          boxShadow: 'none',
         }}>
           <div style={{
             position: 'absolute', top: 0, right: 0, width: '200px', height: '200px',
@@ -276,7 +276,7 @@ export default function TermsPage() {
                 border: '1px solid var(--accent-primary, #006B68)',
                 color: '#fff', fontWeight: 700, fontSize: '14px',
                 padding: '12px 28px', borderRadius: '8px', textDecoration: 'none',
-                boxShadow: 'var(--shadow-card)',
+                boxShadow: 'none',
               }}
             >
               <ShieldCheck size={16} /> Accept & Proceed to Register
@@ -296,7 +296,7 @@ function TermsSection({ icon, title, children }: { icon: React.ReactNode; title:
       border: '1px solid var(--border-subtle, #E5E7EB)',
       borderRadius: '12px',
       overflow: 'hidden',
-      boxShadow: '0 1px 3px rgba(23,43,77,0.03)',
+      boxShadow: 'none',
     }}>
       <div style={{
         display: 'flex', alignItems: 'center', gap: '10px',

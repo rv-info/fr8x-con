@@ -409,7 +409,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
 
     // 3. Format detailed HTML email message
     const htmlBody = `
-<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #1e293b; background: #ffffff; border: 1px solid var(--border-subtle, #E5E7EB); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #1e293b; background: #ffffff; border: 1px solid var(--border-subtle, #E5E7EB); border-radius: 8px; overflow: hidden; box-shadow: none;">
   <div style="background: #991b1b; padding: 20px 24px; color: #ffffff;">
     <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px;">
       Moderation Alert
@@ -1377,7 +1377,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                       background: 'var(--surface-primary, #FFFFFF)',
                       border: '1.5px solid var(--brand)',
                       borderRadius: '6px',
-                      boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
+                      boxShadow: 'none',
                       maxHeight: '220px',
                       overflowY: 'auto',
                       marginTop: '4px',

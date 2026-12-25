@@ -258,43 +258,43 @@ export default function GodfatherAdsManagerPage() {
 
       {/* PHASE 6.1: 10 KEY PERFORMANCE INDICATORS */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Total Ads</span>
           <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', marginTop: '4px' }}>{totalAds}</div>
         </div>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#B45309', textTransform: 'uppercase' }}>Pending Review</span>
           <div style={{ fontSize: '20px', fontWeight: 800, color: '#B45309', marginTop: '4px' }}>{pendingApproval}</div>
         </div>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>Worldwide Req</span>
           <div style={{ fontSize: '20px', fontWeight: 800, color: '#DC2626', marginTop: '4px' }}>{pendingWorldwide}</div>
         </div>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#137333', textTransform: 'uppercase' }}>Active</span>
           <div style={{ fontSize: '20px', fontWeight: 800, color: '#137333', marginTop: '4px' }}>{activeCampaigns}</div>
         </div>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase' }}>Approved</span>
           <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--accent-primary, #006B68)', marginTop: '4px' }}>{approvedAds}</div>
         </div>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Scheduled</span>
           <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', marginTop: '4px' }}>{scheduledCampaigns}</div>
         </div>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Paused</span>
           <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-secondary, #64748B)', marginTop: '4px' }}>{pausedCampaigns}</div>
         </div>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>Rejected</span>
           <div style={{ fontSize: '20px', fontWeight: 800, color: '#DC2626', marginTop: '4px' }}>{rejectedAds}</div>
         </div>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Expired</span>
           <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-secondary, #64748B)', marginTop: '4px' }}>{expiredCampaigns}</div>
         </div>
-        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+        <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
           <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase' }}>Settled Revenue</span>
           <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--accent-primary, #006B68)', marginTop: '4px' }}>₹{totalRevenueINR.toLocaleString('en-IN')}</div>
         </div>
@@ -348,7 +348,7 @@ export default function GodfatherAdsManagerPage() {
       </div>
 
       {/* PHASE 6.2: CAMPAIGNS MANAGEMENT TABLE */}
-      <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', overflow: 'hidden', boxShadow: '2px 2px 8px rgba(0,0,0,0.03)' }}>
+      <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', overflow: 'hidden', boxShadow: 'none' }}>
         <div style={{ overflowX: 'auto' }}><table className="gf-table gf-excel-20" style={{ width: '100%', minWidth: '900px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '11px' }}>
           <thead>
             <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>
@@ -633,7 +633,7 @@ export default function GodfatherAdsManagerPage() {
                   border: '1px solid var(--border-default, #D9DEE5)',
                   borderRadius: '8px',
                   padding: '10px',
-                  boxShadow: '4px 4px 10px rgba(0,0,0,0.06), -4px -4px 10px rgba(255,255,255,0.95)',
+                  boxShadow: 'none',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',

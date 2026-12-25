@@ -342,7 +342,7 @@ function SingleChatBox({
             aria-modal="true"
             aria-labelledby="clear-chat-title"
             aria-describedby="clear-chat-description"
-            style={{ width: 'min(100%, 360px)', borderRadius: 12, padding: 20, background: 'var(--surface-primary, #fff)', boxShadow: '0 20px 60px rgba(15,23,42,.25)' }}
+            style={{ width: 'min(100%, 360px)', borderRadius: 12, padding: 20, background: 'var(--surface-primary, #fff)', boxShadow: 'none' }}
           >
             <h2 id="clear-chat-title" style={{ margin: 0, fontSize: 16, color: 'var(--text-primary, #1f2937)' }}>Clear chat history?</h2>
             <p id="clear-chat-description" style={{ margin: '10px 0 18px', fontSize: 13, lineHeight: 1.5, color: 'var(--text-secondary, #64748b)' }}>

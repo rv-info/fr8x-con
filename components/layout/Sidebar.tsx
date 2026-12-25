@@ -321,7 +321,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
               border: 'none',
               background: theme === 'light' ? 'var(--surface-primary, #FFFFFF)' : 'transparent',
               color: theme === 'light' ? 'var(--accent-primary, #1769AA)' : 'var(--text-secondary, #68778A)',
-              boxShadow: theme === 'light' ? '0 1px 3px rgba(0,0,0,0.06)' : 'none',
+              boxShadow: 'none',
             }}
           >
             <Sun size={14} />
@@ -340,7 +340,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
               border: 'none',
               background: theme === 'dark' ? 'var(--surface-primary, #1B2535)' : 'transparent',
               color: theme === 'dark' ? 'var(--accent-primary, #60A5FA)' : 'var(--text-secondary, #68778A)',
-              boxShadow: theme === 'dark' ? '0 1px 3px rgba(0,0,0,0.2)' : 'none',
+              boxShadow: 'none',
             }}
           >
             <Moon size={14} />

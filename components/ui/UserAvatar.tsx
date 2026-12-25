@@ -259,7 +259,7 @@ export function UserAvatar({
               borderRadius: `${logoBorderRadius}px`,
               background: '#FFFFFF',
               border: `${logoBorderWidth}px solid #FFFFFF`,
-              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.22), 0 0 1px rgba(0, 0, 0, 0.15)',
+              boxShadow: 'none',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -312,7 +312,7 @@ export function UserAvatar({
             borderRadius: '50%',
             backgroundColor: status === 'online' || status === 'active' ? '#10B981' : '#F59E0B',
             border: '1.5px solid #FFFFFF',
-            boxShadow: '0 0 2px rgba(0,0,0,0.2)',
+            boxShadow: 'none',
             zIndex: 2,
           }}
         />

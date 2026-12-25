@@ -24,7 +24,7 @@ const cardStyle: React.CSSProperties = {
   border: '1px solid var(--border-subtle, #E5E7EB)',
   borderRadius: '10px',
   padding: '24px',
-  boxShadow: 'var(--shadow-card)',
+  boxShadow: 'none',
 };
 
 const iconBoxStyle: React.CSSProperties = {

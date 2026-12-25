@@ -2103,7 +2103,7 @@ export default function ProfilePage() {
           padding: '22px 24px',
           background: 'var(--card)',
           border: '1px solid var(--fr8x-outline)',
-          boxShadow: 'var(--sh-md)',
+          boxShadow: 'none',
           borderRadius: '8px',
         }}
       >
@@ -2125,7 +2125,7 @@ export default function ProfilePage() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 2px 8px rgba(15, 23, 42, 0.05)',
+                    boxShadow: 'none',
                   }}
                 >
                   {effectiveAvatarUrl ? (
@@ -2267,7 +2267,7 @@ export default function ProfilePage() {
                     justifyContent: 'center',
                     padding: '8px',
                     overflow: 'hidden',
-                    boxShadow: '0 2px 8px rgba(15, 23, 42, 0.05)',
+                    boxShadow: 'none',
                   }}
                 >
                   {effectiveCompanyLogoUrl ? (
@@ -2528,7 +2528,7 @@ export default function ProfilePage() {
           background: 'var(--card, #ffffff)',
           borderRadius: 'var(--r-lg, 12px)',
           border: '1px solid var(--line, #e2e8f0)',
-          boxShadow: 'var(--sh-sm)',
+          boxShadow: 'none',
           overflowX: 'auto',
           scrollbarWidth: 'none',
         }}
@@ -2589,7 +2589,7 @@ export default function ProfilePage() {
       {activeProfileTab === 'overview' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {/* Executive Summary & Professional Bio */}
-          <div className="card" style={{ padding: '20px 24px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+          <div className="card" style={{ padding: '20px 24px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', borderBottom: '1px solid var(--line-light)', paddingBottom: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div style={{ width: '34px', height: '34px', borderRadius: 'var(--r, 8px)', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line, #e2e8f0)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -2622,7 +2622,7 @@ export default function ProfilePage() {
           </div>
 
           {/* Subscription pricing is rendered from the same catalog used by billing. */}
-          <section className="card" aria-labelledby="profile-subscription-pricing" style={{ padding: '20px 24px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+          <section className="card" aria-labelledby="profile-subscription-pricing" style={{ padding: '20px 24px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
               <div>
                 <h3 id="profile-subscription-pricing" style={{ margin: 0, fontSize: 15, color: 'var(--ink)' }}>Subscription plans &amp; pricing</h3>
@@ -2661,7 +2661,7 @@ export default function ProfilePage() {
 
           {/* Quick Metrics & Operational Capabilities Strip */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
-            <div className="card" style={{ padding: '16px 18px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+            <div className="card" style={{ padding: '16px 18px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
               <div style={{ fontSize: '11.5px', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Corporate KYC Status
               </div>
@@ -2674,7 +2674,7 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <div className="card" style={{ padding: '16px 18px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+            <div className="card" style={{ padding: '16px 18px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
               <div style={{ fontSize: '11.5px', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Accreditation & Filings
               </div>
@@ -2686,7 +2686,7 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <div className="card" style={{ padding: '16px 18px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+            <div className="card" style={{ padding: '16px 18px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
               <div style={{ fontSize: '11.5px', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Verified Credentials
               </div>
@@ -2700,7 +2700,7 @@ export default function ProfilePage() {
           </div>
 
           {/* Operational Headquarters & Association Affiliation */}
-          <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+          <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
             <b style={{ fontSize: '14.5px', color: 'var(--ink)' }}>Corporate Headquarters & Geographic Operations</b>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginTop: '14px' }}>
               <div style={{ padding: '10px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: 'var(--r, 8px)', border: '1px solid var(--line-light)' }}>
@@ -2724,7 +2724,7 @@ export default function ProfilePage() {
       {activeProfileTab === 'experience' && (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         {/* SECTION 1: Professional Work Experience */}
-        <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+        <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--line-light)', paddingBottom: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{ width: '34px', height: '34px', borderRadius: 'var(--r, 8px)', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line, #e2e8f0)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -2756,7 +2756,7 @@ export default function ProfilePage() {
                     background: 'var(--surface-primary, #FFFFFF)',
                     borderRadius: 'var(--r, 8px)',
                     border: '1px solid var(--line, #e2e8f0)',
-                    boxShadow: 'var(--sh-sm)',
+                    boxShadow: 'none',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -2829,7 +2829,7 @@ export default function ProfilePage() {
         </div>
 
         {/* SECTION 2: Academic & Maritime Education */}
-        <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+        <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--line-light)', paddingBottom: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{ width: '34px', height: '34px', borderRadius: 'var(--r, 8px)', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line, #e2e8f0)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -2861,7 +2861,7 @@ export default function ProfilePage() {
                     background: 'var(--surface-primary, #FFFFFF)',
                     borderRadius: 'var(--r, 8px)',
                     border: '1px solid var(--line, #e2e8f0)',
-                    boxShadow: 'var(--sh-sm)',
+                    boxShadow: 'none',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -2910,7 +2910,7 @@ export default function ProfilePage() {
       {activeProfileTab === 'certifications' && (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
         {/* SECTION 3: Industry Certifications & Licences */}
-        <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+        <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--line-light)', paddingBottom: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <div style={{ width: '34px', height: '34px', borderRadius: 'var(--r, 8px)', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line, #e2e8f0)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -2942,7 +2942,7 @@ export default function ProfilePage() {
                     background: 'var(--surface-primary, #FFFFFF)',
                     borderRadius: 'var(--r, 8px)',
                     border: '1px solid var(--line, #e2e8f0)',
-                    boxShadow: 'var(--sh-sm)',
+                    boxShadow: 'none',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -3006,7 +3006,7 @@ export default function ProfilePage() {
         (() => {
           const activeProfile = kycProfile;
           return (
-            <div className="card" style={{ padding: '20px 24px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'var(--sh-sm)' }}>
+            <div className="card" style={{ padding: '20px 24px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--line-light)', paddingBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -3144,7 +3144,7 @@ export default function ProfilePage() {
           borderRadius: '12px',
           border: '1px solid var(--fr8x-outline)',
           background: 'var(--card)',
-          boxShadow: 'var(--sh)',
+          boxShadow: 'none',
         }}
       >
         <div
@@ -3389,7 +3389,7 @@ export default function ProfilePage() {
                   fontWeight: 700,
                   borderRadius: '8px',
                   background: 'var(--fr8x-primary, #00a3c4)',
-                  boxShadow: '0 2px 6px rgba(0, 163, 196, 0.25)',
+                  boxShadow: 'none',
                   cursor: 'pointer'
                 }}
               >
@@ -3648,7 +3648,7 @@ export default function ProfilePage() {
             borderRadius: '12px',
             border: '1.5px solid #fee2e2',
             background: user.accountStatus === 'pending_deletion' ? '#fff7ed' : '#ffffff',
-            boxShadow: 'var(--sh)',
+            boxShadow: 'none',
             marginTop: '8px',
           }}
         >
@@ -5019,7 +5019,7 @@ export default function ProfilePage() {
                             background: 'var(--surface-primary, #FFFFFF)',
                             border: '1.5px solid #0284c7',
                             borderRadius: '6px',
-                            boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
+                            boxShadow: 'none',
                             maxHeight: '220px',
                             overflowY: 'auto',
                           }}

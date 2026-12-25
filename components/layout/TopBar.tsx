@@ -1343,7 +1343,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
               color: 'var(--text-secondary, #68778A)',
               boxSizing: 'border-box',
               whiteSpace: 'nowrap',
-              transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
+              transition: 'border-color 0.15s ease',
             }}
           >
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
@@ -1584,7 +1584,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     backgroundColor: 'var(--surface-primary, #FFFFFF)',
                     border: '1px solid var(--border-default, #E5EAF0)',
                     borderRadius: '8px',
-                    boxShadow: 'var(--glass-shadow-lg, 0 12px 28px -5px rgba(0, 0, 0, 0.18))',
+                    boxShadow: 'none',
                     zIndex: 1100,
                     overflow: 'hidden',
                     color: 'var(--text-primary, #243447)',
@@ -1725,7 +1725,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     backgroundColor: 'var(--surface-primary, #FFFFFF)',
                     border: '1px solid var(--border-default, #E5EAF0)',
                     borderRadius: '8px',
-                    boxShadow: 'var(--glass-shadow-lg, 0 12px 28px -5px rgba(0, 0, 0, 0.18))',
+                    boxShadow: 'none',
                     zIndex: 1100,
                     overflow: 'hidden',
                     color: 'var(--text-primary, #243447)',
@@ -2012,7 +2012,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     justifyContent: 'center',
                     lineHeight: 1,
                     border: '1.5px solid #ffffff',
-                    boxShadow: '0 1px 3px rgba(0,0,0,0.2)',
+                    boxShadow: 'none',
                   }}
                 >
                   {unreadCount > 99 ? '99+' : unreadCount}
@@ -2048,7 +2048,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   backgroundColor: 'var(--surface-primary, #FFFFFF)',
                   border: '1px solid var(--border-default, #E5EAF0)',
                   borderRadius: '8px',
-                  boxShadow: 'var(--glass-shadow-lg, 0 12px 28px -5px rgba(0, 0, 0, 0.18))',
+                  boxShadow: 'none',
                   zIndex: 1100,
                   overflow: 'hidden',
                   color: 'var(--text-primary, #243447)',
@@ -2398,7 +2398,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     backgroundColor: 'var(--surface-primary, #FFFFFF)',
                     border: '1px solid var(--border-default, #E5EAF0)',
                     borderRadius: '8px',
-                    boxShadow: 'var(--glass-shadow-lg, 0 12px 28px -5px rgba(0, 0, 0, 0.18))',
+                    boxShadow: 'none',
                     zIndex: 1100,
                     overflow: 'hidden',
                     color: 'var(--text-primary, #243447)',

@@ -293,7 +293,7 @@ export function PostDetailModal({
             fontSize: '14.5px',
             lineHeight: 1.7,
             color: 'var(--ink)',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.02)',
+            boxShadow: 'none',
           }}
         >
           <div

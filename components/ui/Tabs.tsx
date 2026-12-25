@@ -62,7 +62,7 @@ export function Tabs({ items, activeId, onChange, variant = 'pill', className = 
               border: isActive
                 ? '1px solid var(--border-default, #E0E1E3)'
                 : '1px solid transparent',
-              boxShadow: isActive ? 'var(--shadow-card)' : 'none',
+              boxShadow: 'none',
               cursor: item.disabled ? 'not-allowed' : 'pointer',
               transition: 'all 0.15s ease',
             }}

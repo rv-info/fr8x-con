@@ -178,7 +178,7 @@ export default function AuctionsAdministrationPage() {
                     marginBottom: 0,
                     borderColor: isSelected ? '#0284c7' : '#e2e8f0',
                     background: isSelected ? 'rgba(0, 107, 104, 0.08)' : 'var(--surface-primary, #FFFFFF)',
-                    boxShadow: isSelected ? '0 0 0 1.5px #0284c7' : '0 1px 2px rgba(0,0,0,0.03)',
+                    boxShadow: 'none',
                   }}
                 >
                   <div className="flex items-start justify-between">
@@ -427,7 +427,7 @@ export default function AuctionsAdministrationPage() {
       {/* GODFATHER EVIDENCE DOCKET INSPECTION MODAL (User Requirement) */}
       {selectedBidEvidence && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="bg-white rounded-xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
+          <div className="bg-white rounded-xl border border-slate-200 w-full max-w-2xl overflow-hidden animate-in fade-in zoom-in duration-200">
             {/* Modal Header */}
             <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2.5">

@@ -75,7 +75,7 @@ export function Modal({
           display: isFullScreen ? 'flex' : undefined,
           flexDirection: isFullScreen ? 'column' : undefined,
           background: 'var(--surface-primary, #FFFFFF)',
-          boxShadow: 'var(--shadow-floating)',
+          boxShadow: 'none',
           ...style,
         }}
       >

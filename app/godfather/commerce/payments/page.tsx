@@ -402,10 +402,10 @@ export default function PaymentConfigurationPage() {
       </div>
 
       {/* ── RAZORPAY GATEWAY SOVEREIGN USER CONTROLS & PAYMENT AUTOMATION ── */}
-      <div className="gf-card p-6 space-y-5 border-2 border-indigo-200/80 bg-gradient-to-br from-white via-indigo-50/20 to-slate-50 shadow-sm">
+      <div className="gf-card p-6 space-y-5 border-2 border-indigo-200/80 bg-gradient-to-br from-white via-indigo-50/20 to-slate-50">
         <div className="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-indigo-100">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xl shadow-sm">
+            <div className="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xl">
               💳
             </div>
             <div>
@@ -511,7 +511,7 @@ export default function PaymentConfigurationPage() {
         </div>
 
         {/* Credentials & Automation Pipeline Docket */}
-        <div className="p-4 rounded-xl bg-indigo-950 text-white space-y-3 shadow-inner">
+        <div className="p-4 rounded-xl bg-indigo-950 text-white space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
@@ -584,7 +584,7 @@ export default function PaymentConfigurationPage() {
               type="button"
               onClick={handleRunAutomationHandshake}
               disabled={razorpayTestResult.status === 'testing'}
-              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm"
+              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
             >
               <Zap size={13} className={razorpayTestResult.status === 'testing' ? 'animate-spin' : ''} />
               {razorpayTestResult.status === 'testing' ? 'Running Diagnostic Handshake...' : '⚡ Test Payment Automation Handshake'}
@@ -1000,7 +1000,7 @@ export default function PaymentConfigurationPage() {
 
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex items-center gap-4">
               {/* QR Preview Box */}
-              <div className="w-24 h-24 bg-white border border-slate-300 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden shadow-sm">
+              <div className="w-24 h-24 bg-white border border-slate-300 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
                 {upiDetails.qrImageUrl && upiDetails.qrImageUrl !== '/upi-qr-placeholder.png' ? (
                   <img
                     src={upiDetails.qrImageUrl}
@@ -1509,7 +1509,7 @@ export default function PaymentConfigurationPage() {
               <div className="gf-modal-body space-y-4">
                 {/* Upload QR Image Box */}
                 <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center gap-5">
-                  <div className="w-24 h-24 bg-white border border-slate-300 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden shadow-sm">
+                  <div className="w-24 h-24 bg-white border border-slate-300 rounded-lg flex items-center justify-center flex-shrink-0 overflow-hidden">
                     {upiForm.qrImageUrl && upiForm.qrImageUrl !== '/upi-qr-placeholder.png' ? (
                       <img
                         src={upiForm.qrImageUrl}

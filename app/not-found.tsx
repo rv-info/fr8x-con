@@ -59,7 +59,7 @@ export default function NotFoundPage() {
           maxWidth: '440px',
           background: 'var(--surface-primary, #FFFFFF)',
           borderRadius: '16px',
-          boxShadow: '0 20px 45px rgba(0,0,0,0.3)',
+          boxShadow: 'none',
           overflow: 'hidden',
           textAlign: 'center',
           padding: '36px 28px',
@@ -123,7 +123,7 @@ export default function NotFoundPage() {
               fontSize: '13px',
               fontWeight: 600,
               textDecoration: 'none',
-              boxShadow: '0 2px 8px rgba(2, 132, 199, 0.3)',
+              boxShadow: 'none',
             }}
           >
             <span>Proceed to Login</span>

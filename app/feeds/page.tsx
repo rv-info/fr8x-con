@@ -2564,7 +2564,7 @@ export default function FeedsPage() {
                   alignItems: 'center',
                   gap: '3px',
                   whiteSpace: 'nowrap',
-                  boxShadow: '0 1px 2px rgba(0, 107, 104, 0.2)',
+                  boxShadow: 'none',
                 }}
                 onClick={() => setShowJobCreateModal(true)}
               >
@@ -3059,7 +3059,7 @@ export default function FeedsPage() {
                             display: 'flex',
                             flexDirection: 'column',
                             gap: '8px',
-                            boxShadow: 'var(--shadow-card)',
+                            boxShadow: 'none',
                           }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -3706,7 +3706,7 @@ export default function FeedsPage() {
               border: '1px solid var(--border-subtle, #E5E7EB)',
               borderRadius: '10px',
               padding: '12px',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.4)',
+              boxShadow: 'none',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',

@@ -227,14 +227,22 @@
   --radius-modal: 12px;
   --radius-nav-active: 12px;
 
-  /* Standard Shadows */
-  
-  
-  
-  
-  
-  
-  
+  /* Flat UI — zero neumorphism or drop shadows */
+  --shadow-none: none;
+  --shadow-subtle: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-card: none;
+  --shadow-elevated: none;
+  --shadow-floating: none;
+  --glass-shadow: none;
+  --glass-shadow-raised: none;
+  --glass-shadow-lg: none;
+  --neu-card-shadow: none;
+  --sh: none;
+  --sh-md: none;
+  --sh-lg: none;
 
   --min-surface: #FFFFFF;
   
@@ -6941,7 +6949,7 @@ button:disabled,
 .gf-app-layout .border-l-amber-500 { border-left-color: #E8E8E8; }
 .gf-app-layout .border-l-purple-500 { border-left-color: #E8E8E8; }
 .gf-app-layout .border-l-emerald-600 { border-left-color: #E8E8E8; }
-.gf-app-layout .shadow-sm {  }
+.gf-app-layout .shadow-sm { box-shadow: none; }
 .gf-app-layout .mx-auto { margin-left: auto; margin-right: auto; }
 .gf-app-layout .m-0 { margin: 0; }
 .gf-app-layout .mb-0 { margin-bottom: 0; }

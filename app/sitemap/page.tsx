@@ -139,7 +139,7 @@ export default function SitemapPage() {
                 border: '1px solid var(--border-subtle, #E5E7EB)',
                 borderRadius: '8px',
                 padding: '24px',
-                boxShadow: 'var(--shadow-card)',
+                boxShadow: 'none',
               }}
             >
               <div style={{ borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '12px', marginBottom: '16px' }}>

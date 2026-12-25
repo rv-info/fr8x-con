@@ -275,7 +275,7 @@ export function MobileNav() {
               borderTopLeftRadius: '16px',
               borderTopRightRadius: '16px',
               padding: '12px 14px calc(66px + env(safe-area-inset-bottom, 8px))',
-              boxShadow: 'var(--glass-shadow-lg, 0 -8px 30px rgba(0, 0, 0, 0.16))',
+              boxShadow: 'none',
               maxHeight: '76vh',
               overflowY: 'auto',
               borderTop: '1px solid var(--border-default, #D9DEE5)',
@@ -506,7 +506,7 @@ export function MobileNav() {
           backgroundColor: 'var(--surface-primary, #FFFFFF)',
           borderTop: '1px solid var(--border-subtle, #E5E7EB)',
           zIndex: 90,
-          boxShadow: 'var(--shadow-card, 0 -2px 10px rgba(0, 0, 0, 0.05))',
+          boxShadow: 'none',
         }}
       >
         <div

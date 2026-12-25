@@ -354,7 +354,7 @@ export function GodfatherSidebar({
                 background: 'var(--surface-primary, #FFFFFF)',
                 border: '1px solid var(--border-default, #D9DEE5)',
                 borderRadius: '8px',
-                boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
+                boxShadow: 'none',
                 padding: '6px',
                 zIndex: 50,
                 maxHeight: '220px',

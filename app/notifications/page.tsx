@@ -177,7 +177,7 @@ export default function NotificationCenterPage() {
               padding: '24px',
               maxWidth: '420px',
               width: '100%',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
+              boxShadow: 'none',
               border: '1px solid var(--border)',
             }}
           >

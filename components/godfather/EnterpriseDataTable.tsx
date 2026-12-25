@@ -484,7 +484,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                   background: '#FFFFFF',
                   border: '1px solid #CBD5E1',
                   borderRadius: '8px',
-                  boxShadow: '0 8px 24px rgba(15, 23, 42, 0.14)',
+                  boxShadow: 'none',
                   padding: '8px 10px',
                   minWidth: '190px',
                   maxHeight: '260px',

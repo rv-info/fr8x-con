@@ -144,7 +144,7 @@ function LiveClockPanel() {
         padding: '16px',
         width: '100%',
         maxWidth: '260px',
-        boxShadow: '0 1px 3px rgba(23,43,77,0.04)',
+        boxShadow: 'none',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '12px' }}>
           <Calendar size={14} color="var(--accent-primary, #006B68)" />
@@ -211,7 +211,7 @@ function TnCModal({
         width: '100%', maxWidth: '720px',
         background: 'var(--surface-primary, #FFFFFF)',
         borderRadius: '20px',
-        boxShadow: '0 40px 80px rgba(0,0,0,0.4)',
+        boxShadow: 'none',
         display: 'flex', flexDirection: 'column',
         maxHeight: '90vh',
         overflow: 'hidden',
@@ -317,7 +317,7 @@ function TnCModal({
                 background: checked ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : '#94a3b8',
                 color: '#fff', fontWeight: 700, fontSize: '13.5px',
                 cursor: checked ? 'pointer' : 'not-allowed',
-                boxShadow: checked ? '0 4px 12px rgba(14,165,233,0.35)' : 'none',
+                boxShadow: 'none',
                 transition: 'all 0.2s',
                 display: 'flex', alignItems: 'center', gap: '8px',
               }}
@@ -1592,7 +1592,7 @@ export default function RegisterPage() {
                           background: 'var(--surface-primary, #FFFFFF)',
                           border: '1.5px solid #0284c7',
                           borderRadius: '6px',
-                          boxShadow: '0 12px 28px rgba(0,0,0,0.18)',
+                          boxShadow: 'none',
                           maxHeight: '260px',
                           overflowY: 'auto',
                         }}
@@ -1862,7 +1862,7 @@ export default function RegisterPage() {
                       borderRadius: '8px',
                       background: 'rgba(16, 185, 129, 0.1)',
                       border: '1.5px solid #86efac',
-                      boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
+                      boxShadow: 'none',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
@@ -2312,7 +2312,7 @@ export default function RegisterPage() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto 18px',
-                boxShadow: '0 4px 14px rgba(2, 132, 199, 0.15)',
+                boxShadow: 'none',
               }}
             >
               <Mail size={32} />

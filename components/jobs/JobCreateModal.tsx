@@ -232,7 +232,7 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
           style={{
             backgroundColor: 'var(--surface-primary, #FFFFFF)',
             borderRadius: '10px',
-            boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.25), 0 0 1px 1px rgba(0, 0, 0, 0.05)',
+            boxShadow: 'none',
             border: '1px solid var(--border-default, #D9DEE5)',
             width: '100%',
             maxWidth: '740px',
@@ -520,7 +520,7 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '12px',
-                boxShadow: '2px 2px 8px rgba(0,0,0,0.03)',
+                boxShadow: 'none',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-default, #D9DEE5)', paddingBottom: '6px' }}>
@@ -914,7 +914,7 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
                   fontSize: '12px',
                   fontWeight: 600,
                   cursor: 'pointer',
-                  boxShadow: '1px 1px 3px rgba(0,0,0,0.04)',
+                  boxShadow: 'none',
                 }}
               >
                 Cancel
@@ -932,7 +932,7 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
                   fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  boxShadow: '0 2px 5px rgba(7, 91, 91, 0.25), inset 0 1px 0 rgba(255,255,255,0.3)',
+                  boxShadow: 'none',
                   letterSpacing: '0.04em',
                 }}
               >

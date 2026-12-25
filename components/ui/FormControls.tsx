@@ -19,7 +19,7 @@ export function StandardCard({
         background: 'var(--surface-card, #F6F6F6)',
         border: '1px solid var(--border-default, #E0E1E3)',
         borderRadius: 'var(--radius-card, 18px)',
-        boxShadow: 'var(--shadow-card)',
+        boxShadow: 'none',
         padding: '20px',
         ...style,
       }}
@@ -45,7 +45,7 @@ export function ElevatedCard({
         background: 'var(--surface-primary, #FFFFFF)',
         border: '1px solid var(--border-default, #E0E1E3)',
         borderRadius: 'var(--radius-card, 18px)',
-        boxShadow: 'var(--shadow-elevated)',
+        boxShadow: 'none',
         padding: '20px',
         ...style,
       }}
@@ -80,7 +80,7 @@ export function KpiCard({
         background: 'var(--surface-primary, #FFFFFF)',
         border: '1px solid var(--border-default, #E0E1E3)',
         borderRadius: 'var(--radius-kpi, 14px)',
-        boxShadow: 'var(--shadow-card)',
+        boxShadow: 'none',
         padding: '16px 18px',
         display: 'flex',
         flexDirection: 'column',
@@ -233,7 +233,7 @@ export function Switch({
             height: '18px',
             borderRadius: '50%',
             background: '#FFFFFF',
-            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.18)',
+            boxShadow: 'none',
           }}
         />
       </button>
@@ -267,7 +267,7 @@ export function Tooltip({ text, children }: { text: string; children: ReactNode 
             color: 'var(--text-primary, #20242B)',
             border: '1px solid var(--border-default, #E0E1E3)',
             borderRadius: '10px',
-            boxShadow: 'var(--shadow-floating)',
+            boxShadow: 'none',
             padding: '6px 10px',
             fontSize: '11px',
             fontWeight: 500,
@@ -326,7 +326,7 @@ export function ActionDropdown({
             background: 'var(--surface-elevated, #FFFFFF)',
             border: '1px solid var(--border-default, #E0E1E3)',
             borderRadius: '12px',
-            boxShadow: 'var(--shadow-floating)',
+            boxShadow: 'none',
             padding: '6px',
             display: 'flex',
             flexDirection: 'column',

@@ -62,7 +62,7 @@ function LiveClockPanel() {
         background: 'var(--surface-primary, #FFFFFF)',
         border: '1px solid var(--border-default, #E0E1E3)',
         borderRadius: '18px',
-        boxShadow: 'var(--shadow-card)',
+        boxShadow: 'none',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -731,7 +731,7 @@ export default function LoginPage() {
             WebkitBackdropFilter: 'blur(8px)',
             border: '1px solid rgba(255, 255, 255, 0.55)',
             borderRadius: '16px',
-            boxShadow: '0 8px 28px rgba(23, 43, 77, 0.08)',
+            boxShadow: 'none',
           }}
         >
 
@@ -1103,7 +1103,7 @@ export default function LoginPage() {
                 fontWeight: 700,
                 fontSize: '12.5px',
                 border: 'none',
-                boxShadow: '0 4px 12px rgba(23, 105, 170, 0.30)',
+                boxShadow: 'none',
                 cursor: isLoading ? 'not-allowed' : 'pointer',
                 transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
@@ -1591,7 +1591,7 @@ export default function LoginPage() {
           background: rgba(255, 255, 255, 0.42) !important;
           background-color: rgba(255, 255, 255, 0.42) !important;
           border: 1px solid rgba(255, 255, 255, 0.55) !important;
-          box-shadow: 0 8px 28px rgba(23, 43, 77, 0.08) !important;
+          box-shadow: none;
           backdrop-filter: blur(8px);
           -webkit-backdrop-filter: blur(8px);
         }
@@ -1601,7 +1601,7 @@ export default function LoginPage() {
         }
         .login-page-shell .login-input-field:focus {
           border-color: #1769AA !important;
-          box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.16) !important;
+          box-shadow: none;
           background-color: rgba(255, 255, 255, 0.94) !important;
           outline: none !important;
         }
@@ -1632,7 +1632,7 @@ export default function LoginPage() {
             background-color: transparent !important;
           }
           .login-composition { max-width: 440px !important; padding: 0 !important; gap: 0 !important; }
-          .login-card { border-radius: 14px !important; box-shadow: 0 8px 28px rgba(23, 43, 77, 0.08) !important; }
+          .login-card { border-radius: 14px !important; box-shadow: none; }
           .login-card-body { padding: 16px !important; }
           .login-card-header { padding: 16px !important; text-align: left !important; }
           .login-brand-lockup { flex-direction: row !important; justify-content: flex-start !important; gap: 8px !important; margin: 0 0 10px !important; }

@@ -299,7 +299,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
         background: 'var(--surface-primary, #FFFFFF)',
         border: '1px solid var(--border-default, #D9DEE5)',
         borderRadius: '12px',
-        boxShadow: 'var(--neu-card-shadow, 4px 4px 12px rgba(0,0,0,0.06), -4px -4px 12px rgba(255,255,255,0.9))',
+        boxShadow: 'none',
         overflow: 'hidden',
       }}
     >
@@ -329,7 +329,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               border: activeTab === 'write' ? '1px solid var(--border-default, #D9DEE5)' : '1px solid transparent',
               background: activeTab === 'write' ? '#FFFFFF' : 'transparent',
               color: activeTab === 'write' ? '#0F172A' : '#64748B',
-              boxShadow: activeTab === 'write' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+              boxShadow: 'none',
               cursor: 'pointer',
               transition: 'all 0.15s ease',
             }}
@@ -350,7 +350,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               border: activeTab === 'preview' ? '1px solid var(--border-default, #D9DEE5)' : '1px solid transparent',
               background: activeTab === 'preview' ? '#FFFFFF' : 'transparent',
               color: activeTab === 'preview' ? '#0F172A' : '#64748B',
-              boxShadow: activeTab === 'preview' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+              boxShadow: 'none',
               cursor: 'pointer',
               transition: 'all 0.15s ease',
             }}
@@ -606,7 +606,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                   background: 'var(--surface-primary, #FFFFFF)',
                   border: '1px solid var(--border-default, #D9DEE5)',
                   borderRadius: '8px',
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
+                  boxShadow: 'none',
                   zIndex: 50,
                   padding: '8px',
                   width: '240px',
@@ -851,7 +851,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               padding: '20px',
               width: '90%',
               maxWidth: '420px',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
+              boxShadow: 'none',
             }}
             onClick={(e) => e.stopPropagation()}
           >

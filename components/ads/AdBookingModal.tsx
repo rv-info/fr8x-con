@@ -300,7 +300,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
             }}
           >
             {/* Advertiser Identification Card */}
-            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: 'none' }}>
               <b style={{ fontSize: '11.5px', color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '8px' }}>
                 <ShieldCheck size={12} /> Advertiser Identity &amp; Contact
               </b>
@@ -376,7 +376,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
             </div>
 
             {/* Campaign Content Card */}
-            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: 'none' }}>
               <b style={{ fontSize: '11.5px', color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '8px' }}>
                 <Tag size={12} /> Campaign Message &amp; Placement
               </b>
@@ -445,7 +445,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
             </div>
 
             {/* Creative Upload Area */}
-            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: 'none' }}>
               <b style={{ fontSize: '11.5px', color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '6px' }}>
                 <Upload size={12} /> Creative Asset (237 × 299 px Desktop Rail)
               </b>
@@ -487,7 +487,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
             </div>
 
             {/* PHASE 4.2: CALL-TO-ACTION (CTA) BUTTON CONFIGURATION */}
-            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: 'none' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <b style={{ fontSize: '11.5px', color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <ExternalLink size={12} /> Actionable Call-To-Action (CTA) Buttons
@@ -603,7 +603,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
             </div>
 
             {/* PHASE 5: GEOGRAPHIC TARGETING & WORLDWIDE PRIVILEGE RESTRICTION */}
-            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: 'none' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <b style={{ fontSize: '11.5px', color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <Globe size={12} /> Geographic Targeting &amp; Regional Scope
@@ -691,7 +691,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
             </div>
 
             {/* Duration & Pricing Matrix */}
-            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: '2px 2px 6px rgba(0,0,0,0.03)' }}>
+            <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px', boxShadow: 'none' }}>
               <b style={{ fontSize: '11.5px', color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '8px' }}>
                 <DollarSign size={12} /> Campaign Duration &amp; Tariff
               </b>
@@ -756,7 +756,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
                       fontSize: '11.5px',
                       fontWeight: 700,
                       cursor: 'pointer',
-                      boxShadow: '0 2px 4px rgba(7, 91, 91, 0.25)',
+                      boxShadow: 'none',
                     }}
                   >
                     {isWorldwide ? 'Request Worldwide Approval' : 'Proceed to Payment'}
@@ -835,7 +835,7 @@ export function AdBookingModal({ isOpen, onClose, onSuccess }: AdBookingModalPro
                 border: '1px solid var(--border-default, #D9DEE5)',
                 borderRadius: '8px',
                 padding: '10px',
-                boxShadow: '4px 4px 10px rgba(0,0,0,0.06), -4px -4px 10px rgba(255,255,255,0.95)',
+                boxShadow: 'none',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',

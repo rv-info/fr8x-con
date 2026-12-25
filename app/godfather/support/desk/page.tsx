@@ -16,7 +16,7 @@ type Calendar = { timezone: string; working_days: number[]; work_start: string; 
 
 const statuses = ['submitted','acknowledged','assigned','under_review','awaiting_user','in_progress','resolved','closed','reopened'];
 const dateTime = (value?: string | null) => value ? new Date(value).toLocaleString() : '—';
-const card: React.CSSProperties = { background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, boxShadow: '0 1px 2px #0f172a0a' };
+const card: React.CSSProperties = { background: '#fff', border: '1px solid #e2e8f0', borderRadius: 12, boxShadow: 'none' };
 
 export default function SupportDeskPage() {
   const [tickets, setTickets] = useState<Ticket[]>([]);
