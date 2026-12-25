@@ -7894,3 +7894,87 @@ tr:hover td { box-shadow:var(--neu-shadow-inset) !important; }
 ::-webkit-scrollbar-track { background:#FFFFFF; }
 ::-webkit-scrollbar-thumb { background:#D6DAE5; border:2px solid #FFFFFF; border-radius:999px; }
 ::selection { background:rgba(74,144,226,0.25); color:#31344B; }
+
+/* ==========================================================================
+   EXTREMELY MINIMALISTIC v5 (2026-12-25) — neumorphism removed.
+   Flat white, hairline grey lines, no shadows, no gradients, no accent
+   colour except semantic states. Primary action = solid #333333.
+   ========================================================================== */
+:root, [data-theme='dark'], [data-theme='light'] {
+  --neu-bg:#FFFFFF; --neu-surface:#FFFFFF; --neu-surface-soft:#FFFFFF;
+  --neu-line:#E8E8E8; --neu-line-soft:#EEEEEE;
+  --neu-text:#333333; --neu-text-secondary:#666666; --neu-accent:#333333; --neu-accent-dark:#333333;
+  --neu-shadow-card:none; --neu-shadow-floating:none; --neu-shadow-inset:none; --neu-shadow-pressed:none;
+  --neu-radius-card:8px; --neu-radius-control:8px; --neu-radius-input:8px;
+  --app-bg:#FFFFFF; --sidebar-bg:#FFFFFF; --surface-secondary:#FFFFFF; --surface-recessed:#FFFFFF;
+  --surface-card:#FFFFFF; --surface-primary:#FFFFFF; --surface-elevated:#FFFFFF;
+  --text-primary:#333333; --text-content:#333333; --text-secondary:#666666; --text-muted:#666666;
+  --accent-primary:#333333; --accent-hover:#333333; --accent-active:#333333;
+  --border-subtle:#EEEEEE; --border-default:#E8E8E8; --border-interactive:#E8E8E8; --border-strong:#E8E8E8;
+  --glass-surface:#FFFFFF; --glass-surface-subtle:#FFFFFF; --glass-surface-card:#FFFFFF;
+  --glass-secondary:#FFFFFF; --glass-secondary-hover:#FFFFFF; --glass-primary:#333333;
+  --neu-surface:#FFFFFF; --m-bg:#FFFFFF; --m-surface:#FFFFFF; --m-surface-muted:#FFFFFF;
+  --radius-panel:8px; --radius-card:8px; --radius-kpi:8px; --radius-nested:8px;
+  --radius-expanded:8px; --radius-input:8px; --radius-button:8px; --radius-modal:12px; --radius-nav-active:8px;
+  --shadow-card:none; --shadow-elevated:none; --shadow-floating:none; --shadow-popover:none;
+  --glass-shadow:none; --glass-shadow-raised:none; --glass-shadow-lg:none;
+  --neu-card-shadow:none; --neu-card-raised:none; --neu-btn-shadow:none;
+  --neu-input-shadow:none; --neu-btn-pressed:none;
+}
+*, *::before, *::after { box-shadow:none !important; text-shadow:none !important; }
+html, body, .app, main, .view { background:#FFFFFF !important; color:#333333; }
+a { color:#333333; text-decoration:none; }
+a:hover { color:#333333; text-decoration:underline; }
+.card,.panel,.gf-card,.widget,.stat-card,.kpi-card,.dashboard-card,.sidebar,.gf-sidebar,
+.topbar,.header,.gf-topbar,.modal-content,.modal-box,.gf-modal-card,.drawer,
+.dropdown-menu,.popover,.tooltip,.toast,.msg,.message-bubble,table,.table,.gf-table,
+.skeleton,[class*="skeleton"],.empty-state {
+  background:#FFFFFF !important; background-image:none !important; color:#333333;
+  border:1px solid #E8E8E8 !important; border-radius:8px !important;
+}
+.sidebar,.gf-sidebar { border-radius:0 !important; border-top:none !important; border-bottom:none !important; border-left:none !important; }
+.topbar,.header,.gf-topbar { border-radius:0 !important; border-top:none !important; border-left:none !important; border-right:none !important; }
+.modal-content,.modal-box,.gf-modal-card,.drawer { border-radius:12px !important; }
+button,.btn,.ui-btn,.badge,.chip,.tag,.pill,.gf-badge,.quick button,
+.nav a,.nav button,.sidelink,.gf-nav-link,.tab,.tabs button,.tabs a,
+.pagination a,.pagination button,.actionicon {
+  background:#FFFFFF !important; background-image:none !important; color:#333333 !important;
+  border:1px solid #E8E8E8 !important; border-radius:8px !important;
+}
+button:hover,.btn:hover,.ui-btn:hover,.quick button:hover,.tab:hover,
+.nav a:hover,.sidelink:hover,.gf-nav-link:hover { background:#EEEEEE !important; }
+.btn-primary,.ui-btn-primary,button[type="submit"],input[type="submit"] {
+  background:#333333 !important; background-image:none !important; color:#FFFFFF !important;
+  border:1px solid #333333 !important; border-radius:8px !important;
+}
+.btn-primary:hover,.ui-btn-primary:hover,button[type="submit"]:hover { background:#333333 !important; opacity:0.88; }
+button:active,.btn:active,.ui-btn:active,.btn.active,.tab.active,.tab.on,
+[aria-selected="true"],.nav a.on,.nav button.on,.sidelink.active,.gf-nav-link.active,
+.pagination .active { background:#EEEEEE !important; color:#333333 !important; }
+button:disabled,.btn:disabled,.ui-btn:disabled {
+  background:#FFFFFF !important; color:#666666 !important; border-color:#EEEEEE !important; opacity:0.6;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,
+.input,.select,.gf-input,.gf-select,.search-input {
+  background:#FFFFFF !important; background-image:none !important; color:#333333;
+  border:1px solid #E8E8E8 !important; border-radius:8px !important;
+}
+input::placeholder,textarea::placeholder { color:#666666; }
+input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:none !important; border-color:#666666 !important;
+}
+:focus-visible { outline:1px solid #666666 !important; outline-offset:2px; }
+input[type="checkbox"],input[type="radio"],input[type="range"] { accent-color:#333333; }
+.dropdown-item { border-radius:8px; color:#333333; }
+.dropdown-item:hover,.dropdown-item.active,.dropdown-item[aria-selected="true"] {
+  background:#EEEEEE !important; color:#333333 !important;
+}
+th,td { background:#FFFFFF !important; border-bottom:1px solid #EEEEEE !important; border-right:none !important; color:#333333; }
+th { color:#666666 !important; }
+tr:hover td { background:#EEEEEE !important; }
+.modal-overlay,.overlay,.backdrop,.mobile-sidebar-overlay,[class*="overlay"],[class*="backdrop"] {
+  background:rgba(255,255,255,0.85) !important; backdrop-filter:none !important;
+}
+::-webkit-scrollbar-track { background:#FFFFFF; }
+::-webkit-scrollbar-thumb { background:#E8E8E8; border:2px solid #FFFFFF; border-radius:8px; }
+::selection { background:#EEEEEE; color:#333333; }
