@@ -30,8 +30,11 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
       if (saved === 'dark' || saved === 'light') {
         setTheme(saved);
         document.documentElement.setAttribute('data-theme', saved);
+        document.documentElement.style.colorScheme = saved;
       } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         setTheme('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.style.colorScheme = 'dark';
       }
     } catch {}
   }, []);
@@ -41,6 +44,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
     try {
       localStorage.setItem('fr8x_theme', nextTheme);
       document.documentElement.setAttribute('data-theme', nextTheme);
+      document.documentElement.style.colorScheme = nextTheme;
     } catch {}
   };
 
@@ -320,8 +324,8 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
               padding: 0,
               borderRadius: '6px',
               border: 'none',
-              background: theme === 'light' ? 'var(--surface-primary, #FFFFFF)' : 'transparent',
-              color: theme === 'light' ? 'var(--accent-primary, #006B68)' : 'var(--text-secondary, #475569)',
+              background: theme === 'light' ? 'var(--bg-surface-2)' : 'transparent',
+              color: theme === 'light' ? 'var(--accent-primary)' : 'var(--text-secondary)',
               boxShadow: 'none',
             }}
           >
@@ -340,8 +344,8 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
               padding: 0,
               borderRadius: '6px',
               border: 'none',
-              background: theme === 'dark' ? 'var(--surface-primary, #161B22)' : 'transparent',
-              color: theme === 'dark' ? 'var(--accent-primary, #2DD4BF)' : 'var(--text-secondary, #475569)',
+              background: theme === 'dark' ? 'var(--bg-active)' : 'transparent',
+              color: theme === 'dark' ? 'var(--accent-primary)' : 'var(--text-secondary)',
               boxShadow: 'none',
             }}
           >

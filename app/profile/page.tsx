@@ -2486,13 +2486,13 @@ export default function ProfilePage() {
               </div>
 
               {/* Enterprise Profile Identity Notice */}
-              <div className="profile-identity-notice" style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', background: 'var(--surface-secondary, #F9FAFB)', padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--accent-primary, #006B68)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}>
-                  <ShieldCheck size={12} color="#0284c7" />
+              <div className="profile-identity-notice" style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', background: 'var(--bg-surface-2)', padding: '8px 12px', borderRadius: 'var(--r)', border: '1px solid var(--border-subtle)' }}>
+                <span style={{ fontSize: '11px', color: 'var(--accent-primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}>
+                  <ShieldCheck size={12} color="currentColor" />
                   <span>Enterprise Profile Identity:</span>
                 </span>
-                <span style={{ fontSize: '11px', color: 'var(--fr8x-muted)', minWidth: 0 }}>
-                  All attributes are directly editable. Click <b>&ldquo;Edit Profile Details&rdquo;</b> above to change your Designation, Mobile / WhatsApp, or Location anytime.
+                <span style={{ fontSize: '11px', color: 'var(--text-secondary)', minWidth: 0 }}>
+                  All attributes are directly editable. Click <b style={{ color: 'var(--text-primary)' }}>&ldquo;Edit Profile Details&rdquo;</b> above to change your Designation, Mobile / WhatsApp, or Location anytime.
                 </span>
               </div>
             </div>
@@ -2555,16 +2555,16 @@ export default function ProfilePage() {
                 padding: '9px 16px',
                 borderRadius: 'var(--r, 8px)',
                 border: 'none',
-                background: isActive ? 'var(--brand, #0284c7)' : 'transparent',
-                color: isActive ? '#ffffff' : 'var(--muted, #64748b)',
+                background: isActive ? 'var(--accent-primary)' : 'transparent',
+                color: isActive ? 'var(--accent-on-primary)' : 'var(--text-secondary)',
                 fontWeight: isActive ? 600 : 500,
                 fontSize: '13px',
                 cursor: 'pointer',
-                transition: 'all 0.15s ease',
+                transition: 'background-color 150ms ease, color 150ms ease',
                 whiteSpace: 'nowrap',
               }}
             >
-              <Icon size={15} color={isActive ? '#ffffff' : 'currentColor'} />
+              <Icon size={15} color={isActive ? 'var(--accent-on-primary)' : 'currentColor'} />
               <span>{tab.label}</span>
               {tab.count !== null && tab.count > 0 && (
                 <span
@@ -2573,8 +2573,8 @@ export default function ProfilePage() {
                     fontWeight: 700,
                     padding: '1px 6px',
                     borderRadius: 'var(--r-full, 9999px)',
-                    background: isActive ? 'rgba(255, 255, 255, 0.25)' : '#f1f5f9',
-                    color: isActive ? '#ffffff' : 'var(--ink, #0f172a)',
+                    background: isActive ? 'rgba(11, 16, 24, 0.2)' : 'var(--bg-surface-3)',
+                    color: isActive ? 'var(--accent-on-primary)' : 'var(--text-primary)',
                   }}
                 >
                   {tab.count}
@@ -2615,8 +2615,8 @@ export default function ProfilePage() {
                 {summary}
               </p>
             ) : (
-              <div style={{ padding: '20px', textAlign: 'center', color: 'var(--mut)', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: 'var(--r, 8px)', border: '1px dashed var(--line, #e2e8f0)' }}>
-                No executive summary published yet. Click &quot;Edit Bio & Details&quot; to describe your freight capabilities and market presence.
+              <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-secondary)', background: 'var(--bg-surface-2)', borderRadius: 'var(--r)', border: '1px dashed var(--border-strong)' }}>
+                No executive summary published yet. Click &quot;Edit Bio &amp; Details&quot; to describe your freight capabilities and market presence.
               </div>
             )}
           </div>
@@ -2636,14 +2636,14 @@ export default function ProfilePage() {
                 const normalizedUserPlan = (user.plan || 'trial').toLowerCase();
                 const isCurrent = planId === `sub_${normalizedUserPlan === 'professional' ? 'pro' : normalizedUserPlan}`;
                 return (
-                  <article key={plan.id} style={{ padding: '13px 14px', border: `1px solid ${isCurrent ? 'var(--brand, #0284c7)' : 'var(--line, #e2e8f0)'}`, borderRadius: 9, background: isCurrent ? 'var(--surface-secondary, #f8fafc)' : 'var(--surface-primary, #fff)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}>
+                  <article key={plan.id} style={{ padding: '14px', border: `1px solid ${isCurrent ? 'var(--accent-primary)' : 'var(--border-default)'}`, borderRadius: 9, background: isCurrent ? 'var(--accent-primary-soft)' : 'var(--bg-surface-2)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 10 }}>
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'center' }}>
-                        <strong style={{ fontSize: 13, color: 'var(--ink)' }}>{plan.title}</strong>
-                        {isCurrent && <span style={{ fontSize: 9, color: 'var(--brand)', fontWeight: 800 }}>CURRENT</span>}
+                        <strong style={{ fontSize: 13, color: 'var(--text-primary)' }}>{plan.title}</strong>
+                        {isCurrent && <span style={{ fontSize: 9.5, color: 'var(--accent-primary)', fontWeight: 800, letterSpacing: '0.04em' }}>CURRENT</span>}
                       </div>
-                      <div style={{ margin: '8px 0 5px', fontSize: 20, lineHeight: 1.1, fontWeight: 800, color: 'var(--brand)' }}>₹{plan.basePriceINR.toLocaleString('en-IN')}<span style={{ fontSize: 11, fontWeight: 500, color: 'var(--mut)' }}> / {plan.durationDays ? `${plan.durationDays} days` : 'custom'}</span></div>
-                      <p style={{ margin: 0, fontSize: 11, lineHeight: 1.45, color: 'var(--mut)' }}>{plan.description}</p>
+                      <div style={{ margin: '8px 0 5px', fontSize: 20, lineHeight: 1.1, fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: 'var(--text-primary)' }}>₹{plan.basePriceINR.toLocaleString('en-IN')}<span style={{ fontSize: 11, fontWeight: 500, color: 'var(--text-secondary)' }}> / {plan.durationDays ? `${plan.durationDays} days` : 'custom'}</span></div>
+                      <p style={{ margin: 0, fontSize: 11.5, lineHeight: 1.45, color: 'var(--text-secondary)' }}>{plan.description}</p>
                     </div>
                     <Link
                       href={`/workspace/subscriptions?plan=${plan.id}`}

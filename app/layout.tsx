@@ -60,8 +60,15 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
-        <meta name="color-scheme" content="light" />
-        <meta name="theme-color" content="#FFFFFF" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#0B1018" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
+        <script
+          id="fr8x-theme-init"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var k=localStorage.getItem('fr8x_theme');var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;var t=(k==='dark'||k==='light')?k:(d?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}catch(e){}})();`,
+          }}
+        />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <link rel="icon" href="/favicon.ico" sizes="any" />
