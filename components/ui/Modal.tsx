@@ -70,11 +70,12 @@ export function Modal({
           width: isFullScreen ? '100vw' : '100%',
           height: isFullScreen ? '100vh' : undefined,
           maxHeight: isFullScreen ? '100vh' : '92vh',
-          borderRadius: isFullScreen ? 0 : '20px',
+          borderRadius: isFullScreen ? 0 : 'var(--radius-modal, 12px)',
           margin: isFullScreen ? 0 : undefined,
           display: isFullScreen ? 'flex' : undefined,
           flexDirection: isFullScreen ? 'column' : undefined,
           background: 'var(--surface-primary, #FFFFFF)',
+          border: isFullScreen ? 'none' : '1px solid var(--border-default, #DCE1E7)',
           boxShadow: 'none',
           ...style,
         }}
@@ -83,11 +84,11 @@ export function Modal({
           className="modalhead"
           style={{
             flexShrink: 0,
-            padding: '18px 22px',
-            borderBottom: '1px solid var(--border-subtle, #E7E7E8)',
+            padding: '16px 20px',
+            borderBottom: '1px solid var(--border-subtle, #EAECEF)',
           }}
         >
-          <b style={{ fontSize: '17px', fontWeight: 600, color: 'var(--text-primary, #20242B)' }}>{title}</b>
+          <b style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary, #111827)' }}>{title}</b>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {headerActions}
             <button
@@ -100,10 +101,10 @@ export function Modal({
                 width: '32px',
                 height: '32px',
                 padding: 0,
-                borderRadius: '10px',
-                border: '1px solid var(--border-default, #E0E1E3)',
+                borderRadius: 'var(--radius-md, 8px)',
+                border: '1px solid var(--border-default, #DCE1E7)',
                 background: 'var(--surface-primary, #FFFFFF)',
-                color: 'var(--text-secondary, #777B82)',
+                color: 'var(--text-secondary, #475569)',
               }}
             >
               <X size={15} />

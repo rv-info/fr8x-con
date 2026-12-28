@@ -28,10 +28,10 @@ export function Tabs({ items, activeId, onChange, variant = 'pill', className = 
         alignItems: 'center',
         flexWrap: 'wrap',
         gap: '4px',
-        padding: variant === 'segmented' ? '4px' : '2px',
-        background: variant === 'segmented' ? 'var(--surface-recessed, #ECEDEF)' : 'transparent',
-        borderRadius: variant === 'segmented' ? '14px' : '0px',
-        border: variant === 'segmented' ? '1px solid var(--border-default, #E0E1E3)' : 'none',
+        padding: variant === 'segmented' ? '3px' : '2px',
+        background: variant === 'segmented' ? 'var(--surface-secondary, #F0F2F5)' : 'transparent',
+        borderRadius: variant === 'segmented' ? 'var(--radius-md, 8px)' : '0px',
+        border: variant === 'segmented' ? '1px solid var(--border-default, #DCE1E7)' : 'none',
       }}
     >
       {items.map((item) => {
@@ -48,23 +48,29 @@ export function Tabs({ items, activeId, onChange, variant = 'pill', className = 
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              height: '34px',
-              padding: '0 14px',
-              borderRadius: '20px',
+              height: '32px',
+              padding: '0 12px',
+              borderRadius: variant === 'segmented' ? 'var(--radius-sm, 6px)' : 'var(--radius-pill, 9999px)',
               fontSize: '12.5px',
               fontWeight: isActive ? 600 : 500,
-              background: isActive ? 'var(--surface-primary, #FFFFFF)' : 'transparent',
+              background: isActive
+                ? variant === 'segmented'
+                  ? 'var(--surface-primary, #FFFFFF)'
+                  : 'var(--accent-pale, #EBF5F4)'
+                : 'transparent',
               color: item.disabled
-                ? 'var(--text-disabled, #A8ABB0)'
+                ? 'var(--text-disabled, #94A3B8)'
                 : isActive
-                ? 'var(--text-primary, #20242B)'
-                : 'var(--text-secondary, #777B82)',
+                ? variant === 'segmented'
+                  ? 'var(--text-primary, #111827)'
+                  : 'var(--accent-primary, #006B68)'
+                : 'var(--text-secondary, #475569)',
               border: isActive
-                ? '1px solid var(--border-default, #E0E1E3)'
+                ? '1px solid var(--border-default, #DCE1E7)'
                 : '1px solid transparent',
               boxShadow: 'none',
               cursor: item.disabled ? 'not-allowed' : 'pointer',
-              transition: 'all 0.15s ease',
+              transition: 'background-color 120ms ease, color 120ms ease, border-color 120ms ease',
             }}
           >
             {item.icon}
@@ -72,12 +78,13 @@ export function Tabs({ items, activeId, onChange, variant = 'pill', className = 
             {item.count !== undefined && (
               <span
                 style={{
-                  fontSize: '10px',
+                  fontSize: '10.5px',
                   fontWeight: 600,
-                  padding: '1px 7px',
+                  padding: '1px 6px',
                   borderRadius: '9999px',
-                  background: isActive ? 'var(--surface-secondary, #EDEDEF)' : 'var(--surface-recessed, #ECEDEF)',
-                  color: 'var(--text-secondary, #777B82)',
+                  fontVariantNumeric: 'tabular-nums',
+                  background: isActive ? 'var(--surface-secondary, #F0F2F5)' : 'var(--surface-recessed, #EBEEF2)',
+                  color: 'var(--text-secondary, #475569)',
                 }}
               >
                 {item.count}

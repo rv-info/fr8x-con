@@ -19,6 +19,7 @@ export interface RateLimitResult {
   remaining: number;
   resetSeconds: number;
   totalLimit: number;
+  degraded?: boolean;
 }
 
 // In-memory fallback storage for environments without Redis configured
@@ -53,6 +54,7 @@ class InMemoryRedisFallback {
 }
 
 const memoryFallback = new InMemoryRedisFallback();
+const cacheStats = { hits: 0, misses: 0, errors: 0 };
 
 function getUpstashCredentials() {
   const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
@@ -68,25 +70,41 @@ async function upstashCommand(command: string[]): Promise<any> {
   const timer = setTimeout(() => controller.abort(), 1500);
 
   try {
-    const res = await fetch(`${url.replace(/\/$/, '')}/${command.join('/')}`, {
+    const res = await fetch(url.replace(/\/$/, ''), {
+      method: 'POST',
       headers: {
         Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
       },
+      body: JSON.stringify(command),
       cache: 'no-store',
       signal: controller.signal,
     });
     clearTimeout(timer);
-    if (!res.ok) return null;
+    if (!res.ok) {
+      cacheStats.errors++;
+      return null;
+    }
     const data = await res.json();
-    return data.result;
+    if (data && typeof data === 'object' && 'error' in data && data.error) {
+      cacheStats.errors++;
+      console.warn('[Redis] Upstash command returned error:', String(data.error));
+      return null;
+    }
+    return data?.result;
   } catch (err: any) {
     clearTimeout(timer);
+    cacheStats.errors++;
     console.warn('[Redis] Upstash command error:', err.message);
     return null;
   }
 }
 
 export const redis = {
+  getCacheStats() {
+    return { ...cacheStats };
+  },
+
   // ─── CACHE ─────────────────────────────────────────────────────────────────
   async getCache<T = any>(resource: string, id: string): Promise<T | null> {
     const key = `fr8x:cache:${resource}:${id}`;
@@ -95,16 +113,28 @@ export const redis = {
     if (url && token) {
       const res = await upstashCommand(['GET', key]);
       if (res !== null && res !== undefined) {
-        try {
-          return typeof res === 'string' ? JSON.parse(res) : res;
-        } catch {
-          return res as T;
+        if (typeof res === 'string') {
+          try {
+            const parsed = JSON.parse(res) as T;
+            cacheStats.hits++;
+            return parsed;
+          } catch {
+            cacheStats.errors++;
+            cacheStats.misses++;
+            return null;
+          }
         }
+        cacheStats.hits++;
+        return res as T;
       }
+      cacheStats.misses++;
       return null;
     }
 
-    return memoryFallback.get<T>(key);
+    const hit = await memoryFallback.get<T>(key);
+    if (hit !== null) cacheStats.hits++;
+    else cacheStats.misses++;
+    return hit;
   },
 
   async setCache(resource: string, id: string, value: any, ttlSeconds = 300): Promise<void> {
@@ -113,7 +143,7 @@ export const redis = {
     const { url, token } = getUpstashCredentials();
 
     if (url && token) {
-      await upstashCommand(['SET', key, encodeURIComponent(serialized), 'EX', String(ttlSeconds)]);
+      await upstashCommand(['SET', key, serialized, 'EX', String(ttlSeconds)]);
       return;
     }
 
@@ -144,13 +174,21 @@ export const redis = {
     const { url, token } = getUpstashCredentials();
 
     let current = 0;
+    let degraded = false;
     if (url && token) {
       const count = await upstashCommand(['INCR', key]);
-      if (count === 1) {
-        upstashCommand(['EXPIRE', key, String(windowSeconds)]).catch(() => {});
+      if (typeof count === 'number' && Number.isFinite(count)) {
+        if (count === 1) {
+          upstashCommand(['EXPIRE', key, String(windowSeconds)]).catch(() => {});
+        }
+        current = count;
+      } else {
+        // Fail safely to isolate-local limiter instead of failing open to count=1
+        degraded = true;
+        current = await memoryFallback.incr(key, windowSeconds);
       }
-      current = count || 1;
     } else {
+      degraded = true;
       current = await memoryFallback.incr(key, windowSeconds);
     }
 
@@ -160,10 +198,62 @@ export const redis = {
       remaining,
       resetSeconds: windowSeconds,
       totalLimit: limit,
+      degraded,
     };
   },
 
   // ─── DISTRIBUTED LOCKS ─────────────────────────────────────────────────────
+  isDistributedConfigured(): boolean {
+    const { url, token } = getUpstashCredentials();
+    return Boolean(url && token);
+  },
+
+  async acquireOwnedLock(
+    resource: string,
+    id: string,
+    ttlSeconds = 30,
+    options?: { requireDistributed?: boolean }
+  ): Promise<string | null> {
+    const key = `fr8x:lock:${resource}:${id}`;
+    const ownerToken =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `lock_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    const { url, token } = getUpstashCredentials();
+
+    if (url && token) {
+      const res = await upstashCommand(['SET', key, ownerToken, 'NX', 'EX', String(ttlSeconds)]);
+      return res === 'OK' ? ownerToken : null;
+    }
+
+    if (options?.requireDistributed) {
+      return null;
+    }
+
+    const existing = await memoryFallback.get<string>(key);
+    if (existing) return null;
+    await memoryFallback.set(key, ownerToken, ttlSeconds);
+    return ownerToken;
+  },
+
+  async releaseOwnedLock(resource: string, id: string, ownerToken: string): Promise<boolean> {
+    if (!ownerToken) return false;
+    const key = `fr8x:lock:${resource}:${id}`;
+    const { url, token } = getUpstashCredentials();
+
+    if (url && token) {
+      const script =
+        "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end";
+      const res = await upstashCommand(['EVAL', script, '1', key, ownerToken]);
+      return res === 1;
+    }
+
+    const existing = await memoryFallback.get<string>(key);
+    if (existing !== ownerToken) return false;
+    await memoryFallback.del(key);
+    return true;
+  },
+
   async acquireLock(resource: string, id: string, ttlSeconds = 30): Promise<boolean> {
     const key = `fr8x:lock:${resource}:${id}`;
     const { url, token } = getUpstashCredentials();

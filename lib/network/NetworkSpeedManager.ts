@@ -107,7 +107,7 @@ class NetworkSpeedManager {
     if (typeof window === 'undefined') return;
     if (this.pingTimer) clearInterval(this.pingTimer);
 
-    const interval = this.getSpeedTier() === 'saver' ? 18000 : 45000;
+    const interval = this.getSpeedTier() === 'saver' ? 90000 : 45000;
     this.pingTimer = setInterval(() => {
       if (document.visibilityState === 'visible' && this.isOnline) {
         this.measureLatency();

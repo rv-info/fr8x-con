@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAuctions, getAuctionById, saveAuction, cancelAuction, mapAuctionRowToItem, updateAuctionLifecycleStatus } from '@/lib/db/auctions';
+import { getAuctions, getAuctionById, saveAuction, cancelAuction, mapAuctionRowToItem } from '@/lib/db/auctions';
 import { authenticateUserSession, authenticateGodfatherOperator } from '@/lib/auth-guard';
 import { resolveAuctionLifecycleStatus } from '@/lib/auctions/lifecycle';
 import { getDbClient } from '@/lib/supabase/server';
@@ -44,18 +44,13 @@ export async function GET(req: NextRequest) {
     };
 
     // Deduplicate by primary key only; distinct tenders may share a route and date.
+    // GET is strictly read-only: lifecycle status is computed in memory and persisted
+    // exclusively by the protected scheduled sweep (/api/cron/auctions-lifecycle).
     const seenIds = new Set<string>();
     const visibleAuctions = [];
 
     for (const row of rawAuctions) {
       const lifecycleStatus = resolveAuctionLifecycleStatus(row);
-      if (lifecycleStatus !== row.status) {
-        try {
-          await updateAuctionLifecycleStatus(row.id, lifecycleStatus);
-        } catch (error) {
-          console.error('[API/auctions] lifecycle status persistence failed', { auctionId: row.id, lifecycleStatus, error });
-        }
-      }
       const a = mapAuctionRowToItem(row, lifecycleStatus);
       if (!a || !a.id) continue;
       if (!isVisibleToCaller(a)) continue;

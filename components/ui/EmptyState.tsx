@@ -39,8 +39,8 @@ export function EmptyState({
         padding: '36px 20px',
         textAlign: 'center',
         background: 'var(--surface-primary, #FFFFFF)',
-        borderRadius: '8px',
-        border: '1px solid var(--border-subtle, #E5E7EB)',
+        borderRadius: 'var(--radius-card, 10px)',
+        border: '1px solid var(--border-default, #DCE1E7)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -52,7 +52,7 @@ export function EmptyState({
       {icon && (
         <div
           style={{
-            color: 'var(--text-primary, #1F2937)',
+            color: 'var(--text-primary, #111827)',
             opacity: 1,
             marginBottom: '4px',
             display: 'flex',
@@ -69,7 +69,7 @@ export function EmptyState({
           margin: 0,
           fontSize: '13px',
           fontWeight: 700,
-          color: 'var(--text-primary, #1F2937)',
+          color: 'var(--text-primary, #111827)',
         }}
       >
         {title}
@@ -79,7 +79,7 @@ export function EmptyState({
           style={{
             margin: '0 0 10px 0',
             fontSize: '12px',
-            color: 'var(--text-secondary, #64748B)',
+            color: 'var(--text-secondary, #475569)',
             maxWidth: '380px',
             lineHeight: 1.5,
           }}

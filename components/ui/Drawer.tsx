@@ -63,19 +63,19 @@ export function Drawer({
           maxWidth: width,
           height: '100%',
           background: 'var(--surface-primary, #FFFFFF)',
-          borderLeft: side === 'right' ? '1px solid var(--border-default, #E0E1E3)' : undefined,
-          borderRight: side === 'left' ? '1px solid var(--border-default, #E0E1E3)' : undefined,
+          borderLeft: side === 'right' ? '1px solid var(--border-default, #DCE1E7)' : undefined,
+          borderRight: side === 'left' ? '1px solid var(--border-default, #DCE1E7)' : undefined,
           boxShadow: 'none',
           display: 'flex',
           flexDirection: 'column',
-          borderRadius: side === 'right' ? '20px 0 0 20px' : '0 20px 20px 0',
+          borderRadius: side === 'right' ? '12px 0 0 12px' : '0 12px 12px 0',
           overflow: 'hidden',
         }}
       >
         <div
           style={{
-            padding: '18px 22px',
-            borderBottom: '1px solid var(--border-subtle, #E7E7E8)',
+            padding: '16px 20px',
+            borderBottom: '1px solid var(--border-subtle, #EAECEF)',
             display: 'flex',
             alignItems: 'flex-start',
             justifyContent: 'space-between',
@@ -86,11 +86,11 @@ export function Drawer({
             {subtitle && (
               <div
                 style={{
-                  fontSize: '10px',
+                  fontSize: '10.5px',
                   fontWeight: 600,
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
-                  color: 'var(--text-secondary, #777B82)',
+                  color: 'var(--text-muted, #64748B)',
                   marginBottom: '4px',
                 }}
               >
@@ -100,9 +100,9 @@ export function Drawer({
             <h3
               style={{
                 margin: 0,
-                fontSize: '17px',
+                fontSize: '15px',
                 fontWeight: 600,
-                color: 'var(--text-primary, #20242B)',
+                color: 'var(--text-primary, #111827)',
               }}
             >
               {title}
@@ -116,10 +116,10 @@ export function Drawer({
               width: '32px',
               height: '32px',
               padding: 0,
-              borderRadius: '10px',
-              border: '1px solid var(--border-default, #E0E1E3)',
+              borderRadius: 'var(--radius-md, 8px)',
+              border: '1px solid var(--border-default, #DCE1E7)',
               background: 'var(--surface-primary, #FFFFFF)',
-              color: 'var(--text-secondary, #777B82)',
+              color: 'var(--text-secondary, #475569)',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -130,14 +130,14 @@ export function Drawer({
           </button>
         </div>
 
-        <div style={{ flex: 1, overflowY: 'auto', padding: '20px 22px' }}>{children}</div>
+        <div style={{ flex: 1, overflowY: 'auto', padding: '20px' }}>{children}</div>
 
         {footer && (
           <div
             style={{
-              padding: '14px 22px',
-              borderTop: '1px solid var(--border-subtle, #E7E7E8)',
-              background: 'var(--surface-card, #F6F6F6)',
+              padding: '12px 20px',
+              borderTop: '1px solid var(--border-subtle, #EAECEF)',
+              background: 'var(--surface-secondary, #F0F2F5)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'flex-end',

@@ -1,0 +1,9 @@
+name = "fr8x-auctions-lifecycle-cron"
+main = "index.ts"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+APP_ORIGIN = "https://con.fr8x.in"

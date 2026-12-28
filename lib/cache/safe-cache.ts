@@ -17,8 +17,36 @@ export interface CacheEntry<T> {
 }
 
 export class SafeCacheManager {
+  private static readonly MAX_ENTRIES = 1000;
+  private static readonly SENSITIVE_FIELDS = new Set([
+    'email',
+    'phone',
+    'mobile',
+    'password',
+    'token',
+    'secret',
+    'access_token',
+    'refresh_token',
+  ]);
   private store: Map<string, CacheEntry<unknown>> = new Map();
   private userToKeysMap: Map<string, Set<string>> = new Map();
+  private keyToUserMap: Map<string, string> = new Map();
+  private hits = 0;
+  private misses = 0;
+  private errors = 0;
+
+  private removeKey(key: string): void {
+    this.store.delete(key);
+    const uid = this.keyToUserMap.get(key);
+    if (uid) {
+      const keys = this.userToKeysMap.get(uid);
+      if (keys) {
+        keys.delete(key);
+        if (keys.size === 0) this.userToKeysMap.delete(uid);
+      }
+      this.keyToUserMap.delete(key);
+    }
+  }
 
   /**
    * Generates a safe cache key.
@@ -29,29 +57,52 @@ export class SafeCacheManager {
 
   /**
    * Stores a value with a time-to-live in seconds.
-   * Rejects any payloads containing unauthorized private contact fields.
+   * Rejects/strips any sensitive contact or credential fields before caching.
    */
   public set<T>(key: string, value: T, ttlSeconds: number, associatedUserId?: string): void {
-    // Assert zero-leakage: do not cache raw objects containing unshielded private email or phone
-    if (value && typeof value === 'object') {
-      const v = value as Record<string, unknown>;
-      if (v.email || v.phone || v.mobile) {
-        // Contact details should only be delivered directly via authorized queries
-        const sanitized = { ...v };
-        delete sanitized.email;
-        delete sanitized.phone;
-        delete sanitized.mobile;
-        value = sanitized as T;
-      }
+    if (!Number.isFinite(ttlSeconds) || ttlSeconds <= 0) {
+      this.removeKey(key);
+      return;
     }
 
-    const expiresAt = Date.now() + ttlSeconds * 1000;
-    this.store.set(key, { value, expiresAt });
+    try {
+      // Assert zero-leakage: strip private contact/credential fields before caching
+      if (value && typeof value === 'object' && !Array.isArray(value)) {
+        const v = value as Record<string, unknown>;
+        let copied: Record<string, unknown> | null = null;
+        for (const field of SafeCacheManager.SENSITIVE_FIELDS) {
+          if (field in v) {
+            if (!copied) copied = { ...v };
+            delete copied[field];
+          }
+        }
+        if (copied) value = copied as T;
+      }
 
-    if (associatedUserId) {
-      const keys = this.userToKeysMap.get(associatedUserId) || new Set();
-      keys.add(key);
-      this.userToKeysMap.set(associatedUserId, keys);
+      if (this.store.has(key)) {
+        this.removeKey(key);
+      } else if (this.store.size >= SafeCacheManager.MAX_ENTRIES) {
+        const now = Date.now();
+        for (const [k, entry] of this.store.entries()) {
+          if (now > entry.expiresAt) this.removeKey(k);
+        }
+        if (this.store.size >= SafeCacheManager.MAX_ENTRIES) {
+          const oldestKey = this.store.keys().next().value;
+          if (oldestKey !== undefined) this.removeKey(oldestKey);
+        }
+      }
+
+      const expiresAt = Date.now() + ttlSeconds * 1000;
+      this.store.set(key, { value, expiresAt });
+
+      if (associatedUserId) {
+        const keys = this.userToKeysMap.get(associatedUserId) || new Set();
+        keys.add(key);
+        this.userToKeysMap.set(associatedUserId, keys);
+        this.keyToUserMap.set(key, associatedUserId);
+      }
+    } catch {
+      this.errors++;
     }
   }
 
@@ -60,13 +111,18 @@ export class SafeCacheManager {
    */
   public get<T>(key: string): T | null {
     const entry = this.store.get(key);
-    if (!entry) return null;
-
-    if (Date.now() > entry.expiresAt) {
-      this.store.delete(key);
+    if (!entry) {
+      this.misses++;
       return null;
     }
 
+    if (Date.now() > entry.expiresAt) {
+      this.removeKey(key);
+      this.misses++;
+      return null;
+    }
+
+    this.hits++;
     return entry.value as T;
   }
 
@@ -74,7 +130,7 @@ export class SafeCacheManager {
    * Deletes a specific cache key.
    */
   public delete(key: string): void {
-    this.store.delete(key);
+    this.removeKey(key);
   }
 
   /**
@@ -83,8 +139,8 @@ export class SafeCacheManager {
   public invalidateUser(userId: string): void {
     const keys = this.userToKeysMap.get(userId);
     if (keys) {
-      for (const k of keys) {
-        this.store.delete(k);
+      for (const k of Array.from(keys)) {
+        this.removeKey(k);
       }
       this.userToKeysMap.delete(userId);
     }
@@ -94,9 +150,9 @@ export class SafeCacheManager {
    * Invalidates global feed caches.
    */
   public invalidateFeed(): void {
-    for (const key of this.store.keys()) {
+    for (const key of Array.from(this.store.keys())) {
       if (key.startsWith('feed:')) {
-        this.store.delete(key);
+        this.removeKey(key);
       }
     }
   }
@@ -107,15 +163,30 @@ export class SafeCacheManager {
   public clear(): void {
     this.store.clear();
     this.userToKeysMap.clear();
+    this.keyToUserMap.clear();
+    this.hits = 0;
+    this.misses = 0;
+    this.errors = 0;
   }
 
   /**
    * Cache statistics.
    */
-  public getStats(): { size: number; userKeysTracked: number } {
+  public getStats(): {
+    size: number;
+    maxEntries: number;
+    userKeysTracked: number;
+    hits: number;
+    misses: number;
+    errors: number;
+  } {
     return {
       size: this.store.size,
+      maxEntries: SafeCacheManager.MAX_ENTRIES,
       userKeysTracked: this.userToKeysMap.size,
+      hits: this.hits,
+      misses: this.misses,
+      errors: this.errors,
     };
   }
 }

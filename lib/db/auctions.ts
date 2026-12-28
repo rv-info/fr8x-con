@@ -118,13 +118,25 @@ export function mapAuctionRowToItem(row: AuctionRow, status = row.status || 'Dra
   };
 }
 
-export async function updateAuctionLifecycleStatus(id: string, status: string): Promise<void> {
+export async function updateAuctionLifecycleStatus(
+  id: string,
+  status: string,
+  expectedCurrentStatus?: string
+): Promise<boolean> {
   const supabase = getDbClient();
-  const { error } = await supabase
+  let query = supabase
     .from('auctions')
     .update({ status, updated_at: new Date().toISOString() })
     .eq('id', id);
+
+  // Optimistic concurrency guard: prevent overwriting terminal or concurrently changed states
+  if (expectedCurrentStatus) {
+    query = query.eq('status', expectedCurrentStatus);
+  }
+
+  const { data, error } = await query.select('id');
   if (error) throw new Error(`Failed to update auction lifecycle: ${error.message}`);
+  return Array.isArray(data) && data.length > 0;
 }
 
 export async function getAuctionById(id: string): Promise<AuctionRow | null> {

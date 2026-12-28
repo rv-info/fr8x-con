@@ -1,23 +1,64 @@
 /**
  * app/api/health/route.ts
  * ─────────────────────────────────────────────────────────────────────────────
- * System Health & Observability Metrics Endpoint
+ * Public liveness check + protected readiness diagnostics.
+ *
+ * - Unauthenticated GET returns ONLY minimal liveness status (`status`, `service`, `timestamp`).
+ * - Detailed checks (`database`, `outboxQueue`, `cache`, `redis`) require either
+ *   `Authorization: Bearer <HEALTH_READINESS_SECRET>` or a verified Godfather session.
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/server';
 import { outboxService } from '@/lib/outbox/service';
 import { safeCache } from '@/lib/cache/safe-cache';
+import { redis } from '@/lib/redis';
+import { authenticateGodfatherOperator } from '@/lib/auth-guard';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+function timingSafeEquals(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function isAuthorizedDiagnostics(req: NextRequest): boolean {
+  const secret = (process.env.HEALTH_READINESS_SECRET || '').trim();
+  const bearer = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '').trim() || '';
+  if (secret && bearer && timingSafeEquals(bearer, secret)) {
+    return true;
+  }
+  return authenticateGodfatherOperator(req).authenticated;
+}
+
+export async function GET(req: NextRequest) {
+  const wantsDiagnostics = isAuthorizedDiagnostics(req);
+
+  if (!wantsDiagnostics) {
+    return NextResponse.json(
+      {
+        status: 'ok',
+        service: 'fr8x-platform',
+        timestamp: new Date().toISOString(),
+      },
+      {
+        status: 200,
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate',
+        },
+      }
+    );
+  }
+
   const start = Date.now();
   let dbStatus = 'disconnected';
   let dbLatencyMs = -1;
 
-  // 1. Check database connectivity & latency
   const admin = createAdminClient();
   if (admin) {
     try {
@@ -29,38 +70,25 @@ export async function GET() {
       dbStatus = 'unreachable';
     }
   } else {
-    dbStatus = 'local_fallback_active';
-    dbLatencyMs = 0;
+    dbStatus = 'unconfigured';
   }
 
-  // 2. Fetch outbox queue metrics
   const outboxMetrics = await outboxService.getQueueMetrics();
-
-  // 3. Cache metrics
   const cacheStats = safeCache.getStats();
-
-  const totalLatencyMs = Date.now() - start;
-  const isHealthy = dbStatus !== 'error' && dbStatus !== 'unreachable';
+  const redisStats = redis.getCacheStats();
+  const isHealthy = dbStatus === 'connected';
 
   return NextResponse.json(
     {
       status: isHealthy ? 'healthy' : 'degraded',
       service: 'fr8x-platform',
-      version: '1.0.0',
       timestamp: new Date().toISOString(),
-      latencyMs: totalLatencyMs,
+      latencyMs: Date.now() - start,
       checks: {
-        database: {
-          status: dbStatus,
-          latencyMs: dbLatencyMs,
-        },
+        database: { status: dbStatus, latencyMs: dbLatencyMs },
         outboxQueue: outboxMetrics,
         cache: cacheStats,
-        runtime: {
-          nodeVersion: process.version,
-          uptimeSeconds: Math.round(process.uptime()),
-          memory: process.memoryUsage(),
-        },
+        redis: redisStats,
       },
     },
     {

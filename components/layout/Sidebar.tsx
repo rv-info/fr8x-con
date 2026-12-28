@@ -111,7 +111,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
       className={`side ${collapsed ? 'is-collapsed' : ''} ${isMobileDrawer ? 'mobile-drawer-side' : ''}`}
       style={{
         backgroundColor: 'var(--sidebar-bg, #FFFFFF)',
-        borderRight: '1px solid var(--border-default, #E5EAF0)',
+        borderRight: '1px solid var(--border-subtle, #EAECEF)',
       }}
     >
       {/* Brand Header */}
@@ -312,15 +312,16 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
             onClick={() => applyTheme('light')}
             title="Light appearance"
             aria-label="Light appearance"
+            aria-pressed={theme === 'light'}
             style={{
               flex: collapsed ? undefined : 1,
               width: collapsed ? '24px' : undefined,
               height: '28px',
               padding: 0,
-              borderRadius: '8px',
+              borderRadius: '6px',
               border: 'none',
               background: theme === 'light' ? 'var(--surface-primary, #FFFFFF)' : 'transparent',
-              color: theme === 'light' ? 'var(--accent-primary, #1769AA)' : 'var(--text-secondary, #68778A)',
+              color: theme === 'light' ? 'var(--accent-primary, #006B68)' : 'var(--text-secondary, #475569)',
               boxShadow: 'none',
             }}
           >
@@ -331,15 +332,16 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
             onClick={() => applyTheme('dark')}
             title="Dark appearance"
             aria-label="Dark appearance"
+            aria-pressed={theme === 'dark'}
             style={{
               flex: collapsed ? undefined : 1,
               width: collapsed ? '24px' : undefined,
               height: '28px',
               padding: 0,
-              borderRadius: '8px',
+              borderRadius: '6px',
               border: 'none',
-              background: theme === 'dark' ? 'var(--surface-primary, #1B2535)' : 'transparent',
-              color: theme === 'dark' ? 'var(--accent-primary, #60A5FA)' : 'var(--text-secondary, #68778A)',
+              background: theme === 'dark' ? 'var(--surface-primary, #161B22)' : 'transparent',
+              color: theme === 'dark' ? 'var(--accent-primary, #2DD4BF)' : 'var(--text-secondary, #475569)',
               boxShadow: 'none',
             }}
           >

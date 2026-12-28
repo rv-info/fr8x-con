@@ -14,29 +14,29 @@ export interface StatusBadgeProps {
 
 const TONE_MAP: Record<BadgeTone, { bg: string; color: string; border: string }> = {
   success: {
-    bg: 'var(--accent-success-pale, #E5F1EC)',
-    color: 'var(--accent-success, #19876D)',
-    border: 'rgba(25, 135, 109, 0.22)',
+    bg: 'var(--accent-success-pale, #ECFDF3)',
+    color: 'var(--accent-success, #067647)',
+    border: 'rgba(6, 118, 71, 0.22)',
   },
   info: {
-    bg: 'var(--accent-info-pale, #EAF0F4)',
-    color: 'var(--accent-info, #5C86A4)',
-    border: 'rgba(127, 166, 194, 0.28)',
+    bg: 'var(--accent-info-pale, #EFF8FF)',
+    color: 'var(--accent-info, #175CD3)',
+    border: 'rgba(23, 92, 211, 0.22)',
   },
   warning: {
-    bg: 'var(--accent-warning-pale, #F5F0E3)',
-    color: 'var(--accent-warning, #A47E32)',
-    border: 'rgba(195, 154, 72, 0.28)',
+    bg: 'var(--accent-warning-pale, #FFFAEB)',
+    color: 'var(--accent-warning, #B54708)',
+    border: 'rgba(181, 71, 8, 0.22)',
   },
   review: {
-    bg: 'var(--accent-pale, #F6E8E4)',
-    color: 'var(--accent-primary, #C95038)',
-    border: 'rgba(201, 80, 56, 0.24)',
+    bg: 'var(--accent-danger-pale, #FEF3F2)',
+    color: 'var(--accent-danger, #B42318)',
+    border: 'rgba(180, 35, 24, 0.22)',
   },
   inactive: {
-    bg: 'var(--accent-neutral-pale, #ECEDEF)',
-    color: 'var(--text-secondary, #777B82)',
-    border: 'var(--border-default, #E0E1E3)',
+    bg: 'var(--accent-neutral-pale, #F2F4F7)',
+    color: 'var(--text-secondary, #475569)',
+    border: 'var(--border-default, #DCE1E7)',
   },
 };
 

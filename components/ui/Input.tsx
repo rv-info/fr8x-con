@@ -51,11 +51,11 @@ export function Input({
             fontWeight: 500,
             textTransform: 'uppercase',
             letterSpacing: '0.04em',
-            color: 'var(--text-secondary, #777B82)',
+            color: 'var(--text-secondary, #475569)',
           }}
         >
           {label}
-          {required && <span style={{ color: 'var(--accent-primary, #C95038)', marginLeft: '3px' }}>*</span>}
+          {required && <span style={{ color: 'var(--accent-danger, #B42318)', marginLeft: '3px' }}>*</span>}
         </label>
       )}
       <div style={{ position: 'relative', display: 'flex', alignItems: 'center', width: '100%' }}>
@@ -66,7 +66,7 @@ export function Input({
               left: '12px',
               display: 'inline-flex',
               alignItems: 'center',
-              color: 'var(--icon-inactive, #858A91)',
+              color: 'var(--icon-inactive, #64748B)',
               fontSize: '12px',
               fontWeight: 500,
               pointerEvents: 'none',
@@ -96,7 +96,7 @@ export function Input({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '4px',
-              color: 'var(--text-muted, #96999F)',
+              color: 'var(--text-muted, #64748B)',
               fontSize: '11px',
               fontWeight: 500,
             }}
@@ -110,7 +110,7 @@ export function Input({
                   background: 'transparent',
                   border: 'none',
                   padding: '4px',
-                  color: 'var(--icon-inactive, #858A91)',
+                  color: 'var(--icon-inactive, #64748B)',
                   cursor: 'pointer',
                 }}
               >
@@ -125,9 +125,9 @@ export function Input({
                     fontSize: '10px',
                     padding: '2px 5px',
                     borderRadius: '5px',
-                    background: 'var(--surface-secondary, #EDEDEF)',
-                    border: '1px solid var(--border-default, #E0E1E3)',
-                    color: 'var(--text-secondary, #777B82)',
+                    background: 'var(--surface-secondary, #F0F2F5)',
+                    border: '1px solid var(--border-default, #DCE1E7)',
+                    color: 'var(--text-secondary, #475569)',
                   }}
                 >
                   {shortcutHint}
@@ -142,10 +142,10 @@ export function Input({
           style={{
             fontSize: '10.5px',
             color: error
-              ? 'var(--accent-primary, #C95038)'
+              ? 'var(--accent-danger, #B42318)'
               : success
-              ? 'var(--accent-success, #19876D)'
-              : 'var(--text-muted, #96999F)',
+              ? 'var(--accent-success, #067647)'
+              : 'var(--text-muted, #64748B)',
           }}
         >
           {error || success || helperText}
@@ -185,11 +185,11 @@ export function Textarea({
             fontWeight: 500,
             textTransform: 'uppercase',
             letterSpacing: '0.04em',
-            color: 'var(--text-secondary, #777B82)',
+            color: 'var(--text-secondary, #475569)',
           }}
         >
           {label}
-          {required && <span style={{ color: 'var(--accent-primary, #C95038)', marginLeft: '3px' }}>*</span>}
+          {required && <span style={{ color: 'var(--accent-danger, #B42318)', marginLeft: '3px' }}>*</span>}
         </label>
       )}
       <textarea
@@ -204,10 +204,10 @@ export function Textarea({
           style={{
             fontSize: '10.5px',
             color: error
-              ? 'var(--accent-primary, #C95038)'
+              ? 'var(--accent-danger, #B42318)'
               : success
-              ? 'var(--accent-success, #19876D)'
-              : 'var(--text-muted, #96999F)',
+              ? 'var(--accent-success, #067647)'
+              : 'var(--text-muted, #64748B)',
           }}
         >
           {error || success || helperText}
@@ -247,11 +247,11 @@ export function Select({
             fontWeight: 500,
             textTransform: 'uppercase',
             letterSpacing: '0.04em',
-            color: 'var(--text-secondary, #777B82)',
+            color: 'var(--text-secondary, #475569)',
           }}
         >
           {label}
-          {required && <span style={{ color: 'var(--accent-primary, #C95038)', marginLeft: '3px' }}>*</span>}
+          {required && <span style={{ color: 'var(--accent-danger, #B42318)', marginLeft: '3px' }}>*</span>}
         </label>
       )}
       <select

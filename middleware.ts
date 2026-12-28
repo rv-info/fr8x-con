@@ -63,6 +63,7 @@ const RATE_LIMIT_RULES: Record<string, RateLimitRule> = {
   '/api/people/profile': { maxRequests: 90, windowMs: 60_000 },
   '/api/auth/login':     { maxRequests: 15, windowMs: 60_000 },
   '/api/auth/register':  { maxRequests: 10, windowMs: 60_000 },
+  '/api/chat/token':     { maxRequests: 30, windowMs: 60_000 },
 };
 
 const DEFAULT_API_RULE: RateLimitRule = { maxRequests: 120, windowMs: 60_000 };
@@ -161,6 +162,7 @@ export function applySecurityHeaders(res: NextResponse, requestId?: string): Nex
   res.headers.set('X-Content-Type-Options', 'nosniff');
   res.headers.set('X-Frame-Options', 'DENY');
   res.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.headers.set('X-Permitted-Cross-Domain-Policies', 'none');
   res.headers.set('X-XSS-Protection', '1; mode=block');
   res.headers.set(
     'Strict-Transport-Security',
@@ -186,20 +188,99 @@ export function applySecurityHeaders(res: NextResponse, requestId?: string): Nex
   return res;
 }
 
+const IPV4_RE = /^(?:\d{1,3}\.){3}\d{1,3}$/;
+const IPV6_RE = /^[0-9a-fA-F:]{2,45}$/;
+
+function resolveClientIp(request: NextRequest): string {
+  // Trust Cloudflare's authoritative header (requires Cloudflare origin lock to prevent direct bypass).
+  // Do NOT trust arbitrary client-supplied X-Forwarded-For headers.
+  const cfIp = request.headers.get('cf-connecting-ip')?.trim();
+  if (cfIp && (IPV4_RE.test(cfIp) || IPV6_RE.test(cfIp))) {
+    return cfIp;
+  }
+  return 'unknown';
+}
+
+const DISTRIBUTED_RATE_LIMIT_PREFIXES = ['/api/auth/login', '/api/auth/register', '/api/chat/token'];
+
+async function checkDistributedAuthLimit(
+  ip: string,
+  pathname: string,
+  rule: RateLimitRule
+): Promise<{ allowed: boolean; remaining: number; resetMs: number; limit: number; mode: 'redis' | 'fallback' } | null> {
+  const isCritical = DISTRIBUTED_RATE_LIMIT_PREFIXES.some(
+    (p) => pathname === p || pathname.startsWith(p + '/')
+  );
+  if (!isCritical) return null;
+
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  if (!url || !token) return null;
+
+  const windowSec = Math.max(1, Math.ceil(rule.windowMs / 1000));
+  const key = `fr8x:ratelimit:edge:${pathname.split('?')[0]}:${ip}`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 800);
+  try {
+    const res = await fetch(url.replace(/\/$/, ''), {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(['INCR', key]),
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const data = await res.json();
+    const count = typeof data?.result === 'number' ? data.result : NaN;
+    if (!Number.isFinite(count)) return null;
+    if (count === 1) {
+      fetch(url.replace(/\/$/, ''), {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(['EXPIRE', key, String(windowSec)]),
+        cache: 'no-store',
+      }).catch(() => {});
+    }
+    return {
+      allowed: count <= rule.maxRequests,
+      remaining: Math.max(0, rule.maxRequests - count),
+      resetMs: rule.windowMs,
+      limit: rule.maxRequests,
+      mode: 'redis',
+    };
+  } catch {
+    clearTimeout(timer);
+    return null;
+  }
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Correlation ID for distributed end-to-end tracing
   const requestId =
     request.headers.get('x-request-id') ||
-    `req_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 7)}`;
+    (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? `req_${crypto.randomUUID()}`
+      : `req_${Date.now().toString(36)}`);
 
-  // Extract client IP address accurately behind CDN proxies
-  const forwardedFor = request.headers.get('x-forwarded-for');
-  const clientIp = forwardedFor ? forwardedFor.split(',')[0].trim() : '127.0.0.1';
+  const clientIp = resolveClientIp(request);
 
-  // ── 1. Edge Rate Limiter (Evaluated before any expensive network operations) ─
-  const rateLimitStatus = checkEdgeRateLimit(clientIp, pathname);
+  // ── 1. Edge Rate Limiter (Distributed Redis for critical auth routes + isolate fallback) ─
+  let matchedRule: RateLimitRule | null = null;
+  for (const [routePrefix, routeRule] of Object.entries(RATE_LIMIT_RULES)) {
+    if (pathname === routePrefix || pathname.startsWith(routePrefix + '/')) {
+      matchedRule = routeRule;
+      break;
+    }
+  }
+  const rateLimitStatus =
+    (matchedRule ? await checkDistributedAuthLimit(clientIp, pathname, matchedRule) : null) ||
+    checkEdgeRateLimit(clientIp, pathname);
   if (rateLimitStatus && !rateLimitStatus.allowed) {
     const errorResponse = NextResponse.json(
       {
