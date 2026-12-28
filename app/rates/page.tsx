@@ -46,6 +46,14 @@ import {
   Pencil,
   Maximize2,
   Minimize2,
+  Star,
+  Bookmark,
+  Tag,
+  MoreVertical,
+  ChevronDown,
+  RotateCcw,
+  SlidersHorizontal,
+  ArrowDown,
 } from 'lucide-react';
 import {
   formatNumber,
@@ -90,7 +98,110 @@ const RATE_TYPE_OPTIONS = [
   { value: "Coloader", label: "Coloader" },
 ];
 
-const RATE_TABLE_DEFAULT_WIDTHS = [68, 144, 56, 72, 88, 88, 78, 78, 56, 78, 56, 56, 76, 72, 56, 92, 112, 198];
+type RateColumnKey =
+  | 'seq'
+  | 'sp'
+  | 'carrier'
+  | 'por'
+  | 'pol'
+  | 'pod'
+  | 'fpod'
+  | 'd20'
+  | 'd20Type'
+  | 'h40'
+  | 'h40Type'
+  | 'ft'
+  | 'valid'
+  | 'rateType'
+  | 'tt'
+  | 'routing'
+  | 'remarks'
+  | 'actions';
+
+type RateColumnDef = {
+  key: RateColumnKey;
+  label: string;
+  title: string;
+  width: number;
+  minWidth: number;
+  align?: 'left' | 'center' | 'right';
+  financial?: boolean;
+  filterType?: 'alpha' | 'numeric' | 'date';
+  searchPlaceholder?: string;
+  stickyRight?: boolean;
+};
+
+const RATE_COLUMNS: RateColumnDef[] = [
+  { key: 'seq', label: 'REF', title: 'Resize reference column', width: 64, minWidth: 52, align: 'center', searchPlaceholder: 'REF…' },
+  { key: 'sp', label: 'PROVIDER', title: 'Resize service provider column', width: 120, minWidth: 72, align: 'left', searchPlaceholder: 'Provider…' },
+  { key: 'carrier', label: 'LINE', title: 'Resize ocean carrier column', width: 66, minWidth: 52, align: 'center', filterType: 'alpha', searchPlaceholder: 'Carrier…' },
+  { key: 'por', label: 'POR', title: 'Resize place of receipt column', width: 84, minWidth: 56, align: 'left', filterType: 'alpha', searchPlaceholder: 'POR…' },
+  { key: 'pol', label: 'POL', title: 'Resize port of loading column', width: 172, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'POL…' },
+  { key: 'pod', label: 'POD', title: 'Resize port of discharge column', width: 204, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'POD…' },
+  { key: 'fpod', label: 'FPOD', title: 'Resize final delivery column', width: 84, minWidth: 56, align: 'left', filterType: 'alpha', searchPlaceholder: 'FPOD…' },
+  { key: 'd20', label: '20DV USD', title: 'Resize 20 foot rate column', width: 88, minWidth: 68, align: 'right', financial: true, filterType: 'numeric' },
+  { key: 'd20Type', label: '20 TYPE', title: 'Resize 20 foot container type', width: 66, minWidth: 52, align: 'center', filterType: 'alpha' },
+  { key: 'h40', label: '40HC USD', title: 'Resize 40 foot rate column', width: 88, minWidth: 68, align: 'right', financial: true, filterType: 'numeric' },
+  { key: 'h40Type', label: '40 TYPE', title: 'Resize 40 foot container type', width: 66, minWidth: 52, align: 'center', filterType: 'alpha' },
+  { key: 'ft', label: 'F/T', title: 'Resize free time column', width: 66, minWidth: 50, align: 'right', filterType: 'numeric' },
+  { key: 'valid', label: 'VALID TO', title: 'Resize validity date column', width: 108, minWidth: 84, align: 'left', filterType: 'date' },
+  { key: 'rateType', label: 'TYPE', title: 'Resize rate type column', width: 82, minWidth: 60, align: 'left', filterType: 'alpha' },
+  { key: 'tt', label: 'T/T', title: 'Resize transit time column', width: 58, minWidth: 46, align: 'right', filterType: 'numeric' },
+  { key: 'routing', label: 'ROUTING', title: 'Resize routing column', width: 112, minWidth: 68, align: 'left', searchPlaceholder: 'Routing…' },
+  { key: 'remarks', label: 'REMARKS', title: 'Resize remarks column', width: 120, minWidth: 68, align: 'left', searchPlaceholder: 'Remarks…' },
+  { key: 'actions', label: 'ACTIONS', title: 'Rate actions', width: 208, minWidth: 160, align: 'center', stickyRight: true },
+];
+
+const RATE_TABLE_DEFAULT_WIDTHS = RATE_COLUMNS.map((c) => c.width);
+const RATE_TABLE_COLUMN_WIDTHS_KEY = 'fr8x_rate_table_column_widths_v2';
+const RATES_FONT_SIZE_KEY = 'fr8x_rates_font_size';
+const DEFAULT_RATES_FONT_SIZE = 11.5;
+
+type RateUserPrefs = {
+  savedIds: string[];
+  favoriteIds: string[];
+  tagsByRate: Record<string, string[]>;
+};
+
+const EMPTY_RATE_PREFS: RateUserPrefs = {
+  savedIds: [],
+  favoriteIds: [],
+  tagsByRate: {},
+};
+
+function parseNumericMetric(value: unknown): number {
+  if (value === null || value === undefined || value === '') return Number.NaN;
+  if (typeof value === 'number') return Number.isFinite(value) ? value : Number.NaN;
+  const match = String(value).replace(/,/g, '').match(/-?\d+(\.\d+)?/);
+  return match ? Number(match[0]) : Number.NaN;
+}
+
+function getRateColumnTextValue(rate: RateItem, key: RateColumnKey): string {
+  switch (key) {
+    case 'carrier': return (rate.carrier || '').trim();
+    case 'por': return (rate.por || '').trim();
+    case 'pol': return (rate.pol || '').trim();
+    case 'pod': return (rate.pod || '').trim();
+    case 'fpod': return (rate.fpod || '').trim();
+    case 'd20Type': return (rate.d20Type || 'Dry Std').trim();
+    case 'h40Type': return (rate.h40Type || 'HC').trim();
+    case 'rateType': return (rate.rateType || 'Spot').trim();
+    case 'ft': return (rate.ft || '').trim();
+    case 'tt': return rate.tt === null || rate.tt === undefined ? '' : String(rate.tt).trim();
+    case 'valid': return (rate.valid || '').trim();
+    case 'sp': return (rate.sp || '').trim();
+    case 'routing': return (rate.route || '').trim();
+    case 'remarks': return (rate.remarks || rate.remark || '').trim();
+    default: return '';
+  }
+}
+
+function formatMobileValidDate(raw?: string): string {
+  if (!raw) return '—';
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  return parsed.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+}
 
 function parseCsvDocument(text: string): string[][] {
   const rows: string[][] = [];
@@ -135,11 +246,34 @@ export default function RatesPage() {
   const { user } = useAuth();
   const { toast } = useToast();
 
-  const [activeTab, setActiveTab] = useState<'all' | 'i' | 'expiring'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'i' | 'expiring' | 'saved' | 'favorites'>('all');
   // Per-column search state
   const [colSearch, setColSearch] = useState<Record<string, string>>({});
   const updateColSearch = (col: string, val: string) =>
     setColSearch((prev) => ({ ...prev, [col]: val }));
+
+  // Column dropdown filter & sorting state
+  const [sortConfig, setSortConfig] = useState<{ key: RateColumnKey; dir: 'asc' | 'desc' } | null>(null);
+  const [openFilterCol, setOpenFilterCol] = useState<RateColumnKey | null>(null);
+  const [filterSearchTerm, setFilterSearchTerm] = useState('');
+  const [colValueFilters, setColValueFilters] = useState<Record<string, string[]>>({});
+  const [colNumericRange, setColNumericRange] = useState<Record<string, { min: string; max: string }>>({});
+  const [colDateRange, setColDateRange] = useState<{ from: string; to: string }>({ from: '', to: '' });
+  const [mobileFilterDrawerOpen, setMobileFilterDrawerOpen] = useState(false);
+
+  // Adjustable table font size controls (10–16 px)
+  const [appliedFontSize, setAppliedFontSize] = useState<number>(DEFAULT_RATES_FONT_SIZE);
+  const [pendingFontSize, setPendingFontSize] = useState<number>(DEFAULT_RATES_FONT_SIZE);
+
+  // User-scoped Save / Favorite / Tagging state (persisted per authenticated user)
+  const ratePrefsStorageKey = `fr8x_rate_prefs_${user?.uid || 'guest'}`;
+  const [ratePrefs, setRatePrefs] = useState<RateUserPrefs>(EMPTY_RATE_PREFS);
+  const [actionMenuRateId, setActionMenuRateId] = useState<string | null>(null);
+  const [tagModalRate, setTagModalRate] = useState<RateItem | null>(null);
+  const [newTagInput, setNewTagInput] = useState('');
+  const [editingTagIndex, setEditingTagIndex] = useState<number | null>(null);
+  const [editingTagValue, setEditingTagValue] = useState('');
+  const [mobileDetailRate, setMobileDetailRate] = useState<RateItem | null>(null);
   // Edit mode state for Update button
   const [editingRateId, setEditingRateId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -157,15 +291,158 @@ export default function RatesPage() {
   const [isTableExpanded, setIsTableExpanded] = useState(false);
   const [rateDensity, setRateDensity] = useState<'compact' | 'default' | 'comfortable'>('compact');
 
-  // Restore persisted density preference safely on client
+  // Restore persisted density preference safely on client (normalize legacy 'standard' to 'default')
   React.useEffect(() => {
     try {
       const saved = window.localStorage.getItem('fr8x_rates_density');
       if (saved === 'compact' || saved === 'default' || saved === 'comfortable') {
         setRateDensity(saved);
+      } else if (saved === 'standard') {
+        setRateDensity('default');
       }
     } catch {}
   }, []);
+
+  // Restore persisted font size (10–16 px)
+  React.useEffect(() => {
+    try {
+      const raw = Number(window.localStorage.getItem(RATES_FONT_SIZE_KEY));
+      if (Number.isFinite(raw) && raw >= 10 && raw <= 16) {
+        setAppliedFontSize(raw);
+        setPendingFontSize(raw);
+      }
+    } catch {}
+  }, []);
+
+  const handleApplyFontSize = () => {
+    const clamped = Math.min(16, Math.max(10, Number(pendingFontSize)));
+    setPendingFontSize(clamped);
+    setAppliedFontSize(clamped);
+    try {
+      window.localStorage.setItem(RATES_FONT_SIZE_KEY, String(clamped));
+    } catch {}
+    toast(`Table font size set to ${clamped}px`);
+  };
+
+  const handleResetFontSize = () => {
+    setPendingFontSize(DEFAULT_RATES_FONT_SIZE);
+    setAppliedFontSize(DEFAULT_RATES_FONT_SIZE);
+    try {
+      window.localStorage.removeItem(RATES_FONT_SIZE_KEY);
+    } catch {}
+    toast('Table font size reset to default');
+  };
+
+  // Load user-scoped rate preferences (saved, favorites, tags)
+  React.useEffect(() => {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(ratePrefsStorageKey) || 'null');
+      if (parsed && typeof parsed === 'object') {
+        setRatePrefs({
+          savedIds: Array.isArray(parsed.savedIds) ? Array.from(new Set(parsed.savedIds.filter((id: unknown) => typeof id === 'string'))) : [],
+          favoriteIds: Array.isArray(parsed.favoriteIds) ? Array.from(new Set(parsed.favoriteIds.filter((id: unknown) => typeof id === 'string'))) : [],
+          tagsByRate: parsed.tagsByRate && typeof parsed.tagsByRate === 'object' ? parsed.tagsByRate : {},
+        });
+      } else {
+        setRatePrefs(EMPTY_RATE_PREFS);
+      }
+    } catch {
+      setRatePrefs(EMPTY_RATE_PREFS);
+    }
+  }, [ratePrefsStorageKey]);
+
+  const persistRatePrefs = (updater: (prev: RateUserPrefs) => RateUserPrefs) => {
+    setRatePrefs((prev) => {
+      const next = updater(prev);
+      try {
+        window.localStorage.setItem(ratePrefsStorageKey, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
+
+  const toggleSaveRate = (rateId: string) => {
+    const exists = ratePrefs.savedIds.includes(rateId);
+    persistRatePrefs((prev) => ({
+      ...prev,
+      savedIds: exists
+        ? prev.savedIds.filter((id) => id !== rateId)
+        : Array.from(new Set([...prev.savedIds, rateId])),
+    }));
+    toast(exists ? 'Removed from saved rates' : 'Rate saved for later reference');
+  };
+
+  const toggleFavoriteRate = (rateId: string) => {
+    const exists = ratePrefs.favoriteIds.includes(rateId);
+    persistRatePrefs((prev) => ({
+      ...prev,
+      favoriteIds: exists
+        ? prev.favoriteIds.filter((id) => id !== rateId)
+        : Array.from(new Set([...prev.favoriteIds, rateId])),
+    }));
+    toast(exists ? 'Removed from favorites' : 'Added to favorites');
+  };
+
+  const addTagToRate = (rateId: string, rawTag: string) => {
+    const clean = rawTag.trim().slice(0, 24);
+    if (!clean) return;
+    persistRatePrefs((prev) => {
+      const current = Array.isArray(prev.tagsByRate[rateId]) ? prev.tagsByRate[rateId] : [];
+      if (current.some((t) => t.toLowerCase() === clean.toLowerCase())) return prev;
+      return { ...prev, tagsByRate: { ...prev.tagsByRate, [rateId]: [...current, clean] } };
+    });
+    setNewTagInput('');
+  };
+
+  const updateTagOnRate = (rateId: string, index: number, rawTag: string) => {
+    const clean = rawTag.trim().slice(0, 24);
+    if (!clean) return;
+    persistRatePrefs((prev) => {
+      const current = Array.isArray(prev.tagsByRate[rateId]) ? [...prev.tagsByRate[rateId]] : [];
+      if (index < 0 || index >= current.length) return prev;
+      current[index] = clean;
+      return { ...prev, tagsByRate: { ...prev.tagsByRate, [rateId]: Array.from(new Set(current)) } };
+    });
+    setEditingTagIndex(null);
+    setEditingTagValue('');
+  };
+
+  const removeTagFromRate = (rateId: string, index: number) => {
+    persistRatePrefs((prev) => {
+      const current = Array.isArray(prev.tagsByRate[rateId]) ? prev.tagsByRate[rateId] : [];
+      const nextTags = current.filter((_, i) => i !== index);
+      const nextMap = { ...prev.tagsByRate };
+      if (nextTags.length === 0) delete nextMap[rateId];
+      else nextMap[rateId] = nextTags;
+      return { ...prev, tagsByRate: nextMap };
+    });
+  };
+
+  // Close column filter dropdown / row action menu on outside click or Escape
+  React.useEffect(() => {
+    if (!openFilterCol && !actionMenuRateId) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (!(e.target instanceof Element)) return;
+      if (openFilterCol && !e.target.closest('.rates-col-filter-anchor')) {
+        setOpenFilterCol(null);
+      }
+      if (actionMenuRateId && !e.target.closest('.rates-row-menu-anchor')) {
+        setActionMenuRateId(null);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenFilterCol(null);
+        setActionMenuRateId(null);
+      }
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [openFilterCol, actionMenuRateId]);
 
   const handleSetRateDensity = (next: 'compact' | 'default' | 'comfortable') => {
     setRateDensity(next);
@@ -229,27 +506,17 @@ export default function RatesPage() {
   const [selectedRateIdsForBulk, setSelectedRateIdsForBulk] = useState<string[]>([]);
   const [isRateSelectionMode, setIsRateSelectionMode] = useState(false);
   const [rateColumnWidths, setRateColumnWidths] = useState<number[]>(RATE_TABLE_DEFAULT_WIDTHS);
-  const [tableDensity, setTableDensity] = useState<'compact' | 'standard' | 'comfortable'>('standard');
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('fr8x_rates_density');
-      if (saved === 'compact' || saved === 'standard' || saved === 'comfortable') setTableDensity(saved);
-    } catch {}
-  }, []);
-  useEffect(() => {
-    try { localStorage.setItem('fr8x_rates_density', tableDensity); } catch {}
-  }, [tableDensity]);
   const rateColumnResizeRef = React.useRef<{ index: number; startX: number; startWidth: number } | null>(null);
   React.useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem('fr8x_rate_table_column_widths') || 'null');
-      if (Array.isArray(saved) && saved.length === RATE_TABLE_DEFAULT_WIDTHS.length && saved.every((width) => Number.isFinite(width) && width >= 56 && width <= 440)) {
+      const saved = JSON.parse(localStorage.getItem(RATE_TABLE_COLUMN_WIDTHS_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length === RATE_COLUMNS.length && saved.every((width, idx) => Number.isFinite(width) && width >= RATE_COLUMNS[idx].minWidth && width <= 480)) {
         setRateColumnWidths(saved);
       }
     } catch {}
   }, []);
   React.useEffect(() => {
-    try { localStorage.setItem('fr8x_rate_table_column_widths', JSON.stringify(rateColumnWidths)); } catch {}
+    try { localStorage.setItem(RATE_TABLE_COLUMN_WIDTHS_KEY, JSON.stringify(rateColumnWidths)); } catch {}
   }, [rateColumnWidths]);
   const [showBulkAdjustModal, setShowBulkAdjustModal] = useState(false);
   const [bulkPercentAdjustment, setBulkPercentAdjustment] = useState<number>(0);
@@ -405,6 +672,79 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
     return m;
   }, [allAvailableRates]);
 
+  const savedRateIdSet = React.useMemo(() => new Set(ratePrefs.savedIds), [ratePrefs.savedIds]);
+  const favoriteRateIdSet = React.useMemo(() => new Set(ratePrefs.favoriteIds), [ratePrefs.favoriteIds]);
+
+  const savedVisibleCount = React.useMemo(
+    () => allAvailableRates.filter((r) => savedRateIdSet.has(r.id)).length,
+    [allAvailableRates, savedRateIdSet]
+  );
+  const favoriteVisibleCount = React.useMemo(
+    () => allAvailableRates.filter((r) => favoriteRateIdSet.has(r.id)).length,
+    [allAvailableRates, favoriteRateIdSet]
+  );
+
+  const columnFilterOptions = React.useMemo(() => {
+    const map: Record<string, string[]> = {};
+    RATE_COLUMNS.forEach((col) => {
+      if (col.filterType !== 'alpha') return;
+      const values = new Set<string>();
+      allAvailableRates.forEach((r) => {
+        const val = getRateColumnTextValue(r, col.key);
+        if (val) values.add(val);
+      });
+      map[col.key] = Array.from(values).sort((a, b) => a.localeCompare(b));
+    });
+    return map;
+  }, [allAvailableRates]);
+
+  const hasColumnFilterActive = React.useCallback(
+    (key: RateColumnKey) => {
+      if (sortConfig?.key === key) return true;
+      if ((colValueFilters[key] || []).length > 0) return true;
+      const range = colNumericRange[key];
+      if (range && (range.min !== '' || range.max !== '')) return true;
+      if (key === 'valid' && (colDateRange.from || colDateRange.to)) return true;
+      return false;
+    },
+    [sortConfig, colValueFilters, colNumericRange, colDateRange]
+  );
+
+  const clearColumnFilter = (key: RateColumnKey) => {
+    setSortConfig((prev) => (prev?.key === key ? null : prev));
+    setColValueFilters((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+    setColNumericRange((prev) => {
+      const next = { ...prev };
+      delete next[key];
+      return next;
+    });
+    if (key === 'valid') setColDateRange({ from: '', to: '' });
+  };
+
+  const clearAllRateFilters = () => {
+    setSearchQuery('');
+    setPolSearch('');
+    setPodSearch('');
+    setColSearch({});
+    setColValueFilters({});
+    setColNumericRange({});
+    setColDateRange({ from: '', to: '' });
+    setSortConfig(null);
+  };
+
+  const activeAdvancedFilterCount = React.useMemo(() => {
+    let count = sortConfig ? 1 : 0;
+    Object.values(colValueFilters).forEach((arr) => { if (arr.length > 0) count += 1; });
+    Object.values(colNumericRange).forEach((r) => { if (r.min !== '' || r.max !== '') count += 1; });
+    if (colDateRange.from || colDateRange.to) count += 1;
+    Object.values(colSearch).forEach((v) => { if (v) count += 1; });
+    return count;
+  }, [sortConfig, colValueFilters, colNumericRange, colDateRange, colSearch]);
+
   const filteredRates = React.useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     const polQ = polSearch.toLowerCase().trim();
@@ -419,9 +759,10 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
     const routingQ = colSearch.routing ? colSearch.routing.toLowerCase() : '';
     const remarksQ = colSearch.remarks ? colSearch.remarks.toLowerCase() : '';
 
-    return allAvailableRates.filter((r) => {
+    const list = allAvailableRates.filter((r) => {
       // 1. Global search query across all rate fields
       if (q) {
+        const tagText = (ratePrefs.tagsByRate[r.id] || []).join(' ');
         const textCorpus = (
           (r.id || '') + ' ' +
           (r.sp || '') + ' ' +
@@ -432,9 +773,11 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           (r.fpod || '') + ' ' +
           (r.route || '') + ' ' +
           (r.remark || '') + ' ' +
+          (r.remarks || '') + ' ' +
           (r.rateType || '') + ' ' +
           (r.d20Type || '') + ' ' +
-          (r.h40Type || '')
+          (r.h40Type || '') + ' ' +
+          tagText
         ).toLowerCase();
         if (!textCorpus.includes(q)) return false;
       }
@@ -463,7 +806,36 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
       if (colPodQ && !r.pod?.toLowerCase().includes(colPodQ)) return false;
       if (fpodQ && !r.fpod?.toLowerCase().includes(fpodQ)) return false;
       if (routingQ && !r.route?.toLowerCase().includes(routingQ)) return false;
-      if (remarksQ && !r.remark?.toLowerCase().includes(remarksQ)) return false;
+      if (remarksQ && !(r.remarks || r.remark || '').toLowerCase().includes(remarksQ)) return false;
+
+      // Column dropdown value filters (alphabetical columns)
+      for (const [key, selectedValues] of Object.entries(colValueFilters)) {
+        if (!selectedValues || selectedValues.length === 0) continue;
+        const val = getRateColumnTextValue(r, key as RateColumnKey);
+        if (!selectedValues.includes(val)) return false;
+      }
+
+      // Column dropdown numeric range filters
+      for (const [key, range] of Object.entries(colNumericRange)) {
+        if (!range || (range.min === '' && range.max === '')) continue;
+        const raw =
+          key === 'd20' ? r.d20 :
+          key === 'h40' ? r.h40 :
+          key === 'ft' ? r.ft :
+          key === 'tt' ? r.tt : Number.NaN;
+        const num = parseNumericMetric(raw);
+        if (!Number.isFinite(num)) return false;
+        if (range.min !== '' && num < Number(range.min)) return false;
+        if (range.max !== '' && num > Number(range.max)) return false;
+      }
+
+      // Validity date range filter
+      if (colDateRange.from || colDateRange.to) {
+        const ts = r.valid ? new Date(r.valid).getTime() : Number.NaN;
+        if (!Number.isFinite(ts)) return false;
+        if (colDateRange.from && ts < new Date(colDateRange.from).getTime()) return false;
+        if (colDateRange.to && ts > new Date(`${colDateRange.to}T23:59:59`).getTime()) return false;
+      }
 
       if (activeTab === 'i') {
         return myRateIdSet.has(r.id) || Boolean(user.uid && r.ownerUid === user.uid);
@@ -471,7 +843,41 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
       if (activeTab === 'expiring') {
         return isExpiringSoon(r.valid) || expiredRateIdSet.has(r.id);
       }
+      if (activeTab === 'saved') {
+        return savedRateIdSet.has(r.id);
+      }
+      if (activeTab === 'favorites') {
+        return favoriteRateIdSet.has(r.id);
+      }
       return true;
+    });
+
+    if (!sortConfig) return list;
+
+    const dirMul = sortConfig.dir === 'asc' ? 1 : -1;
+    const colDef = RATE_COLUMNS.find((c) => c.key === sortConfig.key);
+    return [...list].sort((a, b) => {
+      if (colDef?.filterType === 'numeric') {
+        const rawA = sortConfig.key === 'd20' ? a.d20 : sortConfig.key === 'h40' ? a.h40 : sortConfig.key === 'ft' ? a.ft : a.tt;
+        const rawB = sortConfig.key === 'd20' ? b.d20 : sortConfig.key === 'h40' ? b.h40 : sortConfig.key === 'ft' ? b.ft : b.tt;
+        const numA = parseNumericMetric(rawA);
+        const numB = parseNumericMetric(rawB);
+        if (!Number.isFinite(numA) && !Number.isFinite(numB)) return 0;
+        if (!Number.isFinite(numA)) return 1;
+        if (!Number.isFinite(numB)) return -1;
+        return (numA - numB) * dirMul;
+      }
+      if (colDef?.filterType === 'date') {
+        const tsA = a.valid ? new Date(a.valid).getTime() : Number.NaN;
+        const tsB = b.valid ? new Date(b.valid).getTime() : Number.NaN;
+        if (!Number.isFinite(tsA) && !Number.isFinite(tsB)) return 0;
+        if (!Number.isFinite(tsA)) return 1;
+        if (!Number.isFinite(tsB)) return -1;
+        return (tsA - tsB) * dirMul;
+      }
+      const strA = getRateColumnTextValue(a, sortConfig.key);
+      const strB = getRateColumnTextValue(b, sortConfig.key);
+      return strA.localeCompare(strB) * dirMul;
     });
   }, [
     allAvailableRates,
@@ -479,18 +885,24 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
     polSearch,
     podSearch,
     colSearch,
+    colValueFilters,
+    colNumericRange,
+    colDateRange,
+    sortConfig,
     activeTab,
     user.uid,
     myRateIdSet,
     expiredRateIdSet,
+    savedRateIdSet,
+    favoriteRateIdSet,
+    ratePrefs.tagsByRate,
     rateIndexMap,
-    user?.uid,
   ]);
 
   // Reset pagination to page 1 whenever any search filter or tab changes
   React.useEffect(() => {
     setRatesPage(1);
-  }, [searchQuery, polSearch, podSearch, colSearch, activeTab]);
+  }, [searchQuery, polSearch, podSearch, colSearch, colValueFilters, colNumericRange, colDateRange, sortConfig, activeTab]);
 
   // Derived pagination calculations
   const totalFilteredRates = filteredRates.length;
@@ -528,7 +940,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
   const moveRateColumnResize = (event: React.PointerEvent<HTMLDivElement>) => {
     const resize = rateColumnResizeRef.current;
     if (!resize) return;
-    const width = Math.min(440, Math.max(56, resize.startWidth + event.clientX - resize.startX));
+    const minW = RATE_COLUMNS[resize.index]?.minWidth ?? 52;
+    const width = Math.min(480, Math.max(minW, resize.startWidth + event.clientX - resize.startX));
     setRateColumnWidths((previous) => previous.map((value, index) => index === resize.index ? width : value));
   };
 
@@ -542,9 +955,10 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
     const index = Number(header.getAttribute('data-rate-column'));
     if (!Number.isInteger(index) || index < 0) return;
     event.preventDefault();
+    const minW = RATE_COLUMNS[index]?.minWidth ?? 52;
     const delta = event.key === 'ArrowRight' ? 16 : -16;
     setRateColumnWidths((previous) => previous.map((value, columnIndex) => columnIndex === index
-      ? Math.min(440, Math.max(56, value + delta))
+      ? Math.min(480, Math.max(minW, value + delta))
       : value));
   };
 
@@ -1537,14 +1951,6 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             <button type="button" className="rates-intelligence-metric" onClick={() => setSearchMode('global')}>
               <span>Carriers</span><strong>{new Set(allAvailableRates.map((r) => r.carrier).filter(Boolean)).size}</strong><small>in loaded directory</small>
             </button>
-            <div className="rates-density-control" role="group" aria-label="Table density">
-              <span>Density</span>
-              {(['compact', 'standard', 'comfortable'] as const).map((density) => (
-                <button key={density} type="button" aria-pressed={tableDensity === density} onClick={() => setTableDensity(density)}>
-                  {density[0].toUpperCase() + density.slice(1)}
-                </button>
-              ))}
-            </div>
           </div>
           <div className="cardhead" style={{ flexWrap: 'wrap', gap: '8px', background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)', borderRadius: '4px 4px 0 0' }}>
             <div className="rates-desktop-tabs" style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap', width: '100%' }}>
@@ -1572,6 +1978,22 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               >
                 <Clock size={12} style={{ verticalAlign: '-1px', marginRight: '4px' }} /> Expiring / Expired Rates (
                 {allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length})
+              </button>
+              <button
+                className={`tab ${activeTab === 'saved' ? 'active' : ''}`}
+                aria-pressed={activeTab === 'saved'}
+                style={{ fontSize: '12px', padding: '6px 12px', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                onClick={() => setActiveTab('saved')}
+              >
+                <Bookmark size={12} /> Saved ({savedVisibleCount})
+              </button>
+              <button
+                className={`tab ${activeTab === 'favorites' ? 'active' : ''}`}
+                aria-pressed={activeTab === 'favorites'}
+                style={{ fontSize: '12px', padding: '6px 12px', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                onClick={() => setActiveTab('favorites')}
+              >
+                <Star size={12} /> Favorites ({favoriteVisibleCount})
               </button>
 
               <button
@@ -1661,6 +2083,31 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <span>Expiring</span>
                 <span className="rates-mobile-tab-badge">{allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length}</span>
               </button>
+              <button
+                type="button"
+                className={`rates-mobile-tab-btn ${activeTab === 'saved' ? 'active' : ''}`}
+                onClick={() => setActiveTab('saved')}
+              >
+                <span>Saved</span>
+                <span className="rates-mobile-tab-badge">{savedVisibleCount}</span>
+              </button>
+              <button
+                type="button"
+                className={`rates-mobile-tab-btn ${activeTab === 'favorites' ? 'active' : ''}`}
+                onClick={() => setActiveTab('favorites')}
+              >
+                <span>Favorites</span>
+                <span className="rates-mobile-tab-badge">{favoriteVisibleCount}</span>
+              </button>
+              <button
+                type="button"
+                className="rates-mobile-tab-btn"
+                onClick={() => setMobileFilterDrawerOpen(true)}
+                aria-label="Open mobile filter and sort drawer"
+              >
+                <SlidersHorizontal size={12} />
+                <span>Filters{activeAdvancedFilterCount > 0 ? ` (${activeAdvancedFilterCount})` : ''}</span>
+              </button>
               {visibleOwnedRateIds.length > 0 && (
                 <button type="button" className="rates-mobile-tab-btn" onClick={toggleVisibleOwnedRates}>
                   <span>{allVisibleOwnedRatesSelected ? 'Clear page selection' : `Select my rates (${visibleOwnedRateIds.length})`}</span>
@@ -1730,7 +2177,48 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </button>
               </div>
 
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <div className="rates-font-controls" role="group" aria-label="Table font size controls">
+                <button
+                  type="button"
+                  className="rates-font-btn"
+                  title="Decrease font size (A−)"
+                  aria-label="Decrease font size"
+                  disabled={pendingFontSize <= 10}
+                  onClick={() => setPendingFontSize((prev) => Math.max(10, Number((prev - 1).toFixed(1))))}
+                >
+                  A−
+                </button>
+                <span className="rates-font-readout" title="Pending table font size">{Math.round(pendingFontSize)}px</span>
+                <button
+                  type="button"
+                  className="rates-font-btn"
+                  title="Increase font size (A+)"
+                  aria-label="Increase font size"
+                  disabled={pendingFontSize >= 16}
+                  onClick={() => setPendingFontSize((prev) => Math.min(16, Number((prev + 1).toFixed(1))))}
+                >
+                  A+
+                </button>
+                <button
+                  type="button"
+                  className="rates-font-btn apply"
+                  title="Apply font size"
+                  aria-label="Apply font size"
+                  onClick={handleApplyFontSize}
+                >
+                  <Check size={12} />
+                </button>
+                <button
+                  type="button"
+                  className="rates-font-btn"
+                  title="Reset font size to default"
+                  aria-label="Reset font size to default"
+                  onClick={handleResetFontSize}
+                >
+                  <RotateCcw size={11} />
+                </button>
+              </div>
               <div
                 role="group"
                 aria-label="Table row density"
@@ -1931,7 +2419,11 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           </div>
 
           {/* Desktop full-width rates table fitting screen wide without text wrap */}
-          <div className="rates-desktop-table-container rates-grid" data-density={rateDensity}>
+          <div
+            className="rates-desktop-table-container rates-grid"
+            data-density={rateDensity}
+            style={{ '--rates-font-size': `${appliedFontSize}px` } as React.CSSProperties}
+          >
 
           {/* Full-width rates table fitting screen wide without text wrap */}
           <div
@@ -1943,73 +2435,252 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             onPointerCancel={endRateColumnResize}
             onKeyDown={handleRateColumnResizeKey}
           >
-            <table className={`table rates-compact-table rates-density-${tableDensity}`} style={{ fontSize: '11px', tableLayout: 'fixed', width: '100%', borderCollapse: 'collapse', minWidth: `${rateColumnWidths.reduce((sum, width) => sum + width, isRateSelectionMode ? 38 : 0)}px` }}>
+            <table className={`table rates-compact-table rates-density-${rateDensity}`} style={{ fontSize: 'var(--rates-font-size, 11.5px)', tableLayout: 'fixed', width: '100%', borderCollapse: 'collapse', minWidth: `${rateColumnWidths.reduce((sum, width) => sum + width, isRateSelectionMode ? 38 : 0)}px` }}>
               <colgroup>
                 {isRateSelectionMode && <col style={{ width: '38px' }} />}
-                {rateColumnWidths.map((width, index) => <col key={index} style={{ width: `${width}px` }} />)}
+                {rateColumnWidths.map((width, index) => <col key={RATE_COLUMNS[index].key} style={{ width: `${width}px` }} />)}
               </colgroup>
               <thead>
-                {/* Header row — clean, high-contrast, zero-curve, 1px outline */}
+                {/* Header row — driven by shared RATE_COLUMNS definition */}
                 <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)' }}>
                   {isRateSelectionMode && (
                     <th style={{ padding: '4px', textAlign: 'center' }}>
                       <input type="checkbox" checked={allVisibleOwnedRatesSelected} onChange={toggleVisibleOwnedRates} aria-label="Select all rates on this page that you own" />
                     </th>
                   )}
-                  <th data-rate-column={0} tabIndex={0} title="Resize reference column">REF</th>
-                  <th data-rate-column={1} tabIndex={0} title="Resize service provider column">PROVIDER</th>
-                  <th data-rate-column={2} tabIndex={0} title="Resize ocean carrier column">LINE</th>
-                  <th data-rate-column={3} tabIndex={0} title="Resize place of receipt column">POR</th>
-                  <th data-rate-column={4} tabIndex={0} title="Resize port of loading column">POL</th>
-                  <th data-rate-column={5} tabIndex={0} title="Resize port of discharge column">POD</th>
-                  <th data-rate-column={6} tabIndex={0} title="Resize final delivery column">FPOD</th>
-                  <th data-rate-column={7} data-rate-financial="true" tabIndex={0} title="Resize 20 foot rate column" style={{ textAlign: 'right' }}>20DV USD</th>
-                  <th data-rate-column={8} tabIndex={0} title="Resize 20 foot container type">20 TYPE</th>
-                  <th data-rate-column={9} data-rate-financial="true" tabIndex={0} title="Resize 40 foot rate column" style={{ textAlign: 'right' }}>40HC USD</th>
-                  <th data-rate-column={10} tabIndex={0} title="Resize 40 foot container type">40 TYPE</th>
-                  <th data-rate-column={11} tabIndex={0} title="Resize free time column">F/T</th>
-                  <th data-rate-column={12} tabIndex={0} title="Resize validity date column">VALID TO</th>
-                  <th data-rate-column={13} tabIndex={0} title="Resize rate type column">TYPE</th>
-                  <th data-rate-column={14} tabIndex={0} title="Resize transit time column">T/T</th>
-                  <th data-rate-column={15} tabIndex={0} title="Resize routing column">ROUTING</th>
-                  <th data-rate-column={16} tabIndex={0} title="Resize remarks column">REMARKS</th>
-                  <th data-rate-column={17} tabIndex={0} className="rates-sticky-action-col" title="Rate actions" style={{ textAlign: 'center' }}>ACTIONS</th>
-                </tr>
-                {/* Per-column search row */}
-                <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)' }}>
-                  {isRateSelectionMode && <th />}
-                  <th />
-                  <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', fontFamily: 'monospace', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="SEQ…" value={colSearch.seq || ''} onChange={(e) => updateColSearch('seq', e.target.value)} /></th>
-                  <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="Provider…" value={colSearch.sp || ''} onChange={(e) => updateColSearch('sp', e.target.value)} /></th>
-                  <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="Carrier…" value={colSearch.carrier || ''} onChange={(e) => updateColSearch('carrier', e.target.value)} /></th>
-                  <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="POR…" value={colSearch.por || ''} onChange={(e) => updateColSearch('por', e.target.value)} /></th>
-                  <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="POL…" value={colSearch.pol || ''} onChange={(e) => updateColSearch('pol', e.target.value)} /></th>
-                  <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="POD…" value={colSearch.pod || ''} onChange={(e) => updateColSearch('pod', e.target.value)} /></th>
-                  <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="FPOD…" value={colSearch.fpod || ''} onChange={(e) => updateColSearch('fpod', e.target.value)} /></th>
-                  <th /><th /><th /><th /><th /><th /><th /><th />
-                  <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="Routing…" value={colSearch.routing || ''} onChange={(e) => updateColSearch('routing', e.target.value)} /></th>
-                  <th><input className="input" style={{ fontSize: '11px', height: '26px', padding: '0 4px', width: '100%', borderRadius: '3px', border: '1px solid var(--fr8x-outline)' }} placeholder="Remarks…" value={colSearch.remarks || ''} onChange={(e) => updateColSearch('remarks', e.target.value)} /></th>
-                  <th className="rates-sticky-action-filter-col">
-                    {Object.values(colSearch).some(Boolean) && (
-                      <button
-                        type="button"
-                        onClick={() => setColSearch({})}
-                        style={{
-                          fontSize: '10px',
-                          padding: '2px 6px',
-                          background: 'rgba(239, 68, 68, 0.1)',
-                          color: '#dc2626',
-                          border: '1px solid #fca5a5',
-                          borderRadius: '3px',
-                          cursor: 'pointer',
-                          fontWeight: 600,
-                        }}
-                        title="Clear all column search filters"
+                  {RATE_COLUMNS.map((col, index) => {
+                    const isFilterActive = hasColumnFilterActive(col.key);
+                    const isOpen = openFilterCol === col.key;
+                    const alphaOptions = col.filterType === 'alpha' ? (columnFilterOptions[col.key] || []) : [];
+                    const filteredAlphaOptions = filterSearchTerm
+                      ? alphaOptions.filter((opt) => opt.toLowerCase().includes(filterSearchTerm.toLowerCase()))
+                      : alphaOptions;
+                    const selectedVals = colValueFilters[col.key] || [];
+                    const numRange = colNumericRange[col.key] || { min: '', max: '' };
+
+                    return (
+                      <th
+                        key={col.key}
+                        data-rate-column={index}
+                        data-rate-financial={col.financial ? 'true' : undefined}
+                        className={`${col.stickyRight ? 'rates-sticky-action-col' : ''} ${col.filterType ? 'rates-col-filter-anchor' : ''} ${isFilterActive ? 'rates-col-filter-active' : ''}`}
+                        tabIndex={0}
+                        title={col.title}
+                        style={{ textAlign: col.align || 'left' }}
                       >
-                        Reset
-                      </button>
-                    )}
-                  </th>
+                        <div className="rates-th-inner" style={{ justifyContent: col.align === 'right' ? 'flex-end' : col.align === 'center' ? 'center' : 'space-between' }}>
+                          <span className="rates-th-label">{col.label}</span>
+                          {col.filterType && (
+                            <button
+                              type="button"
+                              className={`rates-col-filter-trigger ${isFilterActive ? 'active' : ''}`}
+                              aria-label={`Sort or filter ${col.label}`}
+                              aria-expanded={isOpen}
+                              title={`Sort & filter ${col.label}`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setFilterSearchTerm('');
+                                setOpenFilterCol((prev) => (prev === col.key ? null : col.key));
+                              }}
+                            >
+                              <ChevronDown size={11} />
+                            </button>
+                          )}
+                        </div>
+                        {col.filterType && isOpen && (
+                          <div
+                            className={`rates-col-filter-menu ${index >= RATE_COLUMNS.length - 5 ? 'align-right' : ''}`}
+                            role="dialog"
+                            aria-label={`${col.label} sort and filter menu`}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <div className="rates-col-filter-section">
+                              <div className="rates-col-filter-title">Sort {col.label}</div>
+                              <button
+                                type="button"
+                                className={`rates-col-filter-option ${sortConfig?.key === col.key && sortConfig.dir === 'asc' ? 'selected' : ''}`}
+                                onClick={() => setSortConfig({ key: col.key, dir: 'asc' })}
+                              >
+                                {col.filterType === 'numeric' ? '0 → 9 (Lowest first)' : col.filterType === 'date' ? 'Oldest → Newest' : 'A → Z'}
+                              </button>
+                              <button
+                                type="button"
+                                className={`rates-col-filter-option ${sortConfig?.key === col.key && sortConfig.dir === 'desc' ? 'selected' : ''}`}
+                                onClick={() => setSortConfig({ key: col.key, dir: 'desc' })}
+                              >
+                                {col.filterType === 'numeric' ? '9 → 0 (Highest first)' : col.filterType === 'date' ? 'Newest → Oldest' : 'Z → A'}
+                              </button>
+                            </div>
+
+                            {col.filterType === 'alpha' && (
+                              <div className="rates-col-filter-section">
+                                <input
+                                  type="text"
+                                  className="rates-col-filter-search"
+                                  placeholder={`Find ${col.label}…`}
+                                  value={filterSearchTerm}
+                                  onChange={(e) => setFilterSearchTerm(e.target.value)}
+                                />
+                                <div className="rates-col-filter-values">
+                                  {filteredAlphaOptions.length === 0 ? (
+                                    <div className="rates-col-filter-empty">No matching values</div>
+                                  ) : (
+                                    filteredAlphaOptions.map((val) => {
+                                      const checked = selectedVals.includes(val);
+                                      return (
+                                        <label key={val} className="rates-col-filter-check">
+                                          <input
+                                            type="checkbox"
+                                            checked={checked}
+                                            onChange={() => {
+                                              setColValueFilters((prev) => {
+                                                const cur = prev[col.key] || [];
+                                                const next = checked ? cur.filter((v) => v !== val) : [...cur, val];
+                                                if (next.length === 0) {
+                                                  const copy = { ...prev };
+                                                  delete copy[col.key];
+                                                  return copy;
+                                                }
+                                                return { ...prev, [col.key]: next };
+                                              });
+                                            }}
+                                          />
+                                          <span>{val}</span>
+                                        </label>
+                                      );
+                                    })
+                                  )}
+                                </div>
+                              </div>
+                            )}
+
+                            {col.filterType === 'numeric' && (
+                              <div className="rates-col-filter-section">
+                                <div className="rates-col-filter-title">Range</div>
+                                <div className="rates-col-filter-range">
+                                  <input
+                                    type="number"
+                                    placeholder="Min"
+                                    value={numRange.min}
+                                    onChange={(e) => setColNumericRange((prev) => ({ ...prev, [col.key]: { min: e.target.value, max: prev[col.key]?.max || '' } }))}
+                                  />
+                                  <span>–</span>
+                                  <input
+                                    type="number"
+                                    placeholder="Max"
+                                    value={numRange.max}
+                                    onChange={(e) => setColNumericRange((prev) => ({ ...prev, [col.key]: { min: prev[col.key]?.min || '', max: e.target.value } }))}
+                                  />
+                                </div>
+                              </div>
+                            )}
+
+                            {col.filterType === 'date' && (
+                              <div className="rates-col-filter-section">
+                                <div className="rates-col-filter-title">Date Range</div>
+                                <div className="rates-col-filter-dates">
+                                  <label>
+                                    <span>From</span>
+                                    <input
+                                      type="date"
+                                      value={colDateRange.from}
+                                      onChange={(e) => setColDateRange((prev) => ({ ...prev, from: e.target.value }))}
+                                    />
+                                  </label>
+                                  <label>
+                                    <span>To</span>
+                                    <input
+                                      type="date"
+                                      value={colDateRange.to}
+                                      onChange={(e) => setColDateRange((prev) => ({ ...prev, to: e.target.value }))}
+                                    />
+                                  </label>
+                                </div>
+                              </div>
+                            )}
+
+                            <div className="rates-col-filter-footer">
+                              <button
+                                type="button"
+                                className="rates-col-filter-clear"
+                                onClick={() => {
+                                  clearColumnFilter(col.key);
+                                  setOpenFilterCol(null);
+                                }}
+                              >
+                                Clear
+                              </button>
+                              <button
+                                type="button"
+                                className="rates-col-filter-done"
+                                onClick={() => setOpenFilterCol(null)}
+                              >
+                                Done
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </th>
+                    );
+                  })}
+                </tr>
+                {/* Per-column search row — strictly aligned 1:1 with RATE_COLUMNS */}
+                <tr className="rates-filter-row" style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)' }}>
+                  {isRateSelectionMode && <th />}
+                  {RATE_COLUMNS.map((col) => {
+                    if (col.key === 'actions') {
+                      return (
+                        <th key={col.key} className="rates-sticky-action-filter-col">
+                          {activeAdvancedFilterCount > 0 && (
+                            <button
+                              type="button"
+                              onClick={clearAllRateFilters}
+                              style={{
+                                fontSize: '10px',
+                                padding: '2px 6px',
+                                background: 'rgba(239, 68, 68, 0.1)',
+                                color: '#dc2626',
+                                border: '1px solid #fca5a5',
+                                borderRadius: '3px',
+                                cursor: 'pointer',
+                                fontWeight: 600,
+                              }}
+                              title="Clear all column filters and sorting"
+                            >
+                              Reset
+                            </button>
+                          )}
+                        </th>
+                      );
+                    }
+                    if (!col.searchPlaceholder) {
+                      return (
+                        <th
+                          key={col.key}
+                          data-rate-financial={col.financial ? 'true' : undefined}
+                        />
+                      );
+                    }
+                    return (
+                      <th key={col.key} data-rate-financial={col.financial ? 'true' : undefined}>
+                        <input
+                          className="input rates-col-search-input"
+                          style={{
+                            fontSize: 'var(--rates-font-size, 11px)',
+                            height: '24px',
+                            padding: '0 4px',
+                            width: '100%',
+                            fontFamily: col.key === 'seq' ? 'monospace' : undefined,
+                            borderRadius: '3px',
+                          }}
+                          placeholder={col.searchPlaceholder}
+                          aria-label={`Filter ${col.label}`}
+                          value={colSearch[col.key] || ''}
+                          onChange={(e) => updateColSearch(col.key, e.target.value)}
+                        />
+                      </th>
+                    );
+                  })}
                 </tr>
               </thead>
               <tbody>
@@ -2080,12 +2751,17 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     const isCompared = comparedRateIds.includes(rate.id);
                     const isExpiring = isExpiringSoon(rate.valid);
                     const isOwner = isRateOwnedByViewer(rate);
+                    const isSaved = savedRateIdSet.has(rate.id);
+                    const isFavorite = favoriteRateIdSet.has(rate.id);
+                    const rowTags = ratePrefs.tagsByRate[rate.id] || [];
+                    const isMenuOpen = actionMenuRateId === rate.id;
 
                     return (
                       <tr
                         key={rate.id}
                         className={isCompared ? 'compared-row' : ''}
-                        style={{ background: isCompared ? 'rgba(0, 107, 104, 0.08)' : idx % 2 === 0 ? 'var(--surface-primary, #FFFFFF)' : 'var(--surface-secondary, #F8FAFC)', cursor: 'pointer' }}
+                        aria-selected={isCompared || undefined}
+                        style={{ background: isCompared ? '#C4E1EB' : undefined, cursor: 'pointer' }}
                         onClick={() => {
                           if (!isOwner) {
                             setSelectedRateDetail(rate);
@@ -2130,150 +2806,215 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                             />
                           </div>
                         </td>}
-                        <td style={{ textAlign: 'center', color: 'var(--ink)', padding: '6px 6px', fontSize: '11px', fontWeight: 700, fontFamily: 'monospace', whiteSpace: 'nowrap' }}>
+                        <td style={{ textAlign: 'center', color: 'var(--ink)', padding: '2px 4px', fontWeight: 700, fontFamily: 'monospace', whiteSpace: 'nowrap' }}>
                           {getRateSeq(rate, allAvailableRates.indexOf(rate))}
                         </td>
-                        <td style={{ padding: '3px 5px' }} title={rate.sp}>
-                          <span style={{ fontSize: '11px', fontWeight: isOwner ? 700 : 500 }}>{rate.sp}</span>
-                          {isOwner && <span style={{ fontSize: '9px', color: 'var(--brand)', display: 'inline', fontWeight: 700, marginLeft: 4 }}>★ i-Rate</span>}
+                        <td style={{ padding: '2px 5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={`${rate.sp}${rowTags.length ? ` · Tags: ${rowTags.join(', ')}` : ''}`}>
+                          <span style={{ fontWeight: isOwner ? 700 : 500 }}>{rate.sp}</span>
+                          {isOwner && <span style={{ fontSize: '9px', color: 'var(--brand)', display: 'inline', fontWeight: 700, marginLeft: 4 }}>i-Rate</span>}
+                          {rowTags.slice(0, 2).map((tag) => (
+                            <span key={tag} className="rates-tag-chip">{tag}</span>
+                          ))}
+                          {rowTags.length > 2 && (
+                            <span className="rates-tag-chip muted">+{rowTags.length - 2}</span>
+                          )}
                         </td>
-                        <td style={{ padding: '6px 4px', fontWeight: 600, fontSize: '11px', textAlign: 'center' }} title={rate.carrier}>
+                        <td style={{ padding: '2px 4px', fontWeight: 600, textAlign: 'center' }} title={rate.carrier}>
                           {(() => {
                             const carrierMaster = masterCarriers.find((c) => c.name.toLowerCase() === rate.carrier.toLowerCase() || c.carrierCode.toLowerCase() === rate.carrier.toLowerCase() || c.scacCode.toLowerCase() === rate.carrier.toLowerCase());
                             return carrierMaster?.logoUrl ? (
-                              <img src={carrierMaster.logoUrl} alt={`${rate.carrier} logo`} style={{ width: '18px', height: '18px', objectFit: 'contain', display: 'inline-block' }} />
+                              <img src={carrierMaster.logoUrl} alt={`${rate.carrier} logo`} style={{ width: '16px', height: '16px', objectFit: 'contain', display: 'inline-block', verticalAlign: 'middle' }} />
                             ) : (
-                              <span aria-label={rate.carrier} style={{ display: 'inline-flex', width: '22px', height: '18px', alignItems: 'center', justifyContent: 'center', background: '#eef2ff', border: '1px solid #c7d2fe', color: '#3730a3', fontSize: '8px', fontWeight: 800 }}>
+                              <span aria-label={rate.carrier} style={{ display: 'inline-flex', width: '22px', height: '16px', alignItems: 'center', justifyContent: 'center', background: '#eef2ff', border: '1px solid #c7d2fe', color: '#3730a3', fontSize: '8px', fontWeight: 800 }}>
                                 {(carrierMaster?.carrierCode || rate.carrier).replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase()}
                               </span>
                             );
                           })()}
                         </td>
-                        <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
+                        <td style={{ padding: '2px 5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           <span title={rate.por || '—'}>{rate.por || '—'}</span>
                         </td>
-                        <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
+                        <td style={{ padding: '2px 5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           <span title={rate.pol}>{rate.pol}</span>
                         </td>
-                        <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
+                        <td style={{ padding: '2px 5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           <span title={rate.pod}>{rate.pod}</span>
                         </td>
-                        <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
+                        <td style={{ padding: '2px 5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           <span title={rate.fpod || '—'}>{rate.fpod || '—'}</span>
                         </td>
-                        <td data-rate-financial="true" className="numeric-cell" style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--brand)', fontSize: '12.5px' }}>{formatRateUsd(rate.d20)}</td>
-                        <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)', textAlign: 'center' }}>{rate.d20Type || 'Dry Std'}</td>
-                        <td data-rate-financial="true" className="numeric-cell" style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--teal)', fontSize: '12.5px' }}>{formatRateUsd(rate.h40)}</td>
-                        <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)', textAlign: 'center' }}>{rate.h40Type || 'HC'}</td>
-                        <td style={{ padding: '6px 6px', fontSize: '11px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{rate.ft || '—'}</td>
-                        <td style={{ padding: '6px 6px' }}>
-                          <span style={{ fontSize: '11px', color: isExpiring ? 'var(--amber)' : 'var(--ink-secondary)', fontWeight: isExpiring ? 700 : 400 }}>{rate.valid || '—'}</span>
+                        <td data-rate-financial="true" className="numeric-cell" style={{ padding: '2px 5px', textAlign: 'right', fontWeight: 700, color: 'var(--brand)' }}>{formatRateUsd(rate.d20)}</td>
+                        <td style={{ padding: '2px 4px', color: 'var(--mut)', textAlign: 'center', whiteSpace: 'nowrap' }}>{rate.d20Type || 'Dry Std'}</td>
+                        <td data-rate-financial="true" className="numeric-cell" style={{ padding: '2px 5px', textAlign: 'right', fontWeight: 700, color: 'var(--teal)' }}>{formatRateUsd(rate.h40)}</td>
+                        <td style={{ padding: '2px 4px', color: 'var(--mut)', textAlign: 'center', whiteSpace: 'nowrap' }}>{rate.h40Type || 'HC'}</td>
+                        <td style={{ padding: '2px 5px', textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{rate.ft || '—'}</td>
+                        <td style={{ padding: '2px 5px', whiteSpace: 'nowrap' }}>
+                          <span style={{ color: isExpiring ? 'var(--amber)' : 'var(--ink-secondary)', fontWeight: isExpiring ? 700 : 400 }}>{rate.valid || '—'}</span>
                         </td>
-                        <td style={{ padding: '6px 6px' }}>
-                          <span className={`badge ${isOwner ? 'blue' : 'grey'}`} style={{ fontSize: '10px', padding: '2px 6px' }}>{rate.rateType || 'Spot'}</span>
+                        <td style={{ padding: '2px 5px', whiteSpace: 'nowrap' }}>
+                          <span className={`badge ${isOwner ? 'blue' : 'grey'}`} style={{ fontSize: '9.5px', padding: '1px 5px' }}>{rate.rateType || 'Spot'}</span>
                         </td>
-                        <td className="numeric-cell" style={{ padding: '6px 6px', textAlign: 'right', fontSize: '11.5px' }}>{rate.tt ?? '—'}</td>
-                        <td style={{ padding: '6px 6px', fontSize: '11.5px', maxWidth: '135px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rate.route || ''}>{rate.route || '—'}</td>
-                        <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)', maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rate.remarks || rate.remark || ''}>
+                        <td className="numeric-cell" style={{ padding: '2px 5px', textAlign: 'right' }}>{rate.tt ?? '—'}</td>
+                        <td style={{ padding: '2px 5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rate.route || ''}>{rate.route || '—'}</td>
+                        <td style={{ padding: '2px 5px', color: 'var(--mut)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rate.remarks || rate.remark || ''}>
                           {rate.remarks || rate.remark || '—'}
                         </td>
-                        <td className="rates-sticky-action-col" style={{ padding: '6px 6px', background: isCompared ? '#C4E1EB' : 'var(--surface-primary, #FFFFFF)' }}>
-                          <div style={{ display: 'flex', gap: '3px', justifyContent: 'center', alignItems: 'center', flexWrap: 'nowrap' }}>
-                            <button className="btn secondary sm" style={{ padding: '3px 5px' }} onClick={(e) => { e.stopPropagation(); setSelectedRateDetail(rate); }} title="View Rate Detail">
+                        <td className="rates-sticky-action-col" style={{ padding: '2px 4px', background: isCompared ? '#C4E1EB' : undefined }}>
+                          <div style={{ display: 'flex', gap: '2px', justifyContent: 'center', alignItems: 'center', flexWrap: 'nowrap' }}>
+                            <button
+                              type="button"
+                              className={`btn secondary sm rates-icon-act ${isFavorite ? 'is-favorited' : ''}`}
+                              style={{ padding: '2px 4px' }}
+                              aria-pressed={isFavorite}
+                              onClick={(e) => { e.stopPropagation(); toggleFavoriteRate(rate.id); }}
+                              title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                            >
+                              <Star size={12} fill={isFavorite ? '#f59e0b' : 'none'} color={isFavorite ? '#d97706' : 'currentColor'} />
+                            </button>
+                            <button className="btn secondary sm rates-icon-act" style={{ padding: '2px 4px' }} onClick={(e) => { e.stopPropagation(); setSelectedRateDetail(rate); }} title="View Rate Detail">
                               <Eye size={12} />
                             </button>
-                            <button className="btn secondary sm" style={{ padding: '3px 5px' }} onClick={(e) => { e.stopPropagation(); handleCopyQuote(rate, idx); }} title="Copy Structured Quote Breakdown">
+                            <button className="btn secondary sm rates-icon-act" style={{ padding: '2px 4px' }} onClick={(e) => { e.stopPropagation(); handleCopyQuote(rate, idx); }} title="Copy Structured Quote Breakdown">
                               <Copy size={12} />
                             </button>
-                            <button className="btn secondary sm" style={{ padding: '3px 5px' }} onClick={(e) => { e.stopPropagation(); handleOpenEmailModal(rate); }} title="Email Rate Quote to Service Provider">
+                            <button className="btn secondary sm rates-icon-act" style={{ padding: '2px 4px' }} onClick={(e) => { e.stopPropagation(); handleOpenEmailModal(rate); }} title="Email Rate Quote to Service Provider">
                               <Mail size={12} />
                             </button>
                             <button
-                              className="btn secondary sm"
-                              style={{ padding: '3px 5px' }}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                const url = `https://con.fr8x.in/r/${rate.id}`;
-                                navigator.clipboard?.writeText?.(url);
-                                toast(`Smart i-Rate link copied: ${url}`);
-                              }}
-                              title="Copy Smart i-Rate Link (con.fr8x.in/r/...)"
+                              className={`btn secondary sm rates-icon-act ${isCompared ? 'active' : ''}`}
+                              style={{ padding: '2px 4px' }}
+                              onClick={(e) => { e.stopPropagation(); handleToggleCompare(rate.id); }}
+                              title="Compare"
                             >
-                              <Share2 size={12} />
-                            </button>
-                            <button className={`btn secondary sm ${isCompared ? 'active' : ''}`} style={{ padding: '3px 5px' }} onClick={(e) => { e.stopPropagation(); handleToggleCompare(rate.id); }} title="Compare">
                               <ArrowRightLeft size={12} />
                             </button>
-                            <button
-                              className="btn secondary sm"
-                              style={{ padding: '3px 5px' }}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setViewingRevisionRate(rate);
-                              }}
-                              title={`Revision History (${rate.versions?.length || 1} versions)`}
-                            >
-                              <History size={12} />
-                            </button>
-                            {isOwner && (
+                            <div className="rates-row-menu-anchor" style={{ position: 'relative' }}>
                               <button
                                 type="button"
-                                className="btn secondary sm"
-                                style={{
-                                  padding: '3px 5px',
-                                  cursor: 'pointer',
-                                }}
+                                className="btn secondary sm rates-icon-act"
+                                style={{ padding: '2px 4px' }}
+                                aria-expanded={isMenuOpen}
+                                aria-label="More rate actions"
+                                title="Tag, Save, Share, History"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  setCarrier(rate.carrier);
-                                  setPor(rate.por || '');
-                                  setPol(rate.pol);
-                                  setPod(rate.pod);
-                                  setFpod(rate.fpod || '');
-                                  setD20(rate.d20);
-                                  setD20Type(rate.d20Type || '20DV');
-                                  setH40(rate.h40);
-                                  setH40Type(rate.h40Type || '40HC');
-                                  setFreeTime(rate.ft || '');
-                                  setValidDate(rate.valid || '');
-                                  setTransitTime(rate.tt || '');
-                                  setRouting(rate.route || '');
-                                  setRateType(rate.rateType || 'Direct Spot');
-                                  setRemarks(rate.remark || '');
-                                  setEditingRateId(rate.id);
-                                  setShowRatesEditorModal(true);
+                                  setActionMenuRateId((prev) => (prev === rate.id ? null : rate.id));
                                 }}
-                                title="Edit this rate in Rates Editor"
                               >
-                                <Pencil size={12} />
+                                <MoreVertical size={12} />
                               </button>
-                            )}
-                            {isOwner && (
-                              <button
-                                type="button"
-                                className="btn danger sm"
-                                style={{
-                                  padding: '3px 5px',
-                                  background: 'rgba(239, 68, 68, 0.1)',
-                                  color: '#dc2626',
-                                  border: '1px solid #fca5a5',
-                                  borderRadius: '3px',
-                                  cursor: 'pointer',
-                                }}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  if (window.confirm(`Are you sure you want to delete rate ${rate.id} (${rate.carrier}: ${rate.pol} ➔ ${rate.pod})?`)) {
-                                    deleteMyRate(rate.id);
-                                    if (editingRateId === rate.id) {
-                                      handleClearForm();
-                                    }
-                                  }
-                                }}
-                                title="Delete this rate"
-                              >
-                                <Trash2 size={12} />
-                              </button>
-                            )}
+                              {isMenuOpen && (
+                                <div className="rates-row-menu-popover" role="menu" onClick={(e) => e.stopPropagation()}>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      toggleSaveRate(rate.id);
+                                      setActionMenuRateId(null);
+                                    }}
+                                  >
+                                    <Bookmark size={12} fill={isSaved ? 'currentColor' : 'none'} />
+                                    <span>{isSaved ? 'Unsave Rate' : 'Save Rate'}</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      toggleFavoriteRate(rate.id);
+                                      setActionMenuRateId(null);
+                                    }}
+                                  >
+                                    <Star size={12} fill={isFavorite ? '#f59e0b' : 'none'} color={isFavorite ? '#d97706' : 'currentColor'} />
+                                    <span>{isFavorite ? 'Remove Favorite' : 'Mark Favorite'}</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      setTagModalRate(rate);
+                                      setNewTagInput('');
+                                      setEditingTagIndex(null);
+                                      setActionMenuRateId(null);
+                                    }}
+                                  >
+                                    <Tag size={12} />
+                                    <span>Tags {rowTags.length > 0 ? `(${rowTags.length})` : ''}</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      const url = `https://con.fr8x.in/r/${rate.id}`;
+                                      navigator.clipboard?.writeText?.(url);
+                                      toast(`Smart i-Rate link copied: ${url}`);
+                                      setActionMenuRateId(null);
+                                    }}
+                                  >
+                                    <Share2 size={12} />
+                                    <span>Copy Share Link</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      setViewingRevisionRate(rate);
+                                      setActionMenuRateId(null);
+                                    }}
+                                  >
+                                    <History size={12} />
+                                    <span>Revision History ({rate.versions?.length || 1})</span>
+                                  </button>
+                                  {isOwner && (
+                                    <button
+                                      type="button"
+                                      role="menuitem"
+                                      onClick={() => {
+                                        setCarrier(rate.carrier);
+                                        setPor(rate.por || '');
+                                        setPol(rate.pol);
+                                        setPod(rate.pod);
+                                        setFpod(rate.fpod || '');
+                                        setD20(rate.d20);
+                                        setD20Type(rate.d20Type || '20DV');
+                                        setH40(rate.h40);
+                                        setH40Type(rate.h40Type || '40HC');
+                                        setFreeTime(rate.ft || '');
+                                        setValidDate(rate.valid || '');
+                                        setTransitTime(rate.tt || '');
+                                        setRouting(rate.route || '');
+                                        setRateType(rate.rateType || 'Direct Spot');
+                                        setRemarks(rate.remark || '');
+                                        setEditingRateId(rate.id);
+                                        setShowRatesEditorModal(true);
+                                        setActionMenuRateId(null);
+                                      }}
+                                    >
+                                      <Pencil size={12} />
+                                      <span>Edit Rate</span>
+                                    </button>
+                                  )}
+                                  {isOwner && (
+                                    <button
+                                      type="button"
+                                      role="menuitem"
+                                      className="danger"
+                                      onClick={() => {
+                                        setActionMenuRateId(null);
+                                        if (window.confirm(`Are you sure you want to delete rate ${rate.id} (${rate.carrier}: ${rate.pol} ➔ ${rate.pod})?`)) {
+                                          deleteMyRate(rate.id);
+                                          if (editingRateId === rate.id) {
+                                            handleClearForm();
+                                          }
+                                        }
+                                      }}
+                                    >
+                                      <Trash2 size={12} />
+                                      <span>Delete Rate</span>
+                                    </button>
+                                  )}
+                                </div>
+                              )}
+                            </div>
                           </div>
                         </td>
                       </tr>
@@ -2456,239 +3197,99 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               )}
             </div>
           ) : (
-            <div className="rates-card-grid">
+            <div className="rates-mobile-stack-list">
               {paginatedRates.map((rate) => {
                 const isCompared = comparedRateIds.includes(rate.id);
                 const isExpiring = isExpiringSoon(rate.valid);
-                const seqCode = getRateSeq(rate, allAvailableRates.indexOf(rate));
-
-                const isOwner = isRateOwnedByViewer(rate);
+                const isSaved = savedRateIdSet.has(rate.id);
+                const isFavorite = favoriteRateIdSet.has(rate.id);
+                const rowTags = ratePrefs.tagsByRate[rate.id] || [];
 
                 return (
-                  <div
+                  <article
                     key={rate.id}
-                    className={`mobile-rate-card ${isCompared ? 'compared' : ''}`}
+                    className={`rates-mobile-record ${isCompared ? 'compared' : ''}`}
                   >
-                    {/* Card Header: Carrier + SP + Type + Status */}
-                    <div className="mobile-rate-card-header">
-                      <input
-                        type="checkbox"
-                        checked={selectedRateIdsForBulk.includes(rate.id)}
-                        disabled={!isOwner}
-                        onChange={(event) => setSelectedRateIdsForBulk((previous) => event.target.checked
-                          ? Array.from(new Set([...previous, rate.id]))
-                          : previous.filter((id) => id !== rate.id))}
-                        aria-label={`Select ${rate.carrier} rate ${rate.pol} to ${rate.pod} for bulk editing`}
-                        title={isOwner ? 'Select for bulk editing' : 'Only the rate owner can edit this rate'}
-                      />
-                      <div className="mobile-rate-carrier-wrap">
-                        <div className="mobile-rate-carrier-icon">
-                          {rate.carrier.substring(0, 2).toUpperCase()}
-                        </div>
-                        <div>
-                          <div className="mobile-rate-carrier-title">{rate.carrier}</div>
-                          <div className="mobile-rate-sp">{rate.sp}</div>
-                        </div>
+                    <div className="rates-mobile-row-top">
+                      <span className="rates-mobile-carrier">{(rate.carrier || '—').toUpperCase()}</span>
+                      <button
+                        type="button"
+                        className="rates-mobile-fav-btn"
+                        aria-pressed={isFavorite}
+                        aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+                        onClick={() => toggleFavoriteRate(rate.id)}
+                      >
+                        <Star size={16} fill={isFavorite ? '#f59e0b' : 'none'} color={isFavorite ? '#d97706' : 'currentColor'} />
+                      </button>
+                    </div>
+
+                    <div className="rates-mobile-route">
+                      <div className="rates-mobile-port">{(rate.pol || '—').toUpperCase()}</div>
+                      <div className="rates-mobile-arrow" aria-hidden="true">
+                        <ArrowDown size={13} />
                       </div>
-                      <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '3px' }}>
-                        <span
-                          className="badge font-mono"
-                          style={{
-                            fontSize: '9.5px',
-                            background: isExpiring ? '#fef3c7' : '#dcfce7',
-                            color: isExpiring ? '#92400e' : '#15803d',
-                            border: `1px solid ${isExpiring ? '#fde68a' : '#bbf7d0'}`,
-                            borderRadius: '4px',
-                            padding: '2px 6px',
-                            fontWeight: 700,
-                          }}
-                        >
-                          {isExpiring ? `EXP: ${rate.valid}` : `VALID: ${rate.valid}`}
-                        </span>
-                        <span
-                          style={{
-                            fontSize: '9.5px',
-                            fontFamily: 'monospace',
-                            color: 'var(--text-secondary, #64748B)',
-                            background: 'var(--surface-secondary, #F9FAFB)',
-                            padding: '1px 5px',
-                            borderRadius: '3px',
-                          }}
-                        >
-                          {seqCode}
-                        </span>
+                      <div className="rates-mobile-port">{(rate.pod || '—').toUpperCase()}</div>
+                    </div>
+
+                    <div className="rates-mobile-price-pair">
+                      <div className="rates-mobile-price-item">
+                        <span className="rates-mobile-price-key">20DV:</span>
+                        <span className="rates-mobile-price-val">{formatRateUsd(rate.d20)}</span>
+                      </div>
+                      <div className="rates-mobile-price-item">
+                        <span className="rates-mobile-price-key">40HC:</span>
+                        <span className="rates-mobile-price-val">{formatRateUsd(rate.h40)}</span>
                       </div>
                     </div>
 
-                    {/* Port Route Corridor */}
-                    <div className="mobile-rate-corridor">
-                      <div className="mobile-rate-route-line">
-                        <div className="mobile-rate-port" title={rate.por ? `POR: ${rate.por} · POL: ${rate.pol}` : `POL: ${rate.pol}`}>
-                          <small style={{ display: 'block', fontSize: '9px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>{rate.por ? 'POR / POL' : 'ORIGIN'}</small>
-                          <span>{rate.por ? `${rate.por} (${rate.pol.split('(')[0].trim()})` : rate.pol.split('(')[0].trim()}</span>
-                        </div>
-
-                        <div className="mobile-rate-arrow-track">
-                          <span className="mobile-rate-tt-badge">{rate.tt || '28 days'}</span>
-                          <div style={{ display: 'flex', alignItems: 'center', width: '100%', gap: '2px' }}>
-                            <div style={{ height: '1px', flex: 1, background: '#93c5fd' }} />
-                            <span style={{ fontSize: '11px' }}>➔</span>
-                          </div>
-                        </div>
-
-                        <div className="mobile-rate-port mobile-rate-port-dest" title={rate.fpod ? `POD: ${rate.pod} · FPOD: ${rate.fpod}` : `POD: ${rate.pod}`}>
-                          <small style={{ display: 'block', fontSize: '9px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>{rate.fpod ? 'POD / FPOD' : 'DESTINATION'}</small>
-                          <span>{rate.fpod ? `${rate.pod.split('(')[0].trim()} (${rate.fpod})` : rate.pod.split('(')[0].trim()}</span>
-                        </div>
-                      </div>
-
-                      <div className="mobile-rate-route-sub">
-                        <span>Route: <b>{rate.route || 'Direct Ocean'}</b></span>
-                        <span>Category: <b>{rate.rateType || 'Direct Spot'}</b></span>
-                      </div>
+                    <div className={`rates-mobile-meta-line ${isExpiring ? 'expiring' : ''}`}>
+                      <span>VALID TO: <strong>{formatMobileValidDate(rate.valid)}</strong></span>
+                    </div>
+                    <div className="rates-mobile-meta-pair">
+                      <span>T/T: <strong>{rate.tt ? `${String(rate.tt).toUpperCase().includes('DAY') ? String(rate.tt).toUpperCase() : `${rate.tt} DAYS`}` : '—'}</strong></span>
+                      <span>F/T: <strong>{rate.ft ? String(rate.ft).toUpperCase() : '—'}</strong></span>
                     </div>
 
-                    {/* Pricing Highlight Grid (20DV & 40HC) */}
-                    <div className="mobile-rate-pricing-grid">
-                      <div className="mobile-rate-price-box box-20">
-                        <div className="mobile-rate-price-label">
-                          <span>20&apos; DV Standard</span>
-                          <span>{rate.d20Type || 'Dry'}</span>
-                        </div>
-                        <div className="mobile-rate-price-val">
-                          ${rate.d20.toLocaleString()} <span style={{ fontSize: '11px', fontWeight: 600 }}>USD</span>
-                        </div>
-                        <div className="mobile-rate-price-eq">
-                          ≈ {format(rate.d20)}
-                        </div>
+                    <div className="rates-mobile-meta-line">
+                      <span>ROUTING: <strong>{(rate.route || '—').toUpperCase()}</strong></span>
+                    </div>
+                    <div className="rates-mobile-meta-line">
+                      <span>REMARKS: <strong>{(rate.remarks || rate.remark || '—').toUpperCase()}</strong></span>
+                    </div>
+
+                    {rowTags.length > 0 && (
+                      <div className="rates-mobile-tags">
+                        {rowTags.map((tag) => (
+                          <span key={tag} className="rates-tag-chip">{tag}</span>
+                        ))}
                       </div>
+                    )}
 
-                      <div className="mobile-rate-price-box box-40">
-                        <div className="mobile-rate-price-label">
-                          <span>40&apos; HC High Cube</span>
-                          <span>{rate.h40Type || 'HC'}</span>
-                        </div>
-                        <div className="mobile-rate-price-val">
-                          ${rate.h40.toLocaleString()} <span style={{ fontSize: '11px', fontWeight: 600 }}>USD</span>
-                        </div>
-                        <div className="mobile-rate-price-eq">
-                          ≈ {format(rate.h40)}
-                        </div>
-                      </div>
+                    <div className="rates-mobile-btn-row">
+                      <button
+                        type="button"
+                        className="btn secondary sm rates-mobile-act-btn"
+                        onClick={() => setMobileDetailRate(rate)}
+                      >
+                        VIEW
+                      </button>
+                      <button
+                        type="button"
+                        className={`btn sm rates-mobile-act-btn ${isSaved ? 'primary' : 'secondary'}`}
+                        aria-pressed={isSaved}
+                        onClick={() => toggleSaveRate(rate.id)}
+                      >
+                        {isSaved ? 'SAVED' : 'SAVE'}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn secondary sm rates-mobile-act-btn"
+                        onClick={() => setMobileDetailRate(rate)}
+                      >
+                        MORE
+                      </button>
                     </div>
-
-                    {/* Free Time & Conditions */}
-                    <div className="mobile-rate-meta-row">
-                      <span>Free Time: <b style={{ color: 'var(--text-primary, #1F2937)' }}>{rate.ft || '14 Days Combined'}</b></span>
-                      {rate.remark && (
-                        <span style={{ color: 'var(--text-secondary, #64748B)', fontStyle: 'italic', fontSize: '10px' }} className="truncate max-w-[180px]">
-                          {rate.remark}
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Action Bar */}
-                    <div className="mobile-rate-actions-bar">
-                      {isOwner && (
-                        <button
-                          type="button"
-                          className="mobile-rate-action-btn"
-                          onClick={() => {
-                            setCarrier(rate.carrier);
-                            setPor(rate.por || '');
-                            setPol(rate.pol);
-                            setPod(rate.pod);
-                            setFpod(rate.fpod || '');
-                            setD20(rate.d20);
-                            setD20Type(rate.d20Type || '20DV');
-                            setH40(rate.h40);
-                            setH40Type(rate.h40Type || '40HC');
-                            setFreeTime(rate.ft || '');
-                            setValidDate(rate.valid || '');
-                            setTransitTime(rate.tt || '');
-                            setRouting(rate.route || '');
-                            setRateType(rate.rateType || 'Direct Spot');
-                            setRemarks(rate.remark || '');
-                            setEditingRateId(rate.id);
-                            setRatesEditorMode('edit');
-                            setShowRatesEditorModal(true);
-                          }}
-                          title="Edit this rate"
-                        >
-                          <Pencil size={12} />
-                          <span>Edit</span>
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        className="mobile-rate-action-btn primary"
-                        onClick={() => setSelectedRateDetail(rate)}
-                        title="View Rate Intelligence Dossier"
-                      >
-                        <Eye size={12} />
-                        <span>Dossier</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="mobile-rate-action-btn"
-                        onClick={() => handleOpenEmailModal(rate)}
-                        title="Email Quote"
-                      >
-                        <Mail size={12} />
-                        <span>Email</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="mobile-rate-action-btn"
-                        onClick={() => {
-                          const url = `https://con.fr8x.in/r/${rate.id}`;
-                          navigator.clipboard?.writeText?.(url);
-                          toast(`Smart i-Rate link copied: ${url}`);
-                        }}
-                        title="Share Smart i-Rate Link"
-                      >
-                        <Share2 size={12} />
-                        <span>Share</span>
-                      </button>
-                      <button
-                        type="button"
-                        className={`mobile-rate-action-btn ${isCompared ? 'active-cmp' : ''}`}
-                        onClick={() => handleToggleCompare(rate.id)}
-                        title="Toggle Compare"
-                      >
-                        <ArrowRightLeft size={12} />
-                        <span>{isCompared ? 'Added' : 'Compare'}</span>
-                      </button>
-                      <button
-                        type="button"
-                        className="mobile-rate-action-btn"
-                        onClick={() => handleCopyQuote(rate, allAvailableRates.indexOf(rate))}
-                        title="Copy Quote Breakdown"
-                      >
-                        <Copy size={12} />
-                        <span>Copy</span>
-                      </button>
-                      {isOwner && (
-                        <button
-                          type="button"
-                          className="mobile-rate-action-btn danger"
-                          style={{ color: '#b91c1c', borderColor: '#fca5a5', background: '#fee2e2' }}
-                          onClick={() => {
-                            if (window.confirm(`Delete rate ${rate.id}?`)) {
-                              deleteMyRate(rate.id);
-                              if (editingRateId === rate.id) {
-                                handleClearForm();
-                              }
-                            }
-                          }}
-                          title="Delete Rate"
-                        >
-                          <Trash2 size={12} />
-                          <span>Delete</span>
-                        </button>
-                      )}
-                    </div>
-                  </div>
+                  </article>
                 );
               })}
             </div>
@@ -2742,6 +3343,211 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           </div>
         </div>
         </div>
+
+      {/* Tag Manager Modal */}
+      {tagModalRate && (
+        <Modal
+          open={Boolean(tagModalRate)}
+          onClose={() => { setTagModalRate(null); setEditingTagIndex(null); setNewTagInput(''); }}
+          title={`Manage Tags · ${tagModalRate.carrier} (${tagModalRate.pol} → ${tagModalRate.pod})`}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ display: 'flex', gap: '6px' }}>
+              <input
+                type="text"
+                className="input"
+                placeholder="Add custom tag (e.g. Priority, Q1, Urgent)…"
+                value={newTagInput}
+                onChange={(e) => setNewTagInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addTagToRate(tagModalRate.id, newTagInput);
+                  }
+                }}
+                style={{ flex: 1, height: '32px', padding: '0 8px', fontSize: '12px' }}
+              />
+              <button
+                type="button"
+                className="btn primary sm"
+                onClick={() => addTagToRate(tagModalRate.id, newTagInput)}
+              >
+                Add
+              </button>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              {(ratePrefs.tagsByRate[tagModalRate.id] || []).length === 0 ? (
+                <div style={{ fontSize: '12px', color: 'var(--mut)', padding: '8px 0' }}>No tags added for this rate yet.</div>
+              ) : (
+                (ratePrefs.tagsByRate[tagModalRate.id] || []).map((tag, tagIdx) => (
+                  <div key={`${tag}-${tagIdx}`} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '4px 6px', border: '1px solid #E8E8E8', borderRadius: '4px' }}>
+                    {editingTagIndex === tagIdx ? (
+                      <>
+                        <input
+                          type="text"
+                          className="input"
+                          value={editingTagValue}
+                          onChange={(e) => setEditingTagValue(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              updateTagOnRate(tagModalRate.id, tagIdx, editingTagValue);
+                            }
+                          }}
+                          style={{ flex: 1, height: '26px', padding: '0 6px', fontSize: '12px' }}
+                        />
+                        <button type="button" className="btn primary sm" onClick={() => updateTagOnRate(tagModalRate.id, tagIdx, editingTagValue)}>Save</button>
+                        <button type="button" className="btn secondary sm" onClick={() => setEditingTagIndex(null)}>Cancel</button>
+                      </>
+                    ) : (
+                      <>
+                        <span className="rates-tag-chip" style={{ flex: 1 }}>{tag}</span>
+                        <button
+                          type="button"
+                          className="btn secondary sm"
+                          style={{ padding: '2px 6px' }}
+                          onClick={() => { setEditingTagIndex(tagIdx); setEditingTagValue(tag); }}
+                          title="Edit tag"
+                        >
+                          <Pencil size={11} />
+                        </button>
+                        <button
+                          type="button"
+                          className="btn danger sm"
+                          style={{ padding: '2px 6px' }}
+                          onClick={() => removeTagFromRate(tagModalRate.id, tagIdx)}
+                          title="Remove tag"
+                        >
+                          <Trash2 size={11} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ))
+              )}
+            </div>
+            <div style={{ fontSize: '11px', color: 'var(--mut)' }}>
+              Saved locally for your account. Supabase cross-device migration is included in the repository.
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {/* Mobile Filter & Sort Drawer */}
+      {mobileFilterDrawerOpen && (
+        <div className="rates-mobile-sheet-backdrop" onClick={() => setMobileFilterDrawerOpen(false)}>
+          <div className="rates-mobile-sheet" role="dialog" aria-modal="true" aria-label="Filter and sort rates" onClick={(e) => e.stopPropagation()}>
+            <div className="rates-mobile-sheet-head">
+              <strong>Filter &amp; Sort Rates</strong>
+              <button type="button" className="close" onClick={() => setMobileFilterDrawerOpen(false)} aria-label="Close filter drawer">
+                <X size={14} />
+              </button>
+            </div>
+            <div className="rates-mobile-sheet-body">
+              <label className="rates-sheet-field">
+                <span>Sort by</span>
+                <select
+                  className="select"
+                  value={sortConfig ? `${sortConfig.key}:${sortConfig.dir}` : ''}
+                  onChange={(e) => {
+                    if (!e.target.value) { setSortConfig(null); return; }
+                    const [key, dir] = e.target.value.split(':') as [RateColumnKey, 'asc' | 'desc'];
+                    setSortConfig({ key, dir });
+                  }}
+                >
+                  <option value="">Default order</option>
+                  <option value="d20:asc">20DV USD: 0 → 9</option>
+                  <option value="d20:desc">20DV USD: 9 → 0</option>
+                  <option value="h40:asc">40HC USD: 0 → 9</option>
+                  <option value="h40:desc">40HC USD: 9 → 0</option>
+                  <option value="valid:asc">Valid To: Oldest first</option>
+                  <option value="valid:desc">Valid To: Newest first</option>
+                  <option value="carrier:asc">Carrier: A → Z</option>
+                  <option value="carrier:desc">Carrier: Z → A</option>
+                  <option value="pol:asc">POL: A → Z</option>
+                  <option value="pod:asc">POD: A → Z</option>
+                  <option value="tt:asc">T/T: Shortest first</option>
+                </select>
+              </label>
+              <label className="rates-sheet-field">
+                <span>POL</span>
+                <input className="input" placeholder="Port of loading…" value={polSearch} onChange={(e) => setPolSearch(e.target.value)} />
+              </label>
+              <label className="rates-sheet-field">
+                <span>POD</span>
+                <input className="input" placeholder="Port of discharge…" value={podSearch} onChange={(e) => setPodSearch(e.target.value)} />
+              </label>
+              <label className="rates-sheet-field">
+                <span>Routing</span>
+                <input className="input" placeholder="Filter routing…" value={colSearch.routing || ''} onChange={(e) => updateColSearch('routing', e.target.value)} />
+              </label>
+              <label className="rates-sheet-field">
+                <span>Remarks</span>
+                <input className="input" placeholder="Filter remarks…" value={colSearch.remarks || ''} onChange={(e) => updateColSearch('remarks', e.target.value)} />
+              </label>
+              <div className="rates-sheet-field">
+                <span>Valid To Range</span>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+                  <input type="date" className="input" value={colDateRange.from} onChange={(e) => setColDateRange((prev) => ({ ...prev, from: e.target.value }))} />
+                  <input type="date" className="input" value={colDateRange.to} onChange={(e) => setColDateRange((prev) => ({ ...prev, to: e.target.value }))} />
+                </div>
+              </div>
+            </div>
+            <div className="rates-mobile-sheet-foot">
+              <button type="button" className="btn secondary sm" onClick={() => { clearAllRateFilters(); setMobileFilterDrawerOpen(false); }}>Reset All</button>
+              <button type="button" className="btn primary sm" onClick={() => setMobileFilterDrawerOpen(false)}>Apply</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Rate Details & Actions Bottom Sheet */}
+      {mobileDetailRate && (
+        <div className="rates-mobile-sheet-backdrop" onClick={() => setMobileDetailRate(null)}>
+          <div className="rates-mobile-sheet" role="dialog" aria-modal="true" aria-label="Rate details" onClick={(e) => e.stopPropagation()}>
+            <div className="rates-mobile-sheet-head">
+              <strong>{mobileDetailRate.carrier} · {mobileDetailRate.pol} → {mobileDetailRate.pod}</strong>
+              <button type="button" className="close" onClick={() => setMobileDetailRate(null)} aria-label="Close rate details">
+                <X size={14} />
+              </button>
+            </div>
+            <div className="rates-mobile-sheet-body" style={{ fontSize: '12px', gap: '6px' }}>
+              <div><b>Provider:</b> {mobileDetailRate.sp || '—'}</div>
+              <div><b>POR / FPOD:</b> {mobileDetailRate.por || '—'} / {mobileDetailRate.fpod || '—'}</div>
+              <div><b>20DV USD:</b> {formatRateUsd(mobileDetailRate.d20)} ({mobileDetailRate.d20Type || 'Dry Std'})</div>
+              <div><b>40HC USD:</b> {formatRateUsd(mobileDetailRate.h40)} ({mobileDetailRate.h40Type || 'HC'})</div>
+              <div><b>Valid To:</b> {formatMobileValidDate(mobileDetailRate.valid)}</div>
+              <div><b>T/T · F/T:</b> {mobileDetailRate.tt || '—'} · {mobileDetailRate.ft || '—'}</div>
+              <div><b>Type:</b> {mobileDetailRate.rateType || 'Spot'}</div>
+              <div><b>Routing:</b> {mobileDetailRate.route || '—'}</div>
+              <div><b>Remarks:</b> {mobileDetailRate.remarks || mobileDetailRate.remark || '—'}</div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', marginTop: '8px' }}>
+                <button type="button" className="btn secondary sm" onClick={() => { toggleFavoriteRate(mobileDetailRate.id); }}>
+                  <Star size={12} fill={favoriteRateIdSet.has(mobileDetailRate.id) ? '#f59e0b' : 'none'} /> {favoriteRateIdSet.has(mobileDetailRate.id) ? 'Favorited' : 'Favorite'}
+                </button>
+                <button type="button" className="btn secondary sm" onClick={() => { toggleSaveRate(mobileDetailRate.id); }}>
+                  <Bookmark size={12} fill={savedRateIdSet.has(mobileDetailRate.id) ? 'currentColor' : 'none'} /> {savedRateIdSet.has(mobileDetailRate.id) ? 'Saved' : 'Save'}
+                </button>
+                <button type="button" className="btn secondary sm" onClick={() => { setTagModalRate(mobileDetailRate); setMobileDetailRate(null); }}>
+                  <Tag size={12} /> Manage Tags
+                </button>
+                <button type="button" className="btn secondary sm" onClick={() => { handleCopyQuote(mobileDetailRate, allAvailableRates.indexOf(mobileDetailRate)); }}>
+                  <Copy size={12} /> Copy Quote
+                </button>
+                <button type="button" className="btn secondary sm" onClick={() => { handleOpenEmailModal(mobileDetailRate); setMobileDetailRate(null); }}>
+                  <Mail size={12} /> Email Quote
+                </button>
+                <button type="button" className="btn secondary sm" onClick={() => { handleToggleCompare(mobileDetailRate.id); }}>
+                  <ArrowRightLeft size={12} /> {comparedRateIds.includes(mobileDetailRate.id) ? 'Remove Compare' : 'Compare'}
+                </button>
+                <button type="button" className="btn primary sm" style={{ gridColumn: '1 / -1' }} onClick={() => { setSelectedRateDetail(mobileDetailRate); setMobileDetailRate(null); }}>
+                  Open Full Dossier
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       </div>
     </div>
   );

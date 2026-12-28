@@ -2645,13 +2645,31 @@ export default function ProfilePage() {
                       <div style={{ margin: '8px 0 5px', fontSize: 20, lineHeight: 1.1, fontWeight: 800, fontVariantNumeric: 'tabular-nums', color: 'var(--text-primary)' }}>₹{plan.basePriceINR.toLocaleString('en-IN')}<span style={{ fontSize: 11, fontWeight: 500, color: 'var(--text-secondary)' }}> / {plan.durationDays ? `${plan.durationDays} days` : 'custom'}</span></div>
                       <p style={{ margin: 0, fontSize: 11.5, lineHeight: 1.45, color: 'var(--text-secondary)' }}>{plan.description}</p>
                     </div>
-                    <Link
-                      href={`/workspace/subscriptions?plan=${plan.id}`}
-                      className={isCurrent ? 'btn secondary sm' : 'btn primary sm'}
-                      style={{ justifyContent: 'center', fontSize: '11px', textDecoration: 'none' }}
-                    >
-                      {isCurrent ? 'Manage Plan' : 'Upgrade Subscription'}
-                    </Link>
+                    {isCurrent ? (
+                      <Link
+                        href={`/workspace/subscriptions?plan=${plan.id}`}
+                        className="btn secondary sm"
+                        style={{ justifyContent: 'center', fontSize: '11px', textDecoration: 'none' }}
+                      >
+                        Manage Plan
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        aria-disabled="true"
+                        title="Subscription upgrades are temporarily unavailable."
+                        className="btn primary sm"
+                        style={{
+                          justifyContent: 'center',
+                          fontSize: '11px',
+                          cursor: 'not-allowed',
+                          opacity: 0.6,
+                        }}
+                      >
+                        Upgrade Subscription
+                      </button>
+                    )}
                   </article>
                 );
               })}
