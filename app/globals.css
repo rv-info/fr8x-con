@@ -7528,6 +7528,12 @@ html[data-theme='light'] {
   --border-hover: #C4E1EB;
   --border-focus: #182230;
 
+  /* Button & Clickable Icon Box Tokens */
+  --btn-bg: #D4E5F6;
+  --btn-hover-bg: #C4E1EB;
+  --btn-border: #C4E1EB;
+  --btn-text: #182230;
+
   /* Restrained Neutral Accent + #C4E1EB Highlight */
   --accent-primary: #182230;
   --accent-primary-hover: #243040;
@@ -7905,14 +7911,70 @@ button, .btn, .ui-btn, .nav a, .nav button, .sidelink, .gf-nav-link,
     transform var(--duration-fast) var(--ease-out);
   box-shadow: none;
 }
+/* All Buttons & Clickable Icon Boxes — #D4E5F6 (Light Minimalist Mode) */
+html:not([data-theme='dark']) button:not(.transparent):not([aria-hidden="true"]),
+html:not([data-theme='dark']) .btn,
+html:not([data-theme='dark']) .ui-btn,
+html:not([data-theme='dark']) .btn-primary,
+html:not([data-theme='dark']) .ui-btn-primary,
+html:not([data-theme='dark']) button.primary,
+html:not([data-theme='dark']) .btn.primary,
+html:not([data-theme='dark']) .btn.secondary,
+html:not([data-theme='dark']) .btn-secondary,
+html:not([data-theme='dark']) .ui-btn-secondary,
+html:not([data-theme='dark']) .actionicon,
+html:not([data-theme='dark']) .close,
+html:not([data-theme='dark']) .closebtn,
+html:not([data-theme='dark']) .sendbtn,
+html:not([data-theme='dark']) .quick button,
+html:not([data-theme='dark']) .chatfab,
+html:not([data-theme='dark']) .ui-btn-icon-sm,
+html:not([data-theme='dark']) .ui-btn-icon-md,
+html:not([data-theme='dark']) .ui-btn-icon-lg,
+html:not([data-theme='dark']) a.btn,
+html:not([data-theme='dark']) a.ui-btn,
+html:not([data-theme='dark']) [role="button"] {
+  background-color: var(--btn-bg, #D4E5F6) !important;
+  background-image: none !important;
+  color: var(--btn-text, #182230) !important;
+  border: 1px solid var(--btn-border, #C4E1EB) !important;
+  box-shadow: none !important;
+}
+html:not([data-theme='dark']) button:not(.transparent):not([aria-hidden="true"]):hover:not(:disabled),
+html:not([data-theme='dark']) .btn:hover:not(:disabled),
+html:not([data-theme='dark']) .ui-btn:hover:not(:disabled),
+html:not([data-theme='dark']) .actionicon:hover:not(:disabled),
+html:not([data-theme='dark']) .close:hover:not(:disabled),
+html:not([data-theme='dark']) .closebtn:hover:not(:disabled),
+html:not([data-theme='dark']) .sendbtn:hover:not(:disabled),
+html:not([data-theme='dark']) .quick button:hover:not(:disabled),
+html:not([data-theme='dark']) .chatfab:hover:not(:disabled),
+html:not([data-theme='dark']) a.btn:hover,
+html:not([data-theme='dark']) a.ui-btn:hover,
+html:not([data-theme='dark']) [role="button"]:hover:not(:disabled) {
+  background-color: var(--btn-hover-bg, #C4E1EB) !important;
+  color: var(--btn-text, #182230) !important;
+}
+html:not([data-theme='dark']) button:not(.transparent) svg,
+html:not([data-theme='dark']) .btn svg,
+html:not([data-theme='dark']) .ui-btn svg,
+html:not([data-theme='dark']) .actionicon svg,
+html:not([data-theme='dark']) .close svg,
+html:not([data-theme='dark']) .closebtn svg,
+html:not([data-theme='dark']) .sendbtn svg,
+html:not([data-theme='dark']) .chatfab svg,
+html:not([data-theme='dark']) [role="button"] svg {
+  color: currentColor;
+  stroke: currentColor;
+}
 .btn.secondary, .btn-secondary, .ui-btn-secondary {
-  background-color: var(--bg-surface-2);
-  color: var(--text-primary);
-  border: 1px solid var(--border-default);
+  background-color: var(--btn-bg, #D4E5F6);
+  color: var(--btn-text, #182230);
+  border: 1px solid var(--btn-border, #C4E1EB);
   border-radius: var(--radius-button);
 }
 .btn.secondary:hover, .btn-secondary:hover, .ui-btn-secondary:hover {
-  background-color: var(--bg-hover);
+  background-color: var(--btn-hover-bg, #C4E1EB);
   border-color: var(--border-strong);
 }
 .btn-primary, .ui-btn-primary, button.primary, .btn.primary {
@@ -7925,7 +7987,8 @@ button, .btn, .ui-btn, .nav a, .nav button, .sidelink, .gf-nav-link,
   background-color: var(--accent-primary-hover);
   border-color: var(--accent-primary-hover);
 }
-.btn-primary:active, .ui-btn-primary:active, button.primary:active, .btn.primary:active {
+.btn-primary:active, .ui-btn-primary:active, button.primary:active, .btn.primary:active,
+button:active:not(:disabled), .btn:active:not(:disabled), .ui-btn:active:not(:disabled) {
   transform: scale(0.98);
 }
 button:disabled, .btn:disabled, .ui-btn:disabled {
