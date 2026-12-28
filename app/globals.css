@@ -7618,22 +7618,36 @@ html[data-theme='light'] {
 
   /* Global Input Field Identification & Financial Column Tokens */
   --ui-surface: #FFFFFF;
-  --ui-input-bg: #E2EDF7;
-  --ui-input-border: #E8E8E8;
-  --ui-input-hover-border: #B5CCD9;
-  --ui-input-focus-border: #8DB9CC;
+  --ui-input-bg: #FCF3E3;
+  --ui-input-focus-bg: #F8ECD8;
+  --ui-input-border: none;
   --ui-input-text: #263238;
   --ui-input-placeholder: #5F6B75;
-  --ui-disabled-bg: #F5F5F5;
+  --ui-disabled-bg: #F6F6F6;
   --ui-active-row-bg: #C4E1EB;
   --ui-rate-column-bg: #F4FFF0;
   --ui-grid-border: #E8E8E8;
+  --ui-control-border: none;
+  --ui-control-shadow: none;
 
-  /* Button & Clickable Icon Box Tokens */
-  --btn-bg: #ECF3FE;
-  --btn-hover-bg: #C4E1EB;
-  --btn-border: #C4E1EB;
-  --btn-text: #182230;
+  /* Button Color Hierarchy Tokens (Borderless Ultra-Light) */
+  --btn-primary-bg: #EAF4FC;
+  --btn-primary-border: none;
+  --btn-secondary-bg: #F0F5FA;
+  --btn-secondary-border: none;
+  --btn-neutral-bg: #F5F7F9;
+  --btn-neutral-border: none;
+  --btn-active-bg: #DDECF6;
+  --btn-active-border: none;
+  --btn-hover-bg: #E3EFF8;
+  --btn-pressed-bg: #D5E7F3;
+  --btn-disabled-bg: #F6F6F6;
+  --btn-destructive-bg: #FDE8E8;
+  --btn-destructive-border: none;
+  --btn-destructive-text: #991B1B;
+  --btn-bg: #F0F5FA;
+  --btn-border: none;
+  --btn-text: #263238;
 
   /* Restrained Neutral Accent + #C4E1EB Highlight */
   --accent-primary: #182230;
@@ -8012,38 +8026,111 @@ button, .btn, .ui-btn, .nav a, .nav button, .sidelink, .gf-nav-link,
     transform var(--duration-fast) var(--ease-out);
   box-shadow: none;
 }
-/* All Buttons & Clickable Icon Boxes — #ECF3FE (Light Minimalist Mode) */
+/* ==========================================================================
+   BORDERLESS ULTRA-LIGHT BUTTON HIERARCHY (Light Theme Only)
+   Primary #EAF4FC | Secondary #F0F5FA | Neutral #F5F7F9 | Active #DDECF6
+   Hover #E3EFF8 | Pressed #D5E7F3 | Disabled #F6F6F6 | Destructive #FDE8E8
+   Standard text & icons: #263238 | Border: none | Shadow: none
+   ========================================================================== */
+
+/* 1. Neutral / Inactive Buttons & Utility Controls (#F5F7F9) */
 html:not([data-theme='dark']) button:not(.transparent):not([aria-hidden="true"]),
 html:not([data-theme='dark']) .btn,
 html:not([data-theme='dark']) .ui-btn,
+html:not([data-theme='dark']) .btn-neutral,
+html:not([data-theme='dark']) .btn.tertiary,
+html:not([data-theme='dark']) .ui-btn-tertiary,
+html:not([data-theme='dark']) .tab,
+html:not([data-theme='dark']) .tabs button,
+html:not([data-theme='dark']) .tabs a,
+html:not([data-theme='dark']) [role="tab"],
+html:not([data-theme='dark']) .pagination button,
+html:not([data-theme='dark']) .pagination a,
+html:not([data-theme='dark']) .nav button,
+html:not([data-theme='dark']) .sidelink {
+  background-color: var(--btn-neutral-bg, #F5F7F9) !important;
+  background-image: none !important;
+  color: var(--btn-text, #263238) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 2. Secondary Action Buttons (#F0F5FA) */
+html:not([data-theme='dark']) .btn.secondary,
+html:not([data-theme='dark']) .btn-secondary,
+html:not([data-theme='dark']) .ui-btn-secondary,
+html:not([data-theme='dark']) .ui-btn-outline,
+html:not([data-theme='dark']) .actionicon,
+html:not([data-theme='dark']) .close,
+html:not([data-theme='dark']) .closebtn,
+html:not([data-theme='dark']) .quick button,
+html:not([data-theme='dark']) .ui-btn-icon-sm,
+html:not([data-theme='dark']) .ui-btn-icon-md,
+html:not([data-theme='dark']) .ui-btn-icon-lg,
+html:not([data-theme='dark']) a.btn.secondary,
+html:not([data-theme='dark']) a.ui-btn-secondary,
+html:not([data-theme='dark']) [role="button"] {
+  background-color: var(--btn-secondary-bg, #F0F5FA) !important;
+  background-image: none !important;
+  color: var(--btn-text, #263238) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 3. Primary Action Buttons (#EAF4FC) */
 html:not([data-theme='dark']) .btn-primary,
 html:not([data-theme='dark']) .ui-btn-primary,
 html:not([data-theme='dark']) button.primary,
 html:not([data-theme='dark']) .btn.primary,
-html:not([data-theme='dark']) .btn.secondary,
-html:not([data-theme='dark']) .btn-secondary,
-html:not([data-theme='dark']) .ui-btn-secondary,
-html:not([data-theme='dark']) .actionicon,
-html:not([data-theme='dark']) .close,
-html:not([data-theme='dark']) .closebtn,
+html:not([data-theme='dark']) a.btn.primary,
+html:not([data-theme='dark']) a.ui-btn-primary,
+html:not([data-theme='dark']) button[type="submit"],
+html:not([data-theme='dark']) input[type="submit"],
 html:not([data-theme='dark']) .sendbtn,
-html:not([data-theme='dark']) .quick button,
-html:not([data-theme='dark']) .chatfab,
-html:not([data-theme='dark']) .ui-btn-icon-sm,
-html:not([data-theme='dark']) .ui-btn-icon-md,
-html:not([data-theme='dark']) .ui-btn-icon-lg,
-html:not([data-theme='dark']) a.btn,
-html:not([data-theme='dark']) a.ui-btn,
-html:not([data-theme='dark']) [role="button"] {
-  background-color: var(--btn-bg, #ECF3FE) !important;
+html:not([data-theme='dark']) .chatfab {
+  background-color: var(--btn-primary-bg, #EAF4FC) !important;
   background-image: none !important;
-  color: var(--btn-text, #182230) !important;
-  border: 1px solid var(--btn-border, #C4E1EB) !important;
+  color: var(--btn-text, #263238) !important;
+  border: none !important;
   box-shadow: none !important;
 }
+
+/* 4. Active / Selected Buttons & Tabs (#DDECF6) */
+html:not([data-theme='dark']) .btn.active,
+html:not([data-theme='dark']) .tab.active,
+html:not([data-theme='dark']) .tab.on,
+html:not([data-theme='dark']) [role="tab"][aria-selected="true"],
+html:not([data-theme='dark']) .nav button.on,
+html:not([data-theme='dark']) .sidelink.active,
+html:not([data-theme='dark']) .pagination .active,
+html:not([data-theme='dark']) button[aria-pressed="true"] {
+  background-color: var(--btn-active-bg, #DDECF6) !important;
+  color: var(--btn-text, #263238) !important;
+  border: none !important;
+}
+
+/* 5. Destructive Buttons (#FDE8E8, borderless) */
+html:not([data-theme='dark']) .btn-destructive,
+html:not([data-theme='dark']) .ui-btn-destructive,
+html:not([data-theme='dark']) .btn.danger,
+html:not([data-theme='dark']) .btn-danger,
+html:not([data-theme='dark']) .close-red-box,
+html:not([data-theme='dark']) button[aria-label*="Delete" i],
+html:not([data-theme='dark']) button[aria-label*="Remove" i],
+html:not([data-theme='dark']) button[title*="Delete" i] {
+  background-color: var(--btn-destructive-bg, #FDE8E8) !important;
+  background-image: none !important;
+  color: var(--btn-destructive-text, #991B1B) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 6. Hover State (#E3EFF8) & Pressed State (#D5E7F3) */
 html:not([data-theme='dark']) button:not(.transparent):not([aria-hidden="true"]):hover:not(:disabled),
 html:not([data-theme='dark']) .btn:hover:not(:disabled),
 html:not([data-theme='dark']) .ui-btn:hover:not(:disabled),
+html:not([data-theme='dark']) .tab:hover:not(:disabled),
+html:not([data-theme='dark']) [role="tab"]:hover:not(:disabled),
 html:not([data-theme='dark']) .actionicon:hover:not(:disabled),
 html:not([data-theme='dark']) .close:hover:not(:disabled),
 html:not([data-theme='dark']) .closebtn:hover:not(:disabled),
@@ -8053,9 +8140,42 @@ html:not([data-theme='dark']) .chatfab:hover:not(:disabled),
 html:not([data-theme='dark']) a.btn:hover,
 html:not([data-theme='dark']) a.ui-btn:hover,
 html:not([data-theme='dark']) [role="button"]:hover:not(:disabled) {
-  background-color: var(--btn-hover-bg, #C4E1EB) !important;
-  color: var(--btn-text, #182230) !important;
+  background-color: var(--btn-hover-bg, #E3EFF8) !important;
+  color: var(--btn-text, #263238) !important;
 }
+html:not([data-theme='dark']) .btn-destructive:hover:not(:disabled),
+html:not([data-theme='dark']) .ui-btn-destructive:hover:not(:disabled),
+html:not([data-theme='dark']) .btn.danger:hover:not(:disabled),
+html:not([data-theme='dark']) .btn-danger:hover:not(:disabled),
+html:not([data-theme='dark']) .close-red-box:hover:not(:disabled),
+html:not([data-theme='dark']) button[aria-label*="Delete" i]:hover:not(:disabled),
+html:not([data-theme='dark']) button[aria-label*="Remove" i]:hover:not(:disabled),
+html:not([data-theme='dark']) button[title*="Delete" i]:hover:not(:disabled) {
+  background-color: #FADADA !important;
+  color: var(--btn-destructive-text, #991B1B) !important;
+}
+html:not([data-theme='dark']) button:not(.transparent):not([aria-hidden="true"]):active:not(:disabled),
+html:not([data-theme='dark']) .btn:active:not(:disabled),
+html:not([data-theme='dark']) .ui-btn:active:not(:disabled),
+html:not([data-theme='dark']) [role="button"]:active:not(:disabled) {
+  background-color: var(--btn-pressed-bg, #D5E7F3) !important;
+  transform: scale(0.98);
+}
+
+/* 7. Disabled State (#F6F6F6) */
+html:not([data-theme='dark']) button:disabled,
+html:not([data-theme='dark']) .btn:disabled,
+html:not([data-theme='dark']) .ui-btn:disabled,
+html:not([data-theme='dark']) button[aria-disabled="true"] {
+  background-color: var(--btn-disabled-bg, #F6F6F6) !important;
+  color: #64748B !important;
+  border: none !important;
+  opacity: 0.85;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Inherit Icon Colors Inside All Buttons */
 html:not([data-theme='dark']) button:not(.transparent) svg,
 html:not([data-theme='dark']) .btn svg,
 html:not([data-theme='dark']) .ui-btn svg,
@@ -8068,30 +8188,7 @@ html:not([data-theme='dark']) [role="button"] svg {
   color: currentColor;
   stroke: currentColor;
 }
-.btn.secondary, .btn-secondary, .ui-btn-secondary {
-  background-color: var(--btn-bg, #ECF3FE);
-  color: var(--btn-text, #182230);
-  border: 1px solid var(--btn-border, #C4E1EB);
-  border-radius: var(--radius-button);
-}
-.btn.secondary:hover, .btn-secondary:hover, .ui-btn-secondary:hover {
-  background-color: var(--btn-hover-bg, #C4E1EB);
-  border-color: var(--border-strong);
-}
-.btn-primary, .ui-btn-primary, button.primary, .btn.primary {
-  background-color: var(--accent-primary);
-  color: var(--accent-on-primary);
-  border: 1px solid var(--accent-primary);
-  border-radius: var(--radius-button);
-}
-.btn-primary:hover, .ui-btn-primary:hover, button.primary:hover, .btn.primary:hover {
-  background-color: var(--accent-primary-hover);
-  border-color: var(--accent-primary-hover);
-}
-.btn-primary:active, .ui-btn-primary:active, button.primary:active, .btn.primary:active,
-button:active:not(:disabled), .btn:active:not(:disabled), .ui-btn:active:not(:disabled) {
-  transform: scale(0.98);
-}
+
 button:disabled, .btn:disabled, .ui-btn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
@@ -8120,7 +8217,7 @@ button:disabled, .btn:disabled, .ui-btn:disabled {
   border: 1px solid transparent;
 }
 
-/* Global Editable Input Field Identification — #E2EDF7 (Light Mode Only) */
+/* Global Borderless Editable Input Field Identification — #FCF3E3 (Light Mode Only) */
 html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="hidden"]):not(:disabled):not([readonly]),
 html:not([data-theme='dark']) select:not(:disabled),
 html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]),
@@ -8135,26 +8232,31 @@ html:not([data-theme='dark']) .gf-select:not(:disabled),
 html:not([data-theme='dark']) .search-input:not(:disabled),
 html:not([data-theme='dark']) .search-input-field:not(:disabled),
 html:not([data-theme='dark']) .feed-search-box input:not(:disabled) {
-  background-color: var(--ui-input-bg, #E2EDF7) !important;
+  background-color: var(--ui-input-bg, #FCF3E3) !important;
   color: var(--ui-input-text, #263238);
-  border: 1px solid var(--ui-input-border, #E8E8E8);
+  border: none !important;
+  outline: none;
   border-radius: var(--radius-input);
-  box-shadow: none;
-  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+  box-shadow: none !important;
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(:disabled):not([readonly]):hover,
 html:not([data-theme='dark']) select:not(:disabled):hover,
 html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]):hover,
-html:not([data-theme='dark']) [contenteditable="true"]:hover {
-  border-color: var(--ui-input-hover-border, #B5CCD9);
+html:not([data-theme='dark']) [contenteditable="true"]:hover,
+html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(:disabled):not([readonly]):focus,
+html:not([data-theme='dark']) select:not(:disabled):focus,
+html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]):focus,
+html:not([data-theme='dark']) [contenteditable="true"]:focus {
+  background-color: var(--ui-input-focus-bg, #F8ECD8) !important;
 }
 html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(:disabled):not([readonly]):focus-visible,
 html:not([data-theme='dark']) select:not(:disabled):focus-visible,
 html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]):focus-visible,
 html:not([data-theme='dark']) [contenteditable="true"]:focus-visible {
-  border-color: var(--ui-input-focus-border, #8DB9CC) !important;
-  outline: 2px solid var(--ui-input-focus-border, #8DB9CC) !important;
-  outline-offset: 0px;
+  background-color: var(--ui-input-focus-bg, #F8ECD8) !important;
+  outline: 2px solid #182230 !important;
+  outline-offset: 1px;
 }
 html:not([data-theme='dark']) input::placeholder,
 html:not([data-theme='dark']) textarea::placeholder {
@@ -8166,7 +8268,9 @@ html:not([data-theme='dark']) select:disabled,
 html:not([data-theme='dark']) textarea:disabled,
 html:not([data-theme='dark']) input[readonly],
 html:not([data-theme='dark']) textarea[readonly] {
-  background-color: var(--ui-disabled-bg, #F5F5F5) !important;
+  background-color: var(--ui-disabled-bg, #F6F6F6) !important;
+  border: none !important;
+  box-shadow: none !important;
   color: #64748B;
 }
 /* Dark mode inputs remain theme-native */
