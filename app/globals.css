@@ -7488,63 +7488,66 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .input:focus-
 
 
 /* ==========================================================================
-   FR8X ERP — AUTHORITATIVE LIGHT & DARK SEMANTIC DESIGN SYSTEM (v8)
-   Single source of truth for all semantic tokens AND legacy aliases
-   (--ink, --mut, --line, --card, --brand, --fr8x-*).
-   Flat, hairline-bordered, WCAG 2.2 AA contrast, zero filter:invert hacks.
+   FR8X ERP — STRICT PURE-WHITE MINIMALIST ENTERPRISE THEME (v9)
+   Pure white surfaces (#FFFFFF), crisp 1px borders (#E8E8E8),
+   subtle secondary separators (#E2EDF7), soft highlight state (#C4E1EB),
+   neutral dark typography & icons. Zero gradients, zero shadows.
    ========================================================================== */
 :root,
 html[data-theme='light'] {
   color-scheme: light;
 
-  /* Authoritative Semantic Surfaces — Light */
-  --bg-app: #F5F7FA;
+  /* Authoritative Minimalist Surfaces — Pure White */
+  --bg-app: #FFFFFF;
   --bg-sidebar: #FFFFFF;
   --bg-header: #FFFFFF;
   --bg-surface: #FFFFFF;
-  --bg-surface-2: #F8FAFC;
-  --bg-surface-3: #F1F5F9;
-  --bg-hover: #EEF3F8;
-  --bg-active: #E2F2FF;
+  --bg-surface-2: #FFFFFF;
+  --bg-surface-3: #FFFFFF;
+  --bg-hover: #C4E1EB;
+  --bg-active: #C4E1EB;
+  --bg-selected: #C4E1EB;
+  --bg-cell-highlight: #C4E1EB;
   --bg-input: #FFFFFF;
-  --bg-overlay: rgba(15, 23, 42, 0.45);
+  --bg-overlay: rgba(24, 34, 48, 0.35);
 
-  /* Authoritative Text Hierarchy — Light */
+  /* Authoritative Neutral Dark Typography & Icons */
   --text-primary: #182230;
-  --text-content: #1F2937;
+  --text-content: #243040;
   --text-secondary: #475569;
-  --text-muted: #64748B;
+  --text-muted: #526071;
   --text-disabled: #64748B;
   --text-inverse: #FFFFFF;
-  --icon-inactive: #64748B;
+  --icon-inactive: #475569;
 
-  /* Borders & Dividers — Light */
-  --border-default: #DCE3EB;
-  --border-subtle: #E7ECF2;
-  --border-interactive: #CBD5E1;
-  --border-strong: #CBD5E1;
-  --border-hover: #94A3B8;
-  --border-focus: #076EB8;
+  /* Thin 1px Borders & Dividers */
+  --border-default: #E8E8E8;
+  --border-subtle: #E2EDF7;
+  --border-interactive: #E8E8E8;
+  --border-strong: #E8E8E8;
+  --border-hover: #C4E1EB;
+  --border-focus: #182230;
 
-  /* Brand & Semantic Accents — Light (WCAG AA >= 4.5:1 on both #F5F7FA and #FFFFFF) */
-  --accent-primary: #076EB8;
-  --accent-primary-hover: #055A96;
-  --accent-primary-soft: #E1F2FF;
-  --accent-hover: #055A96;
-  --accent-active: #04487A;
-  --accent-pale: #E1F2FF;
-  --accent-light: #076EB8;
-  --accent-cyan: #0D9488;
+  /* Restrained Neutral Accent + #C4E1EB Highlight */
+  --accent-primary: #182230;
+  --accent-primary-hover: #243040;
+  --accent-primary-soft: #C4E1EB;
+  --accent-hover: #243040;
+  --accent-active: #182230;
+  --accent-pale: #C4E1EB;
+  --accent-light: #182230;
+  --accent-cyan: #182230;
   --accent-on-primary: #FFFFFF;
 
-  --success: #15803D;
-  --success-soft: #DCFCE7;
-  --warning: #92400E;
-  --warning-soft: #FEF3C7;
-  --danger: #B91C1C;
-  --danger-soft: #FEE2E2;
-  --info: #1D4ED8;
-  --info-soft: #DBEAFE;
+  /* Minimalist Semantic States (Neutral White Surface / #E8E8E8 Border / Readable Ink) */
+  --success: #166534;
+  --success-soft: #FFFFFF;
+  --warning: #854D0E;
+  --warning-soft: #FFFFFF;
+  --danger: #991B1B;
+  --danger-soft: #FFFFFF;
+  --info: #182230;
+  --info-soft: #C4E1EB;
 
   --accent-success: var(--success);
   --accent-success-pale: var(--success-soft);
@@ -7555,25 +7558,25 @@ html[data-theme='light'] {
   --accent-info: var(--info);
   --accent-info-pale: var(--info-soft);
   --accent-neutral: #475569;
-  --accent-neutral-pale: #F1F5F9;
+  --accent-neutral-pale: #C4E1EB;
 
-  --focus-ring: #076EB8;
-  --focus-outline: 2px solid #076EB8;
-  --shadow-color: rgba(15, 23, 42, 0.12);
-  --scrollbar-thumb: #CBD5E1;
-  --scrollbar-track: #F1F5F9;
+  --focus-ring: #182230;
+  --focus-outline: 1px solid #182230;
+  --shadow-color: transparent;
+  --scrollbar-thumb: #E8E8E8;
+  --scrollbar-track: #FFFFFF;
 
   /* Back-compat surface mappings */
   --app-bg: var(--bg-app);
   --sidebar-bg: var(--bg-sidebar);
   --surface-primary: var(--bg-surface);
   --surface-card: var(--bg-surface);
-  --surface-elevated: var(--bg-surface-3);
-  --surface-secondary: var(--bg-surface-2);
-  --surface-recessed: var(--bg-surface-3);
+  --surface-elevated: var(--bg-surface);
+  --surface-secondary: var(--bg-surface);
+  --surface-recessed: var(--bg-surface);
   --surface-hover: var(--bg-hover);
 
-  /* Legacy FR8X aliases used across Profile / Feeds / Auctions / Rates / Nexus */
+  /* Legacy FR8X aliases */
   --ink: var(--text-primary);
   --mut: var(--text-muted);
   --muted: var(--text-secondary);
@@ -7586,13 +7589,13 @@ html[data-theme='light'] {
   --fr8x-muted: var(--text-secondary);
   --fr8x-bg: var(--bg-app);
   --fr8x-surface: var(--bg-surface);
-  --fr8x-input: var(--bg-surface-3);
-  --fr8x-outline: var(--border-strong);
-  --r: 8px;
-  --r-lg: 12px;
+  --fr8x-input: var(--bg-input);
+  --fr8x-outline: var(--border-default);
+  --r: 6px;
+  --r-lg: 8px;
   --r-full: 9999px;
 
-  /* Flat zero-shadow enforcement */
+  /* Flat zero-shadow & zero-gradient enforcement */
   --shadow-none: none;
   --shadow-subtle: none;
   --shadow-sm: none;
@@ -7614,46 +7617,46 @@ html[data-theme='light'] {
   --glass-highlight-subtle: none;
 
   /* Legacy minimal & glass aliases */
-  --min-bg: var(--bg-app);
-  --min-surface: var(--bg-surface);
-  --min-surface-soft: var(--bg-surface-2);
-  --min-line: var(--border-default);
-  --min-line-soft: var(--border-subtle);
-  --min-text: var(--text-primary);
-  --min-text-secondary: var(--text-secondary);
-  --min-accent: var(--accent-primary);
-  --min-accent-dark: var(--accent-primary-hover);
-  --glass-primary: var(--accent-primary);
-  --glass-primary-hover: var(--accent-primary-hover);
-  --glass-primary-active: var(--accent-active);
-  --glass-secondary: var(--bg-surface);
-  --glass-secondary-hover: var(--bg-hover);
-  --glass-surface: var(--bg-surface);
-  --glass-surface-subtle: var(--bg-surface-2);
-  --glass-surface-card: var(--bg-surface);
-  --glass-border: var(--border-default);
-  --glass-border-focus: var(--focus-ring);
-  --glass-text-primary: var(--text-primary);
-  --glass-text-secondary: var(--text-secondary);
-  --glass-focus: var(--focus-ring);
+  --min-bg: #FFFFFF;
+  --min-surface: #FFFFFF;
+  --min-surface-soft: #C4E1EB;
+  --min-line: #E8E8E8;
+  --min-line-soft: #E2EDF7;
+  --min-text: #182230;
+  --min-text-secondary: #475569;
+  --min-accent: #182230;
+  --min-accent-dark: #243040;
+  --glass-primary: #182230;
+  --glass-primary-hover: #243040;
+  --glass-primary-active: #182230;
+  --glass-secondary: #FFFFFF;
+  --glass-secondary-hover: #C4E1EB;
+  --glass-surface: #FFFFFF;
+  --glass-surface-subtle: #FFFFFF;
+  --glass-surface-card: #FFFFFF;
+  --glass-border: #E8E8E8;
+  --glass-border-focus: #182230;
+  --glass-text-primary: #182230;
+  --glass-text-secondary: #475569;
+  --glass-focus: #182230;
 
   /* Radii Scale */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-panel: 10px;
-  --radius-card: 10px;
-  --radius-kpi: 10px;
-  --radius-nested: 8px;
-  --radius-expanded: 10px;
-  --radius-input: 8px;
-  --radius-button: 8px;
-  --radius-modal: 12px;
-  --radius-nav-active: 8px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-panel: 8px;
+  --radius-card: 8px;
+  --radius-kpi: 8px;
+  --radius-nested: 6px;
+  --radius-expanded: 8px;
+  --radius-input: 6px;
+  --radius-button: 6px;
+  --radius-modal: 8px;
+  --radius-nav-active: 6px;
   --radius-pill: 9999px;
-  --min-radius-card: 10px;
-  --min-radius-control: 8px;
-  --min-radius-input: 8px;
+  --min-radius-card: 8px;
+  --min-radius-control: 6px;
+  --min-radius-input: 6px;
 
   /* Spacing Scale (4px base) */
   --space-1: 4px;
@@ -7668,8 +7671,8 @@ html[data-theme='light'] {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --duration-fast: 120ms;
-  --duration-normal: 180ms;
-  --duration-slow: 240ms;
+  --duration-normal: 160ms;
+  --duration-slow: 200ms;
 
   /* Z-Index Layers */
   --z-base: 0;
@@ -7682,9 +7685,9 @@ html[data-theme='light'] {
   --z-toast: 10100;
 
   /* Mobile Sync */
-  --m-bg: var(--bg-app);
-  --m-surface: var(--bg-surface);
-  --m-surface-muted: var(--bg-surface-2);
+  --m-bg: #FFFFFF;
+  --m-surface: #FFFFFF;
+  --m-surface-muted: #C4E1EB;
 }
 
 html[data-theme='dark'],
@@ -7983,6 +7986,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, .input:focus-
 }
 
 /* Clean Enterprise Tables */
+table {
+  border-collapse: collapse;
+  background-color: var(--bg-surface);
+}
 th, td {
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-primary);
@@ -7990,6 +7997,7 @@ th, td {
 th {
   color: var(--text-secondary);
   background-color: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border-default);
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
@@ -8000,6 +8008,16 @@ th {
 td {
   font-size: 13px;
   padding: 10px 12px;
+}
+tr[aria-selected="true"] td,
+tr.selected td,
+tr.active td,
+td[aria-selected="true"],
+td.selected,
+td.is-selected,
+td:focus-within {
+  background-color: var(--bg-active);
+  color: var(--text-primary);
 }
 @media (hover: hover) {
   tr:hover td {

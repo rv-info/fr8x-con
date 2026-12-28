@@ -9,26 +9,26 @@
     --m-font-sans: 'Calibri', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --m-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    /* Color System — FR8X Maritime Teal Flat Design System */
-    --m-primary: #006B68;
-    --m-primary-hover: #005754;
-    --m-primary-active: #004744;
-    --m-primary-text: #006B68;
-    --m-accent-teal: #006B68;
-    --m-bg: #F5F6F8;
+    /* Color System — Strict Pure-White Minimalist Enterprise Theme */
+    --m-primary: #182230;
+    --m-primary-hover: #243040;
+    --m-primary-active: #182230;
+    --m-primary-text: #182230;
+    --m-accent-teal: #182230;
+    --m-bg: #FFFFFF;
     --m-surface: #FFFFFF;
-    --m-surface-muted: #F0F2F5;
-    --m-border: #DCE1E7;
-    --m-border-strong: #B8C1CC;
-    --m-text: #111827;
+    --m-surface-muted: #C4E1EB;
+    --m-border: #E8E8E8;
+    --m-border-strong: #E2EDF7;
+    --m-text: #182230;
     --m-text-secondary: #475569;
-    --m-text-muted: #64748B;
-    --m-success: #067647;
-    --m-success-bg: #ECFDF3;
-    --m-danger: #B42318;
-    --m-danger-bg: #FEF3F2;
-    --m-warning: #B54708;
-    --m-warning-bg: #FFFAEB;
+    --m-text-muted: #526071;
+    --m-success: #166534;
+    --m-success-bg: #FFFFFF;
+    --m-danger: #991B1B;
+    --m-danger-bg: #FFFFFF;
+    --m-warning: #854D0E;
+    --m-warning-bg: #FFFFFF;
 
     /* High-Density Enterprise Mobile Typography Scale */
     --m-h1-size: 14px;
