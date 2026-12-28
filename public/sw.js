@@ -1,8 +1,13 @@
-// FR8X Enterprise Service Worker v6.0.0
-// Ultra-low latency caching, instant cache-purging for stale assets, and offline fallback.
+// FR8X Production Service Worker v7.0.0
+// Security-first caching:
+// - Pre-caches ONLY public static branding assets + /offline.html (NEVER authenticated HTML).
+// - Cache-First for immutable versioned /_next/static/* chunks and public icons.
+// - Network-Only for ALL authenticated pages, APIs, auth tokens, rates, documents, and cross-origin requests.
+// - Controlled updates: waits for { type: 'SKIP_WAITING' } from the user-approved update banner.
 
-const CACHE_NAME = 'fr8x-cache-v6.1.0';
+const CACHE_NAME = 'fr8x-cache-v7.0.0';
 const STATIC_ASSETS = [
+  '/offline.html',
   '/favicon.svg',
   '/icon.png',
   '/favicon.ico',
@@ -10,118 +15,91 @@ const STATIC_ASSETS = [
   '/apple-icon.png',
 ];
 
-// Pre-cache core app essentials on install (assets only, NEVER HTML pages)
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS).catch((err) => {
-        console.warn('[SW] Pre-caching notice:', err);
-      });
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(STATIC_ASSETS.map((asset) => cache.add(asset)))
+    )
   );
-  self.skipWaiting();
+  // Do NOT call skipWaiting() automatically — wait for user confirmation via postMessage.
 });
 
-// Clean up ALL old caches immediately upon activation
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            console.log('[SW] Purging stale cache:', key);
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key.startsWith('fr8x-') && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    )
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Ignore non-GET requests, localhost dev/preview, or chrome-extension URLs
+  // Only handle same-origin GET requests on http/https (never localhost dev)
   if (
     request.method !== 'GET' ||
     !url.protocol.startsWith('http') ||
+    url.origin !== self.location.origin ||
     url.hostname === 'localhost' ||
     url.hostname === '127.0.0.1'
   ) {
     return;
   }
 
-  // SECURITY & FRESHNESS: Never cache sensitive auth, admin, navigation hubs, or API mutations
+  // Strictly bypass ALL APIs, auth, admin, and private dynamic routes (Network Only)
   if (
-    url.pathname === '/' ||
-    url.pathname === '/login' ||
-    url.pathname === '/people' ||
-    url.pathname.startsWith('/people/') ||
-    url.pathname === '/connections' ||
-    url.pathname.startsWith('/connections/') ||
-    url.pathname === '/download' ||
     url.pathname.startsWith('/api/') ||
-    url.pathname.startsWith('/api/auth/') ||
-    url.pathname.startsWith('/api/user/') ||
-    url.pathname.startsWith('/api/godfather/') ||
-    url.pathname.startsWith('/api/payments/') ||
+    url.pathname.startsWith('/auth/') ||
     url.pathname.startsWith('/godfather')
   ) {
     return;
   }
 
-  // 1. Navigation Routes: Network-First ALWAYS (Never serve stale UI HTML on slow connections)
+  // 1. Navigation requests: Network-Only (never cache authenticated HTML into shared Cache Storage)
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const clone = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-          }
-          return response;
-        })
-        .catch(async () => {
-          // If completely offline, try cached page or fallback
-          const cached = await caches.match(request);
-          if (cached) return cached;
-
-          return new Response(
-            `<!DOCTYPE html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>FR8X Workspace</title><style>body{font-family:system-ui,-apple-system,sans-serif;padding:30px;background:#f8fafc;color:#1e293b;text-align:center}h1{font-size:18px;margin-bottom:8px}p{font-size:13px;color:#64748b}button{margin-top:16px;padding:8px 16px;background:#002b66;color:#fff;border:none;border-radius:6px;font-weight:600;cursor:pointer}</style></head><body><h1>⚡ Offline Mode</h1><p>FR8X Workspace could not reach the network. Please verify your connection.</p><button onclick="window.location.reload()">Retry Connection</button></body></html>`,
-            { headers: { 'Content-Type': 'text/html' } }
-          );
-        })
+      fetch(request).catch(async () => {
+        const offlinePage = await caches.match('/offline.html');
+        if (offlinePage) return offlinePage;
+        return new Response('Offline. Please retry when connected.', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
+      })
     );
     return;
   }
 
-  // 2. Next.js Static JS/CSS chunks & static assets: Stale-While-Revalidate with Network Update
-  if (
-    url.pathname.startsWith('/_next/static/') ||
-    url.pathname.endsWith('.png') ||
-    url.pathname.endsWith('.jpg') ||
-    url.pathname.endsWith('.jpeg') ||
-    url.pathname.endsWith('.svg') ||
-    url.pathname.endsWith('.ico') ||
-    url.pathname.endsWith('.woff2') ||
-    url.pathname.endsWith('.webp')
-  ) {
-    event.respondWith(
-      caches.match(request).then((cachedResponse) => {
-        const networkFetch = fetch(request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              const clone = networkResponse.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
-            }
-            return networkResponse;
-          })
-          .catch(() => cachedResponse);
+  // 2. Versioned Next.js static bundles & non-sensitive public branding assets: Cache-First
+  const isVersionedBundle = url.pathname.startsWith('/_next/static/');
+  const isPublicBrandAsset =
+    STATIC_ASSETS.includes(url.pathname) ||
+    url.pathname === '/mobile-app-icon.png' ||
+    url.pathname === '/manifest.json';
 
-        return cachedResponse || networkFetch;
+  if (isVersionedBundle || isPublicBrandAsset) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response && response.ok && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        });
       })
     );
-    return;
   }
 });

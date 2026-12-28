@@ -25,6 +25,11 @@ const PlanExpiredModal = dynamic(
   { ssr: false }
 );
 
+const PwaLifecycleHost = dynamic(
+  () => import('@/components/pwa/PwaLifecycleHost').then((mod) => mod.PwaLifecycleHost),
+  { ssr: false }
+);
+
 import { useAuth } from '@/lib/context/AuthContext';
 import { useRouter } from 'next/navigation';
 
@@ -197,11 +202,11 @@ import { NetworkProvider } from '@/lib/context/NetworkContext';
 export function AppShell({ children }: AppShellProps) {
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      // Actively purge any legacy caches to liberate users from stale HTML
+      // Actively purge any legacy caches while preserving the active v7.0.0 SW cache
       if ('caches' in window) {
         caches.keys().then((keys) => {
           keys.forEach((key) => {
-            if (key !== 'fr8x-cache-v6.0.0') {
+            if (key.startsWith('fr8x-') && key !== 'fr8x-cache-v7.0.0') {
               caches.delete(key).catch(() => {});
             }
           });
@@ -228,6 +233,7 @@ export function AppShell({ children }: AppShellProps) {
             <DataProvider>
               <ChatProvider>
                 <ShellLayout>{children}</ShellLayout>
+                <PwaLifecycleHost />
               </ChatProvider>
             </DataProvider>
           </CurrencyProvider>

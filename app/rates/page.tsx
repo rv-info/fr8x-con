@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useData } from '@/lib/context/DataContext';
 import { useCurrency } from '@/lib/context/CurrencyContext';
 import { useAuth } from '@/lib/context/AuthContext';
@@ -155,6 +155,32 @@ export default function RatesPage() {
   const [ratesPage, setRatesPage] = useState(1);
   const [ratesPageSize, setRatesPageSize] = useState(isLowBandwidth ? 12 : 25);
   const [isTableExpanded, setIsTableExpanded] = useState(false);
+  const [rateDensity, setRateDensity] = useState<'compact' | 'default' | 'comfortable'>('compact');
+
+  // Restore persisted density preference safely on client
+  React.useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('fr8x_rates_density');
+      if (saved === 'compact' || saved === 'default' || saved === 'comfortable') {
+        setRateDensity(saved);
+      }
+    } catch {}
+  }, []);
+
+  const handleSetRateDensity = (next: 'compact' | 'default' | 'comfortable') => {
+    setRateDensity(next);
+    try {
+      window.localStorage.setItem('fr8x_rates_density', next);
+    } catch {}
+  };
+
+  // Zero-safe financial cell formatter: distinguishes confirmed 0 from missing values (—)
+  const formatRateUsd = (value: unknown): string => {
+    if (value === null || value === undefined || value === '') return '—';
+    const num = Number(value);
+    if (!Number.isFinite(num)) return '—';
+    return `$${num.toLocaleString()}`;
+  };
 
   // ESC exits Expand / Fit to Screen mode and restores background scrolling
   React.useEffect(() => {
@@ -203,6 +229,16 @@ export default function RatesPage() {
   const [selectedRateIdsForBulk, setSelectedRateIdsForBulk] = useState<string[]>([]);
   const [isRateSelectionMode, setIsRateSelectionMode] = useState(false);
   const [rateColumnWidths, setRateColumnWidths] = useState<number[]>(RATE_TABLE_DEFAULT_WIDTHS);
+  const [tableDensity, setTableDensity] = useState<'compact' | 'standard' | 'comfortable'>('standard');
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('fr8x_rates_density');
+      if (saved === 'compact' || saved === 'standard' || saved === 'comfortable') setTableDensity(saved);
+    } catch {}
+  }, []);
+  useEffect(() => {
+    try { localStorage.setItem('fr8x_rates_density', tableDensity); } catch {}
+  }, [tableDensity]);
   const rateColumnResizeRef = React.useRef<{ index: number; startX: number; startWidth: number } | null>(null);
   React.useEffect(() => {
     try {
@@ -1484,83 +1520,32 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
         </div>
       </div>
 
-      {/* Top 4 Metrics Strip (Desktop) */}
-      <div className="grid g4 rates-desktop-metrics" style={{ marginBottom: '16px' }}>
-        <div className="metric">
-          <small>Total Active Rates</small>
-          <b>{allAvailableRates.length}</b>
-          <span>{rates.length} market · {myRates.length} custom</span>
-        </div>
-        <div className="metric">
-          <small>Global Carriers</small>
-          <b>{new Set(allAvailableRates.map((r) => r.carrier)).size}</b>
-          <span>Maersk, Hapag, CMA CGM, MSC</span>
-        </div>
-        <div className="metric">
-          <small>Expiring Within 30d</small>
-          <b style={{ color: 'var(--amber)' }}>
-            {allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length}
-          </b>
-          <span>Requires rate renewal</span>
-        </div>
-        <div className="metric">
-          <small>Compared Rates</small>
-          <b>{comparedRateIds.length}</b>
-          {comparedRateIds.length > 0 ? (
-            <button
-              type="button"
-              onClick={handleExpireSelectedRates}
-              style={{ color: '#b91c1c', fontWeight: 700, fontSize: '10px', textDecoration: 'underline', cursor: 'pointer', background: 'none', border: 'none', padding: 0, textAlign: 'left' }}
-              title="Make selection expire and shift to expired rates"
-            >
-              Make selection expire / Shift to expired rates
-            </button>
-          ) : (
-            <span>Select with checkboxes</span>
-          )}
-        </div>
-      </div>
-
-      {/* Mobile/Tablet Metrics Strip (<1024px) */}
-      <div className="rates-mobile-metrics">
-        <div className="rates-mobile-metric-item">
-          <small>Active Rates</small>
-          <b>{allAvailableRates.length}</b>
-          <span>{rates.length} market · {myRates.length} custom</span>
-        </div>
-        <div className="rates-mobile-metric-item">
-          <small>Global Carriers</small>
-          <b>{new Set(allAvailableRates.map((r) => r.carrier)).size}</b>
-          <span>Maersk, Hapag, CMA, MSC</span>
-        </div>
-        <div className="rates-mobile-metric-item">
-          <small>Expiring (30d)</small>
-          <b style={{ color: 'var(--amber)' }}>
-            {allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length}
-          </b>
-          <span>Requires renewal</span>
-        </div>
-        <div className="rates-mobile-metric-item">
-          <small>Compared</small>
-          <b>{comparedRateIds.length}</b>
-          {comparedRateIds.length > 0 ? (
-            <button
-              type="button"
-              onClick={handleExpireSelectedRates}
-              style={{ color: '#b91c1c', fontWeight: 700, fontSize: '9.5px', textDecoration: 'underline', cursor: 'pointer', background: 'none', border: 'none', padding: 0, textAlign: 'left' }}
-            >
-              Expire selection
-            </button>
-          ) : (
-            <span>Tap to compare</span>
-          )}
-        </div>
-      </div>
-
       {/* Rate Content Layout: Full Width Clean Viewport */}
       <div className="rateeditor-full">
         {/* Main Table: Rates Matrix */}
         <div className="card" style={{ width: '100%', overflow: 'hidden', border: '1px solid var(--fr8x-outline)', borderRadius: '4px' }}>
+          <div className="rates-intelligence-strip" aria-label="Rate directory summary">
+            <button type="button" className="rates-intelligence-metric" onClick={() => setActiveTab('all')}>
+              <span>Directory</span><strong>{allAvailableRates.length}</strong><small>available rates</small>
+            </button>
+            <button type="button" className="rates-intelligence-metric" onClick={() => setActiveTab('i')}>
+              <span>My i-Rates</span><strong>{myRates.length}</strong><small>owned records</small>
+            </button>
+            <button type="button" className="rates-intelligence-metric" onClick={() => setActiveTab('expiring')}>
+              <span>Validity watch</span><strong>{allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length}</strong><small>expiring / expired</small>
+            </button>
+            <button type="button" className="rates-intelligence-metric" onClick={() => setSearchMode('global')}>
+              <span>Carriers</span><strong>{new Set(allAvailableRates.map((r) => r.carrier).filter(Boolean)).size}</strong><small>in loaded directory</small>
+            </button>
+            <div className="rates-density-control" role="group" aria-label="Table density">
+              <span>Density</span>
+              {(['compact', 'standard', 'comfortable'] as const).map((density) => (
+                <button key={density} type="button" aria-pressed={tableDensity === density} onClick={() => setTableDensity(density)}>
+                  {density[0].toUpperCase() + density.slice(1)}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="cardhead" style={{ flexWrap: 'wrap', gap: '8px', background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)', borderRadius: '4px 4px 0 0' }}>
             <div className="rates-desktop-tabs" style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap', width: '100%' }}>
               <button
@@ -1746,6 +1731,31 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               </div>
 
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <div
+                role="group"
+                aria-label="Table row density"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', borderRadius: '6px' }}
+              >
+                {(['compact', 'default', 'comfortable'] as const).map((mode) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    aria-pressed={rateDensity === mode}
+                    onClick={() => handleSetRateDensity(mode)}
+                    title={`${mode.charAt(0).toUpperCase() + mode.slice(1)} row density`}
+                    style={{
+                      padding: '4px 7px',
+                      fontSize: '10.5px',
+                      fontWeight: rateDensity === mode ? 600 : 500,
+                      borderRadius: '5px',
+                      cursor: 'pointer',
+                      textTransform: 'capitalize',
+                    }}
+                  >
+                    {mode === 'comfortable' ? 'Comf.' : mode}
+                  </button>
+                ))}
+              </div>
               {(polSearch || podSearch || searchQuery) && (
                 <button
                   type="button"
@@ -1921,7 +1931,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           </div>
 
           {/* Desktop full-width rates table fitting screen wide without text wrap */}
-          <div className="rates-desktop-table-container">
+          <div className="rates-desktop-table-container rates-grid" data-density={rateDensity}>
 
           {/* Full-width rates table fitting screen wide without text wrap */}
           <div
@@ -1933,7 +1943,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             onPointerCancel={endRateColumnResize}
             onKeyDown={handleRateColumnResizeKey}
           >
-            <table className="table rates-compact-table" style={{ fontSize: '11px', tableLayout: 'fixed', width: '100%', borderCollapse: 'collapse', minWidth: `${rateColumnWidths.reduce((sum, width) => sum + width, isRateSelectionMode ? 38 : 0)}px` }}>
+            <table className={`table rates-compact-table rates-density-${tableDensity}`} style={{ fontSize: '11px', tableLayout: 'fixed', width: '100%', borderCollapse: 'collapse', minWidth: `${rateColumnWidths.reduce((sum, width) => sum + width, isRateSelectionMode ? 38 : 0)}px` }}>
               <colgroup>
                 {isRateSelectionMode && <col style={{ width: '38px' }} />}
                 {rateColumnWidths.map((width, index) => <col key={index} style={{ width: `${width}px` }} />)}
@@ -2151,23 +2161,23 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                         <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
                           <span title={rate.fpod || '—'}>{rate.fpod || '—'}</span>
                         </td>
-                        <td data-rate-financial="true" style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--brand)', fontSize: '12.5px' }}>${rate.d20.toLocaleString()}</td>
-                        <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)' }}>{rate.d20Type || 'Dry Std'}</td>
-                        <td data-rate-financial="true" style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--teal)', fontSize: '12.5px' }}>${rate.h40.toLocaleString()}</td>
-                        <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)' }}>{rate.h40Type || 'HC'}</td>
-                        <td style={{ padding: '6px 6px', fontSize: '11px' }}>{rate.ft}</td>
+                        <td data-rate-financial="true" className="numeric-cell" style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--brand)', fontSize: '12.5px' }}>{formatRateUsd(rate.d20)}</td>
+                        <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)', textAlign: 'center' }}>{rate.d20Type || 'Dry Std'}</td>
+                        <td data-rate-financial="true" className="numeric-cell" style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--teal)', fontSize: '12.5px' }}>{formatRateUsd(rate.h40)}</td>
+                        <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)', textAlign: 'center' }}>{rate.h40Type || 'HC'}</td>
+                        <td style={{ padding: '6px 6px', fontSize: '11px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{rate.ft || '—'}</td>
                         <td style={{ padding: '6px 6px' }}>
-                          <span style={{ fontSize: '11px', color: isExpiring ? 'var(--amber)' : 'var(--ink-secondary)', fontWeight: isExpiring ? 700 : 400 }}>{rate.valid}</span>
+                          <span style={{ fontSize: '11px', color: isExpiring ? 'var(--amber)' : 'var(--ink-secondary)', fontWeight: isExpiring ? 700 : 400 }}>{rate.valid || '—'}</span>
                         </td>
                         <td style={{ padding: '6px 6px' }}>
                           <span className={`badge ${isOwner ? 'blue' : 'grey'}`} style={{ fontSize: '10px', padding: '2px 6px' }}>{rate.rateType || 'Spot'}</span>
                         </td>
-                        <td style={{ padding: '6px 6px', textAlign: 'right', fontSize: '11.5px' }}>{rate.tt}</td>
-                        <td style={{ padding: '6px 6px', fontSize: '11.5px', maxWidth: '135px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rate.route}>{rate.route}</td>
+                        <td className="numeric-cell" style={{ padding: '6px 6px', textAlign: 'right', fontSize: '11.5px' }}>{rate.tt ?? '—'}</td>
+                        <td style={{ padding: '6px 6px', fontSize: '11.5px', maxWidth: '135px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rate.route || ''}>{rate.route || '—'}</td>
                         <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)', maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rate.remarks || rate.remark || ''}>
                           {rate.remarks || rate.remark || '—'}
                         </td>
-                        <td className="rates-sticky-action-col" style={{ padding: '6px 6px', background: isCompared ? 'rgba(0, 107, 104, 0.08)' : idx % 2 === 0 ? 'var(--surface-primary, #FFFFFF)' : 'var(--surface-secondary, #F8FAFC)' }}>
+                        <td className="rates-sticky-action-col" style={{ padding: '6px 6px', background: isCompared ? '#C4E1EB' : 'var(--surface-primary, #FFFFFF)' }}>
                           <div style={{ display: 'flex', gap: '3px', justifyContent: 'center', alignItems: 'center', flexWrap: 'nowrap' }}>
                             <button className="btn secondary sm" style={{ padding: '3px 5px' }} onClick={(e) => { e.stopPropagation(); setSelectedRateDetail(rate); }} title="View Rate Detail">
                               <Eye size={12} />
