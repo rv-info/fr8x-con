@@ -4890,20 +4890,38 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   line-height: 1.35 !important;
 }
 
+.rates-table-resize-wrapper .rates-compact-table {
+  border-collapse: collapse;
+  background-color: #FFFFFF;
+  border: 1px solid #E8E8E8;
+}
+
 .rates-table-resize-wrapper .rates-compact-table th,
 .rates-table-resize-wrapper .rates-compact-table td {
   box-sizing: border-box;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  padding-top: 4px !important;
-  padding-bottom: 4px !important;
+  padding: 5px 8px !important;
+  border: 1px solid #E8E8E8;
+  background-color: #FFFFFF;
+  color: var(--text-primary, #182230);
 }
 
 .rates-table-resize-wrapper .rates-compact-table th {
   font-size: 10px;
-  line-height: 1.15 !important;
-  letter-spacing: .015em;
+  font-weight: 600;
+  line-height: 1.2 !important;
+  letter-spacing: 0.02em;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background-color: #FFFFFF;
+  border-top: 1px solid #E8E8E8;
+  border-bottom: 1px solid #E8E8E8;
+  border-left: 1px solid #E8E8E8;
+  border-right: 1px solid #E8E8E8;
+  color: var(--text-secondary, #475569);
 }
 
 .rates-table-resize-wrapper .rates-compact-table tbody tr {
@@ -4911,7 +4929,66 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 }
 
 .rates-table-resize-wrapper .rates-compact-table tbody td {
-  line-height: 1.2 !important;
+  line-height: 1.25 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.rates-table-resize-wrapper .rates-compact-table tbody tr:hover td {
+  background-color: #E2EDF7;
+}
+
+.rates-table-resize-wrapper .rates-compact-table tbody tr.selected td,
+.rates-table-resize-wrapper .rates-compact-table tbody tr.active td,
+.rates-table-resize-wrapper .rates-compact-table tbody tr[aria-selected="true"] td {
+  background-color: #C4E1EB;
+  color: #182230;
+  border-color: #E8E8E8;
+}
+
+.rates-table-resize-wrapper .rates-compact-table tfoot td {
+  background-color: #FFFFFF;
+  border: 1px solid #E8E8E8;
+  font-weight: 600;
+}
+
+/* Expand / Fit to Screen Workspace Mode */
+.rates-table-expanded-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background-color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  border: 1px solid #E8E8E8;
+  box-sizing: border-box;
+}
+
+.rates-table-expanded-overlay .rates-search-deck {
+  flex-shrink: 0;
+}
+
+.rates-table-expanded-overlay .rates-desktop-table-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.rates-table-expanded-overlay .rates-table-resize-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .rates-table-expanded-overlay .rates-desktop-table-container {
+    display: flex !important;
+  }
 }
 
 .rates-table-resize-wrapper .rates-compact-table th[data-rate-column] {
@@ -7529,7 +7606,7 @@ html[data-theme='light'] {
   --border-focus: #182230;
 
   /* Button & Clickable Icon Box Tokens */
-  --btn-bg: #D4E5F6;
+  --btn-bg: #ECF3FE;
   --btn-hover-bg: #C4E1EB;
   --btn-border: #C4E1EB;
   --btn-text: #182230;
@@ -7911,7 +7988,7 @@ button, .btn, .ui-btn, .nav a, .nav button, .sidelink, .gf-nav-link,
     transform var(--duration-fast) var(--ease-out);
   box-shadow: none;
 }
-/* All Buttons & Clickable Icon Boxes — #D4E5F6 (Light Minimalist Mode) */
+/* All Buttons & Clickable Icon Boxes — #ECF3FE (Light Minimalist Mode) */
 html:not([data-theme='dark']) button:not(.transparent):not([aria-hidden="true"]),
 html:not([data-theme='dark']) .btn,
 html:not([data-theme='dark']) .ui-btn,
@@ -7934,7 +8011,7 @@ html:not([data-theme='dark']) .ui-btn-icon-lg,
 html:not([data-theme='dark']) a.btn,
 html:not([data-theme='dark']) a.ui-btn,
 html:not([data-theme='dark']) [role="button"] {
-  background-color: var(--btn-bg, #D4E5F6) !important;
+  background-color: var(--btn-bg, #ECF3FE) !important;
   background-image: none !important;
   color: var(--btn-text, #182230) !important;
   border: 1px solid var(--btn-border, #C4E1EB) !important;
@@ -7968,7 +8045,7 @@ html:not([data-theme='dark']) [role="button"] svg {
   stroke: currentColor;
 }
 .btn.secondary, .btn-secondary, .ui-btn-secondary {
-  background-color: var(--btn-bg, #D4E5F6);
+  background-color: var(--btn-bg, #ECF3FE);
   color: var(--btn-text, #182230);
   border: 1px solid var(--btn-border, #C4E1EB);
   border-radius: var(--radius-button);

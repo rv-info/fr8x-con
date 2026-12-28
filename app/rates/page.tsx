@@ -44,6 +44,8 @@ import {
   Sparkles,
   Share2,
   Pencil,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 import {
   formatNumber,
@@ -152,6 +154,24 @@ export default function RatesPage() {
   // Dynamic Rates Pagination State (Adaptive for low bandwidth / 2G)
   const [ratesPage, setRatesPage] = useState(1);
   const [ratesPageSize, setRatesPageSize] = useState(isLowBandwidth ? 12 : 25);
+  const [isTableExpanded, setIsTableExpanded] = useState(false);
+
+  // ESC exits Expand / Fit to Screen mode and restores background scrolling
+  React.useEffect(() => {
+    if (!isTableExpanded) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsTableExpanded(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isTableExpanded]);
 
   // Rate Detail Modal
   const [selectedRateDetail, setSelectedRateDetail] = useState<RateItem | null>(null);
@@ -1676,8 +1696,9 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             </div>
           </div>
 
-          {/* Unified POL / POD Corridor Search & Global Search Deck */}
-          <div className="rates-search-deck" style={{ padding: '10px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline, #cbd5e1)' }}>
+          {/* Unified POL / POD Corridor Search & Global Search Deck + Desktop Table (expandable to fit screen) */}
+          <div className={isTableExpanded ? 'rates-table-expanded-overlay' : ''}>
+          <div className="rates-search-deck" style={{ padding: '10px 14px', background: 'var(--surface-secondary, #FFFFFF)', borderBottom: '1px solid #E8E8E8' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', gap: '8px', flexWrap: 'wrap' }}>
               <div style={{ display: 'inline-flex', background: 'var(--border-subtle, #E5E7EB)', padding: '2px', borderRadius: '6px' }}>
                 <button
@@ -1724,6 +1745,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </button>
               </div>
 
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               {(polSearch || podSearch || searchQuery) && (
                 <button
                   type="button"
@@ -1749,6 +1771,27 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   <X size={11} /> Clear Filters
                 </button>
               )}
+              <button
+                type="button"
+                onClick={() => setIsTableExpanded((prev) => !prev)}
+                title={isTableExpanded ? 'Exit Expanded View' : 'Expand / Fit to Screen'}
+                aria-label={isTableExpanded ? 'Exit Expanded View' : 'Expand / Fit to Screen'}
+                aria-expanded={isTableExpanded}
+                style={{
+                  width: '28px',
+                  height: '28px',
+                  padding: 0,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                }}
+              >
+                {isTableExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+              </button>
+              </div>
             </div>
 
             {/* Active Mode Inputs */}
@@ -2345,7 +2388,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             )}
           </div>
         </div>
-        {/* End of Desktop Table Container */}
+        </div>
+        {/* End of Expandable Search Deck + Desktop Table Container */}
 
         {/* Mobile & Tablet Card View (< 1024px) */}
         <div className="rates-mobile-tablet-view" style={{ padding: '10px 12px' }}>
