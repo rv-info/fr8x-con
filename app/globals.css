@@ -2626,8 +2626,8 @@ textarea.input {
 .close-btn svg,
 .btn-close svg,
 .close-red-box svg {
-  color: #333333 !important;
-  stroke: #E8E8E8 !important;
+  color: inherit !important;
+  stroke: currentColor !important;
   stroke-width: 2.2 !important;
   width: 14px !important;
   height: 14px !important;
@@ -2965,7 +2965,8 @@ textarea.input {
 .sendbtn svg {
   width: 15px !important;
   height: 15px !important;
-  stroke: #E8E8E8 !important;
+  color: inherit !important;
+  stroke: currentColor !important;
   display: block !important;
 }
 
@@ -4398,8 +4399,8 @@ small, .secondary-text, .meta-text, .caption, .helper-text,
 .tabs a.active svg, .tabs a.on svg,
 .feed-tab-btn.active svg, .auctions-tab-btn.active svg,
 .bidding-tab-btn.active svg, .rates-mobile-tab-btn.active svg {
-  color: #333333 !important;
-  stroke: #E8E8E8 !important;
+  color: inherit !important;
+  stroke: currentColor !important;
 }
 
 /* Tables Standardisation: Theme-aware surface & clean dividers */
@@ -7653,8 +7654,8 @@ html[data-theme='light'] {
 
   /* Global Input Field Identification & Financial Column Tokens */
   --ui-surface: #FFFFFF;
-  --ui-input-bg: #FCF3E3;
-  --ui-input-focus-bg: #F8ECD8;
+  --ui-input-bg: #FEFDF9;
+  --ui-input-focus-bg: #FDFBF7;
   --ui-input-border: none;
   --ui-input-text: #263238;
   --ui-input-placeholder: #5F6B75;
@@ -8252,7 +8253,7 @@ button:disabled, .btn:disabled, .ui-btn:disabled {
   border: 1px solid transparent;
 }
 
-/* Global Borderless Editable Input Field Identification — #FCF3E3 (Light Mode Only) */
+/* Global Borderless Editable Input Field Identification — #FEFDF9 (20% visibility of #FCF3E3, Light Mode Only) */
 html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="hidden"]):not(:disabled):not([readonly]),
 html:not([data-theme='dark']) select:not(:disabled),
 html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]),
@@ -8267,7 +8268,7 @@ html:not([data-theme='dark']) .gf-select:not(:disabled),
 html:not([data-theme='dark']) .search-input:not(:disabled),
 html:not([data-theme='dark']) .search-input-field:not(:disabled),
 html:not([data-theme='dark']) .feed-search-box input:not(:disabled) {
-  background-color: var(--ui-input-bg, #FCF3E3) !important;
+  background-color: var(--ui-input-bg, #FEFDF9) !important;
   color: var(--ui-input-text, #263238);
   border: none !important;
   outline: none;
@@ -8283,13 +8284,13 @@ html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):n
 html:not([data-theme='dark']) select:not(:disabled):focus,
 html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]):focus,
 html:not([data-theme='dark']) [contenteditable="true"]:focus {
-  background-color: var(--ui-input-focus-bg, #F8ECD8) !important;
+  background-color: var(--ui-input-focus-bg, #FDFBF7) !important;
 }
 html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(:disabled):not([readonly]):focus-visible,
 html:not([data-theme='dark']) select:not(:disabled):focus-visible,
 html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]):focus-visible,
 html:not([data-theme='dark']) [contenteditable="true"]:focus-visible {
-  background-color: var(--ui-input-focus-bg, #F8ECD8) !important;
+  background-color: var(--ui-input-focus-bg, #FDFBF7) !important;
   outline: 2px solid #182230 !important;
   outline-offset: 1px;
 }
@@ -8625,7 +8626,7 @@ html:not([data-theme='dark']) button.ui-tab-glide-btn.transparent.is-selected {
   display: inline-flex;
   align-items: center;
   border-radius: var(--radius-input, 6px);
-  background-color: var(--ui-input-bg, #FCF3E3);
+  background-color: var(--ui-input-bg, #FEFDF9);
   transition: width var(--motion-normal) var(--ease-standard);
   overflow: hidden;
 }

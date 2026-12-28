@@ -324,7 +324,7 @@ function SingleChatBox({
             className="close-red-box"
             style={{ padding: 0 }}
           >
-            <X size={14} style={{ stroke: '#FFFFFF', display: 'block' }} />
+            <X size={14} style={{ stroke: 'currentColor', display: 'block' }} />
           </button>
         </div>
       </div>
@@ -498,7 +498,7 @@ function SingleChatBox({
           }}
         />
         <button type="button" onClick={handleSend} disabled={!inputText.trim()} title="Send message" className="sendbtn" style={{ padding: 0, opacity: inputText.trim() ? 1 : 0.6 }}>
-          <Send size={15} style={{ stroke: '#FFFFFF', display: 'block' }} />
+          <Send size={15} style={{ stroke: 'currentColor', display: 'block' }} />
         </button>
       </div>
     </div>
