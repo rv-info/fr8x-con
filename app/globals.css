@@ -4933,16 +4933,27 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* Financial Rate Column Highlighting — 20DV USD & 40HC USD (#F4FFF0) */
+html:not([data-theme='dark']) .rates-table-resize-wrapper .rates-compact-table th[data-rate-financial="true"],
+html:not([data-theme='dark']) .rates-table-resize-wrapper .rates-compact-table td[data-rate-financial="true"],
+html:not([data-theme='dark']) .rates-table-resize-wrapper .rates-compact-table tfoot td[data-rate-financial="true"] {
+  background-color: var(--ui-rate-column-bg, #F4FFF0) !important;
+  border: 1px solid var(--ui-grid-border, #E8E8E8);
+}
+
 .rates-table-resize-wrapper .rates-compact-table tbody tr:hover td {
   background-color: #E2EDF7;
 }
 
 .rates-table-resize-wrapper .rates-compact-table tbody tr.selected td,
 .rates-table-resize-wrapper .rates-compact-table tbody tr.active td,
-.rates-table-resize-wrapper .rates-compact-table tbody tr[aria-selected="true"] td {
-  background-color: #C4E1EB;
+.rates-table-resize-wrapper .rates-compact-table tbody tr[aria-selected="true"] td,
+html:not([data-theme='dark']) .rates-table-resize-wrapper .rates-compact-table tbody tr.selected td[data-rate-financial="true"],
+html:not([data-theme='dark']) .rates-table-resize-wrapper .rates-compact-table tbody tr.active td[data-rate-financial="true"],
+html:not([data-theme='dark']) .rates-table-resize-wrapper .rates-compact-table tbody tr[aria-selected="true"] td[data-rate-financial="true"] {
+  background-color: var(--ui-active-row-bg, #C4E1EB) !important;
   color: #182230;
-  border-color: #E8E8E8;
+  border-color: var(--ui-grid-border, #E8E8E8);
 }
 
 .rates-table-resize-wrapper .rates-compact-table tfoot td {
@@ -7605,6 +7616,19 @@ html[data-theme='light'] {
   --border-hover: #C4E1EB;
   --border-focus: #182230;
 
+  /* Global Input Field Identification & Financial Column Tokens */
+  --ui-surface: #FFFFFF;
+  --ui-input-bg: #E2EDF7;
+  --ui-input-border: #E8E8E8;
+  --ui-input-hover-border: #B5CCD9;
+  --ui-input-focus-border: #8DB9CC;
+  --ui-input-text: #263238;
+  --ui-input-placeholder: #5F6B75;
+  --ui-disabled-bg: #F5F5F5;
+  --ui-active-row-bg: #C4E1EB;
+  --ui-rate-column-bg: #F4FFF0;
+  --ui-grid-border: #E8E8E8;
+
   /* Button & Clickable Icon Box Tokens */
   --btn-bg: #ECF3FE;
   --btn-hover-bg: #C4E1EB;
@@ -8096,9 +8120,64 @@ button:disabled, .btn:disabled, .ui-btn:disabled {
   border: 1px solid transparent;
 }
 
-/* Form Controls — Inset Tonal Contrast */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-select, textarea, .input, .select, .gf-input, .gf-select, .search-input {
+/* Global Editable Input Field Identification — #E2EDF7 (Light Mode Only) */
+html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="hidden"]):not(:disabled):not([readonly]),
+html:not([data-theme='dark']) select:not(:disabled),
+html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]),
+html:not([data-theme='dark']) [contenteditable="true"],
+html:not([data-theme='dark']) .input:not(:disabled),
+html:not([data-theme='dark']) .select:not(:disabled),
+html:not([data-theme='dark']) .ui-input:not(:disabled),
+html:not([data-theme='dark']) .ui-textarea:not(:disabled),
+html:not([data-theme='dark']) .ui-select:not(:disabled),
+html:not([data-theme='dark']) .gf-input:not(:disabled),
+html:not([data-theme='dark']) .gf-select:not(:disabled),
+html:not([data-theme='dark']) .search-input:not(:disabled),
+html:not([data-theme='dark']) .search-input-field:not(:disabled),
+html:not([data-theme='dark']) .feed-search-box input:not(:disabled) {
+  background-color: var(--ui-input-bg, #E2EDF7) !important;
+  color: var(--ui-input-text, #263238);
+  border: 1px solid var(--ui-input-border, #E8E8E8);
+  border-radius: var(--radius-input);
+  box-shadow: none;
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(:disabled):not([readonly]):hover,
+html:not([data-theme='dark']) select:not(:disabled):hover,
+html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]):hover,
+html:not([data-theme='dark']) [contenteditable="true"]:hover {
+  border-color: var(--ui-input-hover-border, #B5CCD9);
+}
+html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(:disabled):not([readonly]):focus-visible,
+html:not([data-theme='dark']) select:not(:disabled):focus-visible,
+html:not([data-theme='dark']) textarea:not(:disabled):not([readonly]):focus-visible,
+html:not([data-theme='dark']) [contenteditable="true"]:focus-visible {
+  border-color: var(--ui-input-focus-border, #8DB9CC) !important;
+  outline: 2px solid var(--ui-input-focus-border, #8DB9CC) !important;
+  outline-offset: 0px;
+}
+html:not([data-theme='dark']) input::placeholder,
+html:not([data-theme='dark']) textarea::placeholder {
+  color: var(--ui-input-placeholder, #5F6B75);
+  opacity: 1;
+}
+html:not([data-theme='dark']) input:disabled,
+html:not([data-theme='dark']) select:disabled,
+html:not([data-theme='dark']) textarea:disabled,
+html:not([data-theme='dark']) input[readonly],
+html:not([data-theme='dark']) textarea[readonly] {
+  background-color: var(--ui-disabled-bg, #F5F5F5) !important;
+  color: #64748B;
+}
+/* Dark mode inputs remain theme-native */
+html[data-theme='dark'] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea,
+html[data-theme='dark'] .input,
+html[data-theme='dark'] .select,
+html[data-theme='dark'] .gf-input,
+html[data-theme='dark'] .gf-select,
+html[data-theme='dark'] .search-input {
   background-color: var(--bg-input);
   color: var(--text-primary);
   border: 1px solid var(--border-default);
@@ -8106,7 +8185,8 @@ select, textarea, .input, .select, .gf-input, .gf-select, .search-input {
   box-shadow: none;
   transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
-input::placeholder, textarea::placeholder {
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
   color: var(--text-muted);
   opacity: 1;
 }

@@ -1953,9 +1953,9 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   <th data-rate-column={4} tabIndex={0} title="Resize port of loading column">POL</th>
                   <th data-rate-column={5} tabIndex={0} title="Resize port of discharge column">POD</th>
                   <th data-rate-column={6} tabIndex={0} title="Resize final delivery column">FPOD</th>
-                  <th data-rate-column={7} tabIndex={0} title="Resize 20 foot rate column" style={{ textAlign: 'right' }}>20DV USD</th>
+                  <th data-rate-column={7} data-rate-financial="true" tabIndex={0} title="Resize 20 foot rate column" style={{ textAlign: 'right' }}>20DV USD</th>
                   <th data-rate-column={8} tabIndex={0} title="Resize 20 foot container type">20 TYPE</th>
-                  <th data-rate-column={9} tabIndex={0} title="Resize 40 foot rate column" style={{ textAlign: 'right' }}>40HC USD</th>
+                  <th data-rate-column={9} data-rate-financial="true" tabIndex={0} title="Resize 40 foot rate column" style={{ textAlign: 'right' }}>40HC USD</th>
                   <th data-rate-column={10} tabIndex={0} title="Resize 40 foot container type">40 TYPE</th>
                   <th data-rate-column={11} tabIndex={0} title="Resize free time column">F/T</th>
                   <th data-rate-column={12} tabIndex={0} title="Resize validity date column">VALID TO</th>
@@ -2151,9 +2151,9 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                         <td style={{ padding: '6px 6px', fontSize: '11.5px' }}>
                           <span title={rate.fpod || '—'}>{rate.fpod || '—'}</span>
                         </td>
-                        <td style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--brand)', fontSize: '12.5px' }}>${rate.d20.toLocaleString()}</td>
+                        <td data-rate-financial="true" style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--brand)', fontSize: '12.5px' }}>${rate.d20.toLocaleString()}</td>
                         <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)' }}>{rate.d20Type || 'Dry Std'}</td>
-                        <td style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--teal)', fontSize: '12.5px' }}>${rate.h40.toLocaleString()}</td>
+                        <td data-rate-financial="true" style={{ padding: '6px 6px', textAlign: 'right', fontWeight: 700, color: 'var(--teal)', fontSize: '12.5px' }}>${rate.h40.toLocaleString()}</td>
                         <td style={{ padding: '6px 6px', fontSize: '11px', color: 'var(--mut)' }}>{rate.h40Type || 'HC'}</td>
                         <td style={{ padding: '6px 6px', fontSize: '11px' }}>{rate.ft}</td>
                         <td style={{ padding: '6px 6px' }}>
