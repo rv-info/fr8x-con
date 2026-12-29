@@ -32,6 +32,7 @@ import { resolveDisplayName } from '@/lib/utils';
 import { normalizeCompanyName } from '@/lib/company-identity';
 import './styles/profile.css';
 import { ProfileSubscriptionSection } from './components/ProfileSubscriptionSection';
+import { ProfileExperienceSection } from './components/ProfileExperienceSection';
 import { normalizeAssociationName } from '@/lib/utils/associations';
 import { profileService } from '@/lib/supabase/db';
 import { createClient } from '@/lib/supabase/client';
@@ -2688,188 +2689,20 @@ export default function ProfilePage() {
 
       {/* ─── TAB 2: EXPERIENCE & EDUCATION ─── */}
       {activeProfileTab === 'experience' && (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        {/* SECTION 1: Professional Work Experience */}
-        <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--line-light)', paddingBottom: '12px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div style={{ width: '34px', height: '34px', borderRadius: 'var(--r, 8px)', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line, #e2e8f0)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <Briefcase size={16} color="var(--brand, #0284c7)" />
-              </div>
-              <div>
-                <b style={{ fontSize: '15px', color: 'var(--ink)' }}>1. Work Experience</b>
-                <span style={{ fontSize: '12px', color: 'var(--mut)', display: 'block' }}>
-                  Forwarding career milestones, freight volume managed, and liner contract leadership.
-                </span>
-              </div>
-            </div>
-            <button className="btn primary sm" style={{ borderRadius: 'var(--r, 8px)' }} onClick={() => handleOpenExpModal()}>
-              <Plus size={13} /> Add Experience
-            </button>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: '14px' }}>
-            {experiences.length === 0 ? (
-              <div style={{ padding: '24px', textAlign: 'center', color: 'var(--mut)', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: 'var(--r, 8px)', border: '1px dashed var(--line, #e2e8f0)', gridColumn: '1 / -1' }}>
-                No experience records added yet. Click &quot;+ Add Experience&quot; to showcase your career.
-              </div>
-            ) : (
-              experiences.map((exp) => (
-                <div
-                  key={exp.id}
-                  style={{
-                    padding: '16px 18px',
-                    background: 'var(--surface-primary, #FFFFFF)',
-                    borderRadius: 'var(--r, 8px)',
-                    border: '1px solid var(--line, #e2e8f0)',
-                    boxShadow: 'none',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
-                      <div>
-                        <b style={{ fontSize: '14px', color: 'var(--ink)' }}>{exp.designation || (exp as any).title || 'Designation'}</b>
-                        <div style={{ fontSize: '12px', color: 'var(--ink)', fontWeight: 600, marginTop: '2px' }}>
-                          {exp.company} · <span style={{ color: 'var(--mut)' }}>{exp.location}</span>
-                        </div>
-                      </div>
-                      <span className="badge" style={{ fontSize: '9.5px', background: 'var(--surface-secondary, #F9FAFB)', color: 'var(--ink)', borderRadius: 'var(--r-xs, 4px)', border: '1px solid var(--line, #e2e8f0)' }}>
-                        {exp.employmentType || (exp as any).type || 'Full-time'}
-                      </span>
-                    </div>
-
-                    <div style={{ fontSize: '11px', color: 'var(--mut)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                      <Clock size={11} />
-                      {exp.startDate ? `${exp.startDate} – ${exp.isCurrent ? 'Present' : (exp.endDate || 'Present')}` : ((exp as any).period || 'Present')}
-                    </div>
-
-                    {exp.description && (
-                      <p style={{ margin: '10px 0 8px', fontSize: '12px', color: 'var(--ink)', lineHeight: 1.5 }}>
-                        {exp.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    {(() => {
-                      const skillsList: string[] = Array.isArray(exp.skills)
-                        ? exp.skills.map((s: any) => String(s).trim()).filter(Boolean)
-                        : typeof exp.skills === 'string' && exp.skills.trim()
-                          ? exp.skills.split(',').map((s) => s.trim()).filter(Boolean)
-                          : [];
-                      if (skillsList.length === 0) return null;
-                      return (
-                        <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', margin: '8px 0' }}>
-                          {skillsList.map((s, idx) => (
-                            <span key={idx} style={{ fontSize: '10px', background: 'var(--surface-secondary, #F9FAFB)', padding: '2px 6px', borderRadius: 'var(--r-xs, 4px)', border: '1px solid var(--line, #e2e8f0)', color: 'var(--ink)' }}>
-                              {s}
-                            </span>
-                          ))}
-                        </div>
-                      );
-                    })()}
-
-                    <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end', paddingTop: '8px', borderTop: '1px solid var(--line-light)' }}>
-                      <button className="btn secondary sm" style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: '11px' }} onClick={() => handleOpenExpModal(exp)}>
-                        <Edit2 size={11} /> Edit
-                      </button>
-                      <button
-                        className="btn secondary sm"
-                        style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: '11px', color: '#b91c1c' }}
-                        onClick={() => {
-                          persistExperiences(experiences.filter((i) => i.id !== exp.id));
-                          toast('Experience entry removed.');
-                        }}
-                      >
-                        <Trash2 size={11} /> Remove
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-
-        {/* SECTION 2: Academic & Maritime Education */}
-        <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--line-light)', paddingBottom: '12px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <div style={{ width: '34px', height: '34px', borderRadius: 'var(--r, 8px)', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line, #e2e8f0)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <GraduationCap size={16} color="var(--brand, #0284c7)" />
-              </div>
-              <div>
-                <b style={{ fontSize: '15px', color: 'var(--ink)' }}>2. Education</b>
-                <span style={{ fontSize: '12px', color: 'var(--mut)', display: 'block' }}>
-                  University degrees, supply chain specializations, and maritime research credentials.
-                </span>
-              </div>
-            </div>
-            <button className="btn primary sm" style={{ borderRadius: 'var(--r, 8px)' }} onClick={() => handleOpenEduModal()}>
-              <Plus size={13} /> Add Education
-            </button>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: '14px' }}>
-            {educations.length === 0 ? (
-              <div style={{ padding: '24px', textAlign: 'center', color: 'var(--mut)', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: 'var(--r, 8px)', border: '1px dashed var(--line, #e2e8f0)', gridColumn: '1 / -1' }}>
-                No education records added yet. Click &quot;+ Add Education&quot; to add degree credentials.
-              </div>
-            ) : (
-              educations.map((edu) => (
-                <div
-                  key={edu.id}
-                  style={{
-                    padding: '16px 18px',
-                    background: 'var(--surface-primary, #FFFFFF)',
-                    borderRadius: 'var(--r, 8px)',
-                    border: '1px solid var(--line, #e2e8f0)',
-                    boxShadow: 'none',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <div>
-                    <b style={{ fontSize: '14px', color: 'var(--ink)' }}>{edu.qualification} in {edu.fieldOfStudy}</b>
-                    <div style={{ fontSize: '12px', color: 'var(--ink)', fontWeight: 600, marginTop: '2px' }}>
-                      {edu.institution}
-                    </div>
-                    <span style={{ fontSize: '11px', color: 'var(--mut)', display: 'block', marginTop: '2px' }}>
-                      {edu.startYear} – {edu.endYear} {edu.grade && `· Grade: ${edu.grade}`}
-                    </span>
-
-                    {edu.description && (
-                      <p style={{ margin: '8px 0 0', fontSize: '12px', color: 'var(--ink)', lineHeight: 1.5 }}>
-                        {edu.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div style={{ display: 'flex', gap: '6px', justifyContent: 'flex-end', paddingTop: '8px', borderTop: '1px solid var(--line-light)', marginTop: '10px' }}>
-                    <button className="btn secondary sm" style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: '11px' }} onClick={() => handleOpenEduModal(edu)}>
-                      <Edit2 size={11} /> Edit
-                    </button>
-                    <button
-                      className="btn secondary sm"
-                      style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: '11px', color: '#b91c1c' }}
-                      onClick={() => {
-                        persistEducations(educations.filter((i) => i.id !== edu.id));
-                        toast('Education record removed.');
-                      }}
-                    >
-                      <Trash2 size={11} /> Remove
-                    </button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-      </div>
+        <ProfileExperienceSection
+          experiences={experiences}
+          educations={educations}
+          onOpenExpModal={handleOpenExpModal}
+          onRemoveExperience={(id) => {
+            persistExperiences(experiences.filter((i) => i.id !== id));
+            toast('Experience entry removed.');
+          }}
+          onOpenEduModal={handleOpenEduModal}
+          onRemoveEducation={(id) => {
+            persistEducations(educations.filter((i) => i.id !== id));
+            toast('Education record removed.');
+          }}
+        />
       )}
 
       {/* ─── TAB 3: CERTIFICATIONS & LICENCES ─── */}

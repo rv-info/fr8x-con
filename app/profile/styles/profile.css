@@ -124,3 +124,170 @@
   background: var(--surface-primary);
   box-shadow: none;
 }
+
+/* Experience & Education section (Task 2.1-B) */
+.profile-section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-section-card {
+  padding: 20px 22px;
+  border-radius: var(--r-lg, 12px);
+  border: 1px solid var(--border-default, var(--line));
+  background: var(--surface-primary);
+  box-shadow: none;
+}
+
+.profile-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line-light, var(--border-subtle));
+  padding-bottom: 12px;
+}
+
+.profile-section-heading-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.profile-section-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r, 8px);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-default, var(--line));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent-primary);
+}
+
+.profile-section-title {
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.profile-section-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: block;
+}
+
+.profile-record-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 14px;
+}
+
+.profile-record-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--surface-secondary);
+  border-radius: var(--r, 8px);
+  border: 1px dashed var(--border-default, var(--line));
+  grid-column: 1 / -1;
+}
+
+.profile-record-card {
+  padding: 16px 18px;
+  background: var(--surface-primary);
+  border-radius: var(--r, 8px);
+  border: 1px solid var(--border-default, var(--line));
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.profile-record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.profile-record-title {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.profile-record-org {
+  font-size: 12px;
+  color: var(--text-primary);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.profile-record-muted {
+  color: var(--text-muted);
+}
+
+.profile-record-badge {
+  font-size: 9.5px;
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  border-radius: var(--r-xs, 4px);
+  border: 1px solid var(--border-default, var(--line));
+}
+
+.profile-record-period {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.profile-record-desc {
+  margin: 10px 0 8px;
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.profile-skill-list {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.profile-skill-chip {
+  font-size: 10px;
+  background: var(--surface-secondary);
+  padding: 2px 6px;
+  border-radius: var(--r-xs, 4px);
+  border: 1px solid var(--border-default, var(--line));
+  color: var(--text-primary);
+}
+
+.profile-record-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-light, var(--border-subtle));
+  margin-top: 10px;
+}
+
+.profile-record-btn {
+  border-radius: var(--r-xs, 4px);
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.profile-record-btn.is-danger {
+  color: var(--danger);
+}
