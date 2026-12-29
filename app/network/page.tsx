@@ -1998,7 +1998,7 @@ function NetworkPageContent() {
               border: '1px solid var(--border-subtle, #E5E7EB)',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: '300px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: '1 1 240px', minWidth: 0, width: '100%' }}>
               <div className="search-icon-wrap" style={{ position: 'relative', width: '100%', maxWidth: '340px', display: 'flex', alignItems: 'center' }}>
                 <Search
                   size={14}

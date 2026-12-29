@@ -49,11 +49,51 @@
     --m-radius-md: 10px;
     --m-radius-lg: 12px;
     --m-radius-pill: 9999px;
-    --m-touch-min: 34px;
-    --m-topbar-height: 46px;
-    --m-bottomnav-height: 52px;
-    
-    
-    
+    --m-touch-min: 44px;
+    --m-topbar-height: 52px;
+    --m-bottomnav-height: 60px;
+
+    /* Standardized FR8X Global Mobile Design Tokens */
+    --fr8x-bg: #FFFFFF;
+    --fr8x-grid: #E8E8E8;
+    --fr8x-active: #C4E1EB;
+    --fr8x-financial: #F4FFF0;
+    --fr8x-input: #FEFDF9;
+    --fr8x-button: #EAF4FC;
+
+    --mobile-page-padding: 12px;
+    --mobile-section-gap: 12px;
+    --mobile-component-gap: 8px;
+    --mobile-control-height: 44px;
+    --mobile-header-height: 52px;
+    --mobile-nav-height: 60px;
+
+    /* Centralized Z-Index Layer System */
+    --z-content: 1;
+    --z-sticky: 10;
+    --z-header: 900;
+    --z-mobile-nav: 910;
+    --z-floating: 920;
+    --z-overlay: 1200;
+    --z-dialog: 1300;
+    --z-toast: 1400;
+  }
+
+  html[data-theme='dark'] {
+    --m-primary: #F1F5F9;
+    --m-bg: #0B1018;
+    --m-surface: #141D29;
+    --m-surface-muted: #173A58;
+    --m-border: #2C3A4D;
+    --m-border-strong: #40536B;
+    --m-text: #F1F5F9;
+    --m-text-secondary: #B8C4D4;
+    --m-text-muted: #96A5B9;
+    --fr8x-bg: #0B1018;
+    --fr8x-grid: #2C3A4D;
+    --fr8x-active: #173A58;
+    --fr8x-financial: #1A2533;
+    --fr8x-input: #101A27;
+    --fr8x-button: #1A2533;
   }
 }

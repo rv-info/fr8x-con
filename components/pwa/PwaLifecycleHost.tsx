@@ -1,19 +1,36 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { WifiOff, Download, RefreshCw } from 'lucide-react';
+import { WifiOff, Download, RefreshCw, X } from 'lucide-react';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
+const PWA_DISMISS_KEY = 'fr8x_pwa_install_dismissed_at';
+const PWA_DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+function isNativeAppContext(): boolean {
+  if (typeof window === 'undefined') return false;
+  const w = window as unknown as {
+    Capacitor?: { isNativePlatform?: () => boolean };
+    __FR8X_NATIVE__?: boolean;
+  };
+  if (w.Capacitor?.isNativePlatform?.()) return true;
+  if (w.__FR8X_NATIVE__ === true) return true;
+  const standalone =
+    window.matchMedia?.('(display-mode: standalone)').matches ||
+    (window.navigator as { standalone?: boolean }).standalone === true;
+  return Boolean(standalone);
+}
+
 /**
  * Lightweight PWA lifecycle host mounted once in AppShell:
  * - Controlled service-worker update prompt (never forces reload mid-form).
  * - Non-intrusive offline indicator (does not replay sensitive writes).
- * - Optional desktop/Android install prompt hook (dispatches via window event).
- * - Graceful iOS standalone detection.
+ * - Dismissible install banner positioned safely above mobile bottom navigation.
+ * - Automatically suppressed in standalone PWA mode and native WebViews.
  */
 export function PwaLifecycleHost() {
   const [waitingWorker, setWaitingWorker] = useState<ServiceWorker | null>(null);
@@ -21,25 +38,38 @@ export function PwaLifecycleHost() {
   const [isOffline, setIsOffline] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isInstalled, setIsInstalled] = useState(false);
+  const [installDismissed, setInstallDismissed] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     setIsOffline(!navigator.onLine);
+    setIsInstalled(isNativeAppContext());
 
-    const standalone =
-      window.matchMedia?.('(display-mode: standalone)').matches ||
-      (window.navigator as { standalone?: boolean }).standalone === true;
-    setIsInstalled(Boolean(standalone));
+    try {
+      const dismissedAt = Number(window.localStorage.getItem(PWA_DISMISS_KEY) || '0');
+      if (dismissedAt > 0 && Date.now() - dismissedAt < PWA_DISMISS_TTL_MS) {
+        setInstallDismissed(true);
+      }
+    } catch {}
+
+    const mq = window.matchMedia?.('(max-width: 900px)');
+    const syncViewport = () => setIsMobileViewport(Boolean(mq?.matches));
+    syncViewport();
+    mq?.addEventListener?.('change', syncViewport);
 
     const onOnline = () => setIsOffline(false);
     const onOffline = () => setIsOffline(true);
     const onBeforeInstall = (e: Event) => {
+      if (isNativeAppContext()) return;
       e.preventDefault();
       setInstallPrompt(e as BeforeInstallPromptEvent);
+      window.dispatchEvent(new CustomEvent('fr8x:pwa-install-available', { detail: true }));
     };
     const onAppInstalled = () => {
       setIsInstalled(true);
       setInstallPrompt(null);
+      window.dispatchEvent(new CustomEvent('fr8x:pwa-install-available', { detail: false }));
     };
 
     window.addEventListener('online', onOnline);
@@ -71,6 +101,7 @@ export function PwaLifecycleHost() {
       navigator.serviceWorker.addEventListener('controllerchange', onControllerChange);
 
       return () => {
+        mq?.removeEventListener?.('change', syncViewport);
         window.removeEventListener('online', onOnline);
         window.removeEventListener('offline', onOffline);
         window.removeEventListener('beforeinstallprompt', onBeforeInstall);
@@ -81,6 +112,7 @@ export function PwaLifecycleHost() {
     }
 
     return () => {
+      mq?.removeEventListener?.('change', syncViewport);
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
@@ -88,24 +120,36 @@ export function PwaLifecycleHost() {
     };
   }, []);
 
-  // Expose safe user-initiated install event for settings/profile menus
+  // Expose safe user-initiated install event for drawer/settings/profile menus
   useEffect(() => {
     const onInstallTrigger = async () => {
-      if (!installPrompt) return;
+      if (!installPrompt || isNativeAppContext()) return;
       await installPrompt.prompt();
       const choice = await installPrompt.userChoice;
       if (choice.outcome === 'accepted') {
         setInstallPrompt(null);
+        window.dispatchEvent(new CustomEvent('fr8x:pwa-install-available', { detail: false }));
       }
     };
     window.addEventListener('fr8x:pwa-install', onInstallTrigger);
     return () => window.removeEventListener('fr8x:pwa-install', onInstallTrigger);
   }, [installPrompt]);
 
+  const dismissInstallBanner = () => {
+    setInstallDismissed(true);
+    try {
+      window.localStorage.setItem(PWA_DISMISS_KEY, String(Date.now()));
+    } catch {}
+  };
+
   const applyUpdate = () => {
     if (!waitingWorker) return;
     waitingWorker.postMessage({ type: 'SKIP_WAITING' });
   };
+
+  const mobileSafeBottom = isMobileViewport
+    ? 'calc(var(--mobile-nav-height, 60px) + env(safe-area-inset-bottom, 0px) + 10px)'
+    : '16px';
 
   return (
     <>
@@ -115,18 +159,19 @@ export function PwaLifecycleHost() {
           aria-live="polite"
           style={{
             position: 'fixed',
-            bottom: 16,
+            bottom: mobileSafeBottom,
             left: '50%',
             transform: 'translateX(-50%)',
-            zIndex: 10150,
+            zIndex: 920,
+            maxWidth: 'calc(100vw - 24px)',
             display: 'inline-flex',
             alignItems: 'center',
             gap: 8,
             padding: '8px 14px',
             borderRadius: 8,
-            background: '#FFFFFF',
-            border: '1px solid #E8E8E8',
-            color: '#263238',
+            background: 'var(--surface-primary, #FFFFFF)',
+            border: '1px solid var(--border-default, #E8E8E8)',
+            color: 'var(--text-primary, #263238)',
             fontSize: 12.5,
             fontWeight: 500,
           }}
@@ -149,67 +194,94 @@ export function PwaLifecycleHost() {
           aria-live="polite"
           style={{
             position: 'fixed',
-            bottom: 16,
-            right: 16,
-            zIndex: 10160,
+            bottom: mobileSafeBottom,
+            right: isMobileViewport ? 12 : 16,
+            left: isMobileViewport ? 12 : 'auto',
+            zIndex: 925,
             display: 'flex',
             alignItems: 'center',
-            gap: 10,
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            gap: 8,
             padding: '10px 14px',
             borderRadius: 8,
-            background: '#FFFFFF',
-            border: '1px solid #E8E8E8',
-            color: '#263238',
+            background: 'var(--surface-primary, #FFFFFF)',
+            border: '1px solid var(--border-default, #E8E8E8)',
+            color: 'var(--text-primary, #263238)',
             fontSize: 12.5,
           }}
         >
-          <RefreshCw size={14} aria-hidden="true" />
-          <span>A new version of FR8X is available.</span>
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={applyUpdate}
-            style={{ padding: '4px 10px', borderRadius: 6, fontSize: 11.5, fontWeight: 600 }}
-          >
-            Update Now
-          </button>
-          <button
-            type="button"
-            onClick={() => setUpdateDismissed(true)}
-            style={{ padding: '4px 8px', borderRadius: 6, fontSize: 11.5 }}
-          >
-            Later
-          </button>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            <RefreshCw size={14} aria-hidden="true" />
+            <span>A new version of FR8X is available.</span>
+          </div>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={applyUpdate}
+              style={{ padding: '4px 10px', borderRadius: 6, fontSize: 11.5, fontWeight: 600 }}
+            >
+              Update Now
+            </button>
+            <button
+              type="button"
+              onClick={() => setUpdateDismissed(true)}
+              style={{ padding: '4px 8px', borderRadius: 6, fontSize: 11.5 }}
+            >
+              Later
+            </button>
+          </div>
         </div>
       )}
 
-      {installPrompt && !isInstalled && !waitingWorker && (
+      {installPrompt && !isInstalled && !waitingWorker && !installDismissed && (
         <div
+          role="region"
+          aria-label="Install FR8X app"
           style={{
             position: 'fixed',
-            bottom: 16,
-            left: 16,
-            zIndex: 10140,
-            display: 'inline-flex',
+            bottom: mobileSafeBottom,
+            left: isMobileViewport ? 12 : 16,
+            right: isMobileViewport ? 12 : 'auto',
+            maxWidth: isMobileViewport ? 'none' : 340,
+            zIndex: 920,
+            display: 'flex',
             alignItems: 'center',
-            gap: 8,
-            padding: '6px 10px',
+            justifyContent: 'space-between',
+            gap: 10,
+            padding: '10px 12px',
             borderRadius: 8,
-            background: '#FFFFFF',
-            border: '1px solid #E8E8E8',
-            color: '#263238',
+            background: 'var(--surface-primary, #FFFFFF)',
+            border: '1px solid var(--border-default, #E8E8E8)',
+            color: 'var(--text-primary, #263238)',
             fontSize: 12,
           }}
         >
-          <button
-            type="button"
-            className="btn-primary"
-            onClick={() => window.dispatchEvent(new Event('fr8x:pwa-install'))}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 6, fontSize: 12, fontWeight: 600 }}
-          >
-            <Download size={13} aria-hidden="true" />
-            <span>Install FR8X</span>
-          </button>
+          <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+            <strong style={{ fontSize: 12.5, lineHeight: 1.2 }}>Install FR8X</strong>
+            <span style={{ fontSize: 11, color: 'var(--text-secondary, #5F6B75)' }}>Access FR8X as an app</span>
+          </div>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+            <button
+              type="button"
+              className="btn-primary"
+              onClick={() => window.dispatchEvent(new Event('fr8x:pwa-install'))}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 10px', borderRadius: 6, fontSize: 11.5, fontWeight: 600 }}
+            >
+              <Download size={13} aria-hidden="true" />
+              <span>Install</span>
+            </button>
+            <button
+              type="button"
+              aria-label="Dismiss install banner"
+              title="Close"
+              onClick={dismissInstallBanner}
+              style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 28, height: 28, padding: 0, borderRadius: 6 }}
+            >
+              <X size={14} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       )}
     </>

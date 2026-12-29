@@ -54,18 +54,17 @@
   .fr8x-m-topbar {
     position: sticky;
     top: 0;
-    z-index: 900;
+    z-index: var(--z-header, 900);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    height: calc(var(--m-topbar-height) + env(safe-area-inset-top, 0px));
+    height: calc(var(--mobile-header-height, 52px) + env(safe-area-inset-top, 0px));
     padding: env(safe-area-inset-top, 0px) 10px 0 10px;
-    background: #FFFFFF;
+    background: var(--m-bg, #FFFFFF);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    border-bottom: 1px solid #E8E8E8;
-    
+    border-bottom: 1px solid var(--m-border, #E8E8E8);
     width: 100%;
     max-width: 100vw;
   }
@@ -294,13 +293,14 @@
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 890;
-    background: #FFFFFF;
+    z-index: var(--z-mobile-nav, 910);
+    background: var(--m-bg, #FFFFFF);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    border-top: 1px solid #E8E8E8;
-    
-    padding: 3px 4px calc(3px + env(safe-area-inset-bottom, 0px)) 4px;
+    border-top: 1px solid var(--m-border, #E8E8E8);
+    height: calc(var(--mobile-nav-height, 60px) + env(safe-area-inset-bottom, 0px));
+    padding: 4px 4px env(safe-area-inset-bottom, 0px) 4px;
+    box-sizing: border-box;
   }
 
   .fr8x-m-bottomnav-inner {
@@ -308,6 +308,7 @@
     grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: center;
     gap: 2px;
+    height: 100%;
     max-width: 600px;
     margin: 0 auto;
   }
@@ -318,14 +319,15 @@
     align-items: center;
     justify-content: center;
     gap: 2px;
+    min-width: 0;
     min-height: 44px;
-    padding: 3px 2px;
+    padding: 4px 2px;
     border-radius: 8px;
     border: none;
     background: transparent;
-    color: #666666;
+    color: var(--m-text-muted, #526071);
     text-decoration: none;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     line-height: 1.1;
     cursor: pointer;
@@ -333,8 +335,8 @@
   }
 
   .fr8x-m-bottomnav-item.is-active {
-    color: #333333;
-    background: #FFFFFF;
+    color: var(--m-text, #182230);
+    background: var(--fr8x-active, #C4E1EB);
     font-weight: 700;
   }
 
@@ -1141,4 +1143,115 @@
   [data-fr8x-mobile-root="true"] .mobile-rate-card { padding: 8px !important; }
   [data-fr8x-mobile-root="true"] .mobile-rate-route-line { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr) !important; gap: 4px !important; }
   [data-fr8x-mobile-root="true"] .mobile-rate-price-val { font-size: 12.5px !important; }
+}
+
+/* ============================================================================
+   PHASE 2–9 GLOBAL MOBILE RESPONSIVE ENHANCEMENTS (<= 900px ONLY)
+   Strict containment, 2-col KPI strip, controlled tab strips, dark mode.
+   ============================================================================ */
+@media (max-width: 900px) {
+  /* Rates Intelligence KPI Strip: 2-column grid (no squeezed single-word wraps) */
+  [data-fr8x-mobile-root="true"] .rates-intelligence-strip {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: 0 !important;
+  }
+  [data-fr8x-mobile-root="true"] .rates-intelligence-metric {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 8px 10px !important;
+    border-bottom: 1px solid var(--m-border, #E8E8E8) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Controlled horizontal tab containers (page itself never scrolls horizontally) */
+  [data-fr8x-mobile-root="true"] .mobile-tabs,
+  [data-fr8x-mobile-root="true"] .rates-mobile-tabs-scroll {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain !important;
+    scrollbar-width: none !important;
+    max-width: 100% !important;
+    padding-bottom: 2px !important;
+  }
+  [data-fr8x-mobile-root="true"] .mobile-tabs::-webkit-scrollbar,
+  [data-fr8x-mobile-root="true"] .rates-mobile-tabs-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  [data-fr8x-mobile-root="true"] .mobile-tabs > button,
+  [data-fr8x-mobile-root="true"] .rates-mobile-tabs-scroll > button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  /* Network & CRM controls stack cleanly without label collisions */
+  [data-fr8x-mobile-root="true"] .network-toolbar,
+  [data-fr8x-mobile-root="true"] .crm-toolbar,
+  [data-fr8x-mobile-root="true"] .feeds-toolbar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Ensure dark-mode mobile header/drawer/bottomnav icons & borders stay legible */
+  html[data-theme='dark'] [data-fr8x-mobile-root="true"] .fr8x-m-icon-btn {
+    background: var(--m-surface, #141D29);
+    border-color: var(--m-border, #2C3A4D);
+    color: var(--m-text, #F1F5F9);
+  }
+  html[data-theme='dark'] [data-fr8x-mobile-root="true"] .fr8x-m-drawer {
+    background: var(--m-surface, #141D29);
+    color: var(--m-text, #F1F5F9);
+  }
+  html[data-theme='dark'] [data-fr8x-mobile-root="true"] .fr8x-m-drawer-header,
+  html[data-theme='dark'] [data-fr8x-mobile-root="true"] .fr8x-m-drawer-footer {
+    background: var(--m-surface, #141D29);
+    border-color: var(--m-border, #2C3A4D);
+  }
+  html[data-theme='dark'] [data-fr8x-mobile-root="true"] .rates-intelligence-strip {
+    background: var(--m-surface, #141D29);
+  }
+  html[data-theme='dark'] [data-fr8x-mobile-root="true"] .rates-intelligence-metric {
+    border-color: var(--m-border, #2C3A4D) !important;
+    color: var(--m-text, #F1F5F9);
+  }
+
+  /* Keep floating chat launcher clear of bottom navigation */
+  [data-fr8x-mobile-shell="true"] .chatfab {
+    bottom: calc(var(--mobile-nav-height, 60px) + env(safe-area-inset-bottom, 0px) + 12px) !important;
+    z-index: var(--z-floating, 920) !important;
+  }
+
+  /* Mobile-native platform baseline (from mobile-native skill) */
+  [data-fr8x-mobile-root="true"] button,
+  [data-fr8x-mobile-root="true"] a,
+  [data-fr8x-mobile-root="true"] [role="button"],
+  .fr8x-m-bottomnav-item {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-fr8x-mobile-root="true"] .fr8x-m-drawer-body,
+  [data-fr8x-mobile-root="true"] .rates-mobile-sheet {
+    overscroll-behavior: contain;
+  }
+}
+
+/* Prevent iOS Safari auto-zoom on input focus without disabling pinch-zoom */
+@media (pointer: coarse) {
+  [data-fr8x-mobile-root="true"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+  [data-fr8x-mobile-root="true"] textarea,
+  [data-fr8x-mobile-root="true"] select {
+    font-size: 16px !important;
+  }
 }

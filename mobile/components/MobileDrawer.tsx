@@ -1,12 +1,13 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
   Bell,
   Briefcase,
   Building2,
+  Download,
   LogOut,
   Shield,
   ShieldCheck,
@@ -28,6 +29,16 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
   const router = useRouter();
   const { user, logout } = useAuth();
   const { notifications } = useData();
+  const [canInstallPwa, setCanInstallPwa] = useState(false);
+
+  useEffect(() => {
+    const onAvail = (e: Event) => {
+      const detail = (e as CustomEvent<boolean>).detail;
+      setCanInstallPwa(Boolean(detail));
+    };
+    window.addEventListener('fr8x:pwa-install-available', onAvail);
+    return () => window.removeEventListener('fr8x:pwa-install-available', onAvail);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -277,6 +288,20 @@ export function MobileDrawer({ open, onClose }: MobileDrawerProps) {
         </div>
 
         <div className="fr8x-m-drawer-footer">
+          {canInstallPwa && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                window.dispatchEvent(new Event('fr8x:pwa-install'));
+              }}
+              className="fr8x-m-drawer-link"
+              style={{ color: 'var(--m-text, #182230)', fontWeight: 600 }}
+            >
+              <Download size={18} />
+              <span>Install FR8X</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={handleLogout}

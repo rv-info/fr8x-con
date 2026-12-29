@@ -1614,7 +1614,7 @@ export default function FeedsPage() {
                 style={{
                   width: '100%',
                   boxSizing: 'border-box',
-                  padding: '5px 6px 5px 28px',
+                  padding: '5px 8px 5px 32px',
                   fontSize: '11px',
                   borderRadius: '6px',
                   border: '1px solid var(--border-default, #D9DEE5)',
