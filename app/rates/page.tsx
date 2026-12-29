@@ -134,7 +134,7 @@ type RateColumnDef = {
 const RATE_COLUMNS: RateColumnDef[] = [
   { key: 'seq', label: 'REF', title: 'Resize reference column', width: 64, minWidth: 52, align: 'center', searchPlaceholder: 'REF…' },
   { key: 'sp', label: 'PROVIDER', title: 'Resize service provider column', width: 120, minWidth: 72, align: 'left', searchPlaceholder: 'Provider…' },
-  { key: 'carrier', label: 'LINE', title: 'Resize ocean carrier column', width: 66, minWidth: 52, align: 'center', filterType: 'alpha', searchPlaceholder: 'Carrier…' },
+  { key: 'carrier', label: 'LINE', title: 'Resize ocean carrier column', width: 132, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'Carrier…' },
   { key: 'por', label: 'POR', title: 'Resize place of receipt column', width: 84, minWidth: 56, align: 'left', filterType: 'alpha', searchPlaceholder: 'POR…' },
   { key: 'pol', label: 'POL', title: 'Resize port of loading column', width: 172, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'POL…' },
   { key: 'pod', label: 'POD', title: 'Resize port of discharge column', width: 204, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'POD…' },
@@ -153,9 +153,30 @@ const RATE_COLUMNS: RateColumnDef[] = [
 ];
 
 const RATE_TABLE_DEFAULT_WIDTHS = RATE_COLUMNS.map((c) => c.width);
-const RATE_TABLE_COLUMN_WIDTHS_KEY = 'fr8x_rate_table_column_widths_v3';
+const RATE_TABLE_COLUMN_WIDTHS_KEY = 'fr8x_rate_table_column_widths_v4';
 const RATES_FONT_SIZE_KEY = 'fr8x_rates_font_size';
-const DEFAULT_RATES_FONT_SIZE = 12;
+const DEFAULT_RATES_FONT_SIZE = 11.5;
+
+const CANONICAL_CARRIER_NAMES: Record<string, string> = {
+  MAE: 'MAERSK',
+  MAEU: 'MAERSK',
+  MSC: 'MEDITERRANEAN SHIPPING COMPANY',
+  MSCU: 'MEDITERRANEAN SHIPPING COMPANY',
+  CMA: 'CMA CGM',
+  CMAU: 'CMA CGM',
+  HLC: 'HAPAG-LLOYD',
+  HLCU: 'HAPAG-LLOYD',
+  ONE: 'OCEAN NETWORK EXPRESS',
+  ONEY: 'OCEAN NETWORK EXPRESS',
+  COS: 'COSCO SHIPPING',
+  COSU: 'COSCO SHIPPING',
+  EMC: 'EVERGREEN',
+  EGLV: 'EVERGREEN',
+  OOC: 'OOCL',
+  ZIM: 'ZIM',
+  YML: 'YANG MING',
+  HMM: 'HYUNDAI MERCHANT MARINE',
+};
 
 type RateUserPrefs = {
   savedIds: string[];
@@ -481,6 +502,54 @@ export default function RatesPage() {
 
   // Rate Detail Modal
   const [selectedRateDetail, setSelectedRateDetail] = useState<RateItem | null>(null);
+  const [drawerClosing, setDrawerClosing] = useState(false);
+
+  const getFullCarrierName = React.useCallback(
+    (raw?: string): string => {
+      const value = (raw || '').trim();
+      if (!value) return '—';
+      const upper = value.toUpperCase();
+      const master = masterCarriers.find(
+        (c) =>
+          c.name.toLowerCase() === value.toLowerCase() ||
+          c.carrierCode.toLowerCase() === value.toLowerCase() ||
+          c.scacCode.toLowerCase() === value.toLowerCase()
+      );
+      if (master?.name) return master.name.toUpperCase();
+      return CANONICAL_CARRIER_NAMES[upper] || value.toUpperCase();
+    },
+    [masterCarriers]
+  );
+
+  const closeRateDrawer = React.useCallback(() => {
+    setDrawerClosing(true);
+    window.setTimeout(() => {
+      setSelectedRateDetail(null);
+      setDrawerClosing(false);
+    }, 180);
+  }, []);
+
+  // Outside-click & Escape dismissal for Right-Side Rate Details Drawer
+  React.useEffect(() => {
+    if (!selectedRateDetail) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (!(e.target instanceof Element)) return;
+      if (e.target.closest('.rate-details-drawer')) return;
+      if (e.target.closest('.rates-compact-table tbody tr')) return;
+      if (e.target.closest('.rates-mobile-record')) return;
+      if (e.target.closest('.modalbg')) return;
+      closeRateDrawer();
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeRateDrawer();
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedRateDetail, closeRateDrawer]);
 
   // Cache Recently Viewed Rates in IndexedDB (Low-Bandwidth / Offline-First)
   React.useEffect(() => {
@@ -1187,160 +1256,188 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
 
   return (
     <div className="rates-container">
-      {/* Comprehensive Rate Intelligence & Table Matrix Popup Modal */}
+      {/* Right-Side Rate Details Drawer (No background blur, smooth slide-in/out) */}
       {selectedRateDetail && (
-        <Modal
-          isOpen={Boolean(selectedRateDetail)}
-          onClose={() => setSelectedRateDetail(null)}
-          title={`Freight Rate Matrix · ${getRateSeq(selectedRateDetail, allAvailableRates.indexOf(selectedRateDetail))}`}
-          maxWidth="760px"
+        <aside
+          className="rate-details-drawer"
+          data-state={drawerClosing ? 'closing' : 'open'}
+          role="complementary"
+          aria-label={`Freight Rate Matrix ${getRateSeq(selectedRateDetail, allAvailableRates.indexOf(selectedRateDetail))}`}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {/* Header Strip */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', background: 'var(--surface-secondary, #F9FAFB)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--line)', flexWrap: 'wrap', gap: '8px' }}>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <b style={{ fontSize: '15px', color: 'var(--ink)' }}>{selectedRateDetail.carrier}</b>
-                  <span className="badge blue" style={{ fontSize: '10px' }}>{selectedRateDetail.rateType || 'Direct Spot'}</span>
-                  <span className="badge grey font-mono" style={{ fontSize: '10px' }}>{getRateSeq(selectedRateDetail, allAvailableRates.indexOf(selectedRateDetail))}</span>
-                </div>
-                <span style={{ display: 'block', fontSize: '11.5px', color: 'var(--mut)', marginTop: '3px' }}>
-                  Service Provider: <b style={{ color: 'var(--ink)' }}>{selectedRateDetail.sp}</b> · Service Loop: <b>{selectedRateDetail.route || 'Direct Ocean Corridor'}</b>
-                </span>
+          <div className="rate-details-drawer-head">
+            <div style={{ minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <b style={{ color: 'var(--text-primary)' }}>Freight Rate Matrix</b>
+                <span className="badge grey font-mono">{getRateSeq(selectedRateDetail, allAvailableRates.indexOf(selectedRateDetail))}</span>
+                <span className="badge blue">{selectedRateDetail.rateType || 'Direct Spot'}</span>
               </div>
-              <div style={{ textAlign: 'right' }}>
-                <span className={`badge ${isExpiringSoon(selectedRateDetail.valid) ? 'amber' : 'green'}`} style={{ fontSize: '10.5px' }}>
-                  VALID TILL {selectedRateDetail.valid}
-                </span>
-                <small style={{ display: 'block', color: 'var(--mut)', fontSize: '10px', marginTop: '2px' }}>
-                  Transit Time: <b>{selectedRateDetail.tt || '28 days'}</b>
-                </small>
+              <div style={{ marginTop: '4px', color: 'var(--text-primary)', fontWeight: 700 }}>
+                {getFullCarrierName(selectedRateDetail.carrier)}
+              </div>
+              <div style={{ marginTop: '2px', color: 'var(--text-secondary)' }}>
+                Provider: <b style={{ color: 'var(--text-primary)' }}>{selectedRateDetail.sp || '—'}</b> · Valid: <b>{selectedRateDetail.valid || '—'}</b> · T/T: <b>{selectedRateDetail.tt || '—'}</b>
               </div>
             </div>
+            <button
+              type="button"
+              className="close"
+              onClick={closeRateDrawer}
+              aria-label="Close rate details drawer"
+              title="Close (Esc)"
+            >
+              <X size={14} />
+            </button>
+          </div>
 
+          <div key={selectedRateDetail.id} className="rate-details-drawer-body rate-details-content-fade">
             {/* Container Pricing & Multi-Currency Grid */}
-            <div className="grid g2" style={{ gap: '10px' }}>
-              {/* 20DV Card */}
-              <div style={{ background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px 14px' }}>
+            <div className="grid g2" style={{ gap: '8px' }}>
+              <div style={{ background: 'var(--ui-rate-column-bg, #F4FFF0)', border: '1px solid var(--border-default)', borderRadius: '6px', padding: '10px 12px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <small style={{ color: 'var(--accent-primary, #006B68)', fontSize: '11px', textTransform: 'uppercase', fontWeight: 800 }}>20DV</small>
-                  <span className="badge blue" style={{ fontSize: '9.5px' }}>{selectedRateDetail.d20Type || 'Dry Standard'}</span>
+                  <b style={{ color: 'var(--text-primary)' }}>20DV</b>
+                  <span className="badge blue">{selectedRateDetail.d20Type || 'Dry Standard'}</span>
                 </div>
-                <div style={{ fontSize: '22px', fontWeight: 850, color: 'var(--accent-primary, #006B68)' }}>
-                  ${selectedRateDetail.d20.toLocaleString()} <span style={{ fontSize: '12px', fontWeight: 600 }}>USD</span>
+                <div style={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--text-primary)' }}>
+                  {formatRateUsd(selectedRateDetail.d20)} USD
                 </div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', marginTop: '2px', fontWeight: 600 }}>
-                  ≈ {format(selectedRateDetail.d20)} (Local Equivalent)
+                <div style={{ color: 'var(--text-secondary)', marginTop: '2px' }}>
+                  ≈ {format(selectedRateDetail.d20)}
                 </div>
               </div>
 
-              {/* 40HC Card */}
-              <div style={{ background: 'rgba(22, 163, 74, 0.08)', border: '1px solid rgba(22, 163, 74, 0.3)', borderRadius: '8px', padding: '12px 14px' }}>
+              <div style={{ background: 'var(--ui-rate-column-bg, #F4FFF0)', border: '1px solid var(--border-default)', borderRadius: '6px', padding: '10px 12px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <small style={{ color: '#15803d', fontSize: '11px', textTransform: 'uppercase', fontWeight: 800 }}>40HC</small>
-                  <span className="badge green" style={{ fontSize: '9.5px' }}>{selectedRateDetail.h40Type || 'High Cube'}</span>
+                  <b style={{ color: 'var(--text-primary)' }}>40HC</b>
+                  <span className="badge green">{selectedRateDetail.h40Type || 'High Cube'}</span>
                 </div>
-                <div style={{ fontSize: '22px', fontWeight: 850, color: '#16a34a' }}>
-                  ${selectedRateDetail.h40.toLocaleString()} <span style={{ fontSize: '12px', fontWeight: 600 }}>USD</span>
+                <div style={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--text-primary)' }}>
+                  {formatRateUsd(selectedRateDetail.h40)} USD
                 </div>
-                <div style={{ fontSize: '11px', color: '#15803d', marginTop: '2px', fontWeight: 600 }}>
-                  ≈ {format(selectedRateDetail.h40)} (Local Equivalent)
-                </div>
-              </div>
-            </div>
-
-            {/* Complete Routing & Port Breakdown Table */}
-            <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', overflow: 'hidden' }}>
-              <div style={{ background: 'var(--surface-elevated, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 12px', fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
-                Port Routing & Terminal Architecture
-              </div>
-              <div className="grid g4" style={{ padding: '10px 12px', gap: '8px', background: 'var(--surface-primary, #FFFFFF)' }}>
-                <div style={{ fontSize: '11px' }}>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10px', display: 'block' }}>Place of Receipt (POR)</span>
-                  <b style={{ color: 'var(--text-primary, #1F2937)' }}>{selectedRateDetail.por || '—'}</b>
-                </div>
-                <div style={{ fontSize: '11px' }}>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10px', display: 'block' }}>Port of Loading (POL)</span>
-                  <b style={{ color: 'var(--text-primary, #1F2937)' }}>{selectedRateDetail.pol}</b>
-                </div>
-                <div style={{ fontSize: '11px' }}>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10px', display: 'block' }}>Port of Discharge (POD)</span>
-                  <b style={{ color: 'var(--text-primary, #1F2937)' }}>{selectedRateDetail.pod}</b>
-                </div>
-                <div style={{ fontSize: '11px' }}>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10px', display: 'block' }}>Final Place of Delivery (FPOD)</span>
-                  <b style={{ color: 'var(--text-primary, #1F2937)' }}>{selectedRateDetail.fpod || '—'}</b>
+                <div style={{ color: 'var(--text-secondary)', marginTop: '2px' }}>
+                  ≈ {format(selectedRateDetail.h40)}
                 </div>
               </div>
             </div>
 
-            {/* Itemized Terms & Free Time */}
-            <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '12px 14px', fontSize: '11.5px', background: 'var(--surface-primary, #FFFFFF)' }}>
-              <b style={{ color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '8px', fontSize: '12px' }}>Free Time & Liner Terms</b>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
-                <div style={{ background: 'var(--surface-elevated, #F8FAFC)', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', display: 'block', fontSize: '10.5px' }}>Combined Demurrage & Detention:</span>
-                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '12px' }}>{selectedRateDetail.ft || '14 Days Combined'}</b>
-                </div>
-                <div style={{ background: 'var(--surface-elevated, #F8FAFC)', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', display: 'block', fontSize: '10.5px' }}>Rate Type Classification:</span>
-                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '12px' }}>{selectedRateDetail.rateType || 'Direct Spot'}</b>
-                </div>
-                <div style={{ background: 'var(--surface-elevated, #F8FAFC)', padding: '8px 10px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', display: 'block', fontSize: '10.5px' }}>Corridor Transit Time:</span>
-                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '12px' }}>{selectedRateDetail.tt || '28 days'}</b>
-                </div>
+            {/* Port Routing & Terminal Architecture */}
+            <div style={{ border: '1px solid var(--border-default)', borderRadius: '6px', overflow: 'hidden' }}>
+              <div style={{ background: 'var(--surface-secondary)', borderBottom: '1px solid var(--border-default)', padding: '6px 10px', fontWeight: 700 }}>
+                Port Routing &amp; Terminal Architecture
+              </div>
+              <div className="grid g2" style={{ padding: '10px', gap: '8px' }}>
+                <div><span style={{ color: 'var(--text-secondary)', display: 'block' }}>POR</span><b>{selectedRateDetail.por || '—'}</b></div>
+                <div><span style={{ color: 'var(--text-secondary)', display: 'block' }}>POL</span><b>{selectedRateDetail.pol || '—'}</b></div>
+                <div><span style={{ color: 'var(--text-secondary)', display: 'block' }}>POD</span><b>{selectedRateDetail.pod || '—'}</b></div>
+                <div><span style={{ color: 'var(--text-secondary)', display: 'block' }}>FPOD</span><b>{selectedRateDetail.fpod || '—'}</b></div>
               </div>
             </div>
 
-            {/* Surcharges & Remarks */}
-            <div style={{ padding: '9px 12px', background: 'var(--surface-elevated, #F8FAFC)', borderRadius: '7px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '11px' }}>
-              <b style={{ color: 'var(--accent-primary, #006B68)' }}>Operational Remarks & Surcharges:</b>
-              <p style={{ margin: '2px 0 0', color: 'var(--text-primary, #1F2937)', whiteSpace: 'pre-wrap', lineHeight: 1.4 }}>
+            {/* Free Time & Liner Terms */}
+            <div style={{ border: '1px solid var(--border-default)', borderRadius: '6px', padding: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <b>Free Time &amp; Liner Terms</b>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary)' }}>Free Time</span><b>{selectedRateDetail.ft || '—'}</b></div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary)' }}>Rate Type</span><b>{selectedRateDetail.rateType || 'Direct Spot'}</b></div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary)' }}>Transit Time</span><b>{selectedRateDetail.tt || '—'}</b></div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary)' }}>Routing</span><b>{selectedRateDetail.route || '—'}</b></div>
+            </div>
+
+            {/* Operational Remarks & Surcharges */}
+            <div style={{ border: '1px solid var(--border-default)', borderRadius: '6px', padding: '10px', background: 'var(--surface-secondary)' }}>
+              <b style={{ display: 'block', marginBottom: '4px' }}>Operational Remarks &amp; Surcharges</b>
+              <p style={{ margin: 0, whiteSpace: 'pre-wrap', lineHeight: 1.45 }}>
                 {selectedRateDetail.remarks || selectedRateDetail.remark || 'No additional operational remarks.'}
               </p>
             </div>
+          </div>
 
-            {/* Modal Footer Actions */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--line)', paddingTop: '10px', flexWrap: 'wrap', gap: '8px' }}>
-              <div style={{ display: 'flex', gap: '6px' }}>
-                <button
-                  className="btn secondary sm"
-                  onClick={() => handleCopyQuote(selectedRateDetail, allAvailableRates.indexOf(selectedRateDetail))}
-                  title="Copy Structured Quotation"
-                >
-                  <Copy size={12} /> Copy Dossier
-                </button>
-                <button
-                  className="btn secondary sm"
-                  onClick={() => {
-                    handleOpenEmailModal(selectedRateDetail);
-                    setSelectedRateDetail(null);
-                  }}
-                  title="Email Quote to Service Provider"
-                >
-                  <Mail size={12} /> Email Rate Quote
-                </button>
-              </div>
-
-              <div style={{ display: 'flex', gap: '6px' }}>
-                <button className="btn secondary" onClick={() => setSelectedRateDetail(null)}>
-                  Close
-                </button>
-                <button
-                  className="btn primary"
-                  onClick={() => {
-                    handleToggleCompare(selectedRateDetail.id);
-                    setSelectedRateDetail(null);
-                    setShowComparisonModal(true);
-                  }}
-                >
-                  <ArrowRightLeft size={12} /> Compare Rate
-                </button>
-              </div>
+          <div className="rate-details-drawer-foot">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+              <button
+                type="button"
+                className="btn primary sm"
+                onClick={() => handleOpenEmailModal(selectedRateDetail)}
+              >
+                <Mail size={12} /> Email Rate Quote
+              </button>
+              <button
+                type="button"
+                className="btn secondary sm"
+                onClick={() => {
+                  handleToggleCompare(selectedRateDetail.id);
+                  setShowComparisonModal(true);
+                }}
+              >
+                <ArrowRightLeft size={12} /> Compare Rate
+              </button>
+            </div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn secondary sm"
+                onClick={() => handleCopyQuote(selectedRateDetail, allAvailableRates.indexOf(selectedRateDetail))}
+              >
+                <Copy size={12} /> Copy Dossier
+              </button>
+              <button
+                type="button"
+                className="btn secondary sm"
+                onClick={() => {
+                  const url = `https://con.fr8x.in/r/${selectedRateDetail.id}`;
+                  navigator.clipboard?.writeText?.(url);
+                  toast(`Smart i-Rate link copied: ${url}`);
+                }}
+              >
+                <Share2 size={12} /> Share
+              </button>
+              <button
+                type="button"
+                className="btn secondary sm"
+                onClick={() => toggleFavoriteRate(selectedRateDetail.id)}
+              >
+                <Star size={12} fill={favoriteRateIdSet.has(selectedRateDetail.id) ? '#f59e0b' : 'none'} />
+                {favoriteRateIdSet.has(selectedRateDetail.id) ? 'Favorited' : 'Favorite'}
+              </button>
+              {isRateOwnedByViewer(selectedRateDetail) && (
+                <>
+                  <button
+                    type="button"
+                    className="btn secondary sm"
+                    onClick={() => {
+                      const r = selectedRateDetail;
+                      setCarrier(r.carrier);
+                      setPor(r.por || '');
+                      setPol(r.pol);
+                      setPod(r.pod);
+                      setFpod(r.fpod || '');
+                      setD20(r.d20);
+                      setD20Type(r.d20Type || '20DV');
+                      setH40(r.h40);
+                      setH40Type(r.h40Type || '40HC');
+                      setFreeTime(r.ft || '');
+                      setValidDate(r.valid || '');
+                      setTransitTime(r.tt || '');
+                      setRouting(r.route || '');
+                      setRateType(r.rateType || 'Direct Spot');
+                      setRemarks(r.remark || '');
+                      setEditingRateId(r.id);
+                      setRatesEditorMode('edit');
+                      setShowRatesEditorModal(true);
+                    }}
+                  >
+                    <Pencil size={12} /> Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="btn danger sm"
+                    onClick={() => setConfirmDeleteState({ type: 'single', rate: selectedRateDetail })}
+                  >
+                    <Trash2 size={12} /> Delete
+                  </button>
+                </>
+              )}
             </div>
           </div>
-        </Modal>
+        </aside>
       )}
 
       {/* Email Rate Quote to Service Provider Modal (Requirement 8) */}
@@ -1963,42 +2060,42 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           <div className="cardhead" style={{ flexWrap: 'wrap', gap: '8px', background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)', borderRadius: '4px 4px 0 0' }}>
             <div className="rates-desktop-tabs" style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap', width: '100%' }}>
               <button
-                className={`tab ${activeTab === 'all' ? 'active' : ''}`}
+                className={`tab rates-active-btn ${activeTab === 'all' ? 'active is-active' : ''}`}
                 aria-pressed={activeTab === 'all'}
-                style={{ fontSize: '12px', padding: '6px 12px', borderRadius: '4px', background: activeTab === 'all' ? 'var(--fr8x-outline)' : undefined, color: activeTab === 'all' ? '#fff' : undefined }}
+                style={{ padding: '6px 12px', borderRadius: '4px' }}
                 onClick={() => setActiveTab('all')}
               >
                 All Available Rates ({allAvailableRates.length})
               </button>
               <button
-                className={`tab ${activeTab === 'i' ? 'active' : ''}`}
+                className={`tab rates-active-btn ${activeTab === 'i' ? 'active is-active' : ''}`}
                 aria-pressed={activeTab === 'i'}
-                style={{ fontSize: '12px', padding: '6px 12px', borderRadius: '4px', background: activeTab === 'i' ? 'var(--fr8x-outline)' : undefined, color: activeTab === 'i' ? '#fff' : undefined }}
+                style={{ padding: '6px 12px', borderRadius: '4px' }}
                 onClick={() => setActiveTab('i')}
               >
                 My i-Rates ({myRates.length})
               </button>
               <button
-                className={`tab ${activeTab === 'expiring' ? 'active' : ''}`}
+                className={`tab rates-active-btn ${activeTab === 'expiring' ? 'active is-active' : ''}`}
                 aria-pressed={activeTab === 'expiring'}
-                style={{ fontSize: '12px', padding: '6px 12px', borderRadius: '4px', background: activeTab === 'expiring' ? 'var(--fr8x-outline)' : undefined, color: activeTab === 'expiring' ? '#fff' : undefined }}
+                style={{ padding: '6px 12px', borderRadius: '4px' }}
                 onClick={() => setActiveTab('expiring')}
               >
                 <Clock size={12} style={{ verticalAlign: '-1px', marginRight: '4px' }} /> Expiring / Expired Rates (
                 {allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length})
               </button>
               <button
-                className={`tab ${activeTab === 'saved' ? 'active' : ''}`}
+                className={`tab rates-active-btn ${activeTab === 'saved' ? 'active is-active' : ''}`}
                 aria-pressed={activeTab === 'saved'}
-                style={{ fontSize: '12px', padding: '6px 12px', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                style={{ padding: '6px 12px', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                 onClick={() => setActiveTab('saved')}
               >
                 <Bookmark size={12} /> Saved ({savedVisibleCount})
               </button>
               <button
-                className={`tab ${activeTab === 'favorites' ? 'active' : ''}`}
+                className={`tab rates-active-btn ${activeTab === 'favorites' ? 'active is-active' : ''}`}
                 aria-pressed={activeTab === 'favorites'}
-                style={{ fontSize: '12px', padding: '6px 12px', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                style={{ padding: '6px 12px', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                 onClick={() => setActiveTab('favorites')}
               >
                 <Star size={12} /> Favorites ({favoriteVisibleCount})
@@ -2143,13 +2240,9 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   onClick={() => setSearchMode('corridor')}
                   style={{
                     padding: '4px 10px',
-                    fontSize: '11px',
                     fontWeight: 700,
-                    border: 'none',
                     borderRadius: '5px',
                     cursor: 'pointer',
-                    background: searchMode === 'corridor' ? '#1985a1' : 'transparent',
-                    color: searchMode === 'corridor' ? '#ffffff' : '#475569',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
@@ -2166,13 +2259,9 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   onClick={() => setSearchMode('global')}
                   style={{
                     padding: '4px 10px',
-                    fontSize: '11px',
                     fontWeight: 700,
-                    border: 'none',
                     borderRadius: '5px',
                     cursor: 'pointer',
-                    background: searchMode === 'global' ? '#1985a1' : 'transparent',
-                    color: searchMode === 'global' ? '#ffffff' : '#475569',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
@@ -2184,74 +2273,34 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </button>
               </div>
 
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-              <div className="rates-font-controls" role="group" aria-label="Table font size controls">
-                <button
-                  type="button"
-                  className="rates-font-btn"
-                  title="Decrease font size (A−)"
-                  aria-label="Decrease font size"
-                  disabled={pendingFontSize <= 10}
-                  onClick={() => setPendingFontSize((prev) => Math.max(10, Number((prev - 1).toFixed(1))))}
-                >
-                  A−
-                </button>
-                <span className="rates-font-readout" title="Pending table font size">{Math.round(pendingFontSize)}px</span>
-                <button
-                  type="button"
-                  className="rates-font-btn"
-                  title="Increase font size (A+)"
-                  aria-label="Increase font size"
-                  disabled={pendingFontSize >= 16}
-                  onClick={() => setPendingFontSize((prev) => Math.min(16, Number((prev + 1).toFixed(1))))}
-                >
-                  A+
-                </button>
-                <button
-                  type="button"
-                  className="rates-font-btn apply"
-                  title="Apply font size"
-                  aria-label="Apply font size"
-                  onClick={handleApplyFontSize}
-                >
-                  <Check size={12} />
-                </button>
-                <button
-                  type="button"
-                  className="rates-font-btn"
-                  title="Reset font size to default"
-                  aria-label="Reset font size to default"
-                  onClick={handleResetFontSize}
-                >
-                  <RotateCcw size={11} />
-                </button>
-              </div>
-              <div
-                role="group"
-                aria-label="Table row density"
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', borderRadius: '6px' }}
-              >
-                {(['compact', 'default', 'comfortable'] as const).map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    className={`rates-active-btn ${rateDensity === mode ? 'is-active' : ''}`}
-                    aria-pressed={rateDensity === mode}
-                    onClick={() => handleSetRateDensity(mode)}
-                    title={`${mode.charAt(0).toUpperCase() + mode.slice(1)} row density`}
-                    style={{
-                      padding: '4px 8px',
-                      fontSize: '11px',
-                      fontWeight: rateDensity === mode ? 700 : 500,
-                      borderRadius: '5px',
-                      cursor: 'pointer',
-                      textTransform: 'capitalize',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {mode}
-                  </button>
-                ))}
+              <div className="rates-display-controls-group" role="group" aria-label="Typography and row density controls">
+                <span className="rates-display-font-badge" title="Fixed global typography standard">
+                  CALIBRI · 11.5 PX
+                </span>
+                <span className="rates-display-divider" aria-hidden="true" />
+                <span className="rates-display-label">ROW DENSITY</span>
+                <div role="group" aria-label="Table row density" style={{ display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                  {(['compact', 'default', 'comfortable'] as const).map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      className={`rates-active-btn ${rateDensity === mode ? 'is-active' : ''}`}
+                      aria-pressed={rateDensity === mode}
+                      onClick={() => handleSetRateDensity(mode)}
+                      title={`${mode.charAt(0).toUpperCase() + mode.slice(1)} row density`}
+                      style={{
+                        padding: '3px 8px',
+                        fontWeight: rateDensity === mode ? 700 : 500,
+                        borderRadius: '4px',
+                        cursor: 'pointer',
+                        textTransform: 'capitalize',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {mode}
+                    </button>
+                  ))}
+                </div>
               </div>
               {(polSearch || podSearch || searchQuery) && (
                 <button
@@ -2828,14 +2877,16 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                             <span className="rates-tag-chip muted">+{rowTags.length - 2}</span>
                           )}
                         </td>
-                        <td style={{ padding: '2px 4px', fontWeight: 600, textAlign: 'center' }} title={rate.carrier}>
+                        <td style={{ padding: '2px 5px', fontWeight: 600, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={getFullCarrierName(rate.carrier)}>
                           {(() => {
+                            const fullCarrier = getFullCarrierName(rate.carrier);
                             const carrierMaster = masterCarriers.find((c) => c.name.toLowerCase() === rate.carrier.toLowerCase() || c.carrierCode.toLowerCase() === rate.carrier.toLowerCase() || c.scacCode.toLowerCase() === rate.carrier.toLowerCase());
-                            return carrierMaster?.logoUrl ? (
-                              <img src={carrierMaster.logoUrl} alt={`${rate.carrier} logo`} style={{ width: '16px', height: '16px', objectFit: 'contain', display: 'inline-block', verticalAlign: 'middle' }} />
-                            ) : (
-                              <span aria-label={rate.carrier} style={{ display: 'inline-flex', width: '22px', height: '16px', alignItems: 'center', justifyContent: 'center', background: '#eef2ff', border: '1px solid #c7d2fe', color: '#3730a3', fontSize: '8px', fontWeight: 800 }}>
-                                {(carrierMaster?.carrierCode || rate.carrier).replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase()}
+                            return (
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', maxWidth: '100%' }}>
+                                {carrierMaster?.logoUrl && (
+                                  <img src={carrierMaster.logoUrl} alt={`${fullCarrier} logo`} style={{ width: '15px', height: '15px', objectFit: 'contain', flexShrink: 0 }} />
+                                )}
+                                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fullCarrier}</span>
                               </span>
                             );
                           })()}
@@ -3628,7 +3679,6 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           </div>
         </div>
       </Modal>
-      </div>
     </div>
   );
 }

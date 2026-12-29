@@ -2631,12 +2631,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
   // Rates
   const addMyRate = async (rateData: Omit<RateItem, 'id' | 'isOwner' | 'sp'>): Promise<boolean> => {
     if (!user?.uid || user.uid === 'guest') throw new Error('Sign in before saving a rate.');
+    const providerCompany = (user.company || '').trim();
+    if (!providerCompany) {
+      throw new Error('Complete your company profile before posting a rate. Provider is mandatory and automatically assigned from your verified organisation.');
+    }
     const id = `IRT-${crypto.randomUUID()}`;
     const now = new Date().toISOString();
     const newRate: RateItem = {
       ...rateData,
       id,
-      sp: user.company || '',
+      sp: providerCompany,
       ownerUid: user.uid,
       isOwner: true,
       isSelfPosted: true,

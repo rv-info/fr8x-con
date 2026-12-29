@@ -303,53 +303,37 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
           style={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: collapsed ? 'center' : 'space-between',
-            gap: '6px',
-            padding: '4px',
-            borderRadius: '20px',
-            background: 'var(--surface-recessed, #F1F4F8)',
-            border: '1px solid var(--border-default, #E5EAF0)',
+            justifyContent: 'center',
+            padding: '2px',
+            borderRadius: '8px',
+            background: 'transparent',
+            border: 'none',
           }}
         >
           <button
             type="button"
-            onClick={() => applyTheme('light')}
-            title="Light appearance"
-            aria-label="Light appearance"
-            aria-pressed={theme === 'light'}
-            style={{
-              flex: collapsed ? undefined : 1,
-              width: collapsed ? '24px' : undefined,
-              height: '28px',
-              padding: 0,
-              borderRadius: '6px',
-              border: 'none',
-              background: theme === 'light' ? 'var(--bg-surface-2)' : 'transparent',
-              color: theme === 'light' ? 'var(--accent-primary)' : 'var(--text-secondary)',
-              boxShadow: 'none',
-            }}
-          >
-            <Sun size={14} />
-          </button>
-          <button
-            type="button"
-            onClick={() => applyTheme('dark')}
-            title="Dark appearance"
-            aria-label="Dark appearance"
+            onClick={() => applyTheme(theme === 'dark' ? 'light' : 'dark')}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-pressed={theme === 'dark'}
             style={{
-              flex: collapsed ? undefined : 1,
-              width: collapsed ? '24px' : undefined,
-              height: '28px',
-              padding: 0,
+              width: collapsed ? '32px' : '100%',
+              height: '30px',
+              padding: collapsed ? 0 : '0 10px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: collapsed ? 'center' : 'flex-start',
+              gap: '8px',
               borderRadius: '6px',
-              border: 'none',
-              background: theme === 'dark' ? 'var(--bg-active)' : 'transparent',
-              color: theme === 'dark' ? 'var(--accent-primary)' : 'var(--text-secondary)',
+              border: '1px solid var(--border-default, #E5EAF0)',
+              background: 'var(--surface-recessed, var(--bg-surface-2))',
+              color: 'var(--text-primary)',
+              cursor: 'pointer',
               boxShadow: 'none',
             }}
           >
-            <Moon size={14} />
+            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+            {!collapsed && <span>{theme === 'dark' ? 'Light theme' : 'Dark theme'}</span>}
           </button>
         </div>
 

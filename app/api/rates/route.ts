@@ -94,6 +94,15 @@ export async function POST(req: NextRequest) {
       if (existing) {
         body.visibility ??= existing.visibility || 'public';
         body.visibleTo ??= existing.visible_to || [];
+        if (!body.sp || !String(body.sp).trim()) {
+          body.sp = (existing as any).sp || '';
+        }
+      }
+      if (!body.sp || !String(body.sp).trim()) {
+        return NextResponse.json(
+          { success: false, error: 'Provider company is mandatory. Complete your organization profile before submitting a rate.' },
+          { status: 400 }
+        );
       }
       body.createdBy = userAuth.user!.uid;
       body.ownerUid = userAuth.user!.uid;
