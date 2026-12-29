@@ -1245,6 +1245,30 @@
   [data-fr8x-mobile-root="true"] .rates-mobile-sheet {
     overscroll-behavior: contain;
   }
+
+  /* Stack Create Auction Origin/Destination Charges & all 2-col grids cleanly on mobile */
+  [data-fr8x-mobile-root="true"] .grid.g2,
+  [data-fr8x-mobile-root="true"] .g2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  /* Network Overview KPI grid: 2 crisp columns on mobile instead of squeezed/oversized rows */
+  [data-fr8x-mobile-root="true"] .network-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  /* Prevent action buttons inside cards/tables from breaking into vertical letter columns */
+  [data-fr8x-mobile-root="true"] .check {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    width: 100% !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.35 !important;
+  }
 }
 
 /* Prevent iOS Safari auto-zoom on input focus without disabling pinch-zoom */

@@ -761,7 +761,7 @@ export default function LoginPage() {
                 display: 'block',
               }}
             />
-            <div style={{ fontSize: '20px', fontWeight: 800, color: '#172B4D', letterSpacing: '0.05em', textTransform: 'uppercase', lineHeight: 1.1 }}>
+            <div className="login-brand-wordmark" style={{ fontSize: '20px', fontWeight: 800, color: '#172B4D', letterSpacing: '0.05em', textTransform: 'uppercase', lineHeight: 1.1 }}>
               FR8X
             </div>
           </div>
@@ -1623,9 +1623,14 @@ export default function LoginPage() {
           border: 1px solid var(--border-default, #2C3A4D) !important;
           color: var(--text-primary, #F1F5F9) !important;
         }
+        html[data-theme='dark'] .login-page-shell .login-brand-wordmark,
         html[data-theme='dark'] .login-page-shell .login-title,
         html[data-theme='dark'] .login-page-shell label {
           color: var(--text-primary, #F1F5F9) !important;
+        }
+        html[data-theme='dark'] .login-page-shell .gfl-clean-input-box {
+          background: var(--bg-input, #101A27) !important;
+          border-color: var(--border-default, #2C3A4D) !important;
         }
         html[data-theme='dark'] .login-page-shell .login-subtitle,
         html[data-theme='dark'] .login-page-shell .login-terms-notice,

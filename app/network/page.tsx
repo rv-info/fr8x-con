@@ -759,6 +759,7 @@ function NetworkPageContent() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* Executive Metrics Grid */}
           <div
+            className="network-kpi-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -776,7 +777,7 @@ function NetworkPageContent() {
               <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Total Verified Connections
               </div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                 {connections.length}
               </div>
               <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Direct peer freight partners</div>
@@ -793,7 +794,7 @@ function NetworkPageContent() {
               <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Pending Incoming Requests
               </div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                 {incomingCount}
               </div>
               <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Awaiting your confirmation</div>
@@ -810,7 +811,7 @@ function NetworkPageContent() {
               <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Active CRM Records
               </div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                 {crmContacts.length}
               </div>
               <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Classified enterprise entities</div>
@@ -827,7 +828,7 @@ function NetworkPageContent() {
               <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Outgoing Pending Invitations
               </div>
-              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                 {outgoingCount}
               </div>
               <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Sent to industry partners</div>
@@ -1143,8 +1144,8 @@ function NetworkPageContent() {
                           </div>
                         </td>
 
-                        <td style={{ padding: '10px 14px', textAlign: 'right' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px' }}>
+                        <td style={{ padding: '10px 14px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px', flexWrap: 'nowrap' }}>
                             {(() => {
                               const rel = getMemberRelationship(person.id);
                               if (rel.status === 'connected') {
@@ -1517,8 +1518,8 @@ function NetworkPageContent() {
                           {[prof.city, prof.country].filter(Boolean).join(', ') || 'Global'}
                         </td>
 
-                        <td style={{ padding: '10px 14px', textAlign: 'right' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px' }}>
+                        <td style={{ padding: '10px 14px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                          <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end', gap: '8px', flexWrap: 'nowrap' }}>
                             <button
                               onClick={() => {
                                 const syntheticContact: ContactRecord = {
@@ -1546,9 +1547,11 @@ function NetworkPageContent() {
                                 fontSize: '11.5px',
                                 fontWeight: 600,
                                 cursor: 'pointer',
-                                display: 'flex',
+                                display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '4px',
+                                whiteSpace: 'nowrap',
+                                flexShrink: 0,
                               }}
                             >
                               <MessageSquare size={13} />
