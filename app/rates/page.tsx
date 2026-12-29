@@ -327,14 +327,12 @@ export default function RatesPage() {
     } catch {}
   }, []);
 
-  // Restore persisted font size (10–16 px)
+  // Fixed global typography standard (Calibri · 11.5px) — ignore legacy persisted font-size overrides
   React.useEffect(() => {
+    setAppliedFontSize(DEFAULT_RATES_FONT_SIZE);
+    setPendingFontSize(DEFAULT_RATES_FONT_SIZE);
     try {
-      const raw = Number(window.localStorage.getItem(RATES_FONT_SIZE_KEY));
-      if (Number.isFinite(raw) && raw >= 10 && raw <= 16) {
-        setAppliedFontSize(raw);
-        setPendingFontSize(raw);
-      }
+      window.localStorage.removeItem(RATES_FONT_SIZE_KEY);
     } catch {}
   }, []);
 
@@ -2451,7 +2449,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           <div
             className="rates-desktop-table-container rates-grid"
             data-density={rateDensity}
-            style={{ '--rates-font-size': `${appliedFontSize}px` } as React.CSSProperties}
+            style={{ '--rates-font-size': 'var(--fr8x-font-size, 11.5px)' } as React.CSSProperties}
           >
 
           {/* Full-width rates table fitting screen wide without text wrap */}

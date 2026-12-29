@@ -210,7 +210,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
 
   const router = useRouter();
   const { toast } = useToast();
-  const { openChatWith } = useChat();
+  const { openChatWith, toggleLauncher, totalUnreadCount } = useChat();
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [connectingUid, setConnectingUid] = useState<string | null>(null);
@@ -1956,6 +1956,58 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
               </>
             )}
           </div>
+
+          {/* Global Nexus Chat Launcher */}
+          <button
+            type="button"
+            className="topicon"
+            onClick={() => {
+              closeAllHeaderMenus();
+              toggleLauncher();
+            }}
+            aria-label={`Open Nexus chat${totalUnreadCount > 0 ? ` (${totalUnreadCount} unread)` : ''}`}
+            title="Nexus Chat"
+            style={{
+              height: '32px',
+              width: '32px',
+              padding: 0,
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              background: 'var(--surface-primary, #FFFFFF)',
+              border: '1px solid var(--border-default, #E5EAF0)',
+              borderRadius: '8px',
+              cursor: 'pointer',
+              position: 'relative',
+              boxSizing: 'border-box',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            <MessageSquare size={15} style={{ color: totalUnreadCount > 0 ? 'var(--accent-primary, #1769AA)' : 'var(--text-secondary, #68778A)' }} />
+            {totalUnreadCount > 0 && (
+              <span
+                style={{
+                  position: 'absolute',
+                  top: '-4px',
+                  right: '-4px',
+                  minWidth: '15px',
+                  height: '15px',
+                  padding: '0 4px',
+                  borderRadius: '999px',
+                  background: '#1769AA',
+                  color: '#FFFFFF',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  lineHeight: 1,
+                }}
+              >
+                {totalUnreadCount > 99 ? '99+' : totalUnreadCount}
+              </span>
+            )}
+          </button>
 
           {/* Notifications Hub */}
           <div ref={notifRef} style={{ position: 'relative' }}>
