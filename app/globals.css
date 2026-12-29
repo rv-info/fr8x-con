@@ -390,30 +390,33 @@ html {
 /* Tablet */
 @media (min-width: 768px) and (max-width: 1023px) {
   html {
-    font-size: 13px;
+    font-size: var(--fr8x-font-size, 11.5px);
   }
 }
 
 body {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
-  font: var(--weight-regular) #333333/var(--leading-body) var(--font-family-primary);
-  font-feature-settings: 'cv11', 'ss01', 'liga', 'calt';
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 11.5px);
+  line-height: var(--fr8x-line-height, 1.4);
+  font-weight: var(--weight-regular, 400);
   color: #333333 !important;
   min-height: 100vh;
   overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-family-headings, 'Inter', 'Segoe UI', -apple-system, sans-serif);
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 11.5px);
   color: #333333;
   letter-spacing: -0.01em;
 }
 
-h1 { font-size: #333333; font-weight: var(--weight-bold); line-height: var(--leading-tight); }
-h2 { font-size: #333333; font-weight: var(--weight-semibold); line-height: var(--leading-snug); }
-h3 { font-size: #333333; font-weight: var(--weight-semibold); line-height: var(--leading-snug); }
-h4, h5, h6 { font-size: #333333; font-weight: var(--weight-semibold); line-height: var(--leading-snug); }
+h1 { font-weight: var(--weight-bold, 700); line-height: var(--leading-tight, 1.25); }
+h2 { font-weight: var(--weight-semibold, 600); line-height: var(--leading-snug, 1.3); }
+h3 { font-weight: var(--weight-semibold, 600); line-height: var(--leading-snug, 1.3); }
+h4, h5, h6 { font-weight: var(--weight-semibold, 600); line-height: var(--leading-snug, 1.3); }
 
 button, input, select, textarea, optgroup {
   font-family: var(--font);
@@ -7441,7 +7444,7 @@ small, .small, .helper-text, .secondary-text, .meta-text, .caption,
 b, strong, .strong { font-weight: var(--weight-semibold) !important; }
 code, kbd, samp, .font-mono, .mono {
   font-family: var(--font-mono) !important;
-  font-size: #333333;
+  font-size: var(--fr8x-font-size, 11.5px);
   font-variant-numeric: tabular-nums;
 }
 ::selection { background: #FFFFFF; }
@@ -7502,7 +7505,7 @@ label, .label, .form-label, .field-label, .field label {
 /* --- Controls: 32px standard, 28px small --------------------------------- */
 button, input, select, textarea, optgroup {
   font-family: var(--font-family-primary);
-  font-size: #333333;
+  font-size: var(--fr8x-font-size, 11.5px);
   letter-spacing: -0.005em;
 }
 .btn, button.btn, .btn-primary, .btn-secondary, .btn-outline, .btn-danger {
@@ -8922,7 +8925,7 @@ th.rates-col-filter-active {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-family: var(--font-ui, Aptos, "Segoe UI", Arial, sans-serif);
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
 }
 
 /* Global Calibri 11.5px Typography & Restrained Active Button Indicators */
@@ -8930,6 +8933,23 @@ html {
   font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
   font-size: var(--fr8x-font-size, 11.5px);
   line-height: var(--fr8x-line-height, 1.4);
+}
+.fr8x-loader-overlay-fixed {
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 11.5px);
+  line-height: var(--fr8x-line-height, 1.4);
+}
+.fr8x-loader-message {
+  font-family: inherit;
+  font-size: var(--fr8x-font-size, 11.5px);
+  font-weight: 600;
+  margin: 0;
+}
+.fr8x-loader-stage {
+  font-family: inherit;
+  font-size: var(--fr8x-font-size, 11.5px);
+  font-weight: 400;
+  margin: 0;
 }
 body,
 button,
@@ -9583,7 +9603,7 @@ html[data-theme='dark'] .rates-tag-chip {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font-family: var(--font-ui, Aptos, "Segoe UI", Arial, sans-serif);
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
   transition:
     background-color 150ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
     border-color 150ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),

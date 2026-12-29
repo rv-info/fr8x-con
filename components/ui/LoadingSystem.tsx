@@ -328,11 +328,14 @@ export function Fr8xBlockingLoaderOverlay({
       aria-busy={!isExiting}
       data-phase={phase}
       className="fr8x-loader-overlay-fixed"
-      style={
-        darkBackdrop
+      style={{
+        fontFamily: 'Calibri, Carlito, "Segoe UI", Arial, sans-serif',
+        fontSize: '11.5px',
+        lineHeight: 1.4,
+        ...(darkBackdrop
           ? { background: 'linear-gradient(135deg, #090d16 0%, #111827 100%)', color: '#1F2937' }
-          : undefined
-      }
+          : {}),
+      }}
     >
       <div className={darkBackdrop ? 'fr8x-loader-surface-card' : undefined} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
         <Fr8xMarkLoader state={isExiting ? 'complete' : 'loading'} label={message} />
