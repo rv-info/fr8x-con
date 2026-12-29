@@ -3347,7 +3347,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
       {/* Tag Manager Modal */}
       {tagModalRate && (
         <Modal
-          open={Boolean(tagModalRate)}
+          isOpen={Boolean(tagModalRate)}
           onClose={() => { setTagModalRate(null); setEditingTagIndex(null); setNewTagInput(''); }}
           title={`Manage Tags · ${tagModalRate.carrier} (${tagModalRate.pol} → ${tagModalRate.pod})`}
         >

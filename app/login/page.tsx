@@ -1576,7 +1576,9 @@ export default function LoginPage() {
 
       </div>
       </div>
-      <style>{`
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         .login-artwork {
           position: fixed;
           inset: 0;
@@ -1611,6 +1613,37 @@ export default function LoginPage() {
           background: transparent !important;
           background-color: transparent !important;
         }
+        html[data-theme='dark'] .login-page-shell {
+          background: var(--bg-app, #0B1018) !important;
+          color: var(--text-primary, #F1F5F9) !important;
+        }
+        html[data-theme='dark'] .login-page-shell .login-card {
+          background: rgba(20, 29, 41, 0.92) !important;
+          background-color: rgba(20, 29, 41, 0.92) !important;
+          border: 1px solid var(--border-default, #2C3A4D) !important;
+          color: var(--text-primary, #F1F5F9) !important;
+        }
+        html[data-theme='dark'] .login-page-shell .login-title,
+        html[data-theme='dark'] .login-page-shell label {
+          color: var(--text-primary, #F1F5F9) !important;
+        }
+        html[data-theme='dark'] .login-page-shell .login-subtitle,
+        html[data-theme='dark'] .login-page-shell .login-terms-notice,
+        html[data-theme='dark'] .login-page-shell .login-card-footer {
+          color: var(--text-secondary, #B8C4D4) !important;
+        }
+        html[data-theme='dark'] .login-page-shell .login-input-field {
+          background: var(--bg-input, #101A27) !important;
+          border-color: var(--border-default, #2C3A4D) !important;
+          color: var(--text-primary, #F1F5F9) !important;
+        }
+        html[data-theme='dark'] .login-page-shell .login-input-field:focus {
+          background: var(--bg-surface-2, #1A2533) !important;
+          border-color: var(--accent-primary, #38A8F5) !important;
+        }
+        html[data-theme='dark'] .login-page-shell .login-input-field::placeholder {
+          color: var(--text-muted, #96A5B9) !important;
+        }
         @media (max-width: 640px) {
           .login-page-shell {
             min-height: 100svh !important;
@@ -1624,6 +1657,11 @@ export default function LoginPage() {
             border-color: rgba(255, 255, 255, 0.58) !important;
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
+          }
+          html[data-theme='dark'] .login-page-shell .login-card {
+            background: rgba(20, 29, 41, 0.94) !important;
+            background-color: rgba(20, 29, 41, 0.94) !important;
+            border-color: var(--border-default, #2C3A4D) !important;
           }
           .login-page-shell .login-card-header,
           .login-page-shell .login-card-body,
@@ -1681,7 +1719,9 @@ export default function LoginPage() {
             gap: 4px 8px !important;
           }
         }
-      `}</style>
+      `,
+        }}
+      />
     </div>
   );
 }

@@ -61,7 +61,7 @@ export default function RootLayout({
     '';
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="color-scheme" content="light dark" />
