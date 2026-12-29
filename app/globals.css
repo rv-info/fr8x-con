@@ -3247,18 +3247,17 @@ small, .secondary-text, .meta-text, .caption, .helper-text,
 .side .nav a.on,
 .side .nav a[aria-current="page"],
 .side .nav button.on {
-  background: #FFFFFF !important;
-  border: 1px solid #E8E8E8 !important;
+  background: #EAF3F8 !important;
+  border: 1px solid #D6E7EF !important;
   border-radius: 8px !important;
-  color: #333333 !important;
+  color: #243B50 !important;
   font-weight: 600 !important;
-  
 }
 
 .side .nav a.on svg,
 .side .nav a[aria-current="page"] svg,
 .side .nav button.on svg {
-  color: #333333 !important;
+  color: #243B50 !important;
   fill: currentColor !important;
   display: inline-block !important;
   visibility: visible !important;
@@ -4953,12 +4952,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 }
 
 .rates-table-resize-wrapper .rates-compact-table tbody tr {
-  height: var(--rates-row-height, 30px);
+  height: var(--rates-row-height, 26px);
 }
 
 .rates-table-resize-wrapper .rates-compact-table tbody td {
-  padding-top: var(--rates-cell-padding-y, 2px) !important;
-  padding-bottom: var(--rates-cell-padding-y, 2px) !important;
+  padding: var(--rates-cell-padding-y, 2px) 6px !important;
   font-size: var(--rates-font-size, 11.5px);
   line-height: 1.2 !important;
   font-variant-numeric: tabular-nums;
@@ -5029,18 +5027,18 @@ html:not([data-theme='dark']) .rates-table-resize-wrapper .rates-compact-table t
 }
 
 .rates-table-expanded-overlay .rates-desktop-table-container {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: auto !important;
 }
 
 .rates-table-expanded-overlay .rates-table-resize-wrapper {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  width: 100%;
+  flex: 1 1 auto !important;
+  min-height: 200px !important;
+  overflow: auto !important;
+  width: 100% !important;
 }
 
 @media (max-width: 1023px) {
@@ -8715,9 +8713,9 @@ html:not([data-theme='dark']) button.ui-tab-glide-btn.transparent.is-selected {
   cursor: pointer;
 }
 .rates-intelligence-metric:hover { background: var(--surface-secondary, #f8f9fa); }
-.rates-intelligence-metric span { align-self: end; color: var(--text-secondary, #64748b); font-size: 10px; }
-.rates-intelligence-metric strong { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; }
-.rates-intelligence-metric small { align-self: start; color: var(--text-secondary, #64748b); font-size: 9px; }
+.rates-intelligence-metric span { align-self: end; color: var(--text-secondary, #475569); font-size: var(--fr8x-font-size, 11.5px); font-weight: 600; }
+.rates-intelligence-metric strong { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: var(--fr8x-font-size, 11.5px); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.rates-intelligence-metric small { align-self: start; color: var(--text-secondary, #64748b); font-size: var(--fr8x-font-size, 11.5px); }
 
 /* Compact Font Size Toolbar Controls (A− / A+ / Apply / Reset) */
 .rates-font-controls {
@@ -9227,7 +9225,7 @@ html[data-theme='dark'] .rates-display-controls-group {
   width: 100%;
   min-width: 0;
   height: 34px;
-  padding: 0 28px 0 30px;
+  padding: 0 28px 0 34px;
   font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
   font-size: var(--fr8x-font-size, 11.5px);
   border: 1px solid var(--fr8x-outline, #cbd5e1);

@@ -1350,7 +1350,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
               <NavigationIcon name="search" size={13} style={{ color: 'var(--text-secondary, #68778A)', flexShrink: 0 }} />
               <span className="search-text" style={{ color: 'var(--text-secondary, #68778A)' }}>Search…</span>
             </div>
-            <kbd className="search-kbd desktop-only" style={{ fontSize: '10px', fontWeight: 600, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-default, #E5EAF0)', borderRadius: '4px', padding: '2px 5px', color: 'var(--text-secondary, #68778A)', lineHeight: 1 }}>Ctrl+K</kbd>
+            <kbd className="search-kbd desktop-only" style={{ fontSize: '11.5px', fontWeight: 600, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-default, #E5EAF0)', borderRadius: '4px', padding: '2px 5px', color: 'var(--text-secondary, #68778A)', lineHeight: 1 }}>Ctrl+K</kbd>
           </button>
         </div>
 

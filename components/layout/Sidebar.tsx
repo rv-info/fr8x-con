@@ -201,24 +201,24 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
               style={{
                 justifyContent: collapsed ? 'center' : 'flex-start',
                 padding: collapsed ? '0' : '0 12px',
-                width: collapsed ? '40px' : 'auto',
-                height: '38px',
+                width: collapsed ? '36px' : 'auto',
+                height: '36px',
                 margin: collapsed ? '3px auto' : '2px 0',
                 borderRadius: '8px',
                 boxSizing: 'border-box',
                 ...(active
                   ? {
-                      backgroundColor: 'var(--accent-pale, #EAF3FB)',
-                      color: 'var(--accent-primary, #1769AA)',
-                      border: '1px solid rgba(23, 105, 170, 0.15)',
+                      backgroundColor: '#EAF3F8',
+                      color: '#243B50',
+                      border: '1px solid #D6E7EF',
                     }
                   : {
                       color: 'var(--text-secondary, #68778A)',
                       backgroundColor: 'transparent',
                       border: '1px solid transparent',
                     }),
-                fontFamily: 'Calibri, "Segoe UI", Arial, sans-serif',
-                fontSize: '12px',
+                fontFamily: 'var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif)',
+                fontSize: '11.5px',
                 fontWeight: active ? 600 : 500,
                 display: 'flex',
                 alignItems: 'center',

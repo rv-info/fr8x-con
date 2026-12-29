@@ -148,8 +148,8 @@ const RATE_COLUMNS: RateColumnDef[] = [
   { key: 'rateType', label: 'TYPE', title: 'Resize rate type column', width: 84, minWidth: 64, align: 'left', filterType: 'alpha' },
   { key: 'tt', label: 'T/T', title: 'Resize transit time column', width: 60, minWidth: 48, align: 'right', filterType: 'numeric' },
   { key: 'routing', label: 'ROUTING', title: 'Resize routing column', width: 120, minWidth: 76, align: 'left', searchPlaceholder: 'Routing…' },
-  { key: 'remarks', label: 'REMARKS', title: 'Resize remarks column', width: 148, minWidth: 92, align: 'left', searchPlaceholder: 'Remarks…' },
-  { key: 'actions', label: 'ACTIONS', title: 'Rate actions', width: 148, minWidth: 132, align: 'center', stickyRight: true },
+  { key: 'remarks', label: 'REMARKS', title: 'Resize remarks column', width: 168, minWidth: 110, align: 'left', searchPlaceholder: 'Remarks…' },
+  { key: 'actions', label: 'ACTIONS', title: 'Rate actions', width: 58, minWidth: 54, align: 'center', stickyRight: false },
 ];
 
 const RATE_TABLE_DEFAULT_WIDTHS = RATE_COLUMNS.map((c) => c.width);
@@ -2271,80 +2271,76 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </button>
               </div>
 
-              <div className="rates-display-controls-group" role="group" aria-label="Typography and row density controls">
-                <span className="rates-display-font-badge" title="Fixed global typography standard">
-                  CALIBRI · 11.5 PX
-                </span>
-                <span className="rates-display-divider" aria-hidden="true" />
-                <span className="rates-display-label">ROW DENSITY</span>
-                <div role="group" aria-label="Table row density" style={{ display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
-                  {(['compact', 'default', 'comfortable'] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      className={`rates-active-btn ${rateDensity === mode ? 'is-active' : ''}`}
-                      aria-pressed={rateDensity === mode}
-                      onClick={() => handleSetRateDensity(mode)}
-                      title={`${mode.charAt(0).toUpperCase() + mode.slice(1)} row density`}
-                      style={{
-                        padding: '3px 8px',
-                        fontWeight: rateDensity === mode ? 700 : 500,
-                        borderRadius: '4px',
-                        cursor: 'pointer',
-                        textTransform: 'capitalize',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {mode}
-                    </button>
-                  ))}
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', flexWrap: 'wrap' }}>
+                <div className="rates-display-controls-group" role="group" aria-label="Row density controls">
+                  <span className="rates-display-label">ROW DENSITY</span>
+                  <div role="group" aria-label="Table row density" style={{ display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                    {(['compact', 'default', 'comfortable'] as const).map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        className={`rates-active-btn ${rateDensity === mode ? 'is-active' : ''}`}
+                        aria-pressed={rateDensity === mode}
+                        onClick={() => handleSetRateDensity(mode)}
+                        title={`${mode.charAt(0).toUpperCase() + mode.slice(1)} row density`}
+                        style={{
+                          padding: '3px 8px',
+                          fontWeight: rateDensity === mode ? 700 : 500,
+                          borderRadius: '4px',
+                          cursor: 'pointer',
+                          textTransform: 'capitalize',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {mode}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              {(polSearch || podSearch || searchQuery) && (
+                {(polSearch || podSearch || searchQuery) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPolSearch('');
+                      setPodSearch('');
+                      setSearchQuery('');
+                    }}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      color: '#dc2626',
+                      background: 'rgba(239, 68, 68, 0.08)',
+                      border: '1px solid rgba(239, 68, 68, 0.35)',
+                      padding: '3px 8px',
+                      borderRadius: '4px',
+                      cursor: 'pointer',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <X size={11} /> Clear Filters
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => {
-                    setPolSearch('');
-                    setPodSearch('');
-                    setSearchQuery('');
-                  }}
+                  onClick={() => setIsTableExpanded((prev) => !prev)}
+                  title={isTableExpanded ? 'Exit Expanded View' : 'Expand / Fit to Screen'}
+                  aria-label={isTableExpanded ? 'Exit Expanded View' : 'Expand / Fit to Screen'}
+                  aria-expanded={isTableExpanded}
                   style={{
+                    width: '28px',
+                    height: '28px',
+                    padding: 0,
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: '4px',
-                    fontSize: '10.5px',
-                    color: '#dc2626',
-                    background: 'rgba(239, 68, 68, 0.08)',
-                    border: '1px solid rgba(239, 68, 68, 0.35)',
-                    padding: '3px 8px',
-                    borderRadius: '4px',
+                    justifyContent: 'center',
+                    borderRadius: '6px',
                     cursor: 'pointer',
-                    fontWeight: 600,
+                    flexShrink: 0,
                   }}
                 >
-                  <X size={11} /> Clear Filters
+                  {isTableExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setIsTableExpanded((prev) => !prev)}
-                title={isTableExpanded ? 'Exit Expanded View' : 'Expand / Fit to Screen'}
-                aria-label={isTableExpanded ? 'Exit Expanded View' : 'Expand / Fit to Screen'}
-                aria-expanded={isTableExpanded}
-                style={{
-                  width: '28px',
-                  height: '28px',
-                  padding: 0,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderRadius: '6px',
-                  cursor: 'pointer',
-                  flexShrink: 0,
-                }}
-              >
-                {isTableExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-              </button>
               </div>
             </div>
 
@@ -2888,43 +2884,15 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                         <td style={{ padding: '2px 5px', color: 'var(--mut)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rate.remarks || rate.remark || ''}>
                           {rate.remarks || rate.remark || '—'}
                         </td>
-                        <td className="rates-sticky-action-col" style={{ padding: '2px 4px', background: isCompared ? '#C4E1EB' : undefined }}>
-                          <div style={{ display: 'flex', gap: '2px', justifyContent: 'center', alignItems: 'center', flexWrap: 'nowrap' }}>
-                            <button
-                              type="button"
-                              className={`btn secondary sm rates-icon-act ${isFavorite ? 'is-favorited' : ''}`}
-                              style={{ padding: '2px 4px' }}
-                              aria-pressed={isFavorite}
-                              onClick={(e) => { e.stopPropagation(); toggleFavoriteRate(rate.id); }}
-                              title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-                            >
-                              <Star size={12} fill={isFavorite ? '#f59e0b' : 'none'} color={isFavorite ? '#d97706' : 'currentColor'} />
-                            </button>
-                            <button className="btn secondary sm rates-icon-act" style={{ padding: '2px 4px' }} onClick={(e) => { e.stopPropagation(); setSelectedRateDetail(rate); }} title="View Rate Detail">
-                              <Eye size={12} />
-                            </button>
-                            <button className="btn secondary sm rates-icon-act" style={{ padding: '2px 4px' }} onClick={(e) => { e.stopPropagation(); handleCopyQuote(rate, idx); }} title="Copy Structured Quote Breakdown">
-                              <Copy size={12} />
-                            </button>
-                            <button className="btn secondary sm rates-icon-act" style={{ padding: '2px 4px' }} onClick={(e) => { e.stopPropagation(); handleOpenEmailModal(rate); }} title="Email Rate Quote to Service Provider">
-                              <Mail size={12} />
-                            </button>
-                            <button
-                              className={`btn secondary sm rates-icon-act ${isCompared ? 'active' : ''}`}
-                              style={{ padding: '2px 4px' }}
-                              onClick={(e) => { e.stopPropagation(); handleToggleCompare(rate.id); }}
-                              title="Compare"
-                            >
-                              <ArrowRightLeft size={12} />
-                            </button>
-                            <div className="rates-row-menu-anchor" style={{ position: 'relative' }}>
+                        <td style={{ padding: '2px 5px', background: isCompared ? '#C4E1EB' : undefined, textAlign: 'center' }}>
+                          <div className="rates-row-menu-anchor" style={{ position: 'relative', display: 'inline-flex', justifyContent: 'center' }}>
                               <button
                                 type="button"
                                 className="btn secondary sm rates-icon-act"
-                                style={{ padding: '2px 4px' }}
+                                style={{ width: '24px', height: '24px', padding: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
                                 aria-expanded={isMenuOpen}
                                 aria-label="More rate actions"
-                                title="Tag, Save, Share, History"
+                                title="View, Email, Compare, Copy, Save, Favorite, Tag, Share, History"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   if (isMenuOpen) {
@@ -2933,7 +2901,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                                     return;
                                   }
                                   const rect = e.currentTarget.getBoundingClientRect();
-                                  const menuHeight = 250;
+                                  const menuHeight = 320;
                                   const spaceBelow = window.innerHeight - rect.bottom;
                                   const top = spaceBelow < menuHeight
                                     ? Math.max(8, rect.top - menuHeight)
@@ -2943,7 +2911,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                                   setActionMenuRateId(rate.id);
                                 }}
                               >
-                                <MoreVertical size={12} />
+                                <MoreVertical size={13} />
                               </button>
                               {isMenuOpen && (
                                 <div
@@ -2952,6 +2920,50 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                                   style={actionMenuPos ? { position: 'fixed', top: `${actionMenuPos.top}px`, right: `${actionMenuPos.right}px`, zIndex: 10050 } : undefined}
                                   onClick={(e) => e.stopPropagation()}
                                 >
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      setSelectedRateDetail(rate);
+                                      setActionMenuRateId(null);
+                                    }}
+                                  >
+                                    <Eye size={12} />
+                                    <span>View Details</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      handleCopyQuote(rate, idx);
+                                      setActionMenuRateId(null);
+                                    }}
+                                  >
+                                    <Copy size={12} />
+                                    <span>Copy Quote</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      handleOpenEmailModal(rate);
+                                      setActionMenuRateId(null);
+                                    }}
+                                  >
+                                    <Mail size={12} />
+                                    <span>Email Quote</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    role="menuitem"
+                                    onClick={() => {
+                                      handleToggleCompare(rate.id);
+                                      setActionMenuRateId(null);
+                                    }}
+                                  >
+                                    <ArrowRightLeft size={12} />
+                                    <span>{isCompared ? 'Remove Compare' : 'Compare'}</span>
+                                  </button>
                                   <button
                                     type="button"
                                     role="menuitem"
@@ -3058,7 +3070,6 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                                 </div>
                               )}
                             </div>
-                          </div>
                         </td>
                       </tr>
                     );
@@ -3648,6 +3659,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           </div>
         </div>
       </Modal>
+      </div>
     </div>
   );
 }
