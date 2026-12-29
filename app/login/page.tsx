@@ -761,14 +761,14 @@ export default function LoginPage() {
                 display: 'block',
               }}
             />
-            <div className="login-brand-wordmark" style={{ fontSize: '20px', fontWeight: 800, color: '#172B4D', letterSpacing: '0.05em', textTransform: 'uppercase', lineHeight: 1.1 }}>
+            <div className="login-brand-wordmark" style={{ fontWeight: 800, color: '#172B4D', letterSpacing: '0.05em', textTransform: 'uppercase', lineHeight: 1.1 }}>
               FR8X
             </div>
           </div>
-          <h1 className="login-title" style={{ fontSize: '21px', fontWeight: 700, margin: 0, color: '#172B4D', lineHeight: 1.25 }}>
+          <h1 className="login-title" style={{ fontWeight: 700, margin: 0, color: '#172B4D', lineHeight: 1.25 }}>
             Sign In to Workspace
           </h1>
-          <p className="login-subtitle" style={{ fontSize: '11px', color: '#344563', margin: '5px 0 0', lineHeight: 1.45, fontWeight: 500 }}>
+          <p className="login-subtitle" style={{ color: '#344563', margin: '5px 0 0', lineHeight: 1.45, fontWeight: 500 }}>
             Enterprise Freight Forwarding &amp; Reverse Auctions
           </p>
         </div>
@@ -907,7 +907,6 @@ export default function LoginPage() {
                     paddingLeft: '40px',
                     paddingRight: '14px',
                     borderRadius: '10px',
-                    fontSize: '12.5px',
                     border: '1px solid rgba(23, 43, 77, 0.22)',
                     backgroundColor: 'rgba(255, 255, 255, 0.86)',
                     color: '#172B4D',
@@ -920,7 +919,7 @@ export default function LoginPage() {
             {/* Password */}
             <div className="field" style={{ marginBottom: '14px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
-                <label htmlFor="login-password" style={{ fontSize: '11px', fontWeight: 600, color: '#243B53' }}>
+                <label htmlFor="login-password" style={{ fontWeight: 600, color: '#243B53' }}>
                   Password
                 </label>
                 <button
@@ -931,7 +930,6 @@ export default function LoginPage() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    fontSize: '11px',
                     color: '#1769AA',
                     fontWeight: 600,
                     padding: '2px 4px',
@@ -972,7 +970,6 @@ export default function LoginPage() {
                     paddingLeft: '40px',
                     paddingRight: '46px',
                     borderRadius: '10px',
-                    fontSize: '12.5px',
                     border: '1px solid rgba(23, 43, 77, 0.22)',
                     backgroundColor: 'rgba(255, 255, 255, 0.86)',
                     color: '#172B4D',
@@ -1101,7 +1098,6 @@ export default function LoginPage() {
                 background: 'linear-gradient(135deg, #1769AA 0%, #0E4D82 100%)',
                 color: '#FFFFFF',
                 fontWeight: 700,
-                fontSize: '12.5px',
                 border: 'none',
                 boxShadow: 'none',
                 cursor: isLoading ? 'not-allowed' : 'pointer',
