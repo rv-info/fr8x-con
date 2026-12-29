@@ -2231,8 +2231,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           {/* Unified POL / POD Corridor Search & Global Search Deck + Desktop Table (expandable to fit screen) */}
           <div className={isTableExpanded ? 'rates-table-expanded-overlay' : ''}>
           <div className="rates-search-deck" style={{ padding: '10px 14px', background: 'var(--surface-secondary, #FFFFFF)', borderBottom: '1px solid #E8E8E8' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', gap: '8px', flexWrap: 'wrap' }}>
-              <div style={{ display: 'inline-flex', background: 'var(--border-subtle, #E5E7EB)', padding: '2px', borderRadius: '6px' }}>
+            <div className="rates-toolbar-controls-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px', gap: '8px', flexWrap: 'wrap' }}>
+              <div className="rates-search-mode-group" style={{ display: 'inline-flex', background: 'var(--border-subtle, #E5E7EB)', padding: '2px', borderRadius: '6px' }}>
                 <button
                   type="button"
                   className={`rates-active-btn ${searchMode === 'corridor' ? 'is-active' : ''}`}
@@ -2352,31 +2352,22 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
 
             {/* Active Mode Inputs */}
             {searchMode === 'corridor' ? (
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: '6px' }}>
-                <div style={{ position: 'relative', minWidth: 0 }}>
-                  <MapPin size={12} style={{ position: 'absolute', left: '8px', top: '50%', transform: 'translateY(-50%)', color: '#1985a1', pointerEvents: 'none' }} />
+              <div className="rates-corridor-grid">
+                <div className="rates-corridor-field">
+                  <MapPin size={12} className="rates-corridor-icon" style={{ color: '#1985a1' }} />
                   <input
                     type="text"
+                    className="rates-corridor-input"
                     placeholder="POL: Mundra, Nhava Sheva…"
                     value={polSearch}
                     onChange={(e) => setPolSearch(e.target.value)}
-                    style={{
-                      width: '100%',
-                      height: '32px',
-                      padding: '0 24px 0 24px',
-                      fontSize: '11.5px',
-                      border: '1px solid var(--fr8x-outline, #cbd5e1)',
-                      borderRadius: '6px',
-                      background: 'var(--surface-primary, #FFFFFF)',
-                      color: 'var(--fr8x-text)',
-                      outline: 'none',
-                    }}
                   />
                   {polSearch && (
                     <button
                       type="button"
+                      className="rates-corridor-clear"
+                      aria-label="Clear POL search"
                       onClick={() => setPolSearch('')}
-                      style={{ position: 'absolute', right: '6px', top: '50%', transform: 'translateY(-50%)', border: 'none', background: 'transparent', cursor: 'pointer', color: 'var(--text-secondary, #64748B)', padding: '2px' }}
                     >
                       <X size={12} />
                     </button>
@@ -2385,53 +2376,33 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
 
                 <button
                   type="button"
+                  className="rates-corridor-swap-btn"
                   title="Swap POL and POD"
+                  aria-label="Swap POL and POD"
                   onClick={() => {
                     const tmp = polSearch;
                     setPolSearch(podSearch);
                     setPodSearch(tmp);
                   }}
-                  style={{
-                    width: '32px',
-                    height: '32px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    background: 'var(--surface-primary, #FFFFFF)',
-                    border: '1px solid var(--fr8x-outline, #cbd5e1)',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                    color: '#1985a1',
-                    flexShrink: 0,
-                  }}
                 >
                   <ArrowRightLeft size={13} />
                 </button>
 
-                <div style={{ position: 'relative', minWidth: 0 }}>
-                  <MapPin size={12} style={{ position: 'absolute', left: '8px', top: '50%', transform: 'translateY(-50%)', color: '#059669', pointerEvents: 'none' }} />
+                <div className="rates-corridor-field">
+                  <MapPin size={12} className="rates-corridor-icon" style={{ color: '#059669' }} />
                   <input
                     type="text"
+                    className="rates-corridor-input"
                     placeholder="POD: Jebel Ali, Rotterdam…"
                     value={podSearch}
                     onChange={(e) => setPodSearch(e.target.value)}
-                    style={{
-                      width: '100%',
-                      height: '32px',
-                      padding: '0 24px 0 24px',
-                      fontSize: '11.5px',
-                      border: '1px solid var(--fr8x-outline, #cbd5e1)',
-                      borderRadius: '6px',
-                      background: 'var(--surface-primary, #FFFFFF)',
-                      color: 'var(--fr8x-text)',
-                      outline: 'none',
-                    }}
                   />
                   {podSearch && (
                     <button
                       type="button"
+                      className="rates-corridor-clear"
+                      aria-label="Clear POD search"
                       onClick={() => setPodSearch('')}
-                      style={{ position: 'absolute', right: '6px', top: '50%', transform: 'translateY(-50%)', border: 'none', background: 'transparent', cursor: 'pointer', color: 'var(--text-secondary, #64748B)', padding: '2px' }}
                     >
                       <X size={12} />
                     </button>
@@ -3285,7 +3256,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     className={`rates-mobile-record ${isCompared ? 'compared' : ''}`}
                   >
                     <div className="rates-mobile-row-top">
-                      <span className="rates-mobile-carrier">{(rate.carrier || '—').toUpperCase()}</span>
+                      <span className="rates-mobile-carrier">{getFullCarrierName(rate.carrier)}</span>
                       <button
                         type="button"
                         className="rates-mobile-fav-btn"

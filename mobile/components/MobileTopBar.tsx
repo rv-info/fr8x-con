@@ -3,8 +3,9 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Bell, Menu, Search, X } from 'lucide-react';
+import { Bell, Menu, MessagesSquare, Search, X } from 'lucide-react';
 import { useAuth } from '@/lib/context/AuthContext';
+import { useChat } from '@/lib/context/ChatContext';
 import { useData } from '@/lib/context/DataContext';
 
 interface MobileTopBarProps {
@@ -15,6 +16,7 @@ interface MobileTopBarProps {
 export function MobileTopBar({ activePageTitle, onOpenDrawer }: MobileTopBarProps) {
   const router = useRouter();
   const { user } = useAuth();
+  const { toggleLauncher, totalUnreadCount } = useChat();
   const { notifications } = useData();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -73,6 +75,21 @@ export function MobileTopBar({ activePageTitle, onOpenDrawer }: MobileTopBarProp
             aria-label="Search workspace"
           >
             <Search size={16} strokeWidth={2.1} />
+          </button>
+
+          <button
+            type="button"
+            className="fr8x-m-icon-btn"
+            onClick={toggleLauncher}
+            aria-label={`Open chat${totalUnreadCount > 0 ? ` (${totalUnreadCount} unread)` : ''}`}
+            title="Open Nexus Chat"
+          >
+            <MessagesSquare size={16} strokeWidth={2.1} />
+            {totalUnreadCount > 0 && (
+              <span className="fr8x-m-unread-dot">
+                {totalUnreadCount > 99 ? '99+' : totalUnreadCount}
+              </span>
+            )}
           </button>
 
           <Link

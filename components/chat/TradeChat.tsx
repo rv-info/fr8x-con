@@ -704,16 +704,18 @@ export function TradeChat() {
         </section>
       )}
 
-      {/* Floating Bottom-Right Launcher Action Button */}
-      <button
-        className="chatfab"
-        onClick={toggleLauncher}
-        title="Open Nexus"
-        aria-label="Open Nexus"
-      >
-        <MessagesSquare size={20} />
-        {totalUnreadCount > 0 && <span className="n">{totalUnreadCount}</span>}
-      </button>
+      {/* Floating Bottom-Right Launcher Action Button (hidden on /rates where chat opens from navbar) */}
+      {!pathname?.startsWith('/rates') && (
+        <button
+          className="chatfab"
+          onClick={toggleLauncher}
+          title="Open Nexus"
+          aria-label="Open Nexus"
+        >
+          <MessagesSquare size={20} />
+          {totalUnreadCount > 0 && <span className="n">{totalUnreadCount}</span>}
+        </button>
+      )}
     </>
   );
 }
