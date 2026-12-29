@@ -8,8 +8,12 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-const PWA_DISMISS_KEY = 'fr8x_pwa_install_dismissed_at';
-const PWA_DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const PWA_DISMISS_DATE_KEY = 'fr8x_pwa_install_last_date';
+
+function getTodayKey(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 
 function isNativeAppContext(): boolean {
   if (typeof window === 'undefined') return false;
@@ -47,8 +51,8 @@ export function PwaLifecycleHost() {
     setIsInstalled(isNativeAppContext());
 
     try {
-      const dismissedAt = Number(window.localStorage.getItem(PWA_DISMISS_KEY) || '0');
-      if (dismissedAt > 0 && Date.now() - dismissedAt < PWA_DISMISS_TTL_MS) {
+      const lastDate = window.localStorage.getItem(PWA_DISMISS_DATE_KEY);
+      if (lastDate === getTodayKey()) {
         setInstallDismissed(true);
       }
     } catch {}
@@ -138,7 +142,7 @@ export function PwaLifecycleHost() {
   const dismissInstallBanner = () => {
     setInstallDismissed(true);
     try {
-      window.localStorage.setItem(PWA_DISMISS_KEY, String(Date.now()));
+      window.localStorage.setItem(PWA_DISMISS_DATE_KEY, getTodayKey());
     } catch {}
   };
 

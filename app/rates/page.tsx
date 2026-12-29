@@ -139,23 +139,23 @@ const RATE_COLUMNS: RateColumnDef[] = [
   { key: 'pol', label: 'POL', title: 'Resize port of loading column', width: 172, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'POL…' },
   { key: 'pod', label: 'POD', title: 'Resize port of discharge column', width: 204, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'POD…' },
   { key: 'fpod', label: 'FPOD', title: 'Resize final delivery column', width: 84, minWidth: 56, align: 'left', filterType: 'alpha', searchPlaceholder: 'FPOD…' },
-  { key: 'd20', label: '20DV USD', title: 'Resize 20 foot rate column', width: 88, minWidth: 68, align: 'right', financial: true, filterType: 'numeric' },
-  { key: 'd20Type', label: '20 TYPE', title: 'Resize 20 foot container type', width: 66, minWidth: 52, align: 'center', filterType: 'alpha' },
-  { key: 'h40', label: '40HC USD', title: 'Resize 40 foot rate column', width: 88, minWidth: 68, align: 'right', financial: true, filterType: 'numeric' },
-  { key: 'h40Type', label: '40 TYPE', title: 'Resize 40 foot container type', width: 66, minWidth: 52, align: 'center', filterType: 'alpha' },
-  { key: 'ft', label: 'F/T', title: 'Resize free time column', width: 66, minWidth: 50, align: 'right', filterType: 'numeric' },
-  { key: 'valid', label: 'VALID TO', title: 'Resize validity date column', width: 108, minWidth: 84, align: 'left', filterType: 'date' },
-  { key: 'rateType', label: 'TYPE', title: 'Resize rate type column', width: 82, minWidth: 60, align: 'left', filterType: 'alpha' },
-  { key: 'tt', label: 'T/T', title: 'Resize transit time column', width: 58, minWidth: 46, align: 'right', filterType: 'numeric' },
-  { key: 'routing', label: 'ROUTING', title: 'Resize routing column', width: 112, minWidth: 68, align: 'left', searchPlaceholder: 'Routing…' },
-  { key: 'remarks', label: 'REMARKS', title: 'Resize remarks column', width: 120, minWidth: 68, align: 'left', searchPlaceholder: 'Remarks…' },
-  { key: 'actions', label: 'ACTIONS', title: 'Rate actions', width: 208, minWidth: 160, align: 'center', stickyRight: true },
+  { key: 'd20', label: '20DV USD', title: 'Resize 20 foot rate column', width: 96, minWidth: 78, align: 'right', financial: true, filterType: 'numeric' },
+  { key: 'd20Type', label: '20 TYPE', title: 'Resize 20 foot container type', width: 72, minWidth: 58, align: 'center', filterType: 'alpha' },
+  { key: 'h40', label: '40HC USD', title: 'Resize 40 foot rate column', width: 96, minWidth: 78, align: 'right', financial: true, filterType: 'numeric' },
+  { key: 'h40Type', label: '40 TYPE', title: 'Resize 40 foot container type', width: 72, minWidth: 58, align: 'center', filterType: 'alpha' },
+  { key: 'ft', label: 'F/T', title: 'Resize free time column', width: 66, minWidth: 52, align: 'right', filterType: 'numeric' },
+  { key: 'valid', label: 'VALID TO', title: 'Resize validity date column', width: 108, minWidth: 88, align: 'left', filterType: 'date' },
+  { key: 'rateType', label: 'TYPE', title: 'Resize rate type column', width: 84, minWidth: 64, align: 'left', filterType: 'alpha' },
+  { key: 'tt', label: 'T/T', title: 'Resize transit time column', width: 60, minWidth: 48, align: 'right', filterType: 'numeric' },
+  { key: 'routing', label: 'ROUTING', title: 'Resize routing column', width: 120, minWidth: 76, align: 'left', searchPlaceholder: 'Routing…' },
+  { key: 'remarks', label: 'REMARKS', title: 'Resize remarks column', width: 148, minWidth: 92, align: 'left', searchPlaceholder: 'Remarks…' },
+  { key: 'actions', label: 'ACTIONS', title: 'Rate actions', width: 148, minWidth: 132, align: 'center', stickyRight: true },
 ];
 
 const RATE_TABLE_DEFAULT_WIDTHS = RATE_COLUMNS.map((c) => c.width);
-const RATE_TABLE_COLUMN_WIDTHS_KEY = 'fr8x_rate_table_column_widths_v2';
+const RATE_TABLE_COLUMN_WIDTHS_KEY = 'fr8x_rate_table_column_widths_v3';
 const RATES_FONT_SIZE_KEY = 'fr8x_rates_font_size';
-const DEFAULT_RATES_FONT_SIZE = 11.5;
+const DEFAULT_RATES_FONT_SIZE = 12;
 
 type RateUserPrefs = {
   savedIds: string[];
@@ -269,11 +269,14 @@ export default function RatesPage() {
   const ratePrefsStorageKey = `fr8x_rate_prefs_${user?.uid || 'guest'}`;
   const [ratePrefs, setRatePrefs] = useState<RateUserPrefs>(EMPTY_RATE_PREFS);
   const [actionMenuRateId, setActionMenuRateId] = useState<string | null>(null);
+  const [actionMenuPos, setActionMenuPos] = useState<{ top: number; right: number } | null>(null);
   const [tagModalRate, setTagModalRate] = useState<RateItem | null>(null);
   const [newTagInput, setNewTagInput] = useState('');
   const [editingTagIndex, setEditingTagIndex] = useState<number | null>(null);
   const [editingTagValue, setEditingTagValue] = useState('');
   const [mobileDetailRate, setMobileDetailRate] = useState<RateItem | null>(null);
+  const [confirmDeleteState, setConfirmDeleteState] = useState<{ type: 'single'; rate: RateItem } | { type: 'clearAll' } | null>(null);
+  const [isDeletingRate, setIsDeletingRate] = useState(false);
   // Edit mode state for Update button
   const [editingRateId, setEditingRateId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -914,7 +917,12 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
     return filteredRates.slice(startIndex, endIndex);
   }, [filteredRates, startIndex, endIndex]);
 
-  const isRateOwnedByViewer = (rate: RateItem) => Boolean((user.uid && rate.ownerUid === user.uid) || myRateIdSet.has(rate.id));
+  const isRateOwnedByViewer = (rate: RateItem) =>
+    Boolean(
+      (user.uid && (rate.ownerUid === user.uid || rate.createdBy === user.uid)) ||
+      rate.isOwner === true ||
+      myRateIdSet.has(rate.id)
+    );
   const visibleOwnedRateIds = paginatedRates.filter(isRateOwnedByViewer).map((rate) => rate.id);
   const allVisibleOwnedRatesSelected = visibleOwnedRateIds.length > 0 && visibleOwnedRateIds.every((id) => selectedRateIdsForBulk.includes(id));
 
@@ -2018,12 +2026,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   type="button"
                   className="btn danger sm"
                   style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '4px', marginLeft: 'auto', background: 'rgba(239, 68, 68, 0.1)', color: '#dc2626', borderColor: '#fca5a5' }}
-                  onClick={() => {
-                    if (window.confirm(`Are you sure you want to permanently delete all ${myRates.length} custom rates? This cannot be undone.`)) {
-                      clearAllMyRates();
-                      handleClearForm();
-                    }
-                  }}
+                  onClick={() => setConfirmDeleteState({ type: 'clearAll' })}
                   title="Wipe all self-posted / custom rates"
                 >
                   <Trash2 size={11} style={{ marginRight: '4px', verticalAlign: '-1px' }} />
@@ -2135,6 +2138,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               <div style={{ display: 'inline-flex', background: 'var(--border-subtle, #E5E7EB)', padding: '2px', borderRadius: '6px' }}>
                 <button
                   type="button"
+                  className={`rates-active-btn ${searchMode === 'corridor' ? 'is-active' : ''}`}
+                  aria-pressed={searchMode === 'corridor'}
                   onClick={() => setSearchMode('corridor')}
                   style={{
                     padding: '4px 10px',
@@ -2156,6 +2161,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </button>
                 <button
                   type="button"
+                  className={`rates-active-btn ${searchMode === 'global' ? 'is-active' : ''}`}
+                  aria-pressed={searchMode === 'global'}
                   onClick={() => setSearchMode('global')}
                   style={{
                     padding: '4px 10px',
@@ -2228,19 +2235,21 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                   <button
                     key={mode}
                     type="button"
+                    className={`rates-active-btn ${rateDensity === mode ? 'is-active' : ''}`}
                     aria-pressed={rateDensity === mode}
                     onClick={() => handleSetRateDensity(mode)}
                     title={`${mode.charAt(0).toUpperCase() + mode.slice(1)} row density`}
                     style={{
-                      padding: '4px 7px',
-                      fontSize: '10.5px',
-                      fontWeight: rateDensity === mode ? 600 : 500,
+                      padding: '4px 8px',
+                      fontSize: '11px',
+                      fontWeight: rateDensity === mode ? 700 : 500,
                       borderRadius: '5px',
                       cursor: 'pointer',
                       textTransform: 'capitalize',
+                      whiteSpace: 'nowrap',
                     }}
                   >
-                    {mode === 'comfortable' ? 'Comf.' : mode}
+                    {mode}
                   </button>
                 ))}
               </div>
@@ -2898,13 +2907,31 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                                 title="Tag, Save, Share, History"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  setActionMenuRateId((prev) => (prev === rate.id ? null : rate.id));
+                                  if (isMenuOpen) {
+                                    setActionMenuRateId(null);
+                                    setActionMenuPos(null);
+                                    return;
+                                  }
+                                  const rect = e.currentTarget.getBoundingClientRect();
+                                  const menuHeight = 250;
+                                  const spaceBelow = window.innerHeight - rect.bottom;
+                                  const top = spaceBelow < menuHeight
+                                    ? Math.max(8, rect.top - menuHeight)
+                                    : rect.bottom + 4;
+                                  const right = Math.max(8, window.innerWidth - rect.right);
+                                  setActionMenuPos({ top, right });
+                                  setActionMenuRateId(rate.id);
                                 }}
                               >
                                 <MoreVertical size={12} />
                               </button>
                               {isMenuOpen && (
-                                <div className="rates-row-menu-popover" role="menu" onClick={(e) => e.stopPropagation()}>
+                                <div
+                                  className="rates-row-menu-popover"
+                                  role="menu"
+                                  style={actionMenuPos ? { position: 'fixed', top: `${actionMenuPos.top}px`, right: `${actionMenuPos.right}px`, zIndex: 10050 } : undefined}
+                                  onClick={(e) => e.stopPropagation()}
+                                >
                                   <button
                                     type="button"
                                     role="menuitem"
@@ -3000,12 +3027,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                                       className="danger"
                                       onClick={() => {
                                         setActionMenuRateId(null);
-                                        if (window.confirm(`Are you sure you want to delete rate ${rate.id} (${rate.carrier}: ${rate.pol} ➔ ${rate.pod})?`)) {
-                                          deleteMyRate(rate.id);
-                                          if (editingRateId === rate.id) {
-                                            handleClearForm();
-                                          }
-                                        }
+                                        setActionMenuPos(null);
+                                        setConfirmDeleteState({ type: 'single', rate });
                                       }}
                                     >
                                       <Trash2 size={12} />
@@ -3548,6 +3571,63 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           </div>
         </div>
       )}
+
+      {/* Custom Accessible Delete Confirmation Modal (replaces native window.confirm) */}
+      <Modal
+        isOpen={Boolean(confirmDeleteState)}
+        onClose={() => { if (!isDeletingRate) setConfirmDeleteState(null); }}
+        title={confirmDeleteState?.type === 'clearAll' ? 'Clear all custom i-Rates?' : 'Delete freight rate?'}
+        maxWidth="440px"
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12.5px', lineHeight: 1.5 }}>
+          {confirmDeleteState?.type === 'clearAll' ? (
+            <p style={{ margin: 0 }}>
+              Permanently remove all <strong>{myRates.length}</strong> custom i-Rates from your inventory? This action cannot be undone.
+            </p>
+          ) : confirmDeleteState?.type === 'single' ? (
+            <p style={{ margin: 0 }}>
+              Delete rate <strong>{confirmDeleteState.rate.id}</strong> ({confirmDeleteState.rate.carrier}: <strong>{confirmDeleteState.rate.pol}</strong> → <strong>{confirmDeleteState.rate.pod}</strong>)?
+            </p>
+          ) : null}
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '4px' }}>
+            <button
+              type="button"
+              className="btn secondary sm"
+              disabled={isDeletingRate}
+              onClick={() => setConfirmDeleteState(null)}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn danger sm"
+              disabled={isDeletingRate}
+              onClick={async () => {
+                if (!confirmDeleteState || isDeletingRate) return;
+                setIsDeletingRate(true);
+                try {
+                  if (confirmDeleteState.type === 'clearAll') {
+                    clearAllMyRates();
+                    handleClearForm();
+                    setConfirmDeleteState(null);
+                  } else {
+                    const target = confirmDeleteState.rate;
+                    const ok = await deleteMyRate(target.id);
+                    if (ok) {
+                      if (editingRateId === target.id) handleClearForm();
+                      setConfirmDeleteState(null);
+                    }
+                  }
+                } finally {
+                  setIsDeletingRate(false);
+                }
+              }}
+            >
+              {isDeletingRate ? 'Deleting…' : confirmDeleteState?.type === 'clearAll' ? 'Clear All' : 'Delete Rate'}
+            </button>
+          </div>
+        </div>
+      </Modal>
       </div>
     </div>
   );

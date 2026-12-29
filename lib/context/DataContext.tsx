@@ -313,7 +313,7 @@ interface DataContextType {
   loadMoreRates: () => Promise<void>;
   addMyRate: (rateData: Omit<RateItem, 'id' | 'isOwner' | 'sp'>) => Promise<boolean>;
   updateMyRate: (rateId: string, updates: Partial<RateItem>) => Promise<boolean>;
-  deleteMyRate: (rateId: string) => void;
+  deleteMyRate: (rateId: string) => Promise<boolean> | void;
   clearAllMyRates: () => void;
   bulkImportRates: (importedRates: Partial<RateItem>[], sourceFile?: File | null) => Promise<{ count: number; errors: string[] }>;
   bulkUpdateRates: (rateIds: string[], updates: Partial<RateItem>, adjustmentPercentage?: number) => Promise<void>;
@@ -2739,33 +2739,49 @@ export function DataProvider({ children }: { children: ReactNode }) {
     return true;
   };
 
-  const deleteMyRate = (rateId: string) => {
-    setMyRates((prev) => {
-      const next = prev.filter((r) => r.id !== rateId);
-      try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
-      return next;
-    });
-    setRates((prev) => {
-      const next = prev.filter((r) => r.id !== rateId);
-      try { localStorage.setItem('fr8x_rates', JSON.stringify(next)); } catch {}
-      return next;
-    });
-
-    // Server deletion; queue to offline outbox only if offline or fetch fails
+  const deleteMyRate = async (rateId: string): Promise<boolean> => {
     const activeUid = user.uid || (typeof window !== 'undefined' ? localStorage.getItem('fr8x_active_user_uid') : null);
     const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
-    if (isOnline) {
-      fetch(`/api/rates?id=${encodeURIComponent(rateId)}`, {
+
+    const removeLocally = () => {
+      setMyRates((prev) => {
+        const next = prev.filter((r) => r.id !== rateId);
+        try { localStorage.setItem('fr8x_my_rates', JSON.stringify(next)); } catch {}
+        return next;
+      });
+      setRates((prev) => {
+        const next = prev.filter((r) => r.id !== rateId);
+        try { localStorage.setItem('fr8x_rates', JSON.stringify(next)); } catch {}
+        return next;
+      });
+    };
+
+    if (!isOnline) {
+      queueAction('delete_rate', { id: rateId }, user.uid);
+      removeLocally();
+      toast(`Rate ${rateId} queued for deletion (offline).`);
+      return true;
+    }
+
+    try {
+      const response = await fetch(`/api/rates?id=${encodeURIComponent(rateId)}`, {
         method: 'DELETE',
         headers: activeUid ? { 'x-fr8x-user-uid': activeUid, 'x-fr8x-session': activeUid } : {},
-      }).catch(() => {
-        queueAction('delete_rate', { id: rateId }, user.uid);
       });
-    } else {
-      queueAction('delete_rate', { id: rateId }, user.uid);
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success !== true) {
+        const msg = result?.error || `Failed to delete rate (${response.status}).`;
+        toast(msg);
+        return false;
+      }
+      removeLocally();
+      deleteRateInDB(rateId).catch(() => {});
+      toast(`Rate ${rateId} deleted.`);
+      return true;
+    } catch (err: any) {
+      toast(err?.message || 'Network error while deleting rate. Please try again.');
+      return false;
     }
-    deleteRateInDB(rateId).catch(() => {});
-    toast(`Rate ${rateId} removed from inventory.`);
   };
 
   const clearAllMyRates = () => {

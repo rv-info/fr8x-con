@@ -9,6 +9,8 @@
 
 :root {
   color-scheme: light;
+  --font-ui: Aptos, "Segoe UI", Arial, sans-serif;
+  --font-family-primary: var(--font-ui);
 
   /* ==========================================================================
      PREMIUM ENTERPRISE MINIMALIST DESIGN SYSTEM
@@ -91,12 +93,12 @@
   --glass-blur-webkit: none;
 
   /* Typography */
-  --font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-family-headings: var(--font-family-primary);
-  --font-family-fallback: var(--font-family-primary);
-  --font: var(--font-family-primary);
+  --font-family-primary: var(--font-ui);
+  --font-family-headings: var(--font-ui);
+  --font-family-fallback: var(--font-ui);
+  --font: var(--font-ui);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --gf-font: var(--font-family-primary);
+  --gf-font: var(--font-ui);
   --gf-font-mono: var(--font-mono);
 
   /* Enterprise Typography Scale */
@@ -4925,17 +4927,17 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   color: var(--text-secondary, #475569);
 }
 
-/* Density Modes — Tight Compact (30px), Default (38px), Comfortable (48px) */
+/* Density Modes — Tight Compact (32px), Default (38px), Comfortable (46px) */
 .rates-grid[data-density="compact"] {
-  --rates-row-height: 30px;
-  --rates-cell-padding-y: 2px;
+  --rates-row-height: 32px;
+  --rates-cell-padding-y: 3px;
 }
 .rates-grid[data-density="default"] {
   --rates-row-height: 38px;
   --rates-cell-padding-y: 5px;
 }
 .rates-grid[data-density="comfortable"] {
-  --rates-row-height: 48px;
+  --rates-row-height: 46px;
   --rates-cell-padding-y: 8px;
 }
 
@@ -8906,11 +8908,9 @@ th.rates-col-filter-active {
   color: #475569;
 }
 .rates-row-menu-popover {
-  position: absolute;
-  top: calc(100% + 2px);
-  right: 0;
-  z-index: 45;
-  min-width: 170px;
+  position: fixed;
+  z-index: 10050;
+  min-width: 176px;
   background: var(--surface-primary, #FFFFFF);
   border: 1px solid #E8E8E8;
   border-radius: 6px;
@@ -8918,6 +8918,38 @@ th.rates-col-filter-active {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  font-family: var(--font-ui, Aptos, "Segoe UI", Arial, sans-serif);
+}
+
+/* Global Aptos Typography & High-Contrast Active Button Indicators */
+html,
+body,
+button,
+input,
+select,
+textarea,
+table,
+th,
+td {
+  font-family: var(--font-ui, Aptos, "Segoe UI", Arial, sans-serif);
+}
+
+html:not([data-theme='dark']) button.rates-active-btn[aria-pressed="true"],
+html:not([data-theme='dark']) button.rates-active-btn.is-active,
+html:not([data-theme='dark']) .rates-desktop-tabs .tab.active,
+html:not([data-theme='dark']) .rates-desktop-tabs .tab[aria-pressed="true"] {
+  background-color: #182230 !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme='dark'] button.rates-active-btn[aria-pressed="true"],
+html[data-theme='dark'] button.rates-active-btn.is-active,
+html[data-theme='dark'] .rates-desktop-tabs .tab.active,
+html[data-theme='dark'] .rates-desktop-tabs .tab[aria-pressed="true"] {
+  background-color: #38A8F5 !important;
+  color: #0B1018 !important;
+  font-weight: 700 !important;
 }
 .rates-row-menu-popover button {
   display: flex;
@@ -9163,4 +9195,244 @@ html[data-theme='dark'] .rates-tag-chip {
   .rates-intelligence-strip { min-height: 48px; }
   .rates-intelligence-metric { min-width: 112px; padding: 6px 9px; }
   .rates-intelligence-metric strong { font-size: 15px; }
+}
+
+/* ==========================================================================
+   FR8X ENTERPRISE MOTION & INTERACTION POLISH LAYER
+   GPU-composited (transform + opacity) only; strictly respects reduced motion.
+   ========================================================================== */
+@keyframes fr8xPopoverReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fr8xSheetSlideUp {
+  from {
+    opacity: 0.7;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fr8xFullscreenReveal {
+  from {
+    opacity: 0.85;
+    transform: scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fr8xBackdropFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fr8xFadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fr8xFadeSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fr8xFadeSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fr8xToastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fr8xValidationShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+/* Modal Backdrop Fade + Fade Scale In */
+.modalbg {
+  animation: fr8xBackdropFade 160ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+.modal {
+  animation: fr8xFadeScaleIn 180ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+
+/* Shared Right / Left Drawers (Overlay Slide + Backdrop Fade) */
+.fr8x-drawer-backdrop {
+  animation: fr8xBackdropFade 180ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+.fr8x-drawer-panel.fr8x-drawer-right {
+  animation: fr8xFadeSlideRight 240ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+.fr8x-drawer-panel.fr8x-drawer-left,
+.fr8x-m-drawer {
+  animation: fr8xFadeSlideLeft 240ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+
+/* Toast Notification Slide */
+.toast {
+  animation: fr8xToastSlideUp 200ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+
+/* Desktop Sidebar Synchronized Width Collapse / Expansion */
+.sidebar-wrapper {
+  transition: width 240ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+.sidebar-wrapper .nav a span,
+.sidebar-wrapper .nav button span,
+.sidebar-wrapper .sidefoot span {
+  transition: opacity 160ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* Opt-in Validation Shake Utility */
+.fr8x-validation-shake {
+  animation: fr8xValidationShake 280ms ease;
+}
+
+/* Anchored Popover Reveal (3-dot menu & column filter menus) */
+.rates-row-menu-popover,
+.rates-col-filter-menu {
+  transform-origin: top right;
+  animation: fr8xPopoverReveal 140ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+
+/* Mobile Sheet Slide-Up */
+.rates-mobile-sheet {
+  animation: fr8xSheetSlideUp 220ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+
+/* Fullscreen Table Reveal */
+.rates-table-expanded-overlay {
+  animation: fr8xFullscreenReveal 200ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)) both;
+}
+
+/* Consistent Tab, Segmented Control & Button Transitions */
+.tab,
+.rates-active-btn,
+.rates-mobile-tab-btn,
+[role="tab"],
+.btn,
+.ui-btn,
+.rates-icon-act,
+.rates-font-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: var(--font-ui, Aptos, "Segoe UI", Arial, sans-serif);
+  transition:
+    background-color 150ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    border-color 150ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    color 150ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
+    transform 100ms var(--ease-enter, cubic-bezier(0, 0, 0.2, 1)),
+    opacity 120ms ease;
+}
+
+.tab:active:not(:disabled),
+.rates-active-btn:active:not(:disabled),
+.rates-mobile-tab-btn:active:not(:disabled),
+.btn:active:not(:disabled),
+.ui-btn:active:not(:disabled),
+.rates-icon-act:active:not(:disabled),
+.rates-font-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Smooth Row Highlight Fade */
+.rates-compact-table tbody tr,
+.rates-compact-table tbody td {
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+/* Consistent Accessible Focus Ring for Keyboard Navigation */
+.tab:focus-visible,
+.rates-active-btn:focus-visible,
+.rates-mobile-tab-btn:focus-visible,
+.rates-icon-act:focus-visible,
+.rates-font-btn:focus-visible,
+.rates-col-filter-trigger:focus-visible {
+  outline: 2px solid #182230;
+  outline-offset: 2px;
+}
+
+html[data-theme='dark'] .tab:focus-visible,
+html[data-theme='dark'] .rates-active-btn:focus-visible,
+html[data-theme='dark'] .rates-mobile-tab-btn:focus-visible,
+html[data-theme='dark'] .rates-icon-act:focus-visible,
+html[data-theme='dark'] .rates-font-btn:focus-visible,
+html[data-theme='dark'] .rates-col-filter-trigger:focus-visible {
+  outline-color: #38A8F5;
+}
+
+/* Respect Reduced Motion Globally */
+@media (prefers-reduced-motion: reduce) {
+  .rates-row-menu-popover,
+  .rates-col-filter-menu,
+  .rates-mobile-sheet,
+  .rates-table-expanded-overlay,
+  .modalbg,
+  .modal,
+  .fr8x-drawer-backdrop,
+  .fr8x-drawer-panel,
+  .fr8x-m-drawer,
+  .toast,
+  .fr8x-validation-shake {
+    animation: none !important;
+  }
+  .tab,
+  .rates-active-btn,
+  .rates-mobile-tab-btn,
+  [role="tab"],
+  .btn,
+  .ui-btn,
+  .rates-icon-act,
+  .rates-font-btn,
+  .rates-compact-table tbody tr,
+  .rates-compact-table tbody td,
+  .sidebar-wrapper,
+  .sidebar-wrapper .nav a span,
+  .sidebar-wrapper .nav button span,
+  .sidebar-wrapper .sidefoot span {
+    transition-duration: 0.01ms !important;
+  }
 }

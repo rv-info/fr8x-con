@@ -85,6 +85,12 @@ export default function NexusPage() {
 
   const [topicReplyText, setTopicReplyText] = useState('');
   const [showNewTopicModal, setShowNewTopicModal] = useState(false);
+  const [confirmNexusDelete, setConfirmNexusDelete] = useState<
+    | { type: 'topic'; topicId: string }
+    | { type: 'reply'; topicId: string; replyId: string }
+    | null
+  >(null);
+  const [isDeletingNexus, setIsDeletingNexus] = useState(false);
   const [isNewTopicFullScreen, setIsNewTopicFullScreen] = useState(true);
   const [newTopicSubject, setNewTopicSubject] = useState('');
   const [newTopicCategory, setNewTopicCategory] = useState('Routing Strategy');
@@ -302,26 +308,11 @@ export default function NexusPage() {
       toast('Permission denied: Only the topic owner can delete this community post.');
       return;
     }
-    if (window.confirm('Are you sure you want to permanently delete this community topic?')) {
-      deleteTopic(topicId);
-      setSelectedTopic(null);
-      setIsEditingTopic(false);
-    }
+    setConfirmNexusDelete({ type: 'topic', topicId });
   };
 
   const handleDeleteTopicReply = (topicId: string, replyId: string) => {
-    if (window.confirm('Delete this reply from the thread?')) {
-      deleteTopicReply(topicId, replyId);
-      setSelectedTopic((prev) =>
-        prev
-          ? {
-              ...prev,
-              commentsCount: Math.max(0, prev.commentsCount - 1),
-              replies: prev.replies.filter((r) => r.id !== replyId),
-            }
-          : null
-      );
-    }
+    setConfirmNexusDelete({ type: 'reply', topicId, replyId });
   };
 
   const handleConfirmReport = async (e: React.FormEvent) => {
@@ -2248,6 +2239,65 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           </form>
         </Modal>
       )}
+
+      {/* Custom Accessible Delete Confirmation Modal (replaces native window.confirm) */}
+      <Modal
+        isOpen={Boolean(confirmNexusDelete)}
+        onClose={() => { if (!isDeletingNexus) setConfirmNexusDelete(null); }}
+        title={confirmNexusDelete?.type === 'topic' ? 'Delete community topic?' : 'Delete reply?'}
+        maxWidth="420px"
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12.5px', lineHeight: 1.5 }}>
+          <p style={{ margin: 0 }}>
+            {confirmNexusDelete?.type === 'topic'
+              ? 'Are you sure you want to permanently delete this community topic?'
+              : 'Delete this reply from the thread?'}
+          </p>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '4px' }}>
+            <button
+              type="button"
+              className="btn secondary sm"
+              disabled={isDeletingNexus}
+              onClick={() => setConfirmNexusDelete(null)}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn danger sm"
+              disabled={isDeletingNexus}
+              onClick={() => {
+                if (!confirmNexusDelete || isDeletingNexus) return;
+                setIsDeletingNexus(true);
+                try {
+                  if (confirmNexusDelete.type === 'topic') {
+                    deleteTopic(confirmNexusDelete.topicId);
+                    setSelectedTopic(null);
+                    setIsEditingTopic(false);
+                  } else {
+                    const { topicId, replyId } = confirmNexusDelete;
+                    deleteTopicReply(topicId, replyId);
+                    setSelectedTopic((prev) =>
+                      prev
+                        ? {
+                            ...prev,
+                            commentsCount: Math.max(0, prev.commentsCount - 1),
+                            replies: prev.replies.filter((r) => r.id !== replyId),
+                          }
+                        : null
+                    );
+                  }
+                  setConfirmNexusDelete(null);
+                } finally {
+                  setIsDeletingNexus(false);
+                }
+              }}
+            >
+              {isDeletingNexus ? 'Deleting…' : confirmNexusDelete?.type === 'topic' ? 'Delete Topic' : 'Delete Reply'}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

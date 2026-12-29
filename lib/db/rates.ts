@@ -269,14 +269,15 @@ export async function bulkSaveRates(rates: any[]): Promise<RateRow[]> {
 
 export async function deleteRate(id: string): Promise<boolean> {
   const supabase = getDbClient();
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('rates')
     .delete()
-    .eq('id', id);
+    .eq('id', id)
+    .select('id');
 
   if (error) {
     console.error('[lib/db/rates] deleteRate error:', error.message);
     throw new Error(`Failed to delete rate: ${error.message}`);
   }
-  return true;
+  return Array.isArray(data) && data.length > 0;
 }

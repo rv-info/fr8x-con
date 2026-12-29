@@ -43,6 +43,7 @@ export function Drawer({
 
   return (
     <div
+      className="fr8x-drawer-backdrop"
       onClick={(e) => e.target === e.currentTarget && onClose()}
       role="dialog"
       aria-modal="true"
@@ -58,6 +59,7 @@ export function Drawer({
       }}
     >
       <div
+        className={`fr8x-drawer-panel fr8x-drawer-${side}`}
         style={{
           width: '100%',
           maxWidth: width,
