@@ -571,13 +571,14 @@ function NetworkPageContent() {
             </span>
             <span
               style={{
-                fontSize: '12px',
+                fontSize: '11.5px',
                 fontWeight: 600,
                 padding: '2px 8px',
                 borderRadius: '4px',
                 background: 'var(--surface-secondary, #F8FAFC)',
                 color: 'var(--text-primary, #1F2937)',
                 border: '1px solid var(--border-subtle, #E5E7EB)',
+                whiteSpace: 'nowrap',
               }}
             >
               Verified Network
@@ -658,7 +659,7 @@ function NetworkPageContent() {
               padding: '6px 14px',
               borderRadius: '6px',
               background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)',
-              fontSize: '12px', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
+              fontSize: '11.5px', fontWeight: 600, lineHeight: 1, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
             }}
           >
             <Plus size={14} />
@@ -865,6 +866,8 @@ function NetworkPageContent() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '4px',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
                 }}
               >
                 <span>Browse All</span>

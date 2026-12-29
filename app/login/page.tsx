@@ -1593,15 +1593,37 @@ export default function LoginPage() {
           backdrop-filter: blur(8px);
           -webkit-backdrop-filter: blur(8px);
         }
+        .login-page-shell .login-input-field {
+          background-color: #FFFFFF !important;
+          border: 1.5px solid #94A3B8 !important;
+          color: #172B4D !important;
+          border-radius: 8px !important;
+          font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif !important;
+          font-size: 11.5px !important;
+        }
         .login-page-shell .login-input-field::placeholder {
-          color: #718096 !important;
+          color: #64748B !important;
           opacity: 1 !important;
         }
         .login-page-shell .login-input-field:focus {
           border-color: #1769AA !important;
-          box-shadow: none;
-          background-color: rgba(255, 255, 255, 0.94) !important;
+          box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.14) !important;
+          background-color: #FFFFFF !important;
           outline: none !important;
+        }
+        .login-page-shell .login-submit-btn {
+          background: #1769AA !important;
+          background-color: #1769AA !important;
+          color: #FFFFFF !important;
+          border: 1px solid #0E4D82 !important;
+          border-radius: 8px !important;
+          font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif !important;
+          font-size: 11.5px !important;
+          font-weight: 700 !important;
+        }
+        .login-page-shell .login-submit-btn:hover:not(:disabled) {
+          background: #12588F !important;
+          background-color: #12588F !important;
         }
         .login-page-shell .login-card-header,
         .login-page-shell .login-card-body,
@@ -1683,16 +1705,16 @@ export default function LoginPage() {
           .login-title { font-size: 20px !important; line-height: 1.25 !important; }
           .login-subtitle { margin-top: 3px !important; font-size: 11px !important; line-height: 1.4 !important; }
           .login-card-body .field { margin-bottom: 12px !important; }
-          .login-card-body label { font-size: 11px !important; }
+          .login-card-body label { font-size: 11.5px !important; }
           .login-input-field {
-            font-size: 13px !important;
+            font-size: 11.5px !important;
             height: 44px !important;
           }
-          .login-card-body .field > div:first-child > button { min-height: 36px; padding-inline: 6px !important; font-size: 11px !important; }
+          .login-card-body .field > div:first-child > button { min-height: 36px; padding-inline: 6px !important; font-size: 11.5px !important; }
           .login-submit-btn {
             min-height: 44px !important;
             height: 44px !important;
-            font-size: 13px !important;
+            font-size: 11.5px !important;
           }
           .login-remember-row {
             flex-direction: row !important;
