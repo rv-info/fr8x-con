@@ -1611,17 +1611,17 @@ export default function LoginPage() {
           background-color: #FFFFFF !important;
           outline: none !important;
         }
-        .login-page-shell .login-submit-btn {
+        html:not([data-theme='dark']) .login-page-shell button.login-submit-btn {
           background: #1769AA !important;
           background-color: #1769AA !important;
           color: #FFFFFF !important;
           border: 1px solid #0E4D82 !important;
           border-radius: 8px !important;
-          font-family: "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif !important;
+          font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif) !important;
           font-size: var(--fr8x-font-size, 12px) !important;
           font-weight: 700 !important;
         }
-        .login-page-shell .login-submit-btn:hover:not(:disabled) {
+        html:not([data-theme='dark']) .login-page-shell button.login-submit-btn:hover:not(:disabled) {
           background: #12588F !important;
           background-color: #12588F !important;
         }

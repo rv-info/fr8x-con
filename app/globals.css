@@ -8288,9 +8288,14 @@ html:not([data-theme='dark']) .feed-search-box input:not(:disabled) {
   box-shadow: none !important;
   transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
 }
+html:not([data-theme='dark']) .rates-corridor-field input.rates-corridor-input,
 html:not([data-theme='dark']) input.rates-corridor-input {
   border: none !important;
   background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
 }
 html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(:disabled):not([readonly]):hover,
 html:not([data-theme='dark']) select:not(:disabled):hover,
@@ -8697,8 +8702,9 @@ html:not([data-theme='dark']) button.ui-tab-glide-btn.transparent.is-selected {
   }
 }
 .rates-intelligence-strip {
-  display: flex;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
   min-height: 54px;
   background: var(--surface-primary, #fff);
   border-bottom: 1px solid var(--fr8x-outline, #e8e8e8);

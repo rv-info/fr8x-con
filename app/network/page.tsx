@@ -607,9 +607,11 @@ function NetworkPageContent() {
               fontSize: '12px',
               fontWeight: 600,
               color: 'var(--text-primary, #1F2937)',
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
             }}
           >
-            <UserCheck size={14} style={{ color: 'var(--text-primary, #1F2937)' }} />
+            <UserCheck size={14} style={{ color: 'var(--text-primary, #1F2937)', flexShrink: 0 }} />
             <span>{connections.length} Connections</span>
           </div>
 
