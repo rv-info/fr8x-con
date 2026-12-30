@@ -34,8 +34,18 @@ jobs:
       - name: Architectural & Security Quality Gates (Phases 7-14)
         run: npm test
 
-      - name: Automated Dependency Security Audit
-        run: npm audit --audit-level=critical || true
+      - name: Production Dependency Vulnerability Audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Generate CycloneDX SBOM Artifact
+        run: npm sbom --omit=dev --sbom-format cyclonedx > fr8x-sbom.cdx.json
+
+      - name: Upload SBOM Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fr8x-cyclonedx-sbom
+          path: fr8x-sbom.cdx.json
+          retention-days: 30
 
       - name: Next.js Production Build
         run: npm run build

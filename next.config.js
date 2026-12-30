@@ -155,21 +155,10 @@ const nextConfig = {
           },
         ],
       },
-      {
-        source: '/(.*)',
-        headers: [
-          {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=31536000; includeSubDomains; preload',
-          },
-          {
-            // X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and CSP
-            // are managed in middleware.ts to avoid duplicate headers on Cloudflare Workers.
-            key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
-          },
-        ],
-      },
+      // Note: Security headers (Strict-Transport-Security, Permissions-Policy,
+      // X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and CSP) are
+      // managed exclusively in middleware.ts as the single authoritative layer
+      // to avoid duplicate headers on Cloudflare Workers.
     ];
   },
 };

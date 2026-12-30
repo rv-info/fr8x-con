@@ -5,7 +5,7 @@
 // - Network-Only for ALL authenticated pages, APIs, auth tokens, rates, documents, and cross-origin requests.
 // - Controlled updates: waits for { type: 'SKIP_WAITING' } from the user-approved update banner.
 
-const CACHE_NAME = 'fr8x-cache-v7.0.0';
+const CACHE_NAME = 'fr8x-cache-v7.1.0';
 const STATIC_ASSETS = [
   '/offline.html',
   '/favicon.svg',

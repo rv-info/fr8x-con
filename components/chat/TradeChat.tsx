@@ -183,7 +183,7 @@ function SingleChatBox({
           {(contact as any)?.avatarUrl ? (
             <img src={(contact as any).avatarUrl} alt={cleanName} className="profile-img-avatar" style={{ width: '100%', height: '100%' }} />
           ) : (
-            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-primary, #26313A)', color: '#F8FAFC', fontSize: 'var(--fr8x-font-size, 12px)', fontWeight: 700 }}>
+            <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--accent-primary, #26313A)', color: '#F8FAFC', fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>
               {initials}
             </div>
           )}
@@ -222,11 +222,11 @@ function SingleChatBox({
             size={28}
           />
           <div style={{ overflow: 'hidden', minWidth: 0, flex: 1 }}>
-            <b style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 12px)', color: 'var(--fr8x-text, #1e293b)', fontWeight: 800, textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <b style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--fr8x-text, #1e293b)', fontWeight: 800, textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               <span style={{ color: 'var(--fr8x-text, #1e293b)', fontWeight: 800 }}>{cleanName}</span>
               {contact?.hasGoldenTick && <GoldenTick />}
             </b>
-            <small style={{ display: 'flex', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 12px)', color: 'var(--fr8x-muted, #475569)', fontWeight: 500, textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <small style={{ display: 'flex', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--fr8x-muted, #475569)', fontWeight: 500, textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               <PresenceDot status={contact?.presenceStatus ?? (contact?.online ? 'active' : 'away')} />
               <span>
                 {contact?.presenceStatus
@@ -344,11 +344,11 @@ function SingleChatBox({
             aria-describedby="clear-chat-description"
             style={{ width: 'min(100%, 360px)', borderRadius: 12, padding: 20, background: 'var(--surface-primary, #fff)', boxShadow: 'none' }}
           >
-            <h2 id="clear-chat-title" style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 12px)', color: 'var(--text-primary, #1f2937)' }}>Clear chat history?</h2>
-            <p id="clear-chat-description" style={{ margin: '10px 0 18px', fontSize: 'var(--fr8x-font-size, 12px)', lineHeight: 1.5, color: 'var(--text-secondary, #64748b)' }}>
+            <h2 id="clear-chat-title" style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1f2937)' }}>Clear chat history?</h2>
+            <p id="clear-chat-description" style={{ margin: '10px 0 18px', fontSize: 'var(--fr8x-font-size, 14px)', lineHeight: 1.5, color: 'var(--text-secondary, #64748b)' }}>
               This removes the conversation from your account. The other participant will keep their chat history.
             </p>
-            {clearHistoryError && <p role="alert" style={{ color: '#b91c1c', fontSize: 'var(--fr8x-font-size, 12px)' }}>{clearHistoryError}</p>}
+            {clearHistoryError && <p role="alert" style={{ color: '#b91c1c', fontSize: 'var(--fr8x-font-size, 14px)' }}>{clearHistoryError}</p>}
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
               <button ref={cancelClearButtonRef} type="button" disabled={isClearingHistory} onClick={() => setConfirmClearHistory(false)} style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: '1px solid var(--border-interactive, #cbd5e1)', background: 'transparent', cursor: 'pointer' }}>Cancel</button>
               <button type="button" disabled={isClearingHistory} onClick={handleClearHistory} style={{ minHeight: 40, padding: '0 14px', borderRadius: 8, border: 0, background: '#b91c1c', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>{isClearingHistory ? 'Clearing…' : 'Clear history'}</button>
@@ -360,11 +360,11 @@ function SingleChatBox({
       {/* Linked Freight Record Context Bar */}
       {contact?.contextRecord && (
         <div className="freightcontextbar">
-          <span style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 12px)', color: 'var(--text-primary, #1F2937)' }}>
+          <span style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}>
             <ShieldCheck size={12} color="var(--accent-primary, #006B68)" />
             <span>Trade Context</span>
           </span>
-          <span className="conttitle" style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 'min(240px, 55vw)', fontSize: 'var(--fr8x-font-size, 12px)', color: 'var(--text-secondary, #64748B)' }}>
+          <span className="conttitle" style={{ fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: 'min(240px, 55vw)', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)' }}>
             {contact.contextRecord.title || 'Direct Freight Discussion'}
           </span>
         </div>
@@ -375,7 +375,7 @@ function SingleChatBox({
         {isLoadingHistory && messages.length === 0 ? (
           <OrbLoader variant="section" message="Loading conversation history…" delayMs={180} />
         ) : messages.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '20px 10px', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 12px)' }}>
+          <div style={{ textAlign: 'center', padding: '20px 10px', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 14px)' }}>
             No messages yet. Send a trade message to start negotiation.
           </div>
         ) : (
@@ -403,7 +403,7 @@ function SingleChatBox({
                           background: 'transparent',
                           color: '#B91C1C',
                           fontWeight: 700,
-                          fontSize: 'var(--fr8x-font-size, 12px)',
+                          fontSize: 'var(--fr8x-font-size, 14px)',
                           cursor: 'pointer',
                           padding: 0,
                         }}
@@ -453,7 +453,7 @@ function SingleChatBox({
               </React.Fragment>
             ))}
             {isPeerTyping && (
-              <div style={{ fontSize: 'var(--fr8x-font-size, 12px)', color: 'var(--text-secondary, #64748B)', fontStyle: 'italic', padding: '2px 4px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)', fontStyle: 'italic', padding: '2px 4px' }}>
                 {cleanName} is typing…
               </div>
             )}
@@ -583,8 +583,8 @@ export function TradeChat() {
           <div className="chathead" style={{ padding: '12px 14px' }}>
             <MessagesSquare size={18} />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <b style={{ color: 'var(--fr8x-text, #1e293b)', fontSize: 'var(--fr8x-font-size, 12px)', fontWeight: 800 }}>Nexus Direct Chat</b>
-              <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 12px)', color: 'var(--fr8x-muted, #475569)', fontWeight: 500 }}>
+              <b style={{ color: 'var(--fr8x-text, #1e293b)', fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 800 }}>Nexus Direct Chat</b>
+              <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--fr8x-muted, #475569)', fontWeight: 500 }}>
                 {connectionState === 'CONNECTED'
                   ? 'WebSocket Realtime Connected'
                   : connectionState === 'CONNECTING'
@@ -628,7 +628,7 @@ export function TradeChat() {
 
           <div className="chatbody" style={{ maxHeight: '320px', overflowY: 'auto' }}>
             {filteredContacts.length === 0 ? (
-              <div style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 12px)' }}>
+              <div style={{ padding: '24px 12px', textAlign: 'center', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 14px)' }}>
                 No matching verified contacts.
               </div>
             ) : (
@@ -682,7 +682,7 @@ export function TradeChat() {
                         <span
                           style={{
                             display: 'inline-block',
-                            fontSize: 'var(--fr8x-font-size, 12px)',
+                            fontSize: 'var(--fr8x-font-size, 14px)',
                             color: 'var(--accent-primary, #006B68)',
                             background: 'var(--surface-secondary, #F8FAFC)',
                             border: '1px solid var(--border-subtle, #E5E7EB)',

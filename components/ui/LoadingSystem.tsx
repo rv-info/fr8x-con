@@ -330,7 +330,7 @@ export function Fr8xBlockingLoaderOverlay({
       className="fr8x-loader-overlay-fixed"
       style={{
         fontFamily: 'var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif)',
-        fontSize: 'var(--fr8x-font-size, 12px)',
+        fontSize: 'var(--fr8x-font-size, 14px)',
         lineHeight: 1.4,
         ...(darkBackdrop
           ? { background: 'linear-gradient(135deg, #090d16 0%, #111827 100%)', color: '#1F2937' }

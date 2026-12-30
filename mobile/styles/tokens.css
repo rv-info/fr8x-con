@@ -31,18 +31,18 @@
     --m-warning-bg: #FFFFFF;
 
     /* Mandatory Mobile Typography Scale — Calibri Light 9px */
-    --m-h1-size: 9px;
-    --m-h2-size: 9px;
-    --m-h3-size: 9px;
-    --m-body-size: 9px;
-    --m-kpi-size: 9px;
-    --m-label-size: 9px;
-    --m-input-size: 9px;
-    --m-btn-size: 9px;
-    --m-table-size: 9px;
-    --m-badge-size: 9px;
-    --m-help-size: 9px;
-    --m-meta-size: 9px;
+    --m-h1-size: 11px;
+    --m-h2-size: 11px;
+    --m-h3-size: 11px;
+    --m-body-size: 11px;
+    --m-kpi-size: 11px;
+    --m-label-size: 11px;
+    --m-input-size: 11px;
+    --m-btn-size: 11px;
+    --m-table-size: 11px;
+    --m-badge-size: 11px;
+    --m-help-size: 11px;
+    --m-meta-size: 11px;
 
     /* Radii & Compact Chrome Spacing */
     --m-radius-sm: 6px;

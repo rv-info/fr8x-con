@@ -519,6 +519,9 @@ export function RichPostEditor({
           background: 'var(--surface-elevated, #F8FAFC)',
           borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
           flexWrap: 'wrap',
+          maxWidth: '100%',
+          overflowX: 'auto',
+          boxSizing: 'border-box',
           userSelect: 'none',
         }}
       >

@@ -227,7 +227,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
     return () => window.removeEventListener(CONNECTIONS_CHANGED_EVENT, handleConnChange);
   }, []);
 
-  // Debounced search for people & companies from server APIs
+  // Debounced search with AbortController cancellation for people & companies
   useEffect(() => {
     const q = globalSearchQuery.trim();
     if (q.length < 2) {
@@ -238,15 +238,16 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
     }
 
     let isMounted = true;
+    const controller = new AbortController();
     setIsSearchingRemote(true);
     const timer = setTimeout(async () => {
       try {
         const [peopleRes, compRes] = await Promise.allSettled([
-          fetch(`/api/people/search?q=${encodeURIComponent(q)}&limit=10`),
-          fetch(`/api/companies/search?q=${encodeURIComponent(q)}`),
+          fetch(`/api/people/search?q=${encodeURIComponent(q)}&limit=10`, { signal: controller.signal }),
+          fetch(`/api/companies/search?q=${encodeURIComponent(q)}`, { signal: controller.signal }),
         ]);
 
-        if (isMounted) {
+        if (isMounted && !controller.signal.aborted) {
           if (peopleRes.status === 'fulfilled' && peopleRes.value.ok) {
             const pData = await peopleRes.value.json();
             if (pData.success && Array.isArray(pData.data)) {
@@ -261,14 +262,16 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
           }
         }
       } catch {
+        // Ignore expected AbortError on rapid typing
       } finally {
-        if (isMounted) setIsSearchingRemote(false);
+        if (isMounted && !controller.signal.aborted) setIsSearchingRemote(false);
       }
-    }, 250);
+    }, 280);
 
     return () => {
       isMounted = false;
       clearTimeout(timer);
+      controller.abort();
     };
   }, [globalSearchQuery]);
 

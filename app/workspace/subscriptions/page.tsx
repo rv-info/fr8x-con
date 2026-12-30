@@ -301,11 +301,11 @@ export default function WorkspaceSubscriptionsPage() {
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', width: '100%', justifyContent: 'flex-start' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', width: '100%', maxWidth: '100%', justifyContent: 'flex-start' }}>
           <span className="badge blue" style={{ fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}>
             Active Plan: {(user?.plan || 'trial').toUpperCase()}
           </span>
-          <div style={{ display: 'inline-flex', background: 'var(--surface-recessed, #F1F5F9)', padding: '3px', borderRadius: '8px', border: '1px solid var(--border-default, #E2E8F0)', flexShrink: 0 }}>
+          <div style={{ display: 'inline-flex', flexWrap: 'wrap', maxWidth: '100%', background: 'var(--surface-recessed, #F1F5F9)', padding: '3px', borderRadius: '8px', border: '1px solid var(--border-default, #E2E8F0)' }}>
             <button
               type="button"
               onClick={() => setBillingCycle('monthly')}

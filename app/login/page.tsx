@@ -1599,7 +1599,7 @@ export default function LoginPage() {
           color: #172B4D !important;
           border-radius: 8px !important;
           font-family: "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif !important;
-          font-size: var(--fr8x-font-size, 12px) !important;
+          font-size: var(--fr8x-font-size, 14px) !important;
         }
         .login-page-shell .login-input-field::placeholder {
           color: #64748B !important;
@@ -1618,7 +1618,7 @@ export default function LoginPage() {
           border: 1px solid #0E4D82 !important;
           border-radius: 8px !important;
           font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif) !important;
-          font-size: var(--fr8x-font-size, 12px) !important;
+          font-size: var(--fr8x-font-size, 14px) !important;
           font-weight: 700 !important;
         }
         html:not([data-theme='dark']) .login-page-shell button.login-submit-btn:hover:not(:disabled) {
@@ -1705,16 +1705,16 @@ export default function LoginPage() {
           .login-title { font-size: 20px !important; line-height: 1.25 !important; }
           .login-subtitle { margin-top: 3px !important; font-size: 11px !important; line-height: 1.4 !important; }
           .login-card-body .field { margin-bottom: 12px !important; }
-          .login-card-body label { font-size: var(--fr8x-font-size, 12px) !important; }
+          .login-card-body label { font-size: var(--fr8x-font-size, 14px) !important; }
           .login-input-field {
-            font-size: var(--fr8x-font-size, 12px) !important;
+            font-size: var(--fr8x-font-size, 14px) !important;
             height: 44px !important;
           }
-          .login-card-body .field > div:first-child > button { min-height: 36px; padding-inline: 6px !important; font-size: var(--fr8x-font-size, 12px) !important; }
+          .login-card-body .field > div:first-child > button { min-height: 36px; padding-inline: 6px !important; font-size: var(--fr8x-font-size, 14px) !important; }
           .login-submit-btn {
             min-height: 44px !important;
             height: 44px !important;
-            font-size: var(--fr8x-font-size, 12px) !important;
+            font-size: var(--fr8x-font-size, 14px) !important;
           }
           .login-remember-row {
             flex-direction: row !important;

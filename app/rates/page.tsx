@@ -155,7 +155,7 @@ const RATE_COLUMNS: RateColumnDef[] = [
 const RATE_TABLE_DEFAULT_WIDTHS = RATE_COLUMNS.map((c) => c.width);
 const RATE_TABLE_COLUMN_WIDTHS_KEY = 'fr8x_rate_table_column_widths_v5';
 const RATES_FONT_SIZE_KEY = 'fr8x_rates_font_size';
-const DEFAULT_RATES_FONT_SIZE = 12;
+const DEFAULT_RATES_FONT_SIZE = 14;
 
 const CANONICAL_CARRIER_NAMES: Record<string, string> = {
   MAE: 'MAERSK',
@@ -2445,7 +2445,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           <div
             className="rates-desktop-table-container rates-grid"
             data-density={rateDensity}
-            style={{ '--rates-font-size': 'var(--fr8x-font-size, 11.5px)' } as React.CSSProperties}
+            style={{ '--rates-font-size': 'var(--fr8x-font-size, 14px)' } as React.CSSProperties}
           >
 
           {/* Full-width rates table fitting screen wide without text wrap */}

@@ -375,7 +375,7 @@
   .fr8x-m-search-input {
     flex: 1;
     min-height: 38px;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     border: none;
     outline: none;
     background: transparent;
@@ -448,7 +448,7 @@
   }
 
   [data-fr8x-mobile-root="true"] textarea {
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     min-height: 68px;
     padding: 8px 10px !important;
     max-width: 100% !important;
@@ -595,7 +595,7 @@
     min-height: 30px !important;
     height: 30px !important;
     padding: 0 10px !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     border-radius: 7px !important;
   }
 
@@ -746,7 +746,7 @@
   }
 
   [data-fr8x-mobile-shell="true"] .singlechatwindow .compose textarea {
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     min-height: 40px !important;
   }
 
@@ -806,9 +806,9 @@
     line-height: 1.3 !important;
   }
 
-  [data-fr8x-mobile-root="true"] h1 { font-size: var(--fr8x-font-size, 9px) !important; line-height: 1.25 !important; }
+  [data-fr8x-mobile-root="true"] h1 { font-size: var(--fr8x-font-size, 11px) !important; line-height: 1.25 !important; }
   [data-fr8x-mobile-root="true"] h2 { font-size: 12.5px !important; line-height: 1.3 !important; }
-  [data-fr8x-mobile-root="true"] h3 { font-size: var(--fr8x-font-size, 9px) !important; line-height: 1.3 !important; }
+  [data-fr8x-mobile-root="true"] h3 { font-size: var(--fr8x-font-size, 11px) !important; line-height: 1.3 !important; }
 
   /* Reset the previous blanket flex-wrap rule. Only intentional toolbars wrap. */
   [data-fr8x-mobile-root="true"] .view div[style*="display: flex"] {
@@ -859,7 +859,7 @@
   [data-fr8x-mobile-root="true"] .tablewrap td,
   [data-fr8x-mobile-root="true"] .ui-table td {
     padding: 5px 7px !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     line-height: 1.25 !important;
     white-space: nowrap !important;
     vertical-align: middle !important;
@@ -892,7 +892,7 @@
     height: auto !important;
     padding: 6px 10px !important;
     gap: 6px !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     white-space: nowrap !important;
     justify-content: space-between !important;
     width: 100% !important;
@@ -1065,7 +1065,7 @@
   [data-fr8x-mobile-root="true"] .mobile-rate-price-val {
     margin-top: 3px !important;
     color: #333333 !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     line-height: 1.15 !important;
     font-weight: 700 !important;
     white-space: nowrap !important;
@@ -1136,7 +1136,7 @@
   [data-fr8x-mobile-root="true"] .mobile-editor-toggle-btn {
     min-height: 32px !important;
     align-self: flex-start !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
   }
 }
 
@@ -1181,7 +1181,7 @@
     text-align: left !important;
     width: 100% !important;
     font-weight: 700 !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     text-transform: uppercase !important;
     letter-spacing: 0.02em !important;
     color: var(--text-primary, #182230) !important;
@@ -1191,7 +1191,7 @@
     align-self: flex-start !important;
     text-align: left !important;
     width: 100% !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     color: var(--text-secondary, #64748B) !important;
     line-height: 1.25 !important;
   }
@@ -1199,7 +1199,7 @@
     align-self: flex-start !important;
     text-align: left !important;
     width: 100% !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     font-weight: 700 !important;
     font-variant-numeric: tabular-nums !important;
     color: var(--text-primary, #182230) !important;
@@ -1231,7 +1231,7 @@
     border: 1px solid var(--m-border, #E2E8F0) !important;
     background: var(--m-surface, #FFFFFF) !important;
     color: var(--text-primary, #182230) !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     font-weight: 500 !important;
     box-sizing: border-box !important;
   }
@@ -1266,7 +1266,7 @@
     border: 1px solid var(--m-border, #E2E8F0) !important;
     background: var(--m-surface, #FFFFFF) !important;
     color: var(--text-primary, #182230) !important;
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
     font-weight: 500 !important;
   }
   [data-fr8x-mobile-root="true"] .rates-mobile-tabs-scroll > button.active {
@@ -1324,6 +1324,16 @@
   [data-fr8x-mobile-root="true"] .fr8x-m-main,
   [data-fr8x-mobile-root="true"] .view {
     padding-bottom: calc(var(--mobile-nav-height, 60px) + env(safe-area-inset-bottom, 0px) + 28px) !important;
+  }
+
+  /* Preserve right-side icon/toggle clearance on register inputs on mobile */
+  [data-fr8x-mobile-root="true"] input.reg-input[type="password"],
+  [data-fr8x-mobile-root="true"] input.reg-input[placeholder*="company" i],
+  input.reg-input[type="password"] {
+    padding-right: 52px !important;
+  }
+  input.reg-input[placeholder*="company" i] {
+    padding-right: 40px !important;
   }
 
   /* Keep controlled horizontal scroll for non-Rates mobile-tabs */
@@ -1438,6 +1448,6 @@
   [data-fr8x-mobile-root="true"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
   [data-fr8x-mobile-root="true"] textarea,
   [data-fr8x-mobile-root="true"] select {
-    font-size: var(--fr8x-font-size, 9px) !important;
+    font-size: var(--fr8x-font-size, 11px) !important;
   }
 }

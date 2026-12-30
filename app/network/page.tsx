@@ -594,7 +594,7 @@ function NetworkPageContent() {
         </div>
 
         {/* Quick Workspace Stats */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', maxWidth: '100%', minWidth: 0 }}>
           <div
             style={{
               display: 'flex',
