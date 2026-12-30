@@ -146,6 +146,18 @@ export function PwaLifecycleHost() {
     } catch {}
   };
 
+  // Auto-hide install banner after 1 minute (60s) of display so it does not keep nagging
+  useEffect(() => {
+    if (!installPrompt || isInstalled || installDismissed) return;
+    const timer = window.setTimeout(() => {
+      setInstallDismissed(true);
+      try {
+        window.localStorage.setItem(PWA_DISMISS_DATE_KEY, getTodayKey());
+      } catch {}
+    }, 60_000);
+    return () => window.clearTimeout(timer);
+  }, [installPrompt, isInstalled, installDismissed]);
+
   const applyUpdate = () => {
     if (!waitingWorker) return;
     waitingWorker.postMessage({ type: 'SKIP_WAITING' });

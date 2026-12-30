@@ -1201,7 +1201,7 @@ export default function LoginPage() {
 
             {resetStep === 'request' ? (
               <form onSubmit={handleRequestResetOtp} style={{ padding: '16px' }} className="space-y-3">
-                <p style={{ fontSize: '11.5px', color: 'var(--mut)', margin: 0, lineHeight: 1.4 }}>
+                <p style={{ fontSize: '12px', color: 'var(--mut)', margin: 0, lineHeight: 1.4 }}>
                   Enter your registered corporate email. A secure 6-digit password reset OTP will be dispatched from the server.
                 </p>
 
@@ -1263,7 +1263,7 @@ export default function LoginPage() {
                     background: 'var(--surface-secondary, #F9FAFB)',
                     border: '1px solid var(--border-default, #D9DEE5)',
                     borderRadius: '6px',
-                    fontSize: '11.5px',
+                    fontSize: '12px',
                     color: 'var(--accent-primary, #006B68)',
                     display: 'flex',
                     alignItems: 'center',
@@ -1598,8 +1598,8 @@ export default function LoginPage() {
           border: 1.5px solid #94A3B8 !important;
           color: #172B4D !important;
           border-radius: 8px !important;
-          font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif !important;
-          font-size: 11.5px !important;
+          font-family: "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif !important;
+          font-size: var(--fr8x-font-size, 12px) !important;
         }
         .login-page-shell .login-input-field::placeholder {
           color: #64748B !important;
@@ -1617,8 +1617,8 @@ export default function LoginPage() {
           color: #FFFFFF !important;
           border: 1px solid #0E4D82 !important;
           border-radius: 8px !important;
-          font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif !important;
-          font-size: 11.5px !important;
+          font-family: "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif !important;
+          font-size: var(--fr8x-font-size, 12px) !important;
           font-weight: 700 !important;
         }
         .login-page-shell .login-submit-btn:hover:not(:disabled) {
@@ -1705,16 +1705,16 @@ export default function LoginPage() {
           .login-title { font-size: 20px !important; line-height: 1.25 !important; }
           .login-subtitle { margin-top: 3px !important; font-size: 11px !important; line-height: 1.4 !important; }
           .login-card-body .field { margin-bottom: 12px !important; }
-          .login-card-body label { font-size: 11.5px !important; }
+          .login-card-body label { font-size: var(--fr8x-font-size, 12px) !important; }
           .login-input-field {
-            font-size: 11.5px !important;
+            font-size: var(--fr8x-font-size, 12px) !important;
             height: 44px !important;
           }
-          .login-card-body .field > div:first-child > button { min-height: 36px; padding-inline: 6px !important; font-size: 11.5px !important; }
+          .login-card-body .field > div:first-child > button { min-height: 36px; padding-inline: 6px !important; font-size: var(--fr8x-font-size, 12px) !important; }
           .login-submit-btn {
             min-height: 44px !important;
             height: 44px !important;
-            font-size: 11.5px !important;
+            font-size: var(--fr8x-font-size, 12px) !important;
           }
           .login-remember-row {
             flex-direction: row !important;

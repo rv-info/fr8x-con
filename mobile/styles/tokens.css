@@ -6,7 +6,7 @@
 
 @media (max-width: 900px) {
   :root {
-    --m-font-sans: 'Calibri', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --m-font-sans: "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif;
     --m-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
     /* Color System — Strict Pure-White Minimalist Enterprise Theme */
@@ -30,19 +30,19 @@
     --m-warning: #854D0E;
     --m-warning-bg: #FFFFFF;
 
-    /* High-Density Enterprise Mobile Typography Scale */
-    --m-h1-size: 14px;
-    --m-h2-size: 12.5px;
-    --m-h3-size: 11.5px;
-    --m-body-size: 11.5px;
-    --m-kpi-size: 16px;
-    --m-label-size: 10px;
-    --m-input-size: 12px;
-    --m-btn-size: 10.5px;
-    --m-table-size: 10.5px;
+    /* Mandatory Mobile Typography Scale — Calibri Light 9px */
+    --m-h1-size: 9px;
+    --m-h2-size: 9px;
+    --m-h3-size: 9px;
+    --m-body-size: 9px;
+    --m-kpi-size: 9px;
+    --m-label-size: 9px;
+    --m-input-size: 9px;
+    --m-btn-size: 9px;
+    --m-table-size: 9px;
     --m-badge-size: 9px;
-    --m-help-size: 10.5px;
-    --m-meta-size: 9.5px;
+    --m-help-size: 9px;
+    --m-meta-size: 9px;
 
     /* Radii & Compact Chrome Spacing */
     --m-radius-sm: 6px;

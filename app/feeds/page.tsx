@@ -1427,17 +1427,17 @@ export default function FeedsPage() {
       <aside className="feed-left-rail desktop-only">
         <div className="card" style={{ marginBottom: '12px', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden' }}>
           <div style={{ padding: '12px 14px', textAlign: 'center', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--surface-primary, #FFFFFF)' }}>
-            <div style={{ margin: '0 auto 6px', display: 'flex', justifyContent: 'center' }}>
-              <UserAvatar user={user} size={56} />
+            <div style={{ margin: '0 auto 8px', display: 'flex', justifyContent: 'center' }}>
+              <UserAvatar user={user} size={76} />
             </div>
-            <b style={{ fontSize: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', color: 'var(--text-primary, #1F2937)' }}>
+            <b style={{ fontSize: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', color: 'var(--text-primary, #1F2937)' }}>
               {user.displayName}
               {user.hasGoldenTick && <GoldenTick size={14} />}
             </b>
-            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11px', display: 'block', marginTop: '2px' }}>
+            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '12px', display: 'block', marginTop: '2px' }}>
               {user.designation}
             </small>
-            <small style={{ color: 'var(--text-primary, #1F2937)', fontSize: '11px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', marginTop: '2px' }}>
+            <small style={{ color: 'var(--text-primary, #1F2937)', fontSize: '12px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', marginTop: '2px' }}>
               {user.companyLogoUrl && (
                 <img
                   src={user.companyLogoUrl}
@@ -1637,8 +1637,8 @@ export default function FeedsPage() {
                   style={{
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '8px',
-                    padding: '6px 8px',
+                    gap: '10px',
+                    padding: '8px 10px',
                     borderRadius: '6px',
                     border: '1px solid var(--border-subtle, #E5E7EB)',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -1650,7 +1650,7 @@ export default function FeedsPage() {
                       avatarUrl={(contact as any).avatarUrl}
                       companyLogoUrl={(contact as any).companyLogoUrl}
                       companyName={contact.company}
-                      size={28}
+                      size={38}
                     />
                     {contact.isOnline && (
                       <span
@@ -1674,7 +1674,7 @@ export default function FeedsPage() {
                       <span
                         onClick={() => setSelectedProfileName(contact.name)}
                         style={{
-                          fontSize: '11px',
+                          fontSize: '12px',
                           fontWeight: 700,
                           color: 'var(--text-primary, #1F2937)',
                           overflow: 'hidden',
@@ -1889,8 +1889,8 @@ export default function FeedsPage() {
 
         {/* Compact Post Composer immediately below navigation (eliminates large blank space) */}
         <div className="card compose-card" style={{ marginBottom: '12px', padding: '12px 14px' }}>
-          <div className="compose-top">
-            <UserAvatar user={user} size={36} />
+          <div className="compose-top" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <UserAvatar user={user} size={48} style={{ flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                 <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--fr8x-text)' }}>

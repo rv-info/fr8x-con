@@ -88,7 +88,7 @@ export function Drawer({
             {subtitle && (
               <div
                 style={{
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 12px)',
                   fontWeight: 600,
                   letterSpacing: '0.06em',
                   textTransform: 'uppercase',
@@ -102,7 +102,7 @@ export function Drawer({
             <h3
               style={{
                 margin: 0,
-                fontSize: '15px',
+                fontSize: 'var(--fr8x-font-size, 12px)',
                 fontWeight: 600,
                 color: 'var(--text-primary, #111827)',
               }}

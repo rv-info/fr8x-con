@@ -842,7 +842,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     </div>
                   </div>
 
-                  <div style={{ padding: '16px 14px 6px', fontSize: '11.5px', color: 'var(--text-secondary, #68778A)', textAlign: 'center' }}>
+                  <div style={{ padding: '16px 14px 6px', fontSize: '12px', color: 'var(--text-secondary, #68778A)', textAlign: 'center' }}>
                     Type at least 2 characters to search across People, Companies, Rates, Auctions, Jobs & Discussions
                   </div>
                 </div>
@@ -851,7 +851,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   <Search size={26} style={{ display: 'block', margin: '0 auto 10px', opacity: 0.45, color: 'var(--accent-primary, #1769AA)' }} />
                   <b style={{ color: 'var(--text-primary, #243447)', fontSize: '13px' }}>No records matching &ldquo;{globalSearchQuery}&rdquo;</b>
                   <br />
-                  <small style={{ fontSize: '11.5px', color: 'var(--text-secondary, #68778A)', display: 'block', marginTop: '4px' }}>
+                  <small style={{ fontSize: '12px', color: 'var(--text-secondary, #68778A)', display: 'block', marginTop: '4px' }}>
                     Try searching by Person Name, Company, Port UN/LOCODE (INNSA, NLRTM), Ocean Carrier, or Job Title.
                   </small>
                 </div>
@@ -1350,7 +1350,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
               <NavigationIcon name="search" size={13} style={{ color: 'var(--text-secondary, #68778A)', flexShrink: 0 }} />
               <span className="search-text" style={{ color: 'var(--text-secondary, #68778A)' }}>Search…</span>
             </div>
-            <kbd className="search-kbd desktop-only" style={{ fontSize: '11.5px', fontWeight: 600, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-default, #E5EAF0)', borderRadius: '4px', padding: '2px 5px', color: 'var(--text-secondary, #68778A)', lineHeight: 1 }}>Ctrl+K</kbd>
+            <kbd className="search-kbd desktop-only" style={{ fontSize: '12px', fontWeight: 600, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-default, #E5EAF0)', borderRadius: '4px', padding: '2px 5px', color: 'var(--text-secondary, #68778A)', lineHeight: 1 }}>Ctrl+K</kbd>
           </button>
         </div>
 
@@ -1644,7 +1644,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           border: 'none',
                           borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
                           cursor: 'pointer',
-                          fontSize: '11.5px',
+                          fontSize: '12px',
                           color: 'var(--text-primary, #243447)',
                           transition: 'background-color 0.1s ease',
                         }}
@@ -1996,7 +1996,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   borderRadius: '999px',
                   background: '#1769AA',
                   color: '#FFFFFF',
-                  fontSize: '11.5px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -2324,7 +2324,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           <b style={{ color: 'var(--text-primary, #243447)', fontSize: '13px', display: 'block', marginBottom: '2px' }}>
                             {selectedNotifCategory ? `No ${selectedNotifCategory} notifications` : 'No notifications yet'}
                           </b>
-                          <span style={{ fontSize: '11.5px', color: 'var(--text-secondary, #68778A)' }}>
+                          <span style={{ fontSize: '12px', color: 'var(--text-secondary, #68778A)' }}>
                             You&apos;re completely up to date with tenders, rates, and messages.
                           </span>
                         </div>
@@ -2343,7 +2343,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                             {categoryMap[n.category]?.icon}
                           </span>
                           <div style={{ flex: 1, minWidth: 0 }}>
-                            <b style={{ fontSize: '11.5px', display: 'block', color: 'var(--text-primary, #243447)' }}>{n.title}</b>
+                            <b style={{ fontSize: '12px', display: 'block', color: 'var(--text-primary, #243447)' }}>{n.title}</b>
                             <p style={{ fontSize: '11px', color: 'var(--text-secondary, #68778A)', margin: '2px 0 0', lineHeight: '1.4' }}>{n.desc}</p>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px' }}>
                               <small style={{ fontSize: '11px', color: 'var(--text-secondary, #68778A)' }}>{n.time}</small>
@@ -2382,7 +2382,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   <Link
                     href="/notifications"
                     onClick={() => setShowNotifications(false)}
-                    style={{ fontSize: '11.5px', color: 'var(--accent-primary, #1769AA)', fontWeight: 700, textDecoration: 'none' }}
+                    style={{ fontSize: '12px', color: 'var(--accent-primary, #1769AA)', fontWeight: 700, textDecoration: 'none' }}
                   >
                     Open Notification Center →
                   </Link>

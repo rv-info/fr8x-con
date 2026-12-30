@@ -9,8 +9,8 @@
 
 :root {
   color-scheme: light;
-  --fr8x-font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
-  --fr8x-font-size: 11.5px;
+  --fr8x-font-family: "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  --fr8x-font-size: 12px;
   --fr8x-line-height: 1.4;
   --font-ui: var(--fr8x-font-family);
   --font-family-primary: var(--fr8x-font-family);
@@ -390,15 +390,15 @@ html {
 /* Tablet */
 @media (min-width: 768px) and (max-width: 1023px) {
   html {
-    font-size: var(--fr8x-font-size, 11.5px);
+    font-size: var(--fr8x-font-size, 12px);
   }
 }
 
 body {
   background: #FFFFFF !important;
   background-color: #FFFFFF !important;
-  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 12px);
   line-height: var(--fr8x-line-height, 1.4);
   font-weight: var(--weight-regular, 400);
   color: #333333 !important;
@@ -407,8 +407,8 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 12px);
   color: #333333;
   letter-spacing: -0.01em;
 }
@@ -511,7 +511,7 @@ select,
   background-color: #FFFFFF !important;
   color: #333333 !important;
   border-radius: 8px !important;
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   
   transition: border-color 0.18s ease;
 }
@@ -1598,7 +1598,7 @@ img.profile-img-avatar,
 .btn.sm {
   height: var(--control-height-sm);
   padding: 0 10px;
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   border-radius: 4px !important;
 }
 
@@ -1671,7 +1671,7 @@ img.profile-img-avatar,
 
 .field label {
   display: block;
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   font-weight: var(--weight-medium);
   color: #333333;
   margin-bottom: 3px;
@@ -1736,7 +1736,7 @@ textarea.input {
   line-height: 28px !important;
   border-radius: 6px !important;
   font-weight: 600 !important;
-  font-size: 11.5px;
+  font-size: 12px;
   font-family: inherit !important;
   cursor: pointer !important;
   transition: all 0.15s ease !important;
@@ -1890,7 +1890,7 @@ textarea.input {
   border-collapse: collapse;
   width: 100%;
   min-width: 860px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .table th {
@@ -1901,7 +1901,7 @@ textarea.input {
   padding: var(--cell-padding);
   text-align: left;
   text-transform: uppercase;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   border-bottom: 1px solid #E8E8E8;
   font-weight: 700;
@@ -1918,7 +1918,7 @@ textarea.input {
   white-space: nowrap;
   color: #333333;
   background: #FFFFFF;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .table td:last-child {
@@ -2037,7 +2037,7 @@ textarea.input {
   border: 1px solid #E8E8E8 !important;
   background: #FFFFFF !important;
   color: #666666 !important;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600 !important;
   padding: 5px 10px !important;
   border-radius: 6px !important;
@@ -2560,7 +2560,7 @@ textarea.input {
   border-bottom: 1px solid #E8E8E8;
   background: #FFFFFF;
 }
-.modalhead b { font-size: 13px; color: #333333; }
+.modalhead b { font-size: var(--fr8x-font-size, 12px); color: #333333; }
 
 .modalbody {
   padding: 16px;
@@ -2755,7 +2755,7 @@ textarea.input {
   padding: 10px 12px;
 }
 .chathead b {
-  font-size: 13px;
+  font-size: var(--fr8x-font-size, 12px);
   font-weight: 700;
   color: #333333;
 }
@@ -2765,7 +2765,7 @@ textarea.input {
 }
 .chathead small {
   display: block;
-  font-size: 13px;
+  font-size: var(--fr8x-font-size, 12px);
   color: #666666;
   font-weight: 500;
 }
@@ -2922,7 +2922,7 @@ textarea.input {
   border-radius: 12px !important;
   background: #FFFFFF !important;
   color: #333333 !important;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600 !important;
   padding: 4px 10px !important;
   cursor: pointer !important;
@@ -3716,7 +3716,7 @@ small, .secondary-text, .meta-text, .caption, .helper-text,
   min-height: 34px !important;
   width: 100% !important;
   padding: 0 10px !important;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600 !important;
   color: #333333 !important;
   border-radius: 6px !important;
@@ -4368,7 +4368,7 @@ small, .secondary-text, .meta-text, .caption, .helper-text,
   border-radius: 6px !important;
   padding: 0 12px !important;
   height: 30px !important;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600 !important;
   cursor: pointer !important;
   user-select: none !important;
@@ -4897,7 +4897,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 /* Compact Typography Exception for Dense Freight Rates Matrices */
 .rates-compact-table, .rates-compact-table th, .rates-compact-table td,
 .dense-data-table, .dense-data-table th, .dense-data-table td {
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.35 !important;
 }
 
@@ -4951,7 +4951,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 
 .rates-table-resize-wrapper .rates-compact-table thead th,
 .rates-table-resize-wrapper .rates-compact-table thead input {
-  font-size: var(--rates-font-size, 11.5px);
+  font-size: var(--rates-font-size, 12px);
 }
 
 .rates-table-resize-wrapper .rates-compact-table tbody tr {
@@ -4960,7 +4960,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 
 .rates-table-resize-wrapper .rates-compact-table tbody td {
   padding: var(--rates-cell-padding-y, 2px) 6px !important;
-  font-size: var(--rates-font-size, 11.5px);
+  font-size: var(--rates-font-size, 12px);
   line-height: 1.2 !important;
   font-variant-numeric: tabular-nums;
   vertical-align: middle;
@@ -5222,7 +5222,7 @@ html:not([data-theme='dark']) .rates-table-resize-wrapper .rates-compact-table t
   background-color: #FFFFFF !important;
   border-bottom: 1px solid #E8E8E8 !important;
   padding: 6px 12px !important;
-  font-size: 11.5px;
+  font-size: 12px;
   color: #333333 !important;
   display: flex !important;
   align-items: center !important;
@@ -5955,7 +5955,7 @@ button:disabled,
   text-align: left !important;
   font-weight: 700 !important;
   color: #333333 !important;
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.03em !important;
   white-space: nowrap !important;
 }
@@ -7425,60 +7425,60 @@ input.gfl-clean-input {
 
 /* --- Base text ----------------------------------------------------------- */
 body {
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   line-height: var(--leading-body);
   letter-spacing: -0.005em;
 }
 p, li { line-height: var(--leading-body); }
 small, .small, .helper-text, .secondary-text, .meta-text, .caption,
 .breadcrumb, .breadcrumbs, .crumb {
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   line-height: var(--leading-snug);
 }
 .helper-text, .meta-text, .caption { color: #666666; }
 .error-text, .invalid-feedback, .error-message, .validation-error {
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   font-weight: var(--weight-medium);
   line-height: var(--leading-snug);
 }
 b, strong, .strong { font-weight: var(--weight-semibold) !important; }
 code, kbd, samp, .font-mono, .mono {
   font-family: var(--font-mono) !important;
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   font-variant-numeric: tabular-nums;
 }
 ::selection { background: #FFFFFF; }
 
 /* --- Headings ------------------------------------------------------------ */
 h1, .h1, .page-title {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-bold) !important;
   line-height: var(--leading-tight) !important;
   letter-spacing: -0.02em;
 }
 h2, .h2, .section-title {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-semibold) !important;
   line-height: var(--leading-snug) !important;
   letter-spacing: -0.01em;
 }
 h3, .h3, .subheading, .card-title, .gf-card-title {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-semibold) !important;
   line-height: var(--leading-snug) !important;
   letter-spacing: -0.01em;
 }
-h4, h5, h6, .h4 { font-size: var(--fr8x-font-size, 11.5px) !important; font-weight: var(--weight-semibold) !important; }
-.cardhead, .card-header { font-size: var(--fr8x-font-size, 11.5px); font-weight: var(--weight-semibold); padding: 10px 16px; }
+h4, h5, h6, .h4 { font-size: var(--fr8x-font-size, 12px) !important; font-weight: var(--weight-semibold) !important; }
+.cardhead, .card-header { font-size: var(--fr8x-font-size, 12px); font-weight: var(--weight-semibold); padding: 10px 16px; }
 .kpi-value, .stat-value, .metric-value, .dashboard-kpi-value {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-semibold) !important;
   line-height: var(--leading-tight) !important;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .dashboard-kpi-label, .kpi-label, .metric span {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -7487,7 +7487,7 @@ h4, h5, h6, .h4 { font-size: var(--fr8x-font-size, 11.5px) !important; font-weig
 
 /* --- Labels -------------------------------------------------------------- */
 label, .label, .form-label, .field-label, .field label {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-medium) !important;
   line-height: var(--leading-snug) !important;
   letter-spacing: 0;
@@ -7495,7 +7495,7 @@ label, .label, .form-label, .field-label, .field label {
   margin-bottom: 4px;
 }
 .navlabel, .gs-section-label, .workspace small {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-semibold) !important;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -7505,27 +7505,27 @@ label, .label, .form-label, .field-label, .field label {
 /* --- Controls: 32px standard, 28px small --------------------------------- */
 button, input, select, textarea, optgroup {
   font-family: var(--font-family-primary);
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   letter-spacing: -0.005em;
 }
 .btn, button.btn, .btn-primary, .btn-secondary, .btn-outline, .btn-danger {
   height: var(--control-height);
   min-height: var(--control-height);
   padding: 0 14px;
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-medium) !important;
   line-height: 1;
   letter-spacing: -0.005em;
   border-radius: 6px;
 }
-.btn.sm, .btn-sm { height: var(--control-height-sm); min-height: var(--control-height-sm); padding: 0 10px; font-size: var(--fr8x-font-size, 11.5px) !important; }
+.btn.sm, .btn-sm { height: var(--control-height-sm); min-height: var(--control-height-sm); padding: 0 10px; font-size: var(--fr8x-font-size, 12px) !important; }
 .btn.lg, .btn-lg { height: var(--control-height-lg); min-height: var(--control-height-lg); padding: 0 16px; }
 input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="color"]):not([type="range"]),
 select, .input, .select, .gf-input, .gf-select, .reg-input, .gfl-clean-input {
   height: var(--control-height);
   min-height: var(--control-height);
   padding: 0 var(--control-padding-x);
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-regular);
   line-height: var(--leading-snug);
   border-radius: 6px;
@@ -7533,7 +7533,7 @@ select, .input, .select, .gf-input, .gf-select, .reg-input, .gfl-clean-input {
 textarea, textarea.input { height: auto; min-height: 64px; padding: 7px var(--control-padding-x); line-height: var(--leading-body); }
 ::placeholder { color: #666666; opacity: 1; }
 .field { gap: 0; margin-bottom: 12px; }
-.dropdown-menu, .dropdown-item, .toast, .tooltip { font-size: var(--fr8x-font-size, 11.5px); line-height: var(--leading-snug); }
+.dropdown-menu, .dropdown-item, .toast, .tooltip { font-size: var(--fr8x-font-size, 12px); line-height: var(--leading-snug); }
 .dropdown-item { padding: 6px 10px; }
 
 /* --- Navigation ---------------------------------------------------------- */
@@ -7541,16 +7541,16 @@ textarea, textarea.input { height: auto; min-height: 64px; padding: 7px var(--co
   height: var(--nav-item-height);
   min-height: var(--nav-item-height);
   padding: 0 10px;
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-medium) !important;
   letter-spacing: -0.005em;
 }
 .nav a.on, .nav button.on, .gf-nav-link.active { font-weight: var(--weight-semibold) !important; }
-.nav em, .mobile-nav-label { font-size: var(--fr8x-font-size, 11.5px) !important; font-weight: var(--weight-semibold); }
+.nav em, .mobile-nav-label { font-size: var(--fr8x-font-size, 12px) !important; font-weight: var(--weight-semibold); }
 .tabs button, .tabs a, .tab, .feed-tab-btn {
   height: var(--control-height-sm) !important;
   padding: 0 12px !important;
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-medium) !important;
   line-height: 1 !important;
 }
@@ -7558,12 +7558,12 @@ textarea, textarea.input { height: auto; min-height: 64px; padding: 7px var(--co
 
 /* --- Tables: dense, tabular numbers -------------------------------------- */
 table, .table, .gf-table, .dense-data-table, .ui-table {
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   line-height: var(--leading-snug);
   font-variant-numeric: tabular-nums;
 }
 th, .table th, .gf-table th {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-semibold) !important;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -7572,7 +7572,7 @@ th, .table th, .gf-table th {
   line-height: var(--leading-snug) !important;
 }
 td, .table td, .gf-table td {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-regular);
   padding: var(--cell-padding) !important;
   line-height: var(--leading-snug) !important;
@@ -7582,7 +7582,7 @@ td.num, th.num, .num, .amount, .money, td.amount { text-align: right; font-varia
 
 /* --- Badges / pills ------------------------------------------------------ */
 .badge, .chip, .tag, .pill, .gf-badge, .user-plan-badge {
-  font-size: var(--fr8x-font-size, 11.5px) !important;
+  font-size: var(--fr8x-font-size, 12px) !important;
   font-weight: var(--weight-semibold) !important;
   line-height: 1.4;
   letter-spacing: 0.01em;
@@ -7590,10 +7590,10 @@ td.num, th.num, .num, .amount, .money, td.amount { text-align: right; font-varia
 }
 
 /* --- Cards / modal ------------------------------------------------------- */
-.card, .panel, .gf-card { font-size: var(--fr8x-font-size, 11.5px); }
-.modal-content, .modal-box, .gf-modal-card, .drawer { font-size: var(--fr8x-font-size, 11.5px); line-height: var(--leading-body); }
-.gf-modal-title, .modal-title { font-size: var(--fr8x-font-size, 11.5px); font-weight: var(--weight-semibold); letter-spacing: -0.01em; }
-.gf-modal-subtitle, .modal-subtitle { font-size: var(--fr8x-font-size, 11.5px); color: #666666; }
+.card, .panel, .gf-card { font-size: var(--fr8x-font-size, 12px); }
+.modal-content, .modal-box, .gf-modal-card, .drawer { font-size: var(--fr8x-font-size, 12px); line-height: var(--leading-body); }
+.gf-modal-title, .modal-title { font-size: var(--fr8x-font-size, 12px); font-weight: var(--weight-semibold); letter-spacing: -0.01em; }
+.gf-modal-subtitle, .modal-subtitle { font-size: var(--fr8x-font-size, 12px); color: #666666; }
 
 /* --- Focus + scrollbars (subtle) ----------------------------------------- */
 :focus-visible {
@@ -8716,9 +8716,9 @@ html:not([data-theme='dark']) button.ui-tab-glide-btn.transparent.is-selected {
   cursor: pointer;
 }
 .rates-intelligence-metric:hover { background: var(--surface-secondary, #f8f9fa); }
-.rates-intelligence-metric span { align-self: end; color: var(--text-secondary, #475569); font-size: var(--fr8x-font-size, 11.5px); font-weight: 600; }
-.rates-intelligence-metric strong { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: var(--fr8x-font-size, 11.5px); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.rates-intelligence-metric small { align-self: start; color: var(--text-secondary, #64748b); font-size: var(--fr8x-font-size, 11.5px); }
+.rates-intelligence-metric span { align-self: end; color: var(--text-secondary, #475569); font-size: var(--fr8x-font-size, 12px); font-weight: 600; }
+.rates-intelligence-metric strong { grid-row: 1 / 3; grid-column: 2; align-self: center; font-size: var(--fr8x-font-size, 12px); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.rates-intelligence-metric small { align-self: start; color: var(--text-secondary, #64748b); font-size: var(--fr8x-font-size, 12px); }
 
 /* Compact Font Size Toolbar Controls (A− / A+ / Apply / Reset) */
 .rates-font-controls {
@@ -8925,29 +8925,35 @@ th.rates-col-filter-active {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
 }
 
-/* Global Calibri 11.5px Typography & Restrained Active Button Indicators */
+/* Global Calibri 12px Typography & Restrained Active Button Indicators */
+@media (max-width: 767px) {
+  :root {
+    --fr8x-font-size: 9px;
+  }
+}
+
 html {
-  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 12px);
   line-height: var(--fr8x-line-height, 1.4);
 }
 .fr8x-loader-overlay-fixed {
-  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 12px);
   line-height: var(--fr8x-line-height, 1.4);
 }
 .fr8x-loader-message {
   font-family: inherit;
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   font-weight: 600;
   margin: 0;
 }
 .fr8x-loader-stage {
   font-family: inherit;
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   font-weight: 400;
   margin: 0;
 }
@@ -8965,8 +8971,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 12px);
 }
 h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
@@ -9103,7 +9109,7 @@ html[data-theme='dark'] .rates-display-controls-group {
   gap: 7px;
   width: 100%;
   padding: 5px 8px;
-  font-size: 11.5px;
+  font-size: 12px;
   text-align: left;
   border-radius: 4px;
   cursor: pointer;
@@ -9203,13 +9209,13 @@ html[data-theme='dark'] .rates-display-controls-group {
   border: 1px solid #E2EFE0;
 }
 .rates-mobile-price-key {
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   font-weight: 600;
   color: var(--text-secondary, #475569);
   line-height: 1.2;
 }
 .rates-mobile-price-val {
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-size: var(--fr8x-font-size, 12px);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: #182230;
@@ -9251,8 +9257,8 @@ html[data-theme='dark'] .rates-display-controls-group {
   min-width: 0;
   height: 100%;
   padding: 0 !important;
-  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
-  font-size: var(--fr8x-font-size, 11.5px);
+  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 12px);
   border: none !important;
   border-radius: 0;
   background: transparent !important;
@@ -9393,7 +9399,7 @@ html[data-theme='dark'] .rates-display-controls-group {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 .rates-sheet-field input,
@@ -9608,7 +9614,7 @@ html[data-theme='dark'] .rates-tag-chip {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
   transition:
     background-color 150ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),
     border-color 150ms var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)),

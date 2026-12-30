@@ -88,7 +88,7 @@ export function Modal({
             borderBottom: '1px solid var(--border-subtle, #EAECEF)',
           }}
         >
-          <b style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary, #111827)' }}>{title}</b>
+          <b style={{ fontSize: 'var(--fr8x-font-size, 12px)', fontWeight: 600, color: 'var(--text-primary, #111827)' }}>{title}</b>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             {headerActions}
             <button
