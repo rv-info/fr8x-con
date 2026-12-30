@@ -132,30 +132,30 @@ type RateColumnDef = {
 };
 
 const RATE_COLUMNS: RateColumnDef[] = [
-  { key: 'seq', label: 'REF', title: 'Resize reference column', width: 64, minWidth: 52, align: 'center', searchPlaceholder: 'REF…' },
-  { key: 'sp', label: 'PROVIDER', title: 'Resize service provider column', width: 120, minWidth: 72, align: 'left', searchPlaceholder: 'Provider…' },
-  { key: 'carrier', label: 'LINE', title: 'Resize ocean carrier column', width: 132, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'Carrier…' },
-  { key: 'por', label: 'POR', title: 'Resize place of receipt column', width: 84, minWidth: 56, align: 'left', filterType: 'alpha', searchPlaceholder: 'POR…' },
-  { key: 'pol', label: 'POL', title: 'Resize port of loading column', width: 172, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'POL…' },
-  { key: 'pod', label: 'POD', title: 'Resize port of discharge column', width: 204, minWidth: 88, align: 'left', filterType: 'alpha', searchPlaceholder: 'POD…' },
-  { key: 'fpod', label: 'FPOD', title: 'Resize final delivery column', width: 84, minWidth: 56, align: 'left', filterType: 'alpha', searchPlaceholder: 'FPOD…' },
-  { key: 'd20', label: '20DV USD', title: 'Resize 20 foot rate column', width: 96, minWidth: 78, align: 'right', financial: true, filterType: 'numeric' },
-  { key: 'd20Type', label: '20 TYPE', title: 'Resize 20 foot container type', width: 72, minWidth: 58, align: 'center', filterType: 'alpha' },
-  { key: 'h40', label: '40HC USD', title: 'Resize 40 foot rate column', width: 96, minWidth: 78, align: 'right', financial: true, filterType: 'numeric' },
-  { key: 'h40Type', label: '40 TYPE', title: 'Resize 40 foot container type', width: 72, minWidth: 58, align: 'center', filterType: 'alpha' },
-  { key: 'ft', label: 'F/T', title: 'Resize free time column', width: 66, minWidth: 52, align: 'right', filterType: 'numeric' },
-  { key: 'valid', label: 'VALID TO', title: 'Resize validity date column', width: 108, minWidth: 88, align: 'left', filterType: 'date' },
-  { key: 'rateType', label: 'TYPE', title: 'Resize rate type column', width: 84, minWidth: 64, align: 'left', filterType: 'alpha' },
-  { key: 'tt', label: 'T/T', title: 'Resize transit time column', width: 60, minWidth: 48, align: 'right', filterType: 'numeric' },
-  { key: 'routing', label: 'ROUTING', title: 'Resize routing column', width: 120, minWidth: 76, align: 'left', searchPlaceholder: 'Routing…' },
-  { key: 'remarks', label: 'REMARKS', title: 'Resize remarks column', width: 168, minWidth: 110, align: 'left', searchPlaceholder: 'Remarks…' },
-  { key: 'actions', label: 'ACTIONS', title: 'Rate actions', width: 58, minWidth: 54, align: 'center', stickyRight: false },
+  { key: 'seq', label: 'REF', title: 'Resize reference column', width: 48, minWidth: 40, align: 'center', searchPlaceholder: 'REF…' },
+  { key: 'sp', label: 'PROVIDER', title: 'Resize service provider column', width: 84, minWidth: 56, align: 'left', searchPlaceholder: 'Provider…' },
+  { key: 'carrier', label: 'LINE', title: 'Resize ocean carrier column', width: 78, minWidth: 58, align: 'left', filterType: 'alpha', searchPlaceholder: 'Line…' },
+  { key: 'por', label: 'POR', title: 'Resize place of receipt column', width: 48, minWidth: 40, align: 'left', filterType: 'alpha', searchPlaceholder: 'POR…' },
+  { key: 'pol', label: 'POL', title: 'Resize port of loading column', width: 100, minWidth: 68, align: 'left', filterType: 'alpha', searchPlaceholder: 'POL…' },
+  { key: 'pod', label: 'POD', title: 'Resize port of discharge column', width: 112, minWidth: 68, align: 'left', filterType: 'alpha', searchPlaceholder: 'POD…' },
+  { key: 'fpod', label: 'FPOD', title: 'Resize final delivery column', width: 48, minWidth: 40, align: 'left', filterType: 'alpha', searchPlaceholder: 'FPOD…' },
+  { key: 'd20', label: '20DV', title: 'Resize 20 foot rate column', width: 66, minWidth: 54, align: 'right', financial: true, filterType: 'numeric' },
+  { key: 'd20Type', label: '20T', title: 'Resize 20 foot container type', width: 48, minWidth: 40, align: 'center', filterType: 'alpha' },
+  { key: 'h40', label: '40HC', title: 'Resize 40 foot rate column', width: 66, minWidth: 54, align: 'right', financial: true, filterType: 'numeric' },
+  { key: 'h40Type', label: '40T', title: 'Resize 40 foot container type', width: 48, minWidth: 40, align: 'center', filterType: 'alpha' },
+  { key: 'ft', label: 'F/T', title: 'Resize free time column', width: 44, minWidth: 38, align: 'right', filterType: 'numeric' },
+  { key: 'valid', label: 'VALID', title: 'Resize validity date column', width: 76, minWidth: 64, align: 'left', filterType: 'date' },
+  { key: 'rateType', label: 'TYPE', title: 'Resize rate type column', width: 58, minWidth: 48, align: 'left', filterType: 'alpha' },
+  { key: 'tt', label: 'T/T', title: 'Resize transit time column', width: 40, minWidth: 36, align: 'right', filterType: 'numeric' },
+  { key: 'routing', label: 'ROUTING', title: 'Resize routing column', width: 78, minWidth: 56, align: 'left', searchPlaceholder: 'Routing…' },
+  { key: 'remarks', label: 'REMARKS', title: 'Resize remarks column', width: 84, minWidth: 60, align: 'left', searchPlaceholder: 'Remarks…' },
+  { key: 'actions', label: 'ACT.', title: 'Rate actions', width: 44, minWidth: 40, align: 'center', stickyRight: false },
 ];
 
 const RATE_TABLE_DEFAULT_WIDTHS = RATE_COLUMNS.map((c) => c.width);
-const RATE_TABLE_COLUMN_WIDTHS_KEY = 'fr8x_rate_table_column_widths_v4';
+const RATE_TABLE_COLUMN_WIDTHS_KEY = 'fr8x_rate_table_column_widths_v5';
 const RATES_FONT_SIZE_KEY = 'fr8x_rates_font_size';
-const DEFAULT_RATES_FONT_SIZE = 11.5;
+const DEFAULT_RATES_FONT_SIZE = 12;
 
 const CANONICAL_CARRIER_NAMES: Record<string, string> = {
   MAE: 'MAERSK',
@@ -2985,19 +2985,6 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                                   >
                                     <Star size={12} fill={isFavorite ? '#f59e0b' : 'none'} color={isFavorite ? '#d97706' : 'currentColor'} />
                                     <span>{isFavorite ? 'Remove Favorite' : 'Mark Favorite'}</span>
-                                  </button>
-                                  <button
-                                    type="button"
-                                    role="menuitem"
-                                    onClick={() => {
-                                      setTagModalRate(rate);
-                                      setNewTagInput('');
-                                      setEditingTagIndex(null);
-                                      setActionMenuRateId(null);
-                                    }}
-                                  >
-                                    <Tag size={12} />
-                                    <span>Tags {rowTags.length > 0 ? `(${rowTags.length})` : ''}</span>
                                   </button>
                                   <button
                                     type="button"

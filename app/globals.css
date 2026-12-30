@@ -8712,12 +8712,13 @@ html:not([data-theme='dark']) button.ui-tab-glide-btn.transparent.is-selected {
 }
 .rates-intelligence-metric {
   display: grid;
-  grid-template-columns: auto auto;
+  grid-template-columns: 1fr auto;
   grid-template-rows: 1fr 1fr;
   align-content: center;
-  column-gap: 8px;
-  min-width: 138px;
-  padding: 8px 13px;
+  column-gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 14px;
   color: var(--fr8x-text, #17212b);
   text-align: left;
   background: transparent;
