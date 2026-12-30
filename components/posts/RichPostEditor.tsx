@@ -703,7 +703,7 @@ export function RichPostEditor({
           <Eraser size={14} />
         </button>
 
-        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
           {/* Toggle Preview Button */}
           <button
             type="button"
@@ -715,8 +715,9 @@ export function RichPostEditor({
               gap: '4px',
               padding: '4px 10px',
               borderRadius: '6px',
-              fontSize: '11px',
               fontWeight: 700,
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
               background: isPreview ? 'var(--accent-primary, #006B68)' : 'var(--surface-primary, #FFFFFF)',
               color: isPreview ? '#FFFFFF' : 'var(--accent-primary, #006B68)',
               border: '1px solid var(--border-interactive, #D1D5DB)',

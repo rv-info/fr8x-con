@@ -2406,6 +2406,8 @@ export default function ProfilePage() {
                     borderColor: 'var(--brand)',
                     color: 'var(--brand)',
                     background: 'var(--surface-secondary, #F9FAFB)',
+                    whiteSpace: 'nowrap',
+                    flexShrink: 0,
                   }}
                   title="Edit Mobile Number, Designation, Location & Visual Identity"
                 >
@@ -2488,12 +2490,12 @@ export default function ProfilePage() {
               </div>
 
               {/* Enterprise Profile Identity Notice */}
-              <div className="profile-identity-notice" style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', background: 'var(--bg-surface-2)', padding: '8px 12px', borderRadius: 'var(--r)', border: '1px solid var(--border-subtle)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--accent-primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}>
+              <div className="profile-identity-notice" style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '4px', background: 'var(--bg-surface-2)', padding: '8px 12px', borderRadius: 'var(--r)', border: '1px solid var(--border-subtle)' }}>
+                <span style={{ color: 'var(--accent-primary)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   <ShieldCheck size={12} color="currentColor" />
                   <span>Enterprise Profile Identity:</span>
                 </span>
-                <span style={{ fontSize: '11px', color: 'var(--text-secondary)', minWidth: 0 }}>
+                <span style={{ color: 'var(--text-secondary)', minWidth: 0, lineHeight: 1.4 }}>
                   All attributes are directly editable. Click <b style={{ color: 'var(--text-primary)' }}>&ldquo;Edit Profile Details&rdquo;</b> above to change your Designation, Mobile / WhatsApp, or Location anytime.
                 </span>
               </div>
@@ -2523,6 +2525,7 @@ export default function ProfilePage() {
       <div
         role="tablist"
         aria-label="Profile Sections"
+        className="profile-tabs-bar"
         style={{
           display: 'flex',
           gap: '8px',

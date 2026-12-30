@@ -1279,6 +1279,53 @@
     grid-column: 1 / -1 !important;
   }
 
+  /* Auctions & Profile Tab Strips on Mobile: clean 2-column grid (zero horizontal scroll) */
+  [data-fr8x-mobile-root="true"] .auctions-tabs-scroll,
+  [data-fr8x-mobile-root="true"] .profile-tabs-bar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    overflow: visible !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  [data-fr8x-mobile-root="true"] .auctions-tabs-scroll > button,
+  [data-fr8x-mobile-root="true"] .profile-tabs-bar > button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 34px !important;
+    padding: 6px 8px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--m-border, #E2E8F0) !important;
+    background: var(--m-surface, #FFFFFF) !important;
+    color: var(--text-primary, #182230) !important;
+    box-sizing: border-box !important;
+  }
+  [data-fr8x-mobile-root="true"] .auctions-tabs-scroll > button.active,
+  [data-fr8x-mobile-root="true"] .profile-tabs-bar > button[aria-selected="true"] {
+    background: #EAF3F8 !important;
+    border-color: #D6E7EF !important;
+    color: #243B50 !important;
+    font-weight: 700 !important;
+  }
+  [data-fr8x-mobile-root="true"] .auctions-tabs-scroll > button:last-child:nth-child(odd),
+  [data-fr8x-mobile-root="true"] .profile-tabs-bar > button:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* Ensure scrollable pages clear fixed bottom navigation cleanly */
+  [data-fr8x-mobile-root="true"] .fr8x-m-main,
+  [data-fr8x-mobile-root="true"] .view {
+    padding-bottom: calc(var(--mobile-nav-height, 60px) + env(safe-area-inset-bottom, 0px) + 28px) !important;
+  }
+
   /* Keep controlled horizontal scroll for non-Rates mobile-tabs */
   [data-fr8x-mobile-root="true"] .mobile-tabs {
     display: flex !important;

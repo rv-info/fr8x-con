@@ -249,7 +249,7 @@ export default function NotificationCenterPage() {
           marginBottom: '16px',
         }}
       >
-        <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '4px' }}>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', flex: '1 1 260px', minWidth: 0 }}>
           {Object.entries(CATEGORY_MAP).map(([key, cat]) => {
             const isActive = activeCategory === key;
             const count = key === 'all'
@@ -302,10 +302,11 @@ export default function NotificationCenterPage() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            fontSize: '12px',
             color: 'var(--ink)',
             cursor: 'pointer',
             userSelect: 'none',
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
           }}
         >
           <input

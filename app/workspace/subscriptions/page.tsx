@@ -301,11 +301,11 @@ export default function WorkspaceSubscriptionsPage() {
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <span className="badge blue" style={{ fontSize: '11px', fontWeight: 700 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', width: '100%', justifyContent: 'flex-start' }}>
+          <span className="badge blue" style={{ fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0 }}>
             Active Plan: {(user?.plan || 'trial').toUpperCase()}
           </span>
-          <div style={{ display: 'inline-flex', background: 'var(--surface-recessed, #F1F5F9)', padding: '3px', borderRadius: '8px', border: '1px solid var(--border-default, #E2E8F0)' }}>
+          <div style={{ display: 'inline-flex', background: 'var(--surface-recessed, #F1F5F9)', padding: '3px', borderRadius: '8px', border: '1px solid var(--border-default, #E2E8F0)', flexShrink: 0 }}>
             <button
               type="button"
               onClick={() => setBillingCycle('monthly')}
@@ -313,9 +313,9 @@ export default function WorkspaceSubscriptionsPage() {
                 padding: '5px 12px',
                 borderRadius: '6px',
                 border: 'none',
-                fontSize: '11px',
                 fontWeight: 600,
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
                 background: billingCycle === 'monthly' ? '#1769AA' : 'transparent',
                 color: billingCycle === 'monthly' ? '#FFFFFF' : '#344563',
               }}
@@ -329,9 +329,9 @@ export default function WorkspaceSubscriptionsPage() {
                 padding: '5px 12px',
                 borderRadius: '6px',
                 border: 'none',
-                fontSize: '11px',
                 fontWeight: 600,
                 cursor: 'pointer',
+                whiteSpace: 'nowrap',
                 background: billingCycle === 'annual' ? '#1769AA' : 'transparent',
                 color: billingCycle === 'annual' ? '#FFFFFF' : '#344563',
               }}
@@ -339,7 +339,7 @@ export default function WorkspaceSubscriptionsPage() {
               Annual (Save 17%)
             </button>
           </div>
-          <Link href="/profile" className="btn secondary sm" style={{ fontSize: '11px' }}>
+          <Link href="/profile" className="btn secondary sm" style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
             Back to Profile
           </Link>
         </div>
@@ -424,56 +424,6 @@ export default function WorkspaceSubscriptionsPage() {
         <span>
           <strong>Strict Payment Verification Policy:</strong> Initiating checkout records a <em>Pending Payment</em> order. Plan entitlements activate only after independent server-side cryptographic signature or webhook confirmation.
         </span>
-      </div>
-
-      {/* Transaction History */}
-      <div className="card" style={{ padding: '18px 20px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Receipt size={16} style={{ color: '#1769AA' }} />
-            <h2 style={{ margin: 0, fontSize: '14px', fontWeight: 700 }}>Subscription &amp; Payment Ledger</h2>
-          </div>
-          <button type="button" className="btn secondary sm" onClick={loadTransactions} style={{ fontSize: '11px' }}>
-            <RefreshCw size={12} /> Refresh
-          </button>
-        </div>
-
-        {loadingTx ? (
-          <p style={{ fontSize: '12px', color: 'var(--text-secondary, #526579)' }}>Loading payment records…</p>
-        ) : transactions.length === 0 ? (
-          <p style={{ fontSize: '12px', color: 'var(--text-secondary, #526579)', margin: 0 }}>
-            No subscription payment transactions recorded yet.
-          </p>
-        ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
-              <thead>
-                <tr style={{ borderBottom: '1px solid var(--border-default, #E5EAF0)', textAlign: 'left', color: 'var(--text-secondary, #526579)' }}>
-                  <th style={{ padding: '8px' }}>Order / Ref</th>
-                  <th style={{ padding: '8px' }}>Plan / Item</th>
-                  <th style={{ padding: '8px' }}>Amount</th>
-                  <th style={{ padding: '8px' }}>Gateway</th>
-                  <th style={{ padding: '8px' }}>Status</th>
-                  <th style={{ padding: '8px' }}>Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                {transactions.map((tx) => (
-                  <tr key={tx.id} style={{ borderBottom: '1px solid var(--border-subtle, #F1F5F9)' }}>
-                    <td style={{ padding: '8px', fontFamily: 'monospace', fontSize: '11px' }}>{tx.order_id}</td>
-                    <td style={{ padding: '8px', fontWeight: 600 }}>{tx.item_title || tx.plan_id}</td>
-                    <td style={{ padding: '8px', fontWeight: 700 }}>{tx.currency} {Number(tx.amount || 0).toLocaleString('en-IN')}</td>
-                    <td style={{ padding: '8px' }}>{tx.gateway}</td>
-                    <td style={{ padding: '8px' }}>{statusBadge(tx.status)}</td>
-                    <td style={{ padding: '8px', fontSize: '11px', color: 'var(--text-secondary, #526579)' }}>
-                      {tx.created_at ? new Date(tx.created_at).toLocaleString() : '—'}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
       </div>
 
       {/* Checkout Modal */}

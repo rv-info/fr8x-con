@@ -141,6 +141,8 @@ function ShellLayout({ children }: { children: ReactNode }) {
   else if (pathname.startsWith('/auctions/create')) activeTitle = 'Create Auction';
   else if (pathname.startsWith('/auctions/')) activeTitle = 'Live Bid Room';
   else if (pathname === '/auctions') activeTitle = 'Auctions';
+  else if (pathname === '/notifications') activeTitle = 'Notifications';
+  else if (pathname.startsWith('/workspace/subscriptions') || pathname.startsWith('/subscriptions')) activeTitle = 'Subscriptions';
   else if (pathname.startsWith('/network') || pathname.startsWith('/people') || pathname.startsWith('/connections') || pathname.startsWith('/contacts')) activeTitle = 'Network';
 
   return (

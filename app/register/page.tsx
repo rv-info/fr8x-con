@@ -1277,7 +1277,7 @@ export default function RegisterPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                        style={{ paddingRight: '36px' }}
+                        style={{ paddingRight: '52px', boxSizing: 'border-box' }}
                       />
                       <button
                         type="button"
@@ -1565,7 +1565,7 @@ export default function RegisterPage() {
                         }}
                         onFocus={() => setIsCompanyDropdownOpen(true)}
                         required
-                        style={{ paddingRight: '32px' }}
+                        style={{ paddingRight: '40px', boxSizing: 'border-box' }}
                       />
                       <Search
                         size={14}
@@ -2219,22 +2219,21 @@ export default function RegisterPage() {
                     cursor: 'pointer',
                   }}
                 />
-                <span style={{ fontSize: '12px', lineHeight: 1.5, color: 'var(--text-primary, #1F2937)' }}>
-                  I confirm legal authority to represent <b>{companyName || 'this corporate entity'}</b> and agree to the{' '}
+                <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '4px 6px', lineHeight: 1.5, color: 'var(--text-primary, #1F2937)' }}>
+                  <span>I confirm legal authority to represent <b>{companyName || 'this corporate entity'}</b> and agree to the</span>
                   <a
-                    href="https://con.fr8x.in/terms"
+                    href="/terms"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
-                      color: 'var(--accent-primary, #006B68)',
-                      fontWeight: 700,
+                      color: 'var(--accent-primary, #1769AA)',
+                      fontWeight: 600,
                       textDecoration: 'underline',
-                      fontSize: '12px',
                       display: 'inline',
                     }}
                   >
                     FR8X Master Terms of Service &amp; Commercial Agreement
-                  </a>{' '}
+                  </a>
                   <button
                     type="button"
                     onClick={(e) => {
@@ -2251,15 +2250,14 @@ export default function RegisterPage() {
                       fontWeight: 600,
                       textDecoration: 'none',
                       cursor: 'pointer',
-                      fontSize: '11px',
                       display: 'inline-flex',
                       alignItems: 'center',
-                      marginLeft: '6px',
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0,
                     }}
                   >
                     [Preview Terms Modal ↗]
                   </button>
-                  .
                 </span>
               </label>
               {termsAccepted && (

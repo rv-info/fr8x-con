@@ -317,8 +317,8 @@ function ResetPasswordInner() {
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginBottom: '6px' }}>
                 Corporate Email Address <span style={{ color: '#ef4444' }}>*</span>
               </label>
-              <div style={{ position: 'relative' }}>
-                <Mail size={16} style={{ position: 'absolute', left: '12px', top: '13px', color: 'var(--text-secondary, #64748B)' }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', height: '42px', padding: '0 12px', border: '1px solid #CBD5E1', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)', boxSizing: 'border-box' }}>
+                <Mail size={16} style={{ color: 'var(--text-secondary, #64748B)', flexShrink: 0 }} aria-hidden="true" />
                 <input
                   type="email"
                   value={email}
@@ -326,14 +326,13 @@ function ResetPasswordInner() {
                   placeholder="name@company.com"
                   required
                   style={{
-                    width: '100%',
-                    height: '40px',
-                    paddingLeft: '36px',
-                    paddingRight: '12px',
-                    border: '1px solid var(--border-default, #D9DEE5)',
-                    borderRadius: '6px',
-                    fontSize: '13px',
-                    boxSizing: 'border-box',
+                    flex: 1,
+                    minWidth: 0,
+                    height: '100%',
+                    padding: 0,
+                    border: 'none',
+                    background: 'transparent',
+                    outline: 'none',
                   }}
                   autoFocus
                 />
