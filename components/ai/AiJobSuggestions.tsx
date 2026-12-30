@@ -1,10 +1,7 @@
 'use client';
 
 /**
- * AiJobSuggestions — stub component
- * Provides AI-assisted job requirement suggestion functionality.
- * Currently a UI stub that appends pre-defined suggestion text.
- * Full AI integration can be added in a future phase via the Gemini API.
+ * Curated job requirement examples. These are static templates, not AI output.
  */
 
 interface AiJobSuggestionsProps {
@@ -42,7 +39,7 @@ export function AiJobSuggestions({ onAppend }: AiJobSuggestionsProps) {
           margin: '0 0 8px 0',
         }}
       >
-        AI Suggestions
+        Suggested requirement points
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         {SUGGESTION_TEMPLATES.map((text, i) => (

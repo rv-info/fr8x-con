@@ -10,13 +10,13 @@
 :root {
   color-scheme: light;
   --fr8x-font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
-  --fr8x-font-size: 12px;
-  --fr8x-font-size-table: 11.5px;
-  --fr8x-font-size-meta: 11.5px;
-  --fr8x-font-size-input: 12px;
+  --fr8x-font-size: 13px;
+  --fr8x-font-size-table: 13px;
+  --fr8x-font-size-meta: 13px;
+  --fr8x-font-size-input: 13px;
   --fr8x-font-size-section: 13px;
-  --fr8x-font-size-heading: 15px;
-  --fr8x-font-size-kpi: 15px;
+  --fr8x-font-size-heading: 13px;
+  --fr8x-font-size-kpi: 13px;
   --fr8x-line-height: 1.4;
   --font-ui: var(--fr8x-font-family);
   --font-family-primary: var(--fr8x-font-family);
@@ -385,6 +385,10 @@ html {
   background-color: #FFFFFF !important;
   font-family: var(--font-family-primary);
 }
+/* iOS Safari zooms focused fields below 16px. Keep readable text and avoid focus zoom. */
+@media (max-width: 767px) {
+  input, select, textarea { font-size: 16px !important; }
+}
 
 /* Mobile */
 @media (max-width: 767px) {
@@ -620,6 +624,15 @@ a {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Keep one visible frame around the Nexus search control. */
+html:not([data-theme='dark']) .nexus-search-bar .nexus-search-input input:not(:disabled):not([readonly]),
+html[data-theme='dark'] .nexus-search-bar .nexus-search-input input:not(:disabled):not([readonly]) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 /* App Grid Layout */
@@ -4224,6 +4237,21 @@ html:not([data-theme='dark']) .feed-search-box input,
   gap: 12px !important;
   width: 100% !important;
   flex-wrap: wrap !important;
+}
+.nexus-search-bar .nexus-search-input {
+  flex: 1 1 340px;
+  width: auto !important;
+  min-width: 220px;
+  height: 36px;
+  box-sizing: border-box;
+}
+.nexus-search-bar .nexus-search-input input {
+  min-width: 0;
+  height: 100%;
+  border: 0 !important;
+  outline: 0;
+  box-shadow: none !important;
+  background: transparent !important;
 }
 
 .nexus-grid-cards {
@@ -8911,18 +8939,6 @@ th.rates-col-filter-active {
 }
 
 /* Global Approved Calibri Typography Hierarchy (Phase 7.2) */
-@media (max-width: 767px) {
-  :root {
-    --fr8x-font-size: 11.5px;
-    --fr8x-font-size-table: 11px;
-    --fr8x-font-size-meta: 11px;
-    --fr8x-font-size-input: 12px;
-    --fr8x-font-size-section: 12.5px;
-    --fr8x-font-size-heading: 15px;
-    --fr8x-font-size-kpi: 14px;
-  }
-}
-
 html {
   font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
   font-size: var(--fr8x-font-size, 12px);
@@ -8974,6 +8990,13 @@ h6 {
 h1 { font-size: var(--fr8x-font-size-heading, 15px); }
 h2, h3 { font-size: var(--fr8x-font-size-section, 13px); }
 h4, h5, h6 { font-size: var(--fr8x-font-size, 12px); }
+
+/* Shipment equipment is rendered as a table on desktop and editable cards on mobile. */
+.auctions-create-mobile-cards { display: none; }
+@media (max-width: 767px) {
+  .auctions-create-desktop-table { display: none !important; }
+  .auctions-create-mobile-cards { display: grid; gap: 10px; }
+}
 .rates-intelligence-metric strong,
 .dashboard-kpi-value {
   font-size: var(--fr8x-font-size-kpi, 15px);

@@ -66,6 +66,10 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
   const [responsibilities, setResponsibilities] = useState('');
   const [qualifications, setQualifications] = useState('');
 
+  const appendBullet = (current: string, update: (value: string) => void) => {
+    update(`${current}${current && !current.endsWith('\n') ? '\n' : ''}• `);
+  };
+
   // Contact & Application Channels (Critical Requirement)
   const [contactPerson, setContactPerson] = useState(user.displayName || '');
   const [contactDesignation, setContactDesignation] = useState(user.designation || 'Head of Talent Acquisition');
@@ -466,6 +470,7 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
               <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
                 Requirements <span style={{ color: '#DC2626' }}>*</span>
               </label>
+              <button type="button" className="btn secondary sm" onClick={() => appendBullet(requirements, setRequirements)} style={{ marginBottom: 5 }}>Add bullet point</button>
               <textarea
                 className="input"
                 rows={3}
@@ -476,7 +481,7 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
                 required
               />
               <div style={{ marginTop: '6px' }}>
-                <AiJobSuggestions onAppend={(text) => setRequirements((prev) => (prev ? prev + '\n' + text : text))} />
+                <AiJobSuggestions onAppend={(text) => setRequirements((prev) => `${prev}${prev ? '\n' : ''}• ${text}`)} />
               </div>
             </div>
 
@@ -485,6 +490,7 @@ export function JobCreateModal({ isOpen, onClose, onSuccess }: JobCreateModalPro
               <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
                 Responsibilities
               </label>
+              <button type="button" className="btn secondary sm" onClick={() => appendBullet(responsibilities, setResponsibilities)} style={{ marginBottom: 5 }}>Add bullet point</button>
               <textarea
                 className="input"
                 rows={3}

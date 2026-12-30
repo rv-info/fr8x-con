@@ -68,17 +68,13 @@ function ShellLayout({ children }: { children: ReactNode }) {
     }
   }, [isAuthenticated, isLoading, isPublicPage, isGodfather, router, sessionLoaderPhase]);
 
-  // Fallback watchdog: if stuck on loading OR unauthenticated for > 6 seconds on a protected route, force redirect to /login
+  // Fallback watchdog: an auth cache must never keep a protected route on a permanent loader.
   React.useEffect(() => {
     if (isGodfather || isPublicPage) return;
     if (isLoading || !isAuthenticated) {
       const timer = setTimeout(() => {
         if (typeof window !== 'undefined') {
-          const cached = localStorage.getItem('fr8x_cached_user_profile');
-          const activeUid = localStorage.getItem('fr8x_active_user_uid');
-          if (!cached || !activeUid) {
-            window.location.replace('/login');
-          }
+          window.location.replace(isLoading ? '/login?reason=session_timeout' : '/login');
         }
       }, 6000);
       return () => clearTimeout(timer);
