@@ -236,7 +236,7 @@ export function UserAvatar({
               fontSize: computedFontSize,
               letterSpacing: '0.02em',
               lineHeight: 1,
-              fontFamily: 'Calibri, Arial, sans-serif',
+              fontFamily: 'var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif)',
             }}
           >
             {initials}
