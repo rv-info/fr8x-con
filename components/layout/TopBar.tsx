@@ -85,6 +85,8 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
   const [showCurrencyModal, setShowCurrencyModal] = useState(false);
   const [showLocationModal, setShowLocationModal] = useState(false);
   const [selectedHub, setSelectedHub] = useState<string>('');
+  const [deviceGeoStatus, setDeviceGeoStatus] = useState<'idle' | 'locating' | 'granted' | 'denied' | 'unavailable'>('idle');
+  const [deviceCoords, setDeviceCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showSupportCentre, setShowSupportCentre] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -1545,9 +1547,9 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                 background: 'var(--surface-primary, #FFFFFF)',
                 border: '1px solid var(--border-default, #E5EAF0)',
                 borderRadius: '8px',
-                color: 'var(--text-primary, #243447)',
-                fontSize: '12px',
-                fontFamily: "'Calibri Light', Calibri, Arial, sans-serif",
+                color: 'var(--text-primary, #202020)',
+                fontSize: 'var(--fr8x-font-size, 13px)',
+                fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
                 fontWeight: 600,
                 cursor: 'pointer',
                 boxSizing: 'border-box',
@@ -1555,11 +1557,11 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                 transition: 'all 0.15s ease',
               }}
             >
-              <MapPin size={13} style={{ color: 'var(--accent-primary, #1769AA)', flexShrink: 0 }} />
+              <MapPin size={14} style={{ color: 'var(--text-primary, #202020)', flexShrink: 0 }} />
               <span className="country-name" style={{ maxWidth: '170px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {selectedHub || `${user.city}, ${user.country}`}
+                {selectedHub ? `Hub: ${selectedHub}` : 'Select Operating Hub'}
               </span>
-              <ChevronDown size={11} style={{ color: 'var(--text-secondary, #68778A)', flexShrink: 0 }} />
+              <ChevronDown size={12} style={{ color: 'var(--text-secondary, #666666)', flexShrink: 0 }} />
             </button>
 
             {showLocationModal && (
@@ -1571,49 +1573,99 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     position: 'fixed',
                     inset: 0,
                     top: '50px',
-                    backgroundColor: 'rgba(23, 43, 43, 0.15)',
-                    backdropFilter: 'blur(1px)',
+                    backgroundColor: 'rgba(18, 18, 18, 0.35)',
                     zIndex: 1099,
                   }}
                 />
                 <div
                   className="location-dropdown-menu"
+                  role="dialog"
+                  aria-label="Device Location and Active Operating Hub"
                   style={{
                     position: 'absolute',
                     top: 'calc(100% + 6px)',
                     right: 0,
-                    width: '280px',
+                    width: '300px',
                     maxWidth: 'calc(100vw - 20px)',
-                    backgroundColor: 'var(--surface-primary, #FFFFFF)',
-                    border: '1px solid var(--border-default, #E5EAF0)',
+                    backgroundColor: 'var(--bg-surface, #FFFFFF)',
+                    border: '1px solid var(--border-default, #E5E5E5)',
                     borderRadius: '8px',
                     boxShadow: 'none',
                     zIndex: 1100,
                     overflow: 'hidden',
-                    color: 'var(--text-primary, #243447)',
-                    fontFamily: 'var(--font-family-primary)',
-                    fontSize: '12px',
+                    color: 'var(--text-primary, #202020)',
+                    fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     boxSizing: 'border-box',
                   }}
                 >
-                <div style={{ padding: '10px 12px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--surface-elevated, #F8FAFC)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ padding: '10px 12px', borderBottom: '1px solid var(--border-default, #E5E5E5)', background: 'var(--bg-surface-2, #FAFAFA)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <MapPin size={13} style={{ color: 'var(--accent-primary, #1769AA)' }} />
-                    <b style={{ fontSize: '12px', color: 'var(--text-primary, #243447)' }}>Trade Gateways & Operating Hubs</b>
+                    <MapPin size={14} style={{ color: 'var(--text-primary, #202020)' }} />
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #202020)' }}>Active Operating Hub</b>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowLocationModal(false)}
                     className="close-red-box"
-                    aria-label="Close location selector"
+                    aria-label="Close operating hub selector"
                   >
                     <X size={12} />
                   </button>
                 </div>
-                <div style={{ padding: '8px 12px', background: 'var(--surface-elevated, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', fontSize: '11px', color: 'var(--accent-primary, #1769AA)' }}>
-                  Active Hub: <b>{selectedHub || `${user.city}, ${user.country}`}</b>
+
+                {/* A. Actual Device Location (Browser Geolocation API — never spoofed) */}
+                <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--border-default, #E5E5E5)', background: 'var(--bg-surface, #FFFFFF)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                    <span style={{ color: 'var(--text-secondary, #666666)', fontWeight: 600 }}>Device Location</span>
+                    <button
+                      type="button"
+                      className="btn secondary sm"
+                      onClick={() => {
+                        if (typeof navigator === 'undefined' || !navigator.geolocation) {
+                          setDeviceGeoStatus('unavailable');
+                          setDeviceCoords(null);
+                          return;
+                        }
+                        setDeviceGeoStatus('locating');
+                        navigator.geolocation.getCurrentPosition(
+                          (pos) => {
+                            setDeviceCoords({
+                              lat: pos.coords.latitude,
+                              lng: pos.coords.longitude,
+                            });
+                            setDeviceGeoStatus('granted');
+                          },
+                          (err) => {
+                            setDeviceCoords(null);
+                            setDeviceGeoStatus(err.code === err.PERMISSION_DENIED ? 'denied' : 'unavailable');
+                          },
+                          { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+                        );
+                      }}
+                      style={{ height: '28px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
+                    >
+                      {deviceGeoStatus === 'locating' ? 'Detecting…' : 'Detect GPS'}
+                    </button>
+                  </div>
+                  <div style={{ marginTop: '4px', color: 'var(--text-secondary, #666666)' }}>
+                    {deviceGeoStatus === 'idle' && 'Not requested. Click Detect GPS to read browser coordinates.'}
+                    {deviceGeoStatus === 'locating' && 'Requesting permission from your browser…'}
+                    {deviceGeoStatus === 'granted' && deviceCoords && (
+                      <span style={{ color: 'var(--text-primary, #202020)', fontFamily: 'var(--font-mono, monospace)' }}>
+                        {deviceCoords.lat.toFixed(4)}, {deviceCoords.lng.toFixed(4)}
+                      </span>
+                    )}
+                    {deviceGeoStatus === 'denied' && 'Location permission denied by browser settings.'}
+                    {deviceGeoStatus === 'unavailable' && 'Physical device location unavailable.'}
+                  </div>
                 </div>
-                <div style={{ maxHeight: '240px', overflowY: 'auto', padding: '4px 0' }}>
+
+                {/* B. Manual Business Operating Hub (Separate from device GPS) */}
+                <div style={{ padding: '7px 12px', background: 'var(--bg-surface-2, #FAFAFA)', borderBottom: '1px solid var(--border-default, #E5E5E5)', color: 'var(--text-secondary, #666666)' }}>
+                  Selected Hub: <b style={{ color: 'var(--text-primary, #202020)' }}>{selectedHub || 'None selected'}</b>
+                </div>
+                <div style={{ maxHeight: '220px', overflowY: 'auto', padding: '4px 0' }}>
                   {[
                     { city: 'Gurugram', region: 'NCR Hub', country: 'India', code: 'DEL-ICD' },
                     { city: 'Mumbai', region: 'Nhava Sheva (JNPT)', country: 'India', code: 'INNSA' },
@@ -1626,7 +1678,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     { city: 'Singapore', region: 'Jurong Gateway', country: 'Singapore', code: 'SGSIN' },
                   ].map((hub) => {
                     const label = `${hub.city} (${hub.region}), ${hub.country}`;
-                    const isCurrent = (selectedHub || `${user.city}, ${user.country}`) === label || (!selectedHub && hub.city === user.city);
+                    const isCurrent = selectedHub === label;
                     return (
                       <button
                         key={hub.code}
@@ -1634,7 +1686,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                         onClick={() => {
                           setSelectedHub(label);
                           setShowLocationModal(false);
-                          toast(`Operating gateway switched to ${hub.city} [${hub.code}].`);
+                          toast(`Active operating hub set to ${hub.city} [${hub.code}].`);
                         }}
                         style={{
                           width: '100%',
@@ -1643,26 +1695,26 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
-                          background: isCurrent ? 'var(--surface-elevated, #F8FAFC)' : 'var(--surface-primary, #FFFFFF)',
+                          background: isCurrent ? 'var(--bg-active, #E8E8E8)' : 'var(--bg-surface, #FFFFFF)',
                           border: 'none',
-                          borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
+                          borderBottom: '1px solid var(--border-subtle, #EAEAEA)',
                           cursor: 'pointer',
-                          fontSize: '12px',
-                          color: 'var(--text-primary, #243447)',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
+                          color: 'var(--text-primary, #202020)',
                           transition: 'background-color 0.1s ease',
                         }}
                       >
                         <div>
-                          <b style={{ color: 'var(--text-primary, #243447)', display: 'block' }}>{hub.city} · {hub.region}</b>
-                          <span style={{ fontSize: '10.5px', color: 'var(--text-secondary, #68778A)' }}>{hub.country} · Gateway {hub.code}</span>
+                          <b style={{ color: 'var(--text-primary, #202020)', display: 'block' }}>{hub.city} · {hub.region}</b>
+                          <span style={{ color: 'var(--text-secondary, #666666)' }}>{hub.country} · Gateway {hub.code}</span>
                         </div>
-                        {isCurrent && <Check size={13} style={{ color: '#16834A', flexShrink: 0 }} />}
+                        {isCurrent && <Check size={14} style={{ color: 'var(--success, #166534)', flexShrink: 0 }} />}
                       </button>
                     );
                   })}
                 </div>
-                <div style={{ padding: '6px 12px', borderTop: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--surface-elevated, #F8FAFC)', textAlign: 'center' }}>
-                  <span style={{ fontSize: '10.5px', color: 'var(--text-secondary, #68778A)' }}>Auto-synced with user freight passport</span>
+                <div style={{ padding: '6px 12px', borderTop: '1px solid var(--border-default, #E5E5E5)', background: 'var(--bg-surface-2, #FAFAFA)', textAlign: 'center' }}>
+                  <span style={{ color: 'var(--text-secondary, #666666)' }}>Manual business hub · separate from device GPS</span>
                 </div>
               </div>
               </>

@@ -208,18 +208,18 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
                 boxSizing: 'border-box',
                 ...(active
                   ? {
-                      backgroundColor: '#EAF3F8',
-                      color: '#243B50',
-                      border: '1px solid #D6E7EF',
+                      backgroundColor: 'var(--bg-active, #E8E8E8)',
+                      color: 'var(--text-primary, #202020)',
+                      border: '1px solid var(--border-interactive, #D4D4D4)',
                     }
                   : {
-                      color: 'var(--text-secondary, #68778A)',
+                      color: 'var(--text-secondary, #666666)',
                       backgroundColor: 'transparent',
                       border: '1px solid transparent',
                     }),
-                fontFamily: 'var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif)',
-                fontSize: '12px',
-                fontWeight: active ? 600 : 500,
+                fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
+                fontSize: 'var(--fr8x-font-size, 13px)',
+                fontWeight: active ? 600 : 400,
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
@@ -231,7 +231,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
                 name={item.id}
                 filled={active}
                 size={18}
-                style={{ color: active ? 'var(--accent-primary, #1769AA)' : 'var(--text-secondary, #68778A)' }}
+                style={{ color: active ? 'var(--text-primary, #202020)' : 'var(--icon-inactive, #595959)' }}
               />
               {!collapsed && <span>{item.label}</span>}
               {!collapsed && item.badge && <em>{item.badge}</em>}
@@ -317,22 +317,25 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-pressed={theme === 'dark'}
             style={{
-              width: collapsed ? '32px' : '100%',
-              height: '30px',
+              width: collapsed ? '36px' : '100%',
+              height: '36px',
+              margin: collapsed ? '0 auto' : undefined,
               padding: collapsed ? 0 : '0 10px',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: collapsed ? 'center' : 'flex-start',
               gap: '8px',
-              borderRadius: '6px',
-              border: '1px solid var(--border-default, #E5EAF0)',
-              background: 'var(--surface-recessed, var(--bg-surface-2))',
-              color: 'var(--text-primary)',
+              borderRadius: '8px',
+              border: '1px solid var(--border-interactive, #D4D4D4)',
+              background: 'var(--surface-primary, #FFFFFF)',
+              color: 'var(--text-primary, #202020)',
+              fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               cursor: 'pointer',
               boxShadow: 'none',
             }}
           >
-            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             {!collapsed && <span>{theme === 'dark' ? 'Light theme' : 'Dark theme'}</span>}
           </button>
         </div>
@@ -344,15 +347,20 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
             onClick={onToggleCollapse}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             style={{
+              width: collapsed ? '36px' : '100%',
+              height: '36px',
+              margin: collapsed ? '0 auto' : undefined,
               justifyContent: collapsed ? 'center' : 'flex-start',
               cursor: 'pointer',
-              border: '1px solid var(--border-default, #E5EAF0)',
+              border: '1px solid var(--border-interactive, #D4D4D4)',
               background: 'var(--surface-primary, #FFFFFF)',
-              color: 'var(--text-secondary, #68778A)',
+              color: 'var(--text-primary, #202020)',
+              fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               borderRadius: '8px',
             }}
           >
-            <NavigationIcon name="resize" filled={!collapsed} size={16} style={{ color: 'var(--text-secondary, #68778A)' }} />
+            <NavigationIcon name="resize" filled={!collapsed} size={18} style={{ color: 'var(--icon-inactive, #595959)' }} />
             {!collapsed && <span>{collapsed ? 'Expand sidebar' : 'Collapse sidebar'}</span>}
           </button>
         )}
@@ -366,14 +374,19 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
           }}
           title="Sign out"
           style={{
+            width: collapsed ? '36px' : '100%',
+            height: '36px',
+            margin: collapsed ? '0 auto' : undefined,
             justifyContent: collapsed ? 'center' : 'flex-start',
-            border: '1px solid var(--border-default, #E5EAF0)',
+            border: '1px solid var(--border-interactive, #D4D4D4)',
             background: 'var(--surface-primary, #FFFFFF)',
-            color: 'var(--text-secondary, #68778A)',
+            color: 'var(--text-primary, #202020)',
+            fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             borderRadius: '8px',
           }}
         >
-          <NavigationIcon name="signout" filled={false} size={16} style={{ color: 'var(--text-secondary, #68778A)' }} />
+          <NavigationIcon name="signout" filled={false} size={18} style={{ color: 'var(--icon-inactive, #595959)' }} />
           {!collapsed && <span>Sign out</span>}
         </Link>
       </div>

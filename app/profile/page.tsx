@@ -2557,19 +2557,21 @@ export default function ProfilePage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                padding: '9px 16px',
+                height: '36px',
+                padding: '0 14px',
                 borderRadius: 'var(--r, 8px)',
-                border: 'none',
-                background: isActive ? 'var(--accent-primary)' : 'transparent',
-                color: isActive ? 'var(--accent-on-primary)' : 'var(--text-secondary)',
-                fontWeight: isActive ? 600 : 500,
-                fontSize: '13px',
+                border: isActive ? '1px solid var(--accent-primary)' : '1px solid var(--border-default)',
+                background: isActive ? 'var(--accent-primary)' : 'var(--bg-surface-2)',
+                color: isActive ? 'var(--accent-on-primary)' : 'var(--text-primary)',
+                fontWeight: isActive ? 600 : 400,
+                fontSize: 'var(--fr8x-font-size, 13px)',
+                fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
                 cursor: 'pointer',
-                transition: 'background-color 150ms ease, color 150ms ease',
+                transition: 'background-color 150ms ease, color 150ms ease, border-color 150ms ease',
                 whiteSpace: 'nowrap',
               }}
             >
-              <Icon size={15} color={isActive ? 'var(--accent-on-primary)' : 'currentColor'} />
+              <Icon size={16} color={isActive ? 'var(--accent-on-primary)' : 'currentColor'} />
               <span>{tab.label}</span>
               {tab.count !== null && tab.count > 0 && (
                 <span

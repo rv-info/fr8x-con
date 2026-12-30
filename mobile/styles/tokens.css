@@ -80,20 +80,20 @@
   }
 
   html[data-theme='dark'] {
-    --m-primary: #F1F5F9;
-    --m-bg: #0B1018;
-    --m-surface: #141D29;
-    --m-surface-muted: #173A58;
-    --m-border: #2C3A4D;
-    --m-border-strong: #40536B;
-    --m-text: #F1F5F9;
-    --m-text-secondary: #B8C4D4;
-    --m-text-muted: #96A5B9;
-    --fr8x-bg: #0B1018;
-    --fr8x-grid: #2C3A4D;
-    --fr8x-active: #173A58;
-    --fr8x-financial: #1A2533;
-    --fr8x-input: #101A27;
-    --fr8x-button: #1A2533;
+    --m-primary: #F2F2F2;
+    --m-bg: #121212;
+    --m-surface: #1E1E1E;
+    --m-surface-muted: #2A2A2A;
+    --m-border: #363636;
+    --m-border-strong: #4A4A4A;
+    --m-text: #F2F2F2;
+    --m-text-secondary: #B0B0B0;
+    --m-text-muted: #9E9E9E;
+    --fr8x-bg: #121212;
+    --fr8x-grid: #363636;
+    --fr8x-active: #2E2E2E;
+    --fr8x-financial: #1B231B;
+    --fr8x-input: #1A1A1A;
+    --fr8x-button: #242424;
   }
 }

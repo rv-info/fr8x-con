@@ -50,12 +50,34 @@ export function ProfileSubscriptionSection({ currentPlan }: ProfileSubscriptionS
               </div>
 
               {isCurrent ? (
-                <Link
-                  href={`/workspace/subscriptions?plan=${plan.id}`}
-                  className="btn secondary sm profile-plan-action"
-                >
-                  Manage Plan
-                </Link>
+                plan.id === 'sub_trial' || plan.basePriceINR === 0 ? (
+                  <span
+                    className="profile-plan-current-pill"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      height: '32px',
+                      padding: '0 12px',
+                      borderRadius: '6px',
+                      border: '1px solid var(--border-interactive)',
+                      background: 'var(--bg-surface-3)',
+                      color: 'var(--text-primary)',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
+                      fontWeight: 600,
+                      letterSpacing: '0.03em',
+                    }}
+                  >
+                    CURRENT PLAN
+                  </span>
+                ) : (
+                  <Link
+                    href={`/workspace/subscriptions?plan=${plan.id}`}
+                    className="btn secondary sm profile-plan-action"
+                  >
+                    Manage Plan
+                  </Link>
+                )
               ) : (
                 <button
                   type="button"
