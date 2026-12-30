@@ -2696,6 +2696,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                             fontFamily: col.key === 'seq' ? 'monospace' : undefined,
                             borderRadius: '3px',
                           }}
+                          id={`rate-filter-${col.key}`}
+                          name={`rate_filter_${col.key}`}
                           placeholder={col.searchPlaceholder}
                           aria-label={`Filter ${col.label}`}
                           value={colSearch[col.key] || ''}

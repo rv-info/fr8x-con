@@ -612,7 +612,7 @@ function NetworkPageContent() {
             }}
           >
             <UserCheck size={14} style={{ color: 'var(--text-primary, #1F2937)', flexShrink: 0 }} />
-            <span>{connections.length} Connections</span>
+            <span>{connections.length} {connections.length === 1 ? 'Connection' : 'Connections'}</span>
           </div>
 
           {incomingCount > 0 && (
