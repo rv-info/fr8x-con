@@ -1811,17 +1811,21 @@ export default function FeedsPage() {
               type="button"
               className={`feed-tab-btn ${activeSurface === 'saved' ? 'active' : ''}`}
               onClick={() => setActiveSurface('saved')}
+              style={{ justifyContent: 'center', gap: '6px' }}
             >
-              <Bookmark size={12} style={{ verticalAlign: '-1px' }} /> Saved ({posts.filter((p) => p.isSaved).length})
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <Bookmark size={12} aria-hidden="true" />
+                <span>Saved ({posts.filter((p) => p.isSaved).length})</span>
+              </span>
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', width: '100%', flexWrap: 'wrap' }}>
+          <div className="feed-filter-bar">
             {/* Quick Discover & Search Connections Button */}
             <button
               type="button"
               onClick={() => setShowSearchConnectionsModal(true)}
-              className="btn secondary sm"
+              className="btn secondary sm feed-filter-bar__btn"
               style={{
                 height: '32px',
                 padding: '0 12px',
@@ -1867,10 +1871,11 @@ export default function FeedsPage() {
             </select>
 
             {/* Feed Search Input */}
-            <div className="feed-search-box">
-              <Search size={14} className="search-icon" />
+            <div className="feed-search-box feed-filter-bar__search">
+              <Search size={14} className="search-icon" aria-hidden="true" />
               <input
-                type="text"
+                type="search"
+                aria-label="Search feed posts, authors, commodities"
                 placeholder="Search feed posts, authors, commodities…"
                 value={feedSearch}
                 onChange={(e) => {
@@ -1879,7 +1884,12 @@ export default function FeedsPage() {
                 }}
               />
               {feedSearch && (
-                <button onClick={() => setFeedSearch('')} className="clear-search-btn">
+                <button
+                  type="button"
+                  aria-label="Clear feed search"
+                  onClick={() => setFeedSearch('')}
+                  className="clear-search-btn"
+                >
                   ✕
                 </button>
               )}
