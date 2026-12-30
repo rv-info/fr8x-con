@@ -68,22 +68,22 @@ function ShellLayout({ children }: { children: ReactNode }) {
     }
   }, [isAuthenticated, isLoading, isPublicPage, isGodfather, router, sessionLoaderPhase]);
 
-  // Fallback watchdog: if stuck on loading/unauthenticated for > 5 seconds on a protected route, force redirect to /login
+  // Fallback watchdog: if stuck on loading OR unauthenticated for > 6 seconds on a protected route, force redirect to /login
   React.useEffect(() => {
     if (isGodfather || isPublicPage) return;
-    if (!isLoading && sessionLoaderPhase === 'idle' && !isAuthenticated) {
+    if (isLoading || !isAuthenticated) {
       const timer = setTimeout(() => {
         if (typeof window !== 'undefined') {
-          // If cached profile exists, attempt fast fallback before redirecting
           const cached = localStorage.getItem('fr8x_cached_user_profile');
-          if (!cached) {
-            window.location.href = '/login';
+          const activeUid = localStorage.getItem('fr8x_active_user_uid');
+          if (!cached || !activeUid) {
+            window.location.replace('/login');
           }
         }
-      }, 5000);
+      }, 6000);
       return () => clearTimeout(timer);
     }
-  }, [isLoading, isAuthenticated, isPublicPage, isGodfather, sessionLoaderPhase]);
+  }, [isLoading, isAuthenticated, isPublicPage, isGodfather]);
 
   // Auto-close mobile sidebar when route changes
   React.useEffect(() => {
@@ -204,11 +204,11 @@ import { NetworkProvider } from '@/lib/context/NetworkContext';
 export function AppShell({ children }: AppShellProps) {
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      // Actively purge any legacy caches while preserving the active v7.0.0 SW cache
+      // Actively purge any legacy caches while preserving the active v7.1.0 SW cache
       if ('caches' in window) {
         caches.keys().then((keys) => {
           keys.forEach((key) => {
-            if (key.startsWith('fr8x-') && key !== 'fr8x-cache-v7.0.0') {
+            if (key.startsWith('fr8x-') && key !== 'fr8x-cache-v7.1.0') {
               caches.delete(key).catch(() => {});
             }
           });

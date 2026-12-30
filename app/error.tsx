@@ -4,6 +4,13 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { AlertTriangle, RotateCcw, Home, LifeBuoy, ChevronDown, ChevronUp } from 'lucide-react';
 
+const CHUNK_ERROR_RE = /ChunkLoadError|Loading chunk \d+ failed|Loading CSS chunk \d+ failed|Failed to fetch dynamically imported module/i;
+
+function isChunkLoadError(err: Error | null | undefined): boolean {
+  if (!err) return false;
+  return err.name === 'ChunkLoadError' || CHUNK_ERROR_RE.test(err.message || '');
+}
+
 interface ErrorProps {
   error: Error & { digest?: string };
   reset: () => void;
@@ -13,6 +20,19 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
   const [showDetails, setShowDetails] = useState(false);
 
   useEffect(() => {
+    // Controlled single-attempt reload for stale chunk errors after a deployment
+    if (typeof window !== 'undefined' && isChunkLoadError(error)) {
+      try {
+        const key = `fr8x_chunk_reload_${window.location.pathname}`;
+        const last = Number(sessionStorage.getItem(key) || '0');
+        if (!last || Date.now() - last > 60_000) {
+          sessionStorage.setItem(key, String(Date.now()));
+          window.location.reload();
+          return;
+        }
+      } catch {}
+    }
+
     // Automatically report exception to observability pipeline
     console.error('[FR8X Enterprise Error Boundary]:', error);
 

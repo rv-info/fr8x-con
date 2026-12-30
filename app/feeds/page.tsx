@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useEffect } from 'react';
+import styles from './page.module.css';
 import Link from 'next/link';
 import { useData } from '@/lib/context/DataContext';
 import { useAuth } from '@/lib/context/AuthContext';
@@ -254,7 +255,7 @@ function AiJobSuggestions({ onAppend }: { onAppend: (text: string) => void }) {
             onClick={() => setActiveTab(i)}
             style={{
               padding: '6px 12px',
-              fontSize: '10.5px',
+              fontSize: 'var(--fr8x-font-size, 14px)',
               fontWeight: activeTab === i ? 700 : 500,
               color: activeTab === i ? cat.color : 'var(--text-secondary, #64748B)',
               background: activeTab === i ? 'var(--surface-elevated, #F8FAFC)' : 'transparent',
@@ -272,7 +273,7 @@ function AiJobSuggestions({ onAppend }: { onAppend: (text: string) => void }) {
       </div>
       {/* Chips */}
       <div style={{ padding: '8px 10px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-        <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', alignSelf: 'center', marginRight: '2px' }}>
+        <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)', alignSelf: 'center', marginRight: '2px' }}>
           ✦ Click to add:
         </span>
         {AI_SUGGESTION_CATEGORIES[activeTab].chips.map((chip) => (
@@ -281,7 +282,7 @@ function AiJobSuggestions({ onAppend }: { onAppend: (text: string) => void }) {
             type="button"
             onClick={() => onAppend(chip)}
             style={{
-              fontSize: '10.5px',
+              fontSize: 'var(--fr8x-font-size, 14px)',
               padding: '3px 9px',
               borderRadius: '20px',
               border: `1px solid ${AI_SUGGESTION_CATEGORIES[activeTab].color}40`,
@@ -584,7 +585,7 @@ export default function FeedsPage() {
             borderRadius: '4px',
             cursor: 'pointer',
             border: '1px solid var(--border-default, #D9DEE5)',
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 14px)',
             marginRight: '3px',
           }}
           title={`View ${personName}'s Freight Profile`}
@@ -1005,16 +1006,16 @@ export default function FeedsPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
             <UserAvatar name={ad.businessName} companyName={ad.businessName} size={30} />
-            <b style={{ fontSize: '12px', color: 'var(--brand)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--brand)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {ad.businessName}
             </b>
           </div>
           <span className="badge amber" style={{ fontSize: '8.5px', letterSpacing: '0.04em' }}>SPONSORED</span>
         </div>
 
-        <b style={{ fontSize: '12.5px', color: 'var(--ink)', lineHeight: 1.3 }}>{ad.headline}</b>
+        <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--ink)', lineHeight: 1.3 }}>{ad.headline}</b>
         {ad.description && (
-          <p style={{ fontSize: '11px', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.45 }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.45 }}>
             {ad.description}
           </p>
         )}
@@ -1065,7 +1066,7 @@ export default function FeedsPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn secondary sm"
-                  style={{ fontSize: '9.5px', padding: '3px 4px', justifyContent: 'center', background: 'rgba(255,255,255,0.92)' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '3px 4px', justifyContent: 'center', background: 'rgba(255,255,255,0.92)' }}
                 >
                   <MessageSquare size={10} /> CONTACT
                 </a>
@@ -1074,14 +1075,14 @@ export default function FeedsPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn secondary sm"
-                  style={{ fontSize: '9.5px', padding: '3px 4px', justifyContent: 'center', background: 'rgba(255,255,255,0.92)' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '3px 4px', justifyContent: 'center', background: 'rgba(255,255,255,0.92)' }}
                 >
                   <ExternalLink size={10} /> WEBSITE
                 </a>
                 <button
                   type="button"
                   className="btn primary sm"
-                  style={{ fontSize: '9.5px', padding: '3px 4px', justifyContent: 'center', fontWeight: 700 }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '3px 4px', justifyContent: 'center', fontWeight: 700 }}
                   onClick={() => setFullAdPreviewModal(ad)}
                 >
                   <Eye size={10} /> FULL AD
@@ -1161,7 +1162,7 @@ export default function FeedsPage() {
   };
 
   return (
-    <div className="feeds-three-col-layout">
+    <div className={styles.workspace}>
       {/* Profile Preview Modal */}
       <ProfilePreviewModal
         isOpen={Boolean(selectedProfileName || selectedProfileUid)}
@@ -1296,11 +1297,11 @@ export default function FeedsPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <UserAvatar name={fullAdPreviewModal.businessName} companyName={fullAdPreviewModal.businessName} size={44} />
                 <div>
-                  <b style={{ fontSize: '14px', color: 'var(--brand)', display: 'block' }}>{fullAdPreviewModal.businessName}</b>
-                  <span className="badge green" style={{ fontSize: '9px', padding: '1px 5px' }}>VERIFIED B2B SPONSOR</span>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--brand)', display: 'block' }}>{fullAdPreviewModal.businessName}</b>
+                  <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '1px 5px' }}>VERIFIED B2B SPONSOR</span>
                 </div>
               </div>
-              <span className="badge amber" style={{ fontSize: '9px', letterSpacing: '0.04em' }}>SPONSORED SHOWCASE</span>
+              <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 14px)', letterSpacing: '0.04em' }}>SPONSORED SHOWCASE</span>
             </div>
 
             {fullAdPreviewModal.creativeUrl && (
@@ -1316,7 +1317,7 @@ export default function FeedsPage() {
             <div>
               <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--ink)', margin: '0 0 6px' }}>{fullAdPreviewModal.headline}</h2>
               {fullAdPreviewModal.description && (
-                <p style={{ fontSize: '12.5px', color: 'var(--ink-secondary)', lineHeight: 1.6, whiteSpace: 'pre-line', margin: 0 }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--ink-secondary)', lineHeight: 1.6, whiteSpace: 'pre-line', margin: 0 }}>
                   {fullAdPreviewModal.description}
                 </p>
               )}
@@ -1424,20 +1425,20 @@ export default function FeedsPage() {
       )}
 
       {/* LEFT COLUMN: Identity & Quick Shortcuts (Desktop-only to prevent cluttering mobile feed sequence) */}
-      <aside className="feed-left-rail desktop-only">
+      <aside className={styles.leftRail}>
         <div className="card" style={{ marginBottom: '12px', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden' }}>
           <div style={{ padding: '12px 14px', textAlign: 'center', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--surface-primary, #FFFFFF)' }}>
             <div style={{ margin: '0 auto 8px', display: 'flex', justifyContent: 'center' }}>
               <UserAvatar user={user} size={76} />
             </div>
-            <b style={{ fontSize: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', color: 'var(--text-primary, #1F2937)' }}>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', color: 'var(--text-primary, #1F2937)' }}>
               {user.displayName}
               {user.hasGoldenTick && <GoldenTick size={14} />}
             </b>
-            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '12px', display: 'block', marginTop: '2px' }}>
+            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 14px)', display: 'block', marginTop: '2px' }}>
               {user.designation}
             </small>
-            <small style={{ color: 'var(--text-primary, #1F2937)', fontSize: '12px', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', marginTop: '2px' }}>
+            <small style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', marginTop: '2px' }}>
               {user.companyLogoUrl && (
                 <img
                   src={user.companyLogoUrl}
@@ -1453,17 +1454,17 @@ export default function FeedsPage() {
           </div>
 
           <div style={{ padding: '6px 12px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 4px', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 4px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}>
               <span style={{ color: 'var(--text-secondary, #64748B)' }}>My Plan</span>
               <span className="badge">
                 {user.plan.toUpperCase()}
               </span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 4px', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 4px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}>
               <span style={{ color: 'var(--text-secondary, #64748B)' }}>Saved Posts</span>
               <b>{posts.filter((p) => p.isSaved).length}</b>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 4px', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 4px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}>
               <span style={{ color: 'var(--text-secondary, #64748B)' }}>Verification</span>
               <span className="badge">VERIFIED</span>
             </div>
@@ -1472,12 +1473,12 @@ export default function FeedsPage() {
           {/* Contact Details & Direct Contact Action below profile */}
           <div style={{ padding: '10px 12px 12px', borderTop: '1px solid var(--border-subtle, #E5E7EB)', display: 'flex', flexDirection: 'column', gap: '6px', background: 'var(--surface-elevated, #F8FAFC)' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ fontSize: '10.5px', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
                 Contact &amp; Trade Connect
               </div>
             </div>
             <div
-              style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}
               title={user.email}
             >
               <Mail size={12} style={{ flexShrink: 0, color: 'var(--text-secondary, #64748B)' }} />
@@ -1486,13 +1487,13 @@ export default function FeedsPage() {
               </span>
             </div>
             <div
-              style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}
               title={user.mobile || (user as any).phone || 'Not configured'}
             >
               <PhoneCall size={12} style={{ flexShrink: 0, color: '#16a34a' }} />
               <span>{user.mobile || (user as any).phone || <span style={{ color: 'var(--text-secondary, #64748B)' }}>Not configured</span>}</span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', fontSize: '10.5px', color: 'var(--text-secondary, #64748B)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)' }}>
               <div
                 style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, flex: 1 }}
                 title={user.formattedAddress || (user.city && user.country ? `${user.city}, ${user.country}` : (user.city || user.country || 'Location not set'))}
@@ -1507,7 +1508,7 @@ export default function FeedsPage() {
             <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
               <button
                 className="btn primary sm"
-                style={{ flex: 1, justifyContent: 'center', fontSize: '11px', height: '32px', borderRadius: '6px' }}
+                style={{ flex: 1, justifyContent: 'center', fontSize: 'var(--fr8x-font-size, 14px)', height: '32px', borderRadius: '6px' }}
                 onClick={() => setSelectedProfileName(user.displayName)}
               >
                 <UserCheck size={12} /> Contact Profile
@@ -1526,7 +1527,7 @@ export default function FeedsPage() {
 
         {/* Quick Navigation Shortcuts */}
         <div className="card" style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)' }}>
-          <div className="cardhead" style={{ fontSize: '12px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', padding: '10px 12px' }}>
+          <div className="cardhead" style={{ fontSize: 'var(--fr8x-font-size, 14px)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', padding: '10px 12px' }}>
             <b style={{ color: 'var(--text-primary, #1F2937)' }}>Quick Shortcuts</b>
           </div>
           <div style={{ padding: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -1546,7 +1547,7 @@ export default function FeedsPage() {
               type="button"
               onClick={() => setShowJobCreateModal(true)}
               className="feed-shortcut-link"
-              style={{ width: '100%', textAlign: 'left', cursor: 'pointer', fontFamily: 'inherit', fontSize: 'inherit' }}
+              style={{ width: '100%', textAlign: 'left', cursor: 'pointer', fontFamily: 'var(--fr8x-font-family)', fontSize: 'inherit' }}
             >
               <Plus size={14} style={{ color: 'var(--accent-primary, #006B68)', flexShrink: 0 }} />
               <span>Post a Job</span>
@@ -1560,11 +1561,11 @@ export default function FeedsPage() {
 
         {/* Added Contacts List (Requirement 5) */}
         <div className="card" style={{ marginTop: '12px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-          <div className="cardhead" style={{ fontSize: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div className="cardhead" style={{ fontSize: 'var(--fr8x-font-size, 14px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <b style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--fr8x-text)' }}>
               <UserCheck size={13} color="var(--brand)" /> Added Contacts
             </b>
-            <span className="badge" style={{ fontSize: '9.5px', fontWeight: 700 }}>
+            <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>
               {workspaceContacts.length} Added
             </span>
           </div>
@@ -1585,7 +1586,7 @@ export default function FeedsPage() {
                   border: '1px solid var(--accent-primary, #006B68)',
                   borderRadius: '6px',
                   color: 'var(--accent-primary, #006B68)',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   fontWeight: 700,
                   cursor: 'pointer',
                   display: 'flex',
@@ -1596,7 +1597,7 @@ export default function FeedsPage() {
                 <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <UserPlus size={12} color="var(--accent-primary, #006B68)" /> CONNECTION REQUEST RECEIVED
                 </span>
-                <span className="badge blue" style={{ fontSize: '9px', fontWeight: 800 }}>
+                <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 800 }}>
                   {connRequests.incoming.length} New
                 </span>
               </button>
@@ -1615,7 +1616,7 @@ export default function FeedsPage() {
                   width: '100%',
                   boxSizing: 'border-box',
                   padding: '5px 8px 5px 32px',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   borderRadius: '6px',
                   border: '1px solid var(--border-default, #D9DEE5)',
                   background: 'var(--surface-primary, #FFFFFF)',
@@ -1627,7 +1628,7 @@ export default function FeedsPage() {
             {/* Scrollable list of verified trade contacts */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '5px', maxHeight: '260px', overflowY: 'auto' }}>
               {displayedRailContacts.length === 0 ? (
-                <div style={{ padding: '16px 8px', textAlign: 'center', fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+                <div style={{ padding: '16px 8px', textAlign: 'center', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)' }}>
                   No contacts added yet
                 </div>
               ) : (
@@ -1674,7 +1675,7 @@ export default function FeedsPage() {
                       <span
                         onClick={() => setSelectedProfileName(contact.name)}
                         style={{
-                          fontSize: '12px',
+                          fontSize: 'var(--fr8x-font-size, 14px)',
                           fontWeight: 700,
                           color: 'var(--text-primary, #1F2937)',
                           overflow: 'hidden',
@@ -1691,7 +1692,7 @@ export default function FeedsPage() {
                     <small
                       style={{
                         display: 'block',
-                        fontSize: '9.5px',
+                        fontSize: 'var(--fr8x-font-size, 14px)',
                         color: 'var(--text-secondary, #64748B)',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -1733,7 +1734,7 @@ export default function FeedsPage() {
                   setShowManageContactsModal(true);
                 }}
                 className="btn secondary sm"
-                style={{ width: '100%', justifyContent: 'center', fontSize: '10.5px', borderRadius: '6px' }}
+                style={{ width: '100%', justifyContent: 'center', fontSize: 'var(--fr8x-font-size, 14px)', borderRadius: '6px' }}
               >
                 View All &amp; Manage Contacts
               </button>
@@ -1746,7 +1747,7 @@ export default function FeedsPage() {
                 style={{
                   width: '100%',
                   justifyContent: 'center',
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   color: 'var(--accent-primary, #006B68)',
                   borderColor: 'var(--border-interactive, #D1D5DB)',
                   borderRadius: '6px',
@@ -1761,55 +1762,55 @@ export default function FeedsPage() {
       </aside>
 
       {/* CENTER COLUMN: Main Feed */}
-      <section className="feed-center-rail" style={{ margin: 0, minWidth: 0 }}>
+      <section className={styles.centerRail} style={{ margin: 0, minWidth: 0 }}>
         {/* Post Type Filters & Navigation Tabs in One Consistent Horizontal Row */}
-        <div className="feed-header-bar">
-          <div className="feed-tabs">
+        <div className={styles.headerBar}>
+          <div className={styles.tabs}>
             <button
               type="button"
-              className={`feed-tab-btn ${activeSurface === 'home' ? 'active' : ''}`}
+              className={`${styles.tab} ${activeSurface === 'home' ? styles.tabActive : ''}`}
               onClick={() => setActiveSurface('home')}
             >
               Home Feed
             </button>
             <button
               type="button"
-              className={`feed-tab-btn ${activeSurface === 'trending' ? 'active' : ''}`}
+              className={`${styles.tab} ${activeSurface === 'trending' ? styles.tabActive : ''}`}
               onClick={() => setActiveSurface('trending')}
             >
               Trending
             </button>
             <button
               type="button"
-              className={`feed-tab-btn ${activeSurface === 'discover' ? 'active' : ''}`}
+              className={`${styles.tab} ${activeSurface === 'discover' ? styles.tabActive : ''}`}
               onClick={() => setActiveSurface('discover')}
             >
               Discover
             </button>
             <button
               type="button"
-              className={`feed-tab-btn ${activeSurface === 'following' ? 'active' : ''}`}
+              className={`${styles.tab} ${activeSurface === 'following' ? styles.tabActive : ''}`}
               onClick={() => setActiveSurface('following')}
             >
               Following
             </button>
             <button
               type="button"
-              className={`feed-tab-btn ${activeSurface === 'latest' ? 'active' : ''}`}
+              className={`${styles.tab} ${activeSurface === 'latest' ? styles.tabActive : ''}`}
               onClick={() => setActiveSurface('latest')}
             >
               Latest
             </button>
             <button
               type="button"
-              className={`feed-tab-btn ${activeSurface === 'my_posts' ? 'active' : ''}`}
+              className={`${styles.tab} ${activeSurface === 'my_posts' ? styles.tabActive : ''}`}
               onClick={() => setActiveSurface('my_posts')}
             >
               My Posts ({posts.filter((p) => p.authorUid === user.uid).length})
             </button>
             <button
               type="button"
-              className={`feed-tab-btn ${activeSurface === 'saved' ? 'active' : ''}`}
+              className={`${styles.tab} ${activeSurface === 'saved' ? styles.tabActive : ''}`}
               onClick={() => setActiveSurface('saved')}
               style={{ justifyContent: 'center', gap: '6px' }}
             >
@@ -1820,16 +1821,16 @@ export default function FeedsPage() {
             </button>
           </div>
 
-          <div className="feed-filter-bar">
+          <div className={styles.filterBar}>
             {/* Quick Discover & Search Connections Button */}
             <button
               type="button"
               onClick={() => setShowSearchConnectionsModal(true)}
-              className="btn secondary sm feed-filter-bar__btn"
+              className="btn secondary sm"
               style={{
                 height: '32px',
                 padding: '0 12px',
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 14px)',
                 fontWeight: 600,
                 color: 'var(--accent-primary, #006B68)',
                 borderColor: 'var(--border-default, #D9DEE5)',
@@ -1852,7 +1853,7 @@ export default function FeedsPage() {
               style={{
                 height: '32px',
                 padding: '0 10px',
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 14px)',
                 fontWeight: 600,
                 borderRadius: '6px',
                 border: '1px solid var(--border-default, #D9DEE5)',
@@ -1871,10 +1872,13 @@ export default function FeedsPage() {
             </select>
 
             {/* Feed Search Input */}
-            <div className="feed-search-box feed-filter-bar__search">
-              <Search size={14} className="search-icon" aria-hidden="true" />
+            <div
+              className={styles.searchBox}
+            >
+              <Search size={14} className={styles.searchIcon} aria-hidden="true" />
               <input
                 type="search"
+                className={styles.searchInput}
                 aria-label="Search feed posts, authors, commodities"
                 placeholder="Search feed posts, authors, commodities…"
                 value={feedSearch}
@@ -1888,7 +1892,7 @@ export default function FeedsPage() {
                   type="button"
                   aria-label="Clear feed search"
                   onClick={() => setFeedSearch('')}
-                  className="clear-search-btn"
+                  className={styles.clearSearch}
                 >
                   ✕
                 </button>
@@ -1903,12 +1907,12 @@ export default function FeedsPage() {
             <UserAvatar user={user} size={48} style={{ flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
                   Publish B2B Trade Intelligence to Global Network
                 </span>
                 <select
                   className="input"
-                  style={{ height: '28px', fontSize: '11px', width: 'auto', padding: '0 8px', borderRadius: '4px' }}
+                  style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 14px)', width: 'auto', padding: '0 8px', borderRadius: '4px' }}
                   value={composerPostType}
                   onChange={(e) => setComposerPostType(e.target.value as PostType)}
                 >
@@ -1999,13 +2003,13 @@ export default function FeedsPage() {
                     />
                     <div>
                       <div className="author-name-row">
-                        <span className="author-name" style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--fr8x-text)' }}>{post.author}</span>
+                        <span className="author-name" style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>{post.author}</span>
                         {post.hasGoldenTick && <GoldenTick size={14} />}
-                        <span style={{ color: 'var(--fr8x-muted)', fontSize: '11px' }}>· {post.time}</span>
+                        <span style={{ color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 14px)' }}>· {post.time}</span>
                         <span
                           className="badge"
                           style={{
-                            fontSize: '9.5px',
+                            fontSize: 'var(--fr8x-font-size, 14px)',
                             marginLeft: '6px',
                             fontWeight: 700,
                           }}
@@ -2013,7 +2017,7 @@ export default function FeedsPage() {
                           {postTypeConfig.label}
                         </span>
                       </div>
-                      <div className="author-subtext" style={{ fontSize: '11.5px', color: 'var(--fr8x-muted)' }}>
+                      <div className="author-subtext" style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--fr8x-muted)' }}>
                         {post.authorRole} {post.authorCompany && `· ${post.authorCompany}`}
                       </div>
                       {post.rankingExplanation && (
@@ -2022,7 +2026,7 @@ export default function FeedsPage() {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '4px',
-                            fontSize: '10.5px',
+                            fontSize: 'var(--fr8x-font-size, 14px)',
                             color: '#1985a1',
                             background: 'rgba(25, 133, 161, 0.08)',
                             padding: '2px 7px',
@@ -2146,10 +2150,10 @@ export default function FeedsPage() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <EyeOff size={16} color="#d97706" style={{ flexShrink: 0 }} />
                       <div>
-                        <span style={{ fontSize: '12px', fontWeight: 700, color: '#b45309' }}>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, color: '#b45309' }}>
                           Hidden from Public Feed · Under Rectification
                         </span>
-                        <span style={{ display: 'block', fontSize: '11px', color: '#78350f', marginTop: '1px' }}>
+                        <span style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 14px)', color: '#78350f', marginTop: '1px' }}>
                           Only you can view this post. Rectify content, details, or rates and click Unhide when ready.
                         </span>
                       </div>
@@ -2163,7 +2167,7 @@ export default function FeedsPage() {
                             setEditingPostId(post.id);
                             setEditingPostText(post.text);
                           }}
-                          style={{ padding: '3px 8px', fontSize: '11px', height: '26px' }}
+                          style={{ padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 14px)', height: '26px' }}
                         >
                           <Edit2 size={11} /> Rectify
                         </button>
@@ -2172,7 +2176,7 @@ export default function FeedsPage() {
                         type="button"
                         className="btn primary sm"
                         onClick={() => toggleHidePost(post.id)}
-                        style={{ padding: '3px 10px', fontSize: '11px', height: '26px' }}
+                        style={{ padding: '3px 10px', fontSize: 'var(--fr8x-font-size, 14px)', height: '26px' }}
                       >
                         <Eye size={11} /> Unhide Post
                       </button>
@@ -2185,10 +2189,10 @@ export default function FeedsPage() {
                   <div className="auction-ref-banner" style={{ marginBottom: '14px', padding: '12px 14px' }}>
                     <Gavel size={20} color="var(--brand)" style={{ flexShrink: 0 }} />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <b style={{ fontSize: '13px', color: 'var(--brand)' }}>
+                      <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--brand)' }}>
                         Linked Reverse Auction: {post.auctionRefId}
                       </b>
-                      <small style={{ display: 'block', color: 'var(--mut)', fontSize: '11px', marginTop: '2px' }}>
+                      <small style={{ display: 'block', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 14px)', marginTop: '2px' }}>
                         Enterprise bidding room active · Verified forwarders can submit competitive bids.
                       </small>
                     </div>
@@ -2218,7 +2222,7 @@ export default function FeedsPage() {
                 ) : (
                   <div
                     className="post-body-text"
-                    style={{ fontSize: '14px', lineHeight: 1.65, color: 'var(--ink)' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 14px)', lineHeight: 1.65, color: 'var(--ink)' }}
                     dangerouslySetInnerHTML={{ __html: parseRichText(post.text) }}
                   />
                 )}
@@ -2531,7 +2535,7 @@ export default function FeedsPage() {
             <button
               className="btn secondary"
               onClick={() => setVisiblePostCount((prev) => prev + 10)}
-              style={{ padding: '8px 24px', fontSize: '12.5px', borderRadius: '20px', fontWeight: 600 }}
+              style={{ padding: '8px 24px', fontSize: 'var(--fr8x-font-size, 14px)', borderRadius: '20px', fontWeight: 600 }}
             >
               Load more freight intelligence ({filteredPosts.length - visiblePostCount} remaining)
             </button>
@@ -2552,18 +2556,18 @@ export default function FeedsPage() {
       </section>
 
       {/* RIGHT COLUMN: Jobs & Interactive "YOUR AD HERE" Booking Space */}
-      <aside className="feed-right-rail">
+      <aside className={styles.rightRail}>
         {/* Active Jobs Card */}
         <div className="card side-card" style={{ background: 'var(--surface-primary, #ffffff)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px' }}>
           <div className="side-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', padding: '10px 10px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--surface-primary, #FFFFFF)' }}>
-            <b style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', fontWeight: 700, whiteSpace: 'nowrap' }}>Trade Careers &amp; Jobs</b>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, whiteSpace: 'nowrap' }}>Trade Careers &amp; Jobs</b>
             <div style={{ display: 'flex', gap: '5px', alignItems: 'center', flexShrink: 0 }}>
               <button
                 type="button"
                 style={{
                   height: '26px',
                   padding: '0 8px',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   fontWeight: 700,
                   backgroundColor: 'var(--accent-primary, #006B68)',
                   color: '#FFFFFF',
@@ -2585,7 +2589,7 @@ export default function FeedsPage() {
                 style={{
                   height: '26px',
                   padding: '0 8px',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   fontWeight: 600,
                   backgroundColor: 'var(--surface-primary, #FFFFFF)',
                   color: 'var(--text-primary, #1F2937)',
@@ -2606,13 +2610,13 @@ export default function FeedsPage() {
           {jobs.length === 0 ? (
             <div style={{ padding: '16px 12px', textAlign: 'center', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '0 0 8px 8px' }}>
               <Briefcase size={22} style={{ color: 'var(--brand)', margin: '0 auto 6px', opacity: 0.8 }} />
-              <p style={{ fontSize: '11.5px', color: 'var(--ink-secondary)', margin: '0 0 10px', lineHeight: 1.4 }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--ink-secondary)', margin: '0 0 10px', lineHeight: 1.4 }}>
                 Looking for logistics talent? Post your open roles across the FR8X network.
               </p>
               <button
                 type="button"
                 className="btn primary sm"
-                style={{ fontSize: '11px', padding: '4px 12px', fontWeight: 700 }}
+                style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '4px 12px', fontWeight: 700 }}
                 onClick={() => setShowJobCreateModal(true)}
               >
                 + Post a Job
@@ -2630,16 +2634,16 @@ export default function FeedsPage() {
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <UserAvatar name={job.postedBy} companyName={job.company} size={30} />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <b className="job-title" style={{ fontSize: '12px', color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>{job.title}</b>
+                      <b className="job-title" style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>{job.title}</b>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '1px' }}>
-                        <span className="job-company" style={{ fontSize: '11px', color: 'var(--brand)', fontWeight: 600 }}>{job.company}</span>
+                        <span className="job-company" style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--brand)', fontWeight: 600 }}>{job.company}</span>
                         <span className="badge green" style={{ fontSize: '7.5px', padding: '0 4px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
                           <ShieldCheck size={8} /> Verified
                         </span>
                       </div>
                     </div>
                   </div>
-                  <div className="job-meta" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '10px', color: 'var(--mut)', marginTop: '5px', flexWrap: 'wrap' }}>
+                  <div className="job-meta" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--mut)', marginTop: '5px', flexWrap: 'wrap' }}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}><MapPin size={9} /> {job.location}</span>
                     <span>·</span>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}><Briefcase size={9} /> {job.employmentType}</span>
@@ -2652,15 +2656,15 @@ export default function FeedsPage() {
                   </div>
                   <div className="job-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px' }}>
                     <div style={{ display: 'flex', flexDirection: 'column' }}>
-                      <span className="job-pkg" style={{ fontSize: '11px', color: 'var(--green)', fontWeight: 700 }}>{job.packageDetails || 'Competitive'}</span>
-                      <small style={{ fontSize: '9px', color: 'var(--mut)' }}>
+                      <span className="job-pkg" style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--green)', fontWeight: 700 }}>{job.packageDetails || 'Competitive'}</span>
+                      <small style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--mut)' }}>
                         {job.closingDate ? `Closes ${job.closingDate}` : `Posted ${job.postedDate || 'recently'}`}
                       </small>
                     </div>
                     <button
                       type="button"
                       className="btn primary sm"
-                      style={{ padding: '3px 9px', fontSize: '10.5px', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                      style={{ padding: '3px 9px', fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                       onClick={(e) => {
                         e.stopPropagation();
                         setSelectedJobModal(job);
@@ -2692,10 +2696,10 @@ export default function FeedsPage() {
 
         {!bookedSlot1 && !bookedSlot2 && liveCampaignAds.length === 0 && (
           <div className="card side-card" style={{ background: 'var(--surface-primary, #ffffff)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', textAlign: 'center', padding: '16px 14px' }}>
-            <h3 style={{ fontSize: '13.5px', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary, #1F2937)' }}>
+            <h3 style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 800, margin: '0 0 6px', color: 'var(--text-primary, #1F2937)' }}>
               Promote your business with us
             </h3>
-            <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', margin: '0 0 12px', lineHeight: 1.45 }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)', margin: '0 0 12px', lineHeight: 1.45 }}>
               Advertise your company · Reach verified logistics leaders · Grow your trade network
             </p>
             <button
@@ -2733,20 +2737,20 @@ export default function FeedsPage() {
                 border: '1px solid var(--border-default, #D9DEE5)',
                 borderRadius: '6px',
                 padding: '8px 10px',
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 14px)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '3px' }}>
                 <b style={{ color: 'var(--fr8x-text)' }}>{sendPostTarget.author}</b>
                 {sendPostTarget.authorCompany && (
-                  <span style={{ color: 'var(--fr8x-muted)', fontSize: '10.5px' }}>({sendPostTarget.authorCompany})</span>
+                  <span style={{ color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 14px)' }}>({sendPostTarget.authorCompany})</span>
                 )}
               </div>
               <p
                 style={{
                   margin: 0,
                   color: 'var(--fr8x-text)',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   lineHeight: 1.4,
                   display: '-webkit-box',
                   WebkitLineClamp: 2,
@@ -2772,7 +2776,7 @@ export default function FeedsPage() {
                     width: '100%',
                     boxSizing: 'border-box',
                     padding: '6px 10px 6px 32px',
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 14px)',
                     borderRadius: '6px',
                     border: '1px solid var(--border-default, #D9DEE5)',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -2797,7 +2801,7 @@ export default function FeedsPage() {
               }}
             >
               {filteredSendContacts.length === 0 ? (
-                <div style={{ padding: '14px', textAlign: 'center', color: 'var(--text-secondary, #64748B)', fontSize: '11.5px' }}>
+                <div style={{ padding: '14px', textAlign: 'center', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 14px)' }}>
                   No contacts found matching &ldquo;{sendContactSearch}&rdquo;
                 </div>
               ) : (
@@ -2838,13 +2842,13 @@ export default function FeedsPage() {
                       />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <b style={{ fontSize: '11.5px', color: 'var(--fr8x-text)' }}>{contact.name}</b>
+                          <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--fr8x-text)' }}>{contact.name}</b>
                           {contact.hasGoldenTick && <GoldenTick size={11} />}
                           {contact.isOnline && (
                             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#16a34a' }} title="Online" />
                           )}
                         </div>
-                        <small style={{ color: 'var(--fr8x-muted)', fontSize: '10px', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <small style={{ color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 14px)', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {contact.role} · {contact.company}
                         </small>
                       </div>
@@ -2856,7 +2860,7 @@ export default function FeedsPage() {
 
             {/* Optional note field */}
             <div className="field" style={{ margin: 0 }}>
-              <label style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--fr8x-muted)', marginBottom: '3px', display: 'block' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 600, color: 'var(--fr8x-muted)', marginBottom: '3px', display: 'block' }}>
                 Optional message note
               </label>
               <textarea
@@ -2867,7 +2871,7 @@ export default function FeedsPage() {
                 style={{
                   width: '100%',
                   boxSizing: 'border-box',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   padding: '6px 8px',
                   borderRadius: '6px',
                   border: '1px solid var(--fr8x-outline, #cbd5e1)',
@@ -2927,7 +2931,7 @@ export default function FeedsPage() {
                 onClick={() => setManageContactsTab('received')}
                 style={{
                   padding: '8px 12px',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   fontWeight: manageContactsTab === 'received' ? 700 : 500,
                   color: manageContactsTab === 'received' ? '#0369a1' : 'var(--fr8x-muted)',
                   border: 'none',
@@ -2942,7 +2946,7 @@ export default function FeedsPage() {
               >
                 <UserCheck size={13} /> CONNECTION REQUEST RECEIVED
                 {connRequests.incoming.length > 0 && (
-                  <span style={{ fontSize: '9px', background: '#dc2626', color: '#fff', borderRadius: '10px', padding: '1px 5px', fontWeight: 800 }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', background: '#dc2626', color: '#fff', borderRadius: '10px', padding: '1px 5px', fontWeight: 800 }}>
                     {connRequests.incoming.length}
                   </span>
                 )}
@@ -2953,7 +2957,7 @@ export default function FeedsPage() {
                 onClick={() => setManageContactsTab('sent')}
                 style={{
                   padding: '8px 12px',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   fontWeight: manageContactsTab === 'sent' ? 700 : 500,
                   color: manageContactsTab === 'sent' ? 'var(--brand)' : 'var(--fr8x-muted)',
                   border: 'none',
@@ -2968,7 +2972,7 @@ export default function FeedsPage() {
               >
                 <Clock size={13} /> Sent Requests
                 {connRequests.outgoing.length > 0 && (
-                  <span style={{ fontSize: '9px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '10px', padding: '1px 5px', fontWeight: 700 }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '10px', padding: '1px 5px', fontWeight: 700 }}>
                     {connRequests.outgoing.length}
                   </span>
                 )}
@@ -2979,7 +2983,7 @@ export default function FeedsPage() {
                 onClick={() => setManageContactsTab('contacts')}
                 style={{
                   padding: '8px 12px',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   fontWeight: manageContactsTab === 'contacts' ? 700 : 500,
                   color: manageContactsTab === 'contacts' ? 'var(--brand)' : 'var(--fr8x-muted)',
                   border: 'none',
@@ -3000,7 +3004,7 @@ export default function FeedsPage() {
                 onClick={() => setManageContactsTab('discover')}
                 style={{
                   padding: '8px 12px',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   fontWeight: manageContactsTab === 'discover' ? 700 : 500,
                   color: manageContactsTab === 'discover' ? 'var(--brand)' : 'var(--fr8x-muted)',
                   border: 'none',
@@ -3021,11 +3025,11 @@ export default function FeedsPage() {
             {manageContactsTab === 'received' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', flex: 1, minHeight: 0, overflowY: 'auto', paddingRight: '4px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <div style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 800, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <UserCheck size={13} /> CONNECTION REQUEST RECEIVED ({connRequests.incoming.length})
                   </div>
                   {isSyncingContacts && (
-                    <span style={{ fontSize: '10.5px', color: 'var(--fr8x-muted)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--fr8x-muted)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                       <Loader2 size={11} className="spin" /> Updating...
                     </span>
                   )}
@@ -3033,22 +3037,22 @@ export default function FeedsPage() {
 
                 {syncContactsError && (
                   <div style={{ padding: '8px 12px', background: 'rgba(220, 38, 38, 0.1)', border: '1px solid rgba(220, 38, 38, 0.3)', borderRadius: '6px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                    <span style={{ fontSize: '11px', color: '#dc2626' }}>{syncContactsError}</span>
-                    <button type="button" className="btn secondary sm" onClick={refreshContactsState} style={{ fontSize: '10px', padding: '2px 8px' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: '#dc2626' }}>{syncContactsError}</span>
+                    <button type="button" className="btn secondary sm" onClick={refreshContactsState} style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '2px 8px' }}>
                       Retry Query
                     </button>
                   </div>
                 )}
 
                 {isSyncingContacts && connRequests.incoming.length === 0 ? (
-                  <div style={{ padding: '36px', textAlign: 'center', fontSize: '12px', color: 'var(--fr8x-muted)' }}>
+                  <div style={{ padding: '36px', textAlign: 'center', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--fr8x-muted)' }}>
                     <Loader2 size={20} className="spin" style={{ display: 'block', margin: '0 auto 8px', color: 'var(--brand)' }} />
                     Loading incoming connection requests...
                   </div>
                 ) : connRequests.incoming.length === 0 ? (
-                  <div style={{ padding: '32px 16px', textAlign: 'center', fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', background: 'var(--surface-secondary, #F8FAFC)', borderRadius: '6px', border: '1px dashed var(--border-default, #D9DEE5)' }}>
+                  <div style={{ padding: '32px 16px', textAlign: 'center', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)', background: 'var(--surface-secondary, #F8FAFC)', borderRadius: '6px', border: '1px dashed var(--border-default, #D9DEE5)' }}>
                     <UserPlus size={26} style={{ color: 'var(--text-secondary, #64748B)', display: 'block', margin: '0 auto 8px' }} />
-                    <b style={{ fontSize: '12.5px', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>No incoming connection requests received.</b>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>No incoming connection requests received.</b>
                     <span>When other freight companies and logistics partners invite you to connect, they will appear here.</span>
                   </div>
                 ) : (
@@ -3088,22 +3092,22 @@ export default function FeedsPage() {
                                     setSelectedProfileUid(req.fromUid);
                                     setSelectedProfileName(req.senderName);
                                   }}
-                                  style={{ fontSize: '12.5px', color: 'var(--text-primary, #1F2937)', cursor: 'pointer' }}
+                                  style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)', cursor: 'pointer' }}
                                 >
                                   {req.senderName}
                                 </b>
-                                <small style={{ display: 'block', fontSize: '10.5px', color: 'var(--text-secondary, #64748B)' }}>
+                                <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)' }}>
                                   {req.senderRole || 'Freight Member'} · <span style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>{req.senderCompany || 'Company not provided'}</span>
                                 </small>
                               </div>
                             </div>
-                            <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>
+                            <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)' }}>
                               Sent {new Date(req.createdAt).toLocaleDateString()}
                             </span>
                           </div>
 
                           {req.note && (
-                            <div style={{ padding: '6px 8px', background: 'var(--surface-secondary, #F8FAFC)', borderLeft: '3px solid var(--accent-primary, #006B68)', fontSize: '11px', color: 'var(--text-primary, #1F2937)', fontStyle: 'italic', borderRadius: '0 4px 4px 0' }}>
+                            <div style={{ padding: '6px 8px', background: 'var(--surface-secondary, #F8FAFC)', borderLeft: '3px solid var(--accent-primary, #006B68)', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)', fontStyle: 'italic', borderRadius: '0 4px 4px 0' }}>
                               &ldquo;{req.note}&rdquo;
                             </div>
                           )}
@@ -3127,7 +3131,7 @@ export default function FeedsPage() {
                                   setActioningType(null);
                                 }
                               }}
-                              style={{ fontSize: '11px', padding: '4px 10px', color: '#dc2626', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                              style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '4px 10px', color: '#dc2626', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                             >
                               {isRejecting ? (
                                 <>
@@ -3157,7 +3161,7 @@ export default function FeedsPage() {
                                   setActioningType(null);
                                 }
                               }}
-                              style={{ fontSize: '11px', padding: '4px 12px', background: 'var(--accent-primary, #006B68)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                              style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '4px 12px', background: 'var(--accent-primary, #006B68)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                             >
                               {isAccepting ? (
                                 <>
@@ -3181,14 +3185,14 @@ export default function FeedsPage() {
             {/* TAB 2: SENT REQUESTS */}
             {manageContactsTab === 'sent' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', flex: 1, minHeight: 0, overflowY: 'auto', paddingRight: '4px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Clock size={12} /> Sent Invitations Pending ({connRequests.outgoing.length})
                 </div>
 
                 {connRequests.outgoing.length === 0 ? (
-                  <div style={{ padding: '32px 16px', textAlign: 'center', fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', background: 'var(--surface-secondary, #F8FAFC)', borderRadius: '6px', border: '1px dashed var(--border-default, #D9DEE5)' }}>
+                  <div style={{ padding: '32px 16px', textAlign: 'center', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)', background: 'var(--surface-secondary, #F8FAFC)', borderRadius: '6px', border: '1px dashed var(--border-default, #D9DEE5)' }}>
                     <Clock size={26} style={{ color: 'var(--text-secondary, #64748B)', display: 'block', margin: '0 auto 8px' }} />
-                    <b style={{ fontSize: '12.5px', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>No outgoing pending requests.</b>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>No outgoing pending requests.</b>
                     <span>When you invite colleagues or partners, your pending requests will be listed here.</span>
                   </div>
                 ) : (
@@ -3211,10 +3215,10 @@ export default function FeedsPage() {
                           }}
                         >
                           <div>
-                            <b style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                            <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}>
                               {req.recipientName || 'Trade Partner'}
                             </b>
-                            <small style={{ display: 'block', fontSize: '10.5px', color: 'var(--text-secondary, #64748B)' }}>
+                            <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)' }}>
                               {req.recipientCompany || 'Enterprise Member'} · <Clock size={10} style={{ verticalAlign: '-1px' }} /> REQUEST SENT · Waiting for response
                             </small>
                           </div>
@@ -3236,7 +3240,7 @@ export default function FeedsPage() {
                                 setActioningType(null);
                               }
                             }}
-                            style={{ fontSize: '10.5px', color: '#dc2626', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: '#dc2626', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                           >
                             {isWithdrawing ? (
                               <>
@@ -3257,14 +3261,14 @@ export default function FeedsPage() {
             {/* TAB 3: CONNECTED CONTACTS */}
             {manageContactsTab === 'contacts' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', flex: 1, minHeight: 0, overflowY: 'auto', paddingRight: '4px' }}>
-                <div style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 800, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Users size={12} /> Connected Members ({workspaceContacts.length})
                 </div>
 
                 {workspaceContacts.length === 0 ? (
-                  <div style={{ padding: '36px 16px', textAlign: 'center', fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', background: 'var(--surface-secondary, #F8FAFC)', borderRadius: '6px', border: '1px dashed var(--border-default, #D9DEE5)' }}>
+                  <div style={{ padding: '36px 16px', textAlign: 'center', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)', background: 'var(--surface-secondary, #F8FAFC)', borderRadius: '6px', border: '1px dashed var(--border-default, #D9DEE5)' }}>
                     <Users size={28} style={{ color: 'var(--text-secondary, #64748B)', display: 'block', margin: '0 auto 8px' }} />
-                    <b style={{ fontSize: '13px', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>No direct contacts connected yet.</b>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>No direct contacts connected yet.</b>
                     <span>Accept incoming requests or explore the Global Directory to establish verified freight partnerships.</span>
                   </div>
                 ) : (
@@ -3283,7 +3287,7 @@ export default function FeedsPage() {
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <div style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-primary, #006B68), var(--accent-hover, #005653))', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: 800 }}>
+                          <div style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'linear-gradient(135deg, var(--accent-primary, #006B68), var(--accent-hover, #005653))', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 800 }}>
                             {c.name.slice(0, 2).toUpperCase()}
                           </div>
                           <div>
@@ -3293,12 +3297,12 @@ export default function FeedsPage() {
                                 setSelectedProfileUid(c.uid);
                                 setSelectedProfileName(c.name);
                               }}
-                              style={{ fontSize: '12.5px', color: 'var(--text-primary, #1F2937)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                              style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                             >
                               {c.name}
                               {c.hasGoldenTick && <GoldenTick size={12} />}
                             </b>
-                            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11px', display: 'block' }}>
+                            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 14px)', display: 'block' }}>
                               {c.role || 'Freight Professional'} · <span style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>{c.company || 'Company not provided'}</span>
                             </small>
                           </div>
@@ -3313,7 +3317,7 @@ export default function FeedsPage() {
                               setSelectedProfileUid(c.uid);
                               setSelectedProfileName(c.name);
                             }}
-                            style={{ fontSize: '10.5px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 14px)' }}
                           >
                             Passport
                           </button>
@@ -3324,7 +3328,7 @@ export default function FeedsPage() {
                               setShowManageContactsModal(false);
                               openChatWith(c.uid, { type: 'company', id: c.uid, title: `Chat with ${c.name}` });
                             }}
-                            style={{ fontSize: '10.5px', background: 'var(--accent-primary, #006B68)' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 14px)', background: 'var(--accent-primary, #006B68)' }}
                           >
                             <MessageCircle size={11} /> Chat
                           </button>
@@ -3352,7 +3356,7 @@ export default function FeedsPage() {
                       width: '100%',
                       boxSizing: 'border-box',
                       padding: '7px 8px 7px 32px',
-                      fontSize: '12px',
+                      fontSize: 'var(--fr8x-font-size, 14px)',
                       borderRadius: '6px',
                       border: '1px solid var(--border-default, #D9DEE5)',
                       background: 'var(--surface-primary, #FFFFFF)',
@@ -3394,7 +3398,7 @@ export default function FeedsPage() {
 
                     if (candidates.length === 0) {
                       return (
-                        <div style={{ padding: '24px 12px', textAlign: 'center', fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
+                        <div style={{ padding: '24px 12px', textAlign: 'center', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)' }}>
                           No members matching &ldquo;{discoverMemberSearch}&rdquo;
                         </div>
                       );
@@ -3433,12 +3437,12 @@ export default function FeedsPage() {
                                   setSelectedProfileUid(m.uid);
                                   setSelectedProfileName(mName);
                                 }}
-                                style={{ fontSize: '12.5px', color: 'var(--fr8x-text)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                                style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--fr8x-text)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
                               >
                                 {mName}
                                 {m.hasGoldenTick && <GoldenTick size={12} />}
                               </b>
-                              <small style={{ color: 'var(--fr8x-muted)', fontSize: '11px', display: 'block' }}>
+                              <small style={{ color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 14px)', display: 'block' }}>
                                 {m.designation || 'Freight Professional'} · <span style={{ fontWeight: 600, color: 'var(--fr8x-text)' }}>{m.company || 'Company not provided'}</span>
                                 {m.city ? ` · ${m.city}, ${m.country}` : ''}
                               </small>
@@ -3454,7 +3458,7 @@ export default function FeedsPage() {
                                 setSelectedProfileUid(m.uid);
                                 setSelectedProfileName(mName);
                               }}
-                              style={{ fontSize: '10.5px' }}
+                              style={{ fontSize: 'var(--fr8x-font-size, 14px)' }}
                             >
                               Passport
                             </button>
@@ -3467,12 +3471,12 @@ export default function FeedsPage() {
                                   setShowManageContactsModal(false);
                                   openChatWith(m.uid, { type: 'company', id: m.uid, title: `Chat with ${mName}` });
                                 }}
-                                style={{ fontSize: '10.5px' }}
+                                style={{ fontSize: 'var(--fr8x-font-size, 14px)' }}
                               >
                                 <MessageCircle size={11} /> Chat
                               </button>
                             ) : st === 'pending_sent' ? (
-                              <span className="badge blue" style={{ fontSize: '10px' }}>
+                              <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 14px)' }}>
                                 <Clock size={10} /> Request Sent
                               </span>
                             ) : st === 'pending_received' ? (
@@ -3487,7 +3491,7 @@ export default function FeedsPage() {
                                     toast(`Connected with ${mName}!`);
                                   }
                                 }}
-                                style={{ fontSize: '10.5px' }}
+                                style={{ fontSize: 'var(--fr8x-font-size, 14px)' }}
                               >
                                 Accept
                               </button>
@@ -3500,7 +3504,7 @@ export default function FeedsPage() {
                                   setSelectedProfileUid(m.uid);
                                   setSelectedProfileName(mName);
                                 }}
-                                style={{ fontSize: '10.5px' }}
+                                style={{ fontSize: 'var(--fr8x-font-size, 14px)' }}
                               >
                                 <UserPlus size={11} /> Connect
                               </button>
@@ -3552,13 +3556,13 @@ export default function FeedsPage() {
           maxWidth="540px"
         >
           <form onSubmit={handleSaveQuickContact} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <div style={{ background: 'var(--surface-secondary, #F8FAFC)', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: '11.5px', color: 'var(--text-secondary, #64748B)' }}>
+            <div style={{ background: 'var(--surface-secondary, #F8FAFC)', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-secondary, #64748B)' }}>
               Changes made here are saved to your verified profile and synchronize instantly across Feeds, Profile, and B2B Networking across all your devices.
             </div>
 
             <div className="grid g2">
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700 }}>Mobile Number / Phone <span className="req">*</span></label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>Mobile Number / Phone <span className="req">*</span></label>
                 <input
                   className="input"
                   value={quickMobile}
@@ -3568,7 +3572,7 @@ export default function FeedsPage() {
                 />
               </div>
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700 }}>Contact Email ID <span className="req">*</span></label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>Contact Email ID <span className="req">*</span></label>
                 <input
                   className="input"
                   type="email"
@@ -3581,7 +3585,7 @@ export default function FeedsPage() {
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '11px', fontWeight: 700 }}>Freight Terminal / Corporate Address</label>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>Freight Terminal / Corporate Address</label>
               <input
                 className="input"
                 value={quickAddress}
@@ -3592,7 +3596,7 @@ export default function FeedsPage() {
 
             <div className="grid g2">
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700 }}>City / Port Hub</label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>City / Port Hub</label>
                 <input
                   className="input"
                   value={quickCity}
@@ -3601,7 +3605,7 @@ export default function FeedsPage() {
                 />
               </div>
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700 }}>Country</label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>Country</label>
                 <input
                   className="input"
                   value={quickCountry}
@@ -3613,7 +3617,7 @@ export default function FeedsPage() {
 
             <div className="grid g2">
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700 }}>Designation</label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>Designation</label>
                 <input
                   className="input"
                   value={quickDesignation}
@@ -3622,7 +3626,7 @@ export default function FeedsPage() {
                 />
               </div>
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700 }}>Company Name</label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>Company Name</label>
                 <input
                   className="input"
                   value={quickCompany}
@@ -3662,7 +3666,7 @@ export default function FeedsPage() {
           maxWidth="440px"
         >
           <div style={{ padding: '4px 0' }}>
-            <p style={{ fontSize: '13px', color: 'var(--fg, #0f172a)', lineHeight: 1.5, margin: '0 0 16px' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--fg, #0f172a)', lineHeight: 1.5, margin: '0 0 16px' }}>
               Are you sure you want to permanently delete this post? This action will remove it from the trade network and cannot be undone.
             </p>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>

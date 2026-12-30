@@ -1,0 +1,222 @@
+.workspace {
+  --fr8x-font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  --fr8x-font-size: 12px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.leftRail,
+.centerRail,
+.rightRail {
+  min-width: 0;
+}
+
+.leftRail,
+.rightRail {
+  position: sticky;
+  top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.centerRail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.headerBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--surface-primary, #fff);
+  border: 1px solid var(--border-subtle, #e8e8e8);
+  border-radius: 8px;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tab {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle, #e8e8e8);
+  border-radius: 6px;
+  background: var(--surface-primary, #fff);
+  color: var(--text-secondary, #64748b);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.tab:hover {
+  background: var(--surface-secondary, #f8fafc);
+  color: var(--text-primary, #17212b);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--brand, #1769aa);
+  outline-offset: 2px;
+}
+
+.tabActive {
+  border-color: var(--brand, #1769aa);
+  background: var(--primary-action-surface, #eaf4fc);
+  color: var(--text-primary, #17212b);
+  font-weight: 700;
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.searchBox {
+  position: relative;
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  min-width: 0;
+  padding: 0 10px;
+  box-sizing: border-box;
+  background: var(--surface-primary, #fff);
+  border: 1px solid var(--border-default, #cbd5e1);
+  border-radius: 6px;
+}
+
+.searchBox:focus-within {
+  border-color: var(--brand, #1769aa);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand, #1769aa) 18%, transparent);
+}
+
+.searchIcon {
+  position: static;
+  flex: 0 0 14px;
+  color: var(--text-secondary, #64748b);
+  pointer-events: none;
+}
+
+.workspace .searchBox input.searchInput {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--text-primary, #17212b);
+  font: inherit;
+}
+
+.workspace .searchBox input.searchInput:focus-visible {
+  outline: 2px solid var(--brand, #1769aa);
+  outline-offset: 1px;
+}
+
+.clearSearch {
+  display: inline-flex;
+  flex: 0 0 26px;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary, #64748b);
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) and (min-width: 901px) {
+  .workspace {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .rightRail {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .leftRail,
+  .rightRail {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .workspace {
+    --fr8x-font-size: 11.5px;
+  }
+
+  .filterBar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .tabs {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .filterBar > * {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .searchBox {
+    grid-column: 1 / -1;
+    height: 40px;
+  }
+}
+
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 768px) {
+    .workspace .searchBox input.searchInput {
+      font-size: 16px;
+    }
+  }
+}

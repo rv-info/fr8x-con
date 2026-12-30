@@ -3,8 +3,9 @@
 ## Scope and evidence
 
 - Repository route inventory was generated from every `app/**/page.tsx` file: 74 page routes.
-- Source review covered the Rates page/data ownership path and the shared Modal/Drawer implementation. Other routes are registered but have not been inspected at component or runtime depth.
-- Live browser, mobile viewport, keyboard/screen-reader, authenticated workflow, production data, and Core Web Vitals checks were not possible: project dependencies are absent (`next` not found) and `npm test` did not complete while resolving `npx`.
+- Source review covered the Feeds layout/search path, the Rates page/data ownership path, and the shared Modal/Drawer implementation. Other routes are registered but have not been inspected at component or runtime depth.
+- `npm run build` completed successfully, including TypeScript validation and static page generation. The build emitted existing lint warnings, a Google Fonts download warning, and repeated KMS fallback-key security alerts.
+- `npm test` did not complete because its `npx -y tsx` step stalled; `tsx` is not installed in the project. Live browser, mobile viewport, keyboard/screen-reader, authenticated workflow, production data, and Core Web Vitals checks remain unverified.
 - “NOT TESTED” means no live route interaction verification. It does not mean the route is broken.
 - No production data was created, edited, deleted, or transmitted. No database/API changes were made. Existing unrelated worktree changes were preserved. No commit was created.
 
@@ -94,7 +95,10 @@ The user goal is inferred from route naming. Per-route primary data source, requ
 | ID | Area | Priority | Finding / impact | Correction | Status |
 |---|---|---:|---|---|---|
 | A11Y-01 | Shared Modal and Drawer | P1 | Dialogs advertised `aria-modal` and closed with Escape, but did not contain keyboard focus or restore focus on close. Keyboard users could tab into obscured page content. | Added initial focus, Tab/Shift+Tab containment, Escape handling, focus restoration, and title association. | Implemented; runtime verification blocked |
+| FEEDS-01 | Feeds search | P1 | The search input used the same class hooks as global “icon inside input” fields while rendering its icon as a flex sibling. Global absolute positioning and left padding conflicted with that layout, matching the reported icon/text overlap. | Moved the search and Feeds workspace structure into `app/feeds/page.module.css`; gave the icon/input unique scoped classes and removed the overlapping global layout rules. | Implemented; runtime verification blocked |
+| FEEDS-02 | Feeds typography | P2 | Reused 14px fallback values made the Feeds surface inconsistent with the requested dense desktop/mobile sizes. | Scoped the font token to 12px desktop and 11.5px mobile; kept iOS search text at 16px to avoid focus zoom. | Implemented; computed-style verification blocked |
 | RATES-01 | Rates analytics strip | P2 | New density control and metrics were implemented in the prior pass, but no browser verification or screenshot evidence is available. Counts are computed from the currently loaded client-side directory; they are not server-wide totals. | Labels identify the loaded directory and preference persists in local storage. Needs runtime verification. | Implemented; runtime verification blocked |
+| SEC-ENV-01 | Build/deployment configuration | P0 | Production build output repeatedly warned that `GODFATHER_KMS_ENCRYPTION_KEY` is missing and the default fallback is being used. The warning states field-encrypted data is at risk. | No key was changed. Verify the deployed environment and existing encrypted-data compatibility through the approved secrets/rotation process. | Open; outside this UI patch |
 | SYS-01 | Global stylesheet | P2 | Many legacy `transition: all` declarations and multiple overflow clipping declarations remain. Broad changes could alter unrelated modules; selectors need route-level impact checks. | No broad CSS rewrite attempted without render evidence. | Open |
 
 ## Business and quality workflow results
@@ -145,9 +149,13 @@ Scores are **not assigned** because route execution, browser layout, responsive 
 | Performance budgets | Detect regressions before release | Add bundle and Web Vitals thresholds | Medium | CI/engineering time | No measured budget confirmed |
 | Admin permission matrix | Reduce unsafe operator actions | Role fixtures and CRUD authorization tests | High | Test infrastructure | Auth guards exist; full matrix unverified |
 
+## Feeds isolation boundary
+
+The Feeds route now owns its grid, side-rail visibility, filter row, tabs, and search field in a CSS Module. Global design tokens still provide colours and shared application surfaces. This prevents route rules from changing other routes and prevents generic search rules from re-positioning the Feeds icon. It does not isolate application data or provide a security boundary.
+
 ## Remaining risks
 
-The application-wide assignment remains incomplete. All routes above remain NOT TESTED in a live browser; several routes have not had source-level component inspection. No screenshots, mobile-device evidence, authenticated workflow evidence, or performance measurements are available. The overlay correction needs build and keyboard verification before release.
+The application-wide assignment remains incomplete. All routes above remain NOT TESTED in a live browser; several routes have not had source-level component inspection. No screenshots, mobile-device evidence, authenticated workflow evidence, or performance measurements are available. The Feeds CSS Module builds, but the reported overlap still needs browser confirmation. The KMS fallback warning needs a separate deployment-security investigation.
 
 
 

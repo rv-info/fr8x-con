@@ -9,8 +9,14 @@
 
 :root {
   color-scheme: light;
-  --fr8x-font-family: "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif;
-  --fr8x-font-size: 14px;
+  --fr8x-font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  --fr8x-font-size: 12px;
+  --fr8x-font-size-table: 11.5px;
+  --fr8x-font-size-meta: 11.5px;
+  --fr8x-font-size-input: 12px;
+  --fr8x-font-size-section: 13px;
+  --fr8x-font-size-heading: 15px;
+  --fr8x-font-size-kpi: 15px;
   --fr8x-line-height: 1.4;
   --font-ui: var(--fr8x-font-family);
   --font-family-primary: var(--fr8x-font-family);
@@ -3618,66 +3624,6 @@ small, .secondary-text, .meta-text, .caption, .helper-text,
 /* ==========================================================================
    FEEDS 3-COLUMN WORKSPACE LAYOUT
    ========================================================================== */
-.feeds-three-col-layout {
-  display: grid !important;
-  grid-template-columns: 240px minmax(0, 1fr) 280px !important;
-  gap: 16px !important;
-  align-items: start !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-.feed-left-rail {
-  min-width: 0 !important;
-  position: sticky !important;
-  top: 10px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
-}
-
-.feed-center-rail {
-  min-width: 0 !important;
-  width: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-}
-
-.feed-right-rail {
-  min-width: 0 !important;
-  position: sticky !important;
-  top: 10px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-}
-
-.feed-header-bar {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  flex-wrap: wrap !important;
-  gap: 10px !important;
-  background-color: #FFFFFF !important;
-  border: 1px solid #E8E8E8 !important;
-  border-radius: 8px !important;
-  padding: 8px 12px !important;
-  
-}
-
-.feed-tabs {
-  display: flex !important;
-  align-items: center !important;
-  gap: 5px !important;
-  flex-wrap: wrap !important;
-  background: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  
-}
-
 .feed-search-box {
   position: relative !important;
   display: flex !important;
@@ -3722,34 +3668,7 @@ html:not([data-theme='dark']) .feed-search-box input,
   padding: 2px 4px !important;
   color: var(--text-secondary, #64748B) !important;
 }
-.feed-filter-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-width: 0;
-  flex-wrap: wrap;
-}
 @media (max-width: 767px) {
-  .feed-filter-bar {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    width: 100%;
-  }
-  .feed-filter-bar > * {
-    min-width: 0;
-    width: 100%;
-  }
-  .feed-filter-bar__btn {
-    justify-content: center;
-    white-space: nowrap;
-  }
-  .feed-filter-bar__search {
-    grid-column: 1 / -1;
-    width: 100%;
-    height: 38px;
-  }
   .rich-editor-toolbar {
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
@@ -3762,11 +3681,6 @@ html:not([data-theme='dark']) .feed-search-box input,
   }
   .rich-editor-toolbar > * {
     flex-shrink: 0 !important;
-  }
-}
-@media (max-width: 340px) {
-  .feed-filter-bar {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 /* iOS WebKit input focus-zoom prevention (preserves intentional pinch-to-zoom) */
@@ -3825,29 +3739,6 @@ html:not([data-theme='dark']) .feed-search-box input,
 .feed-shortcut-link:active {
   transform: translateY(0px) !important;
   
-}
-
-@media (max-width: 1200px) and (min-width: 901px) {
-  .feeds-three-col-layout {
-    grid-template-columns: 220px minmax(0, 1fr) !important;
-    gap: 14px !important;
-  }
-  .feed-right-rail {
-    display: none !important;
-  }
-}
-
-@media (max-width: 900px) {
-  .feeds-three-col-layout {
-    grid-template-columns: 1fr !important;
-    gap: 12px !important;
-  }
-  .feed-left-rail {
-    display: none !important;
-  }
-  .feed-right-rail {
-    display: none !important;
-  }
 }
 
 /* ==========================================================================
@@ -9019,54 +8910,74 @@ th.rates-col-filter-active {
   font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
 }
 
-/* Global Calibri 12px Typography & Restrained Active Button Indicators */
+/* Global Approved Calibri Typography Hierarchy (Phase 7.2) */
 @media (max-width: 767px) {
   :root {
-    --fr8x-font-size: 11px;
+    --fr8x-font-size: 11.5px;
+    --fr8x-font-size-table: 11px;
+    --fr8x-font-size-meta: 11px;
+    --fr8x-font-size-input: 12px;
+    --fr8x-font-size-section: 12.5px;
+    --fr8x-font-size-heading: 15px;
+    --fr8x-font-size-kpi: 14px;
   }
 }
 
 html {
-  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
-  font-size: var(--fr8x-font-size, 14px);
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 12px);
   line-height: var(--fr8x-line-height, 1.4);
 }
 .fr8x-loader-overlay-fixed {
-  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
-  font-size: var(--fr8x-font-size, 14px);
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 12px);
   line-height: var(--fr8x-line-height, 1.4);
 }
 .fr8x-loader-message {
   font-family: inherit;
-  font-size: var(--fr8x-font-size, 14px);
+  font-size: var(--fr8x-font-size, 12px);
   font-weight: 600;
   margin: 0;
 }
 .fr8x-loader-stage {
   font-family: inherit;
-  font-size: var(--fr8x-font-size, 14px);
+  font-size: var(--fr8x-font-size-meta, 11.5px);
   font-weight: 400;
   margin: 0;
 }
 body,
 button,
-input,
 select,
-textarea,
+textarea {
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 12px);
+}
+input {
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size-input, 12px);
+}
 table,
 th,
-td,
+td {
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size-table, 11.5px);
+}
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif);
-  font-size: var(--fr8x-font-size, 14px);
+  font-family: var(--fr8x-font-family, Calibri, Carlito, "Segoe UI", Arial, sans-serif);
+  font-weight: 600;
 }
-h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
+h1 { font-size: var(--fr8x-font-size-heading, 15px); }
+h2, h3 { font-size: var(--fr8x-font-size-section, 13px); }
+h4, h5, h6 { font-size: var(--fr8x-font-size, 12px); }
+.rates-intelligence-metric strong,
+.dashboard-kpi-value {
+  font-size: var(--fr8x-font-size-kpi, 15px);
+  font-weight: 600;
 }
 
 /* Unified Display Controls Container (Typography + Row Density) */

@@ -691,7 +691,7 @@ export function RichPostEditor({
           }}
         >
           <TableIcon size={14} />
-          <span style={{ fontSize: '11px', fontWeight: 600 }}>Table</span>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 600 }}>Table</span>
         </button>
 
         {/* Clear formatting */}
@@ -741,11 +741,11 @@ export function RichPostEditor({
           style={{
             minHeight,
             padding: '14px 16px',
-            fontSize: '13px',
+            fontSize: 'var(--fr8x-font-size, 14px)',
             lineHeight: 1.6,
             color: 'var(--text-primary, #1F2937)',
             background: 'var(--surface-primary, #FFFFFF)',
-            fontFamily: 'var(--font-family-primary)',
+            fontFamily: 'var(--fr8x-font-family)',
           }}
         >
           {value.trim() ? (
@@ -754,7 +754,7 @@ export function RichPostEditor({
               dangerouslySetInnerHTML={{ __html: parseRichText(value) }}
             />
           ) : (
-            <span style={{ color: 'var(--text-secondary, #64748B)', fontStyle: 'italic', fontSize: '12px' }}>
+            <span style={{ color: 'var(--text-secondary, #64748B)', fontStyle: 'italic', fontSize: 'var(--fr8x-font-size, 14px)' }}>
               Nothing to preview. Enter text or insert tables using the toolbar above.
             </span>
           )}
@@ -776,9 +776,9 @@ export function RichPostEditor({
               boxSizing: 'border-box',
               minHeight: '44px',
               padding: '6px 8px',
-              fontSize: '13px',
+              fontSize: 'var(--fr8x-font-size, 14px)',
               lineHeight: 1.5,
-              fontFamily: 'Calibri Light, Calibri, sans-serif',
+              fontFamily: 'var(--fr8x-font-family)',
               border: '1px solid transparent',
               outline: 'none',
               resize: 'vertical',
@@ -814,12 +814,12 @@ export function RichPostEditor({
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <TableIcon size={14} color="var(--accent-primary, #006B68)" />
-                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent-primary, #006B68)' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, color: 'var(--accent-primary, #006B68)' }}>
                   Structured Rate / Commodity Table
                 </span>
                 <span
                   style={{
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 14px)',
                     fontWeight: 700,
                     background: 'var(--surface-primary, #FFFFFF)',
                     color: 'var(--accent-primary, #006B68)',
@@ -843,7 +843,7 @@ export function RichPostEditor({
                     alignItems: 'center',
                     gap: '3px',
                     padding: '3px 8px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 14px)',
                     fontWeight: 600,
                     borderRadius: '5px',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -864,7 +864,7 @@ export function RichPostEditor({
                     alignItems: 'center',
                     gap: '3px',
                     padding: '3px 8px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 14px)',
                     fontWeight: 600,
                     borderRadius: '5px',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -886,7 +886,7 @@ export function RichPostEditor({
                     alignItems: 'center',
                     gap: '3px',
                     padding: '3px 8px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 14px)',
                     fontWeight: 600,
                     borderRadius: '5px',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -908,7 +908,7 @@ export function RichPostEditor({
                     alignItems: 'center',
                     gap: '3px',
                     padding: '3px 8px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 14px)',
                     fontWeight: 600,
                     borderRadius: '5px',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -929,7 +929,7 @@ export function RichPostEditor({
                     alignItems: 'center',
                     gap: '3px',
                     padding: '3px 8px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 14px)',
                     fontWeight: 600,
                     borderRadius: '5px',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -949,7 +949,7 @@ export function RichPostEditor({
                     alignItems: 'center',
                     gap: '3px',
                     padding: '3px 8px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 14px)',
                     fontWeight: 600,
                     borderRadius: '5px',
                     background: 'rgba(220, 38, 38, 0.08)',
@@ -986,7 +986,7 @@ export function RichPostEditor({
                     <th
                       style={{
                         width: '28px',
-                        fontSize: '10px',
+                        fontSize: 'var(--fr8x-font-size, 14px)',
                         color: 'var(--text-secondary, #64748B)',
                         textAlign: 'center',
                         fontWeight: 600,
@@ -1006,14 +1006,14 @@ export function RichPostEditor({
                             width: '100%',
                             boxSizing: 'border-box',
                             padding: '6px 8px',
-                            fontSize: '11.5px',
+                            fontSize: 'var(--fr8x-font-size, 14px)',
                             fontWeight: 700,
                             color: 'var(--accent-primary, #006B68)',
                             background: 'var(--surface-elevated, #F8FAFC)',
                             border: '1px solid var(--border-default, #D9DEE5)',
                             borderRadius: '4px',
                             outline: 'none',
-                            fontFamily: 'var(--font-family-primary)',
+                            fontFamily: 'var(--fr8x-font-family)',
                           }}
                         />
                       </th>
@@ -1026,7 +1026,7 @@ export function RichPostEditor({
                     <tr key={rIdx}>
                       <td
                         style={{
-                          fontSize: '11px',
+                          fontSize: 'var(--fr8x-font-size, 14px)',
                           color: 'var(--text-secondary, #64748B)',
                           textAlign: 'center',
                           fontWeight: 500,
@@ -1045,13 +1045,13 @@ export function RichPostEditor({
                               width: '100%',
                               boxSizing: 'border-box',
                               padding: '6px 8px',
-                              fontSize: '12px',
+                              fontSize: 'var(--fr8x-font-size, 14px)',
                               color: 'var(--text-primary, #1F2937)',
                               background: 'var(--surface-primary, #FFFFFF)',
                               border: '1px solid var(--border-default, #D9DEE5)',
                               borderRadius: '4px',
                               outline: 'none',
-                              fontFamily: 'var(--font-family-primary)',
+                              fontFamily: 'var(--fr8x-font-family)',
                               transition: 'border-color 0.15s ease',
                             }}
                             onFocus={(e) => {
@@ -1105,9 +1105,9 @@ export function RichPostEditor({
               boxSizing: 'border-box',
               minHeight: '44px',
               padding: '6px 8px',
-              fontSize: '13px',
+              fontSize: 'var(--fr8x-font-size, 14px)',
               lineHeight: 1.5,
-              fontFamily: 'var(--font-family-primary)',
+              fontFamily: 'var(--fr8x-font-family)',
               border: '1px solid transparent',
               outline: 'none',
               resize: 'vertical',
@@ -1133,9 +1133,9 @@ export function RichPostEditor({
             boxSizing: 'border-box',
             minHeight,
             padding: '10px 12px',
-            fontSize: '13px',
+            fontSize: 'var(--fr8x-font-size, 14px)',
             lineHeight: 1.5,
-            fontFamily: 'var(--font-family-primary)',
+            fontFamily: 'var(--fr8x-font-family)',
             border: 'none',
             outline: 'none',
             resize: 'vertical',
@@ -1173,7 +1173,7 @@ export function RichPostEditor({
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <h4 style={{ fontSize: '15px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <h4 style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Link2 size={16} color="var(--accent-primary, #006B68)" /> Insert Hyperlink
               </h4>
               <button
@@ -1188,18 +1188,18 @@ export function RichPostEditor({
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '4px' }}>
                   Link Text
                 </label>
                 <input
                   type="text"
                   value={linkText}
                   onChange={(e) => setLinkText(e.target.value)}
-                  style={{ width: '100%', padding: '7px 10px', fontSize: '12px', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-default, #D9DEE5)', outline: 'none' }}
+                  style={{ width: '100%', padding: '7px 10px', fontSize: 'var(--fr8x-font-size, 14px)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-default, #D9DEE5)', outline: 'none' }}
                 />
               </div>
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '4px' }}>
                   Target URL (HTTPS or platform relative)
                 </label>
                 <input
@@ -1210,10 +1210,10 @@ export function RichPostEditor({
                     setLinkError('');
                   }}
                   placeholder="https://example.com"
-                  style={{ width: '100%', padding: '7px 10px', fontSize: '12px', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-default, #D9DEE5)', outline: 'none' }}
+                  style={{ width: '100%', padding: '7px 10px', fontSize: 'var(--fr8x-font-size, 14px)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-default, #D9DEE5)', outline: 'none' }}
                 />
                 {linkError && (
-                  <span style={{ fontSize: '10.5px', color: '#DC2626', display: 'block', marginTop: '3px' }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: '#DC2626', display: 'block', marginTop: '3px' }}>
                     {linkError}
                   </span>
                 )}
@@ -1225,7 +1225,7 @@ export function RichPostEditor({
                 type="button"
                 onClick={() => setShowLinkModal(false)}
                 className="btn secondary sm"
-                style={{ padding: '6px 12px', borderRadius: '6px', fontSize: '12px', fontWeight: 600, background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-interactive, #D1D5DB)', color: 'var(--text-primary, #1F2937)', cursor: 'pointer' }}
+                style={{ padding: '6px 12px', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 600, background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-interactive, #D1D5DB)', color: 'var(--text-primary, #1F2937)', cursor: 'pointer' }}
               >
                 Cancel
               </button>
@@ -1233,7 +1233,7 @@ export function RichPostEditor({
                 type="button"
                 onClick={handleInsertLink}
                 className="btn primary sm"
-                style={{ padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: 600, background: 'var(--accent-primary, #006B68)', color: '#FFFFFF', border: '1px solid var(--accent-primary, #006B68)', cursor: 'pointer' }}
+                style={{ padding: '6px 14px', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 600, background: 'var(--accent-primary, #006B68)', color: '#FFFFFF', border: '1px solid var(--accent-primary, #006B68)', cursor: 'pointer' }}
               >
                 Insert Link
               </button>
@@ -1270,7 +1270,7 @@ export function RichPostEditor({
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <h4 style={{ fontSize: '15px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <h4 style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <TableIcon size={16} color="var(--accent-primary, #006B68)" /> Insert Structured Rate / Commodity Table
               </h4>
               <button
@@ -1285,7 +1285,7 @@ export function RichPostEditor({
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '14px' }}>
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '4px' }}>
                   Columns (2 to 5)
                 </label>
                 <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
@@ -1297,7 +1297,7 @@ export function RichPostEditor({
                       style={{
                         flex: 1,
                         padding: '6px 0',
-                        fontSize: '12px',
+                        fontSize: 'var(--fr8x-font-size, 14px)',
                         fontWeight: 700,
                         borderRadius: '6px',
                         border: tableCols === c ? '1px solid var(--accent-primary, #006B68)' : '1px solid var(--border-default, #D9DEE5)',
@@ -1312,7 +1312,7 @@ export function RichPostEditor({
                 </div>
               </div>
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '4px' }}>
                   Data Rows (1 to 10)
                 </label>
                 <input
@@ -1327,7 +1327,7 @@ export function RichPostEditor({
                   style={{
                     width: '100%',
                     padding: '6px 10px',
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 14px)',
                     borderRadius: '6px',
                     background: 'var(--surface-primary, #FFFFFF)',
                     color: 'var(--text-primary, #1F2937)',
@@ -1341,7 +1341,7 @@ export function RichPostEditor({
             </div>
 
             <div style={{ marginBottom: '16px' }}>
-              <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 600, color: 'var(--text-secondary, #64748B)', display: 'block', marginBottom: '6px' }}>
                 Column Header Titles
               </label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -1358,7 +1358,7 @@ export function RichPostEditor({
                     placeholder={`Header ${i + 1}`}
                     style={{
                       padding: '6px 10px',
-                      fontSize: '12px',
+                      fontSize: 'var(--fr8x-font-size, 14px)',
                       borderRadius: '6px',
                       background: 'var(--surface-primary, #FFFFFF)',
                       color: 'var(--text-primary, #1F2937)',
@@ -1379,7 +1379,7 @@ export function RichPostEditor({
                 style={{
                   padding: '6px 14px',
                   borderRadius: '6px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   fontWeight: 600,
                   background: 'var(--surface-primary, #FFFFFF)',
                   border: '1px solid var(--border-interactive, #D1D5DB)',
@@ -1396,7 +1396,7 @@ export function RichPostEditor({
                 style={{
                   padding: '6px 16px',
                   borderRadius: '6px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 14px)',
                   fontWeight: 700,
                   background: 'var(--accent-primary, #006B68)',
                   color: '#FFFFFF',

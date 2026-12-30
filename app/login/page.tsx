@@ -308,12 +308,18 @@ export default function LoginPage() {
     }
   }, [auth?.isAuthenticated, router, redirectTarget]);
 
-  // Prefetch destination route on mount for instantaneous transition
+  // Prefetch destination route on mount and reset stuck spinner on bfcache restore
   useEffect(() => {
     try {
       router.prefetch(redirectTarget);
     } catch {}
+    const onPageShow = () => {
+      setIsLoading(false);
+      setLoginStage('idle');
+    };
+    window.addEventListener('pageshow', onPageShow);
     return () => {
+      window.removeEventListener('pageshow', onPageShow);
       setIsLoading(false);
       setLoginStage('idle');
     };
@@ -388,15 +394,14 @@ export default function LoginPage() {
             toast('Logged in successfully via low-network secure connection.');
 
             try {
-              router.refresh();
-              router.push(redirectTarget);
+              router.replace(redirectTarget);
             } catch {}
 
             setTimeout(() => {
               if (typeof window !== 'undefined' && window.location.pathname === '/login') {
                 window.location.assign(redirectTarget);
               }
-            }, 500);
+            }, 800);
             return;
           }
         } catch {
@@ -464,30 +469,32 @@ export default function LoginPage() {
           try {
             const { createClient } = await import('@/lib/supabase/client');
             const supabase = createClient();
-            await supabase.auth.setSession({
-              access_token: json.token,
-              refresh_token: json.refreshToken,
-            });
+            await Promise.race([
+              supabase.auth.setSession({
+                access_token: json.token,
+                refresh_token: json.refreshToken,
+              }),
+              new Promise((resolve) => setTimeout(resolve, 2000)),
+            ]);
           } catch {}
         }
-        // Seamless immediate navigation with server revalidation
+        // Navigate directly without racing router.refresh() against router.push()
         try {
-          router.refresh();
-          router.push(redirectTarget);
+          router.replace(redirectTarget);
         } catch {}
 
         // Fallback guarantee: if client router navigation stalls, navigate directly
-        const redirectFallback = setTimeout(() => {
+        setTimeout(() => {
           if (typeof window !== 'undefined' && window.location.pathname === '/login') {
             window.location.assign(redirectTarget);
             // Fallback contract: window.location.assign('/feeds'); router.replace('/feeds');
           }
-        }, 2500);
+        }, 800);
 
-        const navigationWatchdog = setTimeout(() => {
+        setTimeout(() => {
           setIsLoading(false);
           setLoginStage('idle');
-        }, 3000);
+        }, 1500);
       } else {
         setIsLoading(false);
         setLoginStage('idle');
@@ -552,23 +559,22 @@ export default function LoginPage() {
         const loggedIn = login(identifier.trim(), remember, data);
         if (loggedIn) {
           toast('First-time authentication verified! Welcome to FR8X Workspace.');
-          // Seamless immediate navigation with server revalidation
+          // Navigate directly without racing router.refresh() against router.push()
         try {
-          router.refresh();
-          router.push(redirectTarget);
+          router.replace(redirectTarget);
         } catch {}
 
         // Fallback guarantee: if client router navigation stalls, navigate directly
-        const redirectFallback = setTimeout(() => {
+        setTimeout(() => {
           if (typeof window !== 'undefined' && window.location.pathname === '/login') {
             window.location.assign(redirectTarget);
           }
-        }, 500);
+        }, 800);
 
-        const navigationWatchdog = setTimeout(() => {
+        setTimeout(() => {
           setIsLoading(false);
           setLoginStage('idle');
-        }, 3000);
+        }, 1500);
         } else {
           setFirstLoginError('Session initialization failed. Please try again.');
         }

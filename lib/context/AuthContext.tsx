@@ -157,36 +157,74 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let isSubscribed = true;
     const supabase = createClient();
 
-    // 1. Initial Session Check with Fast Local Cache & Timeout
-    supabase.auth.getSession().then(async ({ data: { session } }: any) => {
+    // 0. Fast safe hydration from localStorage cache BEFORE supabase.auth.getSession()
+    // Prevents indefinite "Verifying FR8X session..." when browser tab locks / network stalls.
+    let didHydrateFromCache = false;
+    try {
+      const activeSessionUid = typeof window !== 'undefined' ? localStorage.getItem(ACTIVE_SESSION_KEY) : null;
+      const cachedRaw = typeof window !== 'undefined' ? localStorage.getItem('fr8x_cached_user_profile') : null;
+      if (activeSessionUid && cachedRaw && !checkIsSessionExpired()) {
+        const cachedProfile = JSON.parse(cachedRaw);
+        if (cachedProfile && typeof cachedProfile === 'object') {
+          const cachedUid = typeof cachedProfile.uid === 'string'
+            ? cachedProfile.uid
+            : typeof cachedProfile.id === 'string'
+              ? cachedProfile.id
+              : '';
+          if (cachedUid && cachedUid === activeSessionUid) {
+            setCurrentUser(cachedProfile);
+            currentUserRef.current = cachedProfile;
+            setUserStatusState('available');
+            setIsLoading(false);
+            didHydrateFromCache = true;
+          } else {
+            localStorage.removeItem('fr8x_cached_user_profile');
+          }
+        } else {
+          localStorage.removeItem('fr8x_cached_user_profile');
+        }
+      }
+    } catch {}
+
+    // Hard safety cap: never allow initial auth hydration to hang the shell indefinitely
+    const sessionHydrationSafetyTimer = window.setTimeout(() => {
+      if (isSubscribed) setIsLoading(false);
+    }, 4500);
+
+    // 1. Initial Session Check with bounded timeout so stalled Web Locks never freeze the app
+    const sessionTimeoutPromise = new Promise<{ data: { session: null } }>((resolve) =>
+      setTimeout(() => resolve({ data: { session: null } }), 4000)
+    );
+    Promise.race([supabase.auth.getSession(), sessionTimeoutPromise]).then(async ({ data: { session } }: any) => {
       if (!isSubscribed) return;
       const activeSessionUid = typeof window !== 'undefined' ? localStorage.getItem(ACTIVE_SESSION_KEY) : null;
       const hasActiveSession = Boolean(activeSessionUid);
       if ((session?.user || hasActiveSession) && !checkIsSessionExpired()) {
-        // Fast restore from localStorage cache so UI renders immediately without waiting for slow network
-        try {
-          const cachedRaw = localStorage.getItem('fr8x_cached_user_profile');
-          if (cachedRaw) {
-            const cachedProfile = JSON.parse(cachedRaw);
-            if (cachedProfile && typeof cachedProfile === 'object') {
-              const cachedUid = typeof cachedProfile.uid === 'string'
-                ? cachedProfile.uid
-                : typeof cachedProfile.id === 'string'
-                  ? cachedProfile.id
-                  : '';
-              const expectedUid = session?.user?.id || activeSessionUid;
-              if (!cachedUid || !expectedUid || cachedUid !== expectedUid) {
-                localStorage.removeItem('fr8x_cached_user_profile');
+        if (!didHydrateFromCache) {
+          try {
+            const cachedRaw = localStorage.getItem('fr8x_cached_user_profile');
+            if (cachedRaw) {
+              const cachedProfile = JSON.parse(cachedRaw);
+              if (cachedProfile && typeof cachedProfile === 'object') {
+                const cachedUid = typeof cachedProfile.uid === 'string'
+                  ? cachedProfile.uid
+                  : typeof cachedProfile.id === 'string'
+                    ? cachedProfile.id
+                    : '';
+                const expectedUid = session?.user?.id || activeSessionUid;
+                if (!cachedUid || !expectedUid || cachedUid !== expectedUid) {
+                  localStorage.removeItem('fr8x_cached_user_profile');
+                } else {
+                  setCurrentUser(cachedProfile);
+                  currentUserRef.current = cachedProfile;
+                  setUserStatusState('available');
+                }
               } else {
-                setCurrentUser(cachedProfile);
-                currentUserRef.current = cachedProfile;
-                setUserStatusState('available');
+                localStorage.removeItem('fr8x_cached_user_profile');
               }
-            } else {
-              localStorage.removeItem('fr8x_cached_user_profile');
             }
-          }
-        } catch {}
+          } catch {}
+        }
 
         if (currentUserRef.current) {
           setIsLoading(false);
@@ -222,8 +260,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         currentUserRef.current = null;
         setUserStatusState('offline');
       }
+      window.clearTimeout(sessionHydrationSafetyTimer);
       if (isSubscribed) setIsLoading(false);
     }).catch(() => {
+      window.clearTimeout(sessionHydrationSafetyTimer);
       if (isSubscribed) setIsLoading(false);
     });
 
@@ -234,7 +274,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
         if (session?.user) {
           try {
-            const profile = await profileService.getProfile(session.user.id, session.user.email);
+            const profile = await Promise.race([
+              profileService.getProfile(session.user.id, session.user.email),
+              new Promise<null>((res) => setTimeout(() => res(null), 5000)),
+            ]);
             if (isSubscribed) {
               if (profile) {
                 setCurrentUser(profile);
@@ -284,6 +327,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     return () => {
       isSubscribed = false;
+      window.clearTimeout(sessionHydrationSafetyTimer);
       subscription.unsubscribe();
     };
   }, []);

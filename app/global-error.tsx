@@ -1,6 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
+
+const CHUNK_ERROR_RE = /ChunkLoadError|Loading chunk \d+ failed|Loading CSS chunk \d+ failed|Failed to fetch dynamically imported module/i;
+
+function isChunkLoadError(err: Error | null | undefined): boolean {
+  if (!err) return false;
+  return err.name === 'ChunkLoadError' || CHUNK_ERROR_RE.test(err.message || '');
+}
 
 export default function GlobalError({
   error,
@@ -9,6 +16,20 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  useEffect(() => {
+    // Controlled single-attempt reload for stale chunk errors after a deployment
+    if (typeof window !== 'undefined' && isChunkLoadError(error)) {
+      try {
+        const key = `fr8x_global_chunk_reload_${window.location.pathname}`;
+        const last = Number(sessionStorage.getItem(key) || '0');
+        if (!last || Date.now() - last > 60_000) {
+          sessionStorage.setItem(key, String(Date.now()));
+          window.location.reload();
+        }
+      } catch {}
+    }
+  }, [error]);
+
   return (
     <html lang="en">
       <head>
