@@ -7666,9 +7666,9 @@ html[data-theme='light'] {
 
   /* Global Input Field Identification & Financial Column Tokens */
   --ui-surface: #FFFFFF;
-  --ui-input-bg: #FEFDF9;
-  --ui-input-focus-bg: #FDFBF7;
-  --ui-input-border: none;
+  --ui-input-bg: #FFFFFF;
+  --ui-input-focus-bg: #FFFFFF;
+  --ui-input-border: 1px solid #CBD5E1;
   --ui-input-text: #263238;
   --ui-input-placeholder: #5F6B75;
   --ui-disabled-bg: #F6F6F6;
@@ -8139,7 +8139,7 @@ html:not([data-theme='dark']) .chatfab {
   background-color: var(--btn-primary-bg, #EAF4FC) !important;
   background-image: none !important;
   color: var(--btn-text, #263238) !important;
-  border: none !important;
+  border: 1px solid #BDD7EC !important;
   box-shadow: none !important;
 }
 
@@ -8280,13 +8280,17 @@ html:not([data-theme='dark']) .gf-select:not(:disabled),
 html:not([data-theme='dark']) .search-input:not(:disabled),
 html:not([data-theme='dark']) .search-input-field:not(:disabled),
 html:not([data-theme='dark']) .feed-search-box input:not(:disabled) {
-  background-color: var(--ui-input-bg, #FEFDF9) !important;
+  background-color: var(--ui-input-bg, #FFFFFF) !important;
   color: var(--ui-input-text, #263238);
-  border: none !important;
+  border: var(--ui-input-border, 1px solid #CBD5E1) !important;
   outline: none;
-  border-radius: var(--radius-input);
+  border-radius: var(--radius-input, 6px);
   box-shadow: none !important;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition: border-color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+html:not([data-theme='dark']) input.rates-corridor-input {
+  border: none !important;
+  background: transparent !important;
 }
 html:not([data-theme='dark']) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(:disabled):not([readonly]):hover,
 html:not([data-theme='dark']) select:not(:disabled):hover,
@@ -8317,7 +8321,7 @@ html:not([data-theme='dark']) textarea:disabled,
 html:not([data-theme='dark']) input[readonly],
 html:not([data-theme='dark']) textarea[readonly] {
   background-color: var(--ui-disabled-bg, #F6F6F6) !important;
-  border: none !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: none !important;
   color: #64748B;
 }
