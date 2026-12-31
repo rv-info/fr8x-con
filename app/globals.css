@@ -9808,6 +9808,7 @@ html[data-theme='dark'] .workspace,
 html[data-theme='dark'] .sidefoot .user,
 html[data-theme='dark'] .user,
 html[data-theme='dark'] .subbox,
+html[data-theme='dark'] .sectiontitle,
 html[data-theme='dark'] .rates-intelligence-strip,
 html[data-theme='dark'] .rates-display-controls-group,
 html[data-theme='dark'] .feed-filter-bar {
@@ -9818,6 +9819,8 @@ html[data-theme='dark'] .feed-filter-bar {
 
 html[data-theme='dark'] .card,
 html[data-theme='dark'] .panel,
+html[data-theme='dark'] .sectionbody,
+html[data-theme='dark'] .tablewrap,
 html[data-theme='dark'] .gf-card,
 html[data-theme='dark'] .widget,
 html[data-theme='dark'] .stat-card,

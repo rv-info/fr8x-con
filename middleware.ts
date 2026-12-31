@@ -170,7 +170,7 @@ export function applySecurityHeaders(res: NextResponse, requestId?: string): Nex
   );
   res.headers.set(
     'Permissions-Policy',
-    'camera=(), microphone=(), geolocation=(), browsing-topics=()'
+    'camera=(), microphone=(), geolocation=(self), browsing-topics=()'
   );
   const csp = [
     "default-src 'self'",
