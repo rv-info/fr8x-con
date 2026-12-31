@@ -961,8 +961,8 @@ html[data-theme='dark'] .nexus-search-bar .nexus-search-input input:not(:disable
 }
 
 .workspace {
-  background: #FFFFFF;
-  border: 1px solid #E8E8E8;
+  background: var(--bg-surface-2, #FAFAFA);
+  border: 1px solid var(--border-default, #E5E5E5);
   border-radius: 6px;
   margin: 0 2px 10px;
   padding: 6px 8px;
@@ -972,7 +972,7 @@ html[data-theme='dark'] .nexus-search-bar .nexus-search-input input:not(:disable
   display: block;
   font-size: var(--fr8x-font-size, 13px);
   letter-spacing: 0.04em;
-  color: #666666;
+  color: var(--text-secondary, #666666);
   text-transform: uppercase;
   font-weight: 600;
   line-height: 1.3;
@@ -981,7 +981,7 @@ html[data-theme='dark'] .nexus-search-bar .nexus-search-input input:not(:disable
 .workspace strong {
   font-size: var(--fr8x-font-size, 13px);
   font-weight: 600;
-  color: #333333;
+  color: var(--text-primary, #202020);
   display: block;
   white-space: nowrap;
   overflow: hidden;
@@ -1064,16 +1064,16 @@ a.gf-nav-link[aria-current="page"] {
   font-weight: 700;
   border-radius: 10px;
   padding: 1px 7px;
-  background: #FFFFFF;
-  color: #333333;
-  border: 1px solid #E8E8E8;
+  background: var(--bg-surface-2, #FAFAFA);
+  color: var(--text-primary, #202020);
+  border: 1px solid var(--border-default, #E5E5E5);
 }
 
 .nav button.on em, .nav a.on em,
 .nav button[aria-current="page"] em, .nav a[aria-current="page"] em {
-  background: #FFFFFF;
-  color: #333333;
-  border-color: #E8E8E8;
+  background: var(--bg-surface-3, #F2F2F2);
+  color: var(--text-primary, #202020);
+  border-color: var(--border-interactive, #D4D4D4);
 }
 
 @media (max-width: 900px) {
@@ -1084,7 +1084,7 @@ a.gf-nav-link[aria-current="page"] {
 
 .sidefoot {
   margin-top: auto;
-  border-top: 1px solid #E8E8E8;
+  border-top: 1px solid var(--border-default, #E5E5E5);
   padding-top: 10px;
   display: flex;
   flex-direction: column;
@@ -1100,8 +1100,8 @@ a.gf-nav-link[aria-current="page"] {
   gap: 8px;
   padding: 6px 8px;
   margin-bottom: 4px;
-  background: #FFFFFF;
-  border: 1px solid #E8E8E8;
+  background: var(--bg-surface-2, #FAFAFA);
+  border: 1px solid var(--border-default, #E5E5E5);
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -7905,17 +7905,17 @@ html[data-theme='dark'],
   color-scheme: dark;
 
   /* Authoritative Neutral Achromatic Surfaces — Dark */
-  --bg-app: #171A18;
-  --bg-sidebar: #1C211E;
-  --bg-header: #1C211E;
-  --bg-surface: #222824;
-  --bg-surface-2: #1C211E;
-  --bg-surface-3: #29312B;
-  --bg-hover: #303A33;
-  --bg-active: #314237;
-  --bg-selected: #314237;
-  --bg-cell-highlight: #27342B;
-  --bg-input: #1A201C;
+  --bg-app: #121212;
+  --bg-sidebar: #181818;
+  --bg-header: #181818;
+  --bg-surface: #1E1E1E;
+  --bg-surface-2: #181818;
+  --bg-surface-3: #242424;
+  --bg-hover: #2A2A2A;
+  --bg-active: #2E2E2E;
+  --bg-selected: #2E2E2E;
+  --bg-cell-highlight: #2A2A2A;
+  --bg-input: #1A1A1A;
   --bg-overlay: rgba(0, 0, 0, 0.72);
 
   /* Authoritative Neutral Text Hierarchy — Dark */
@@ -9776,121 +9776,161 @@ html[data-theme='dark'] .rates-col-filter-trigger:focus-visible {
   outline-color: #38A8F5;
 }
 
-/* Dark theme surfaces and Italian-inspired light controls. */
+/* ==========================================================================
+   AUTHORITATIVE NEUTRAL ACHROMATIC DARK MODE LAYER (ALL ROUTES & PORTALS)
+   Main bg: #121212 | Secondary: #181818 | Card: #1E1E1E | Elevated: #242424
+   Border: #363636  | Primary text: #F2F2F2 | Secondary text: #B0B0B0
+   ========================================================================== */
 html[data-theme='dark'] body,
 html[data-theme='dark'] .app,
 html[data-theme='dark'] main,
-html[data-theme='dark'] .view {
-  background-color: var(--bg-app) !important;
-  color: var(--text-primary) !important;
+html[data-theme='dark'] .view,
+html[data-theme='dark'] .fr8x-loader-overlay-fixed {
+  background-color: var(--bg-app, #121212) !important;
+  color: var(--text-primary, #F2F2F2) !important;
 }
+
 html[data-theme='dark'] .side,
 html[data-theme='dark'] .sidebar,
 html[data-theme='dark'] .sidebar-wrapper,
 html[data-theme='dark'] .top,
 html[data-theme='dark'] .topbar,
 html[data-theme='dark'] .header,
+html[data-theme='dark'] .sidefoot,
+html[data-theme='dark'] .fr8x-m-topbar,
+html[data-theme='dark'] .fr8x-m-bottomnav {
+  background-color: var(--bg-sidebar, #181818) !important;
+  color: var(--text-primary, #F2F2F2) !important;
+  border-color: var(--border-default, #363636) !important;
+}
+
+html[data-theme='dark'] .workspace,
+html[data-theme='dark'] .sidefoot .user,
+html[data-theme='dark'] .user,
+html[data-theme='dark'] .subbox,
+html[data-theme='dark'] .rates-intelligence-strip,
+html[data-theme='dark'] .rates-display-controls-group,
+html[data-theme='dark'] .feed-filter-bar {
+  background-color: var(--bg-surface-2, #181818) !important;
+  color: var(--text-primary, #F2F2F2) !important;
+  border-color: var(--border-default, #363636) !important;
+}
+
 html[data-theme='dark'] .card,
 html[data-theme='dark'] .panel,
 html[data-theme='dark'] .gf-card,
+html[data-theme='dark'] .widget,
+html[data-theme='dark'] .stat-card,
+html[data-theme='dark'] .kpi-card,
+html[data-theme='dark'] .dashboard-card,
+html[data-theme='dark'] .dashboard-kpi-card,
+html[data-theme='dark'] .login-card,
+html[data-theme='dark'] .reg-container,
+html[data-theme='dark'] .actionbar,
+html[data-theme='dark'] .rates-intelligence-metric,
 html[data-theme='dark'] .modal-content,
 html[data-theme='dark'] .modal-box,
+html[data-theme='dark'] .modal,
+html[data-theme='dark'] .dialog,
 html[data-theme='dark'] .gf-modal-card,
 html[data-theme='dark'] .drawer,
+html[data-theme='dark'] .fr8x-drawer-panel,
+html[data-theme='dark'] .fr8x-m-drawer,
 html[data-theme='dark'] .dropdown-menu,
+html[data-theme='dark'] .select-options,
+html[data-theme='dark'] .dropdown-content,
 html[data-theme='dark'] .popover,
 html[data-theme='dark'] .toast,
 html[data-theme='dark'] .empty-state,
 html[data-theme='dark'] .net-pill-popover,
 html[data-theme='dark'] .currency-converter-modal,
 html[data-theme='dark'] .notifications-dropdown,
-html[data-theme='dark'] .user-dropdown-menu {
-  background-color: var(--bg-surface) !important;
-  color: var(--text-primary) !important;
-  border-color: var(--border-default) !important;
-}
-html[data-theme='dark'] input:not([type="checkbox"]):not([type="radio"]),
-html[data-theme='dark'] select,
-html[data-theme='dark'] textarea,
-html[data-theme='dark'] [contenteditable="true"] {
-  background-color: var(--bg-input) !important;
-  color: var(--text-primary) !important;
-  border-color: var(--border-interactive) !important;
-}
-html[data-theme='dark'] button:not(.transparent):not([aria-hidden="true"]),
-html[data-theme='dark'] .btn,
-html[data-theme='dark'] .ui-btn,
-html[data-theme='dark'] .tab,
-html[data-theme='dark'] .tabs button,
-html[data-theme='dark'] .tabs a,
-html[data-theme='dark'] [role="tab"],
-html[data-theme='dark'] .pagination button,
-html[data-theme='dark'] .pagination a,
-html[data-theme='dark'] .sidelink,
-html[data-theme='dark'] [role="button"] {
-  background: var(--btn-neutral-bg) !important;
-  color: var(--btn-text) !important;
-  border: var(--btn-neutral-border) !important;
+html[data-theme='dark'] .user-dropdown-menu,
+html[data-theme='dark'] .location-dropdown-menu,
+html[data-theme='dark'] .rates-row-menu-popover,
+html[data-theme='dark'] .rates-col-filter-menu,
+html[data-theme='dark'] .profile-plan-card,
+html[data-theme='dark'] .profile-section-card,
+html[data-theme='dark'] .profile-subscription-card {
+  background-color: var(--bg-surface, #1E1E1E) !important;
+  background-image: none !important;
+  color: var(--text-primary, #F2F2F2) !important;
+  border-color: var(--border-default, #363636) !important;
   box-shadow: none !important;
 }
-html[data-theme='dark'] .btn-primary,
-html[data-theme='dark'] .ui-btn-primary,
-html[data-theme='dark'] button.primary,
-html[data-theme='dark'] .btn.primary,
-html[data-theme='dark'] button[type="submit"],
-html[data-theme='dark'] input[type="submit"],
-html[data-theme='dark'] .sendbtn,
-html[data-theme='dark'] .chatfab {
-  background: var(--btn-primary-bg) !important;
-  color: var(--btn-primary-text) !important;
-  border: var(--btn-primary-border) !important;
-}
-html[data-theme='dark'] .btn.secondary,
-html[data-theme='dark'] .btn-secondary,
-html[data-theme='dark'] .ui-btn-secondary,
-html[data-theme='dark'] .ui-btn-outline {
-  background: var(--btn-secondary-bg) !important;
-  color: var(--btn-secondary-text) !important;
-  border: var(--btn-secondary-border) !important;
-}
-html[data-theme='dark'] .btn.active,
-html[data-theme='dark'] .tab.active,
-html[data-theme='dark'] .tab.on,
-html[data-theme='dark'] [role="tab"][aria-selected="true"],
-html[data-theme='dark'] button[aria-pressed="true"] {
-  background: var(--btn-active-bg) !important;
-  color: var(--btn-text) !important;
-  border: var(--btn-active-border) !important;
-}
-html[data-theme='dark'] button:disabled,
-html[data-theme='dark'] .btn:disabled,
-html[data-theme='dark'] button[aria-disabled="true"] {
-  background: var(--btn-disabled-bg) !important;
-  color: #59645D !important;
-  border-color: #A9B5AC !important;
-}
-html[data-theme='dark'] button:not(.transparent):hover:not(:disabled),
-html[data-theme='dark'] .btn:hover:not(:disabled),
-html[data-theme='dark'] .ui-btn:hover:not(:disabled),
-html[data-theme='dark'] [role="button"]:hover:not(:disabled) {
-  background: var(--btn-hover-bg) !important;
-  color: var(--btn-text) !important;
-}
-html[data-theme='dark'] .btn-destructive,
-html[data-theme='dark'] .ui-btn-destructive,
-html[data-theme='dark'] .btn.danger,
-html[data-theme='dark'] .btn-danger,
-html[data-theme='dark'] button[aria-label*="Delete" i],
-html[data-theme='dark'] button[aria-label*="Remove" i] {
-  background: #F5DFDC !important;
-  color: #6E211B !important;
-  border: 1px solid #C4877F !important;
+
+html[data-theme='dark'] .cardhead,
+html[data-theme='dark'] .card-header,
+html[data-theme='dark'] .gf-card-header,
+html[data-theme='dark'] .section-header,
+html[data-theme='dark'] .modalhead,
+html[data-theme='dark'] .modalfoot,
+html[data-theme='dark'] .rate-details-drawer-head,
+html[data-theme='dark'] .rate-details-drawer-foot {
+  background-color: var(--bg-surface-2, #181818) !important;
+  color: var(--text-primary, #F2F2F2) !important;
+  border-color: var(--border-default, #363636) !important;
 }
 
-/* Dark appearance correction: maintain visible hierarchy without turning every
-   control into a bright tile. Primary = mint, secondary = warm ivory, utility
-   = dark surface with a clear border, selected = green surface. */
-html[data-theme='dark'] button:not(.transparent):not([aria-hidden="true"]),
+/* Dark theme typography & readable labels */
+html[data-theme='dark'] h1,
+html[data-theme='dark'] h2,
+html[data-theme='dark'] h3,
+html[data-theme='dark'] h4,
+html[data-theme='dark'] h5,
+html[data-theme='dark'] h6,
+html[data-theme='dark'] b,
+html[data-theme='dark'] strong,
+html[data-theme='dark'] label,
+html[data-theme='dark'] .field label,
+html[data-theme='dark'] .form-label,
+html[data-theme='dark'] .field-label,
+html[data-theme='dark'] .workspace strong,
+html[data-theme='dark'] .user b,
+html[data-theme='dark'] .rates-intelligence-metric strong {
+  color: var(--text-primary, #F2F2F2) !important;
+}
+
+html[data-theme='dark'] small,
+html[data-theme='dark'] .muted,
+html[data-theme='dark'] .workspace small,
+html[data-theme='dark'] .user small,
+html[data-theme='dark'] .actionbar small,
+html[data-theme='dark'] .navlabel,
+html[data-theme='dark'] .rates-intelligence-metric span,
+html[data-theme='dark'] .rates-intelligence-metric small {
+  color: var(--text-secondary, #B0B0B0) !important;
+}
+
+/* Dark theme pills, badges & nav count chips */
+html[data-theme='dark'] .badge,
+html[data-theme='dark'] .chip,
+html[data-theme='dark'] .tag,
+html[data-theme='dark'] .pill,
+html[data-theme='dark'] .nav em,
+html[data-theme='dark'] .rates-tag-chip {
+  background-color: var(--bg-surface-3, #242424) !important;
+  color: var(--text-primary, #F2F2F2) !important;
+  border-color: var(--border-interactive, #424242) !important;
+}
+
+/* Dark theme inputs, selects, textareas & contenteditable */
+html[data-theme='dark'] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea,
+html[data-theme='dark'] [contenteditable="true"],
+html[data-theme='dark'] .rates-corridor-field {
+  background-color: var(--bg-input, #1A1A1A) !important;
+  color: var(--text-primary, #F2F2F2) !important;
+  border-color: var(--border-interactive, #424242) !important;
+}
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: var(--ui-input-placeholder, #8A8A8A) !important;
+}
+
+/* Dark theme buttons, tabs & active indicators (neutral monochrome contrast) */
+html[data-theme='dark'] button:not(.transparent):not([aria-hidden="true"]):not(.close):not(.close-red-box):not(.gf-modal-close-btn):not(.close-btn):not(.btn-close),
 html[data-theme='dark'] .btn,
 html[data-theme='dark'] .ui-btn,
 html[data-theme='dark'] .tab,
@@ -9899,11 +9939,11 @@ html[data-theme='dark'] .tabs a,
 html[data-theme='dark'] [role="tab"],
 html[data-theme='dark'] .pagination button,
 html[data-theme='dark'] .pagination a,
-html[data-theme='dark'] .sidelink,
-html[data-theme='dark'] [role="button"] {
-  background-color: var(--btn-neutral-bg) !important;
-  color: var(--btn-text) !important;
-  border: var(--btn-neutral-border) !important;
+html[data-theme='dark'] .sidelink {
+  background-color: #242424 !important;
+  background-image: none !important;
+  color: #F2F2F2 !important;
+  border: 1px solid #424242 !important;
   box-shadow: none !important;
 }
 
@@ -9916,9 +9956,9 @@ html[data-theme='dark'] button[type="submit"],
 html[data-theme='dark'] input[type="submit"],
 html[data-theme='dark'] .sendbtn,
 html[data-theme='dark'] .chatfab {
-  background-color: var(--btn-primary-bg) !important;
-  color: var(--btn-primary-text) !important;
-  border: var(--btn-primary-border) !important;
+  background-color: #F2F2F2 !important;
+  color: #121212 !important;
+  border: 1px solid #F2F2F2 !important;
 }
 
 html[data-theme='dark'] .btn-secondary,
@@ -9926,24 +9966,27 @@ html[data-theme='dark'] .ui-btn-secondary,
 html[data-theme='dark'] .ui-btn-outline,
 html[data-theme='dark'] button.secondary,
 html[data-theme='dark'] .btn.secondary {
-  background-color: var(--btn-secondary-bg) !important;
-  color: var(--btn-secondary-text) !important;
-  border: var(--btn-secondary-border) !important;
+  background-color: #242424 !important;
+  color: #F2F2F2 !important;
+  border: 1px solid #424242 !important;
 }
 
 html[data-theme='dark'] .btn.active,
 html[data-theme='dark'] .tab.active,
 html[data-theme='dark'] .tab.on,
+html[data-theme='dark'] .nav a.on,
+html[data-theme='dark'] .nav button.on,
+html[data-theme='dark'] .nav-item-link.on,
 html[data-theme='dark'] [role="tab"][aria-selected="true"],
 html[data-theme='dark'] button[aria-pressed="true"],
 html[data-theme='dark'] button.rates-active-btn.is-active,
 html[data-theme='dark'] button.rates-active-btn[aria-pressed="true"],
 html[data-theme='dark'] .rates-desktop-tabs .tab.active,
 html[data-theme='dark'] .rates-desktop-tabs .tab[aria-pressed="true"] {
-  background-color: var(--btn-active-bg) !important;
-  color: var(--rate-tab-active-text) !important;
-  border: var(--btn-active-border) !important;
-  box-shadow: inset 0 -2px 0 #8FC49B !important;
+  background-color: #333333 !important;
+  color: #F2F2F2 !important;
+  border: 1px solid #595959 !important;
+  box-shadow: none !important;
 }
 
 html[data-theme='dark'] .btn-destructive,
@@ -9953,26 +9996,32 @@ html[data-theme='dark'] .btn-danger,
 html[data-theme='dark'] button.danger,
 html[data-theme='dark'] button[aria-label*="Delete" i],
 html[data-theme='dark'] button[aria-label*="Remove" i] {
-  background-color: #482B2B !important;
-  color: #FFD8D3 !important;
-  border: 1px solid #A75D55 !important;
+  background-color: rgba(217, 45, 32, 0.16) !important;
+  color: #FCA5A5 !important;
+  border: 1px solid rgba(248, 113, 113, 0.45) !important;
 }
 
 html[data-theme='dark'] button:disabled,
 html[data-theme='dark'] .btn:disabled,
 html[data-theme='dark'] .ui-btn:disabled,
 html[data-theme='dark'] button[aria-disabled="true"] {
-  background-color: var(--btn-disabled-bg) !important;
-  color: #89928B !important;
-  border-color: #3A423C !important;
+  background-color: #1C1C1C !important;
+  color: #7A7A7A !important;
+  border-color: #2E2E2E !important;
   opacity: 1 !important;
 }
 
-html[data-theme='dark'] button:not(.transparent):not(:disabled):hover,
+html[data-theme='dark'] button:not(.transparent):not(:disabled):not(.close):not(.close-red-box):hover,
 html[data-theme='dark'] .btn:not(:disabled):hover,
 html[data-theme='dark'] .ui-btn:not(:disabled):hover,
-html[data-theme='dark'] [role="button"]:not([aria-disabled="true"]):hover {
-  filter: brightness(1.12);
+html[data-theme='dark'] .rates-intelligence-metric:hover {
+  background-color: #2E2E2E !important;
+}
+html[data-theme='dark'] button.primary:not(:disabled):hover,
+html[data-theme='dark'] .btn.primary:not(:disabled):hover,
+html[data-theme='dark'] button[type="submit"]:not(:disabled):hover {
+  background-color: #FFFFFF !important;
+  color: #121212 !important;
 }
 
 html[data-theme='dark'] button:focus-visible,
@@ -9980,48 +10029,53 @@ html[data-theme='dark'] .btn:focus-visible,
 html[data-theme='dark'] .ui-btn:focus-visible,
 html[data-theme='dark'] [role="button"]:focus-visible,
 html[data-theme='dark'] [role="tab"]:focus-visible {
-  outline: 2px solid #BFE3C8 !important;
+  outline: 2px solid #F2F2F2 !important;
   outline-offset: 2px !important;
 }
 
-/* Rates fullscreen used hard-coded white surfaces. Keep the expanded matrix
-   within the same theme as the rest of the workspace. */
+/* Dark theme tables & expanded Rates matrix */
+html[data-theme='dark'] table,
+html[data-theme='dark'] .table,
 html[data-theme='dark'] .rates-table-expanded-overlay,
 html[data-theme='dark'] .rates-table-expanded-overlay .rates-search-deck,
 html[data-theme='dark'] .rates-table-expanded-overlay .rates-desktop-table-container,
 html[data-theme='dark'] .rates-table-expanded-overlay .rates-table-resize-wrapper,
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table {
-  background-color: var(--bg-app) !important;
-  color: var(--text-primary) !important;
-  border-color: var(--border-default) !important;
+  background-color: var(--bg-app, #121212) !important;
+  color: var(--text-primary, #F2F2F2) !important;
+  border-color: var(--border-default, #363636) !important;
 }
-html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table th,
+html[data-theme='dark'] table th,
+html[data-theme='dark'] .table th,
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table th {
+  background-color: var(--bg-surface-3, #242424) !important;
+  color: var(--text-primary, #F2F2F2) !important;
+  border-color: var(--border-default, #363636) !important;
+}
+html[data-theme='dark'] table td,
+html[data-theme='dark'] .table td,
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table td,
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tfoot td,
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table .rates-sticky-action-col {
-  background-color: var(--bg-surface) !important;
-  color: var(--text-primary) !important;
-  border-color: var(--ui-grid-border) !important;
-}
-html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table th {
-  background-color: var(--bg-surface-3) !important;
-  color: var(--text-primary) !important;
+  background-color: var(--bg-surface, #1E1E1E) !important;
+  color: var(--text-primary, #F2F2F2) !important;
+  border-color: var(--border-default, #363636) !important;
 }
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tbody tr:hover td {
-  background-color: var(--bg-hover) !important;
+  background-color: var(--bg-hover, #2A2A2A) !important;
 }
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tbody tr.selected td,
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tbody tr.active td,
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tbody tr[aria-selected="true"] td {
-  background-color: var(--ui-active-row-bg) !important;
-  color: var(--text-primary) !important;
+  background-color: var(--ui-active-row-bg, #2E2E2E) !important;
+  color: var(--text-primary, #F2F2F2) !important;
 }
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table th[data-rate-financial="true"],
 html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table td[data-rate-financial="true"] {
-  background-color: var(--ui-rate-column-bg) !important;
+  background-color: var(--ui-rate-column-bg, #1B231B) !important;
 }
 html[data-theme='dark'] .rates-table-expanded-overlay .rates-table-resize-wrapper {
-  border-color: var(--border-default) !important;
+  border-color: var(--border-default, #363636) !important;
 }
 
 /* Respect Reduced Motion Globally */
