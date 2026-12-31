@@ -10107,6 +10107,31 @@ html[data-theme='dark'] .rates-table-expanded-overlay .rates-table-resize-wrappe
     flex: 1 1 calc(50% - 4px) !important;
     min-width: 120px !important;
   }
+  /* Prevent flex-shrink button crushing across /profile, /auctions/create, /dashboard, /jobs, /subscriptions */
+  .btn,
+  .btn.sm,
+  .tabs button,
+  .feed-tab-btn {
+    flex-shrink: 0;
+    max-width: 100%;
+    white-space: nowrap;
+  }
+  .tabs,
+  .dashboard-hero-actions,
+  .record {
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .rich-editor-toolbar {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 3px !important;
+  }
+  .compose-top > div > div {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
 }
 
 .nexus-search-input .search-icon {

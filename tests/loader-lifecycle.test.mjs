@@ -35,8 +35,8 @@ describe('Global Loader & Auth Lifecycle Remediation', () => {
     assert.match(appShellSrc, /if\s*\(isLoading\s*\|\|\s*!isAuthenticated\)/);
   });
 
-  it('preserves active Service Worker cache v7.1.0 inside AppShell', () => {
-    assert.match(appShellSrc, /key !== 'fr8x-cache-v7\.1\.0'/);
+  it('preserves active Service Worker cache v7.2.0 inside AppShell', () => {
+    assert.match(appShellSrc, /key !== 'fr8x-cache-v7\.2\.0'/);
     assert.doesNotMatch(appShellSrc, /key !== 'fr8x-cache-v7\.0\.0'/);
   });
 });

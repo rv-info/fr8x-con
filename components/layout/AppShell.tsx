@@ -199,11 +199,11 @@ import { NetworkProvider } from '@/lib/context/NetworkContext';
 export function AppShell({ children }: AppShellProps) {
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      // Actively purge any legacy caches while preserving the active v7.1.0 SW cache
+      // Actively purge any legacy caches while preserving the active v7.2.0 SW cache
       if ('caches' in window) {
         caches.keys().then((keys) => {
           keys.forEach((key) => {
-            if (key.startsWith('fr8x-') && key !== 'fr8x-cache-v7.1.0') {
+            if (key.startsWith('fr8x-') && key !== 'fr8x-cache-v7.2.0') {
               caches.delete(key).catch(() => {});
             }
           });
