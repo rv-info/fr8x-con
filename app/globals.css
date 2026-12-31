@@ -10081,6 +10081,89 @@ html[data-theme='dark'] .rates-table-expanded-overlay .rates-table-resize-wrappe
   border-color: var(--border-default, #363636) !important;
 }
 
+/* Mobile Grid & Search-Inner-Border Safety (Fixes /auctions/create g3 squeeze, /nexus & /jobs double borders) */
+@media (max-width: 767px) {
+  .grid.g2,
+  .grid.g3,
+  .grid.g4 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .grid > *,
+  .record,
+  .sectionbody > *,
+  .subbox > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .jobs-filter-controls {
+    width: 100%;
+    flex: 1 1 100% !important;
+  }
+  .jobs-filter-controls .search-icon-wrap {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
+  .jobs-filter-controls select.input {
+    flex: 1 1 calc(50% - 4px) !important;
+    min-width: 120px !important;
+  }
+}
+
+.nexus-search-input .search-icon {
+  position: static !important;
+  transform: none !important;
+  flex-shrink: 0 !important;
+  margin-right: 6px;
+}
+.nexus-search-input input.search-input-field,
+.jobs-filter-controls .search-icon-wrap input.search-input-field {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  outline: none !important;
+}
+
+/* TopBar right-cluster uniform 32px vertical alignment */
+.top-device-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.top-location-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid var(--border-default, #E5E5E5);
+  background: var(--bg-surface, #FFFFFF);
+  color: var(--text-primary, #202020);
+  font-family: var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif);
+  font-size: var(--fr8x-font-size, 13px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.top-location-btn .country-name {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.top-device-location > button {
+  height: 32px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
 /* Respect Reduced Motion Globally */
 @media (prefers-reduced-motion: reduce) {
   .rates-row-menu-popover,

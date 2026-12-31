@@ -249,7 +249,7 @@ export default function NotificationCenterPage() {
           marginBottom: '16px',
         }}
       >
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', flex: '1 1 260px', minWidth: 0 }}>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', flex: '1 1 100%', minWidth: 0, width: '100%' }}>
           {Object.entries(CATEGORY_MAP).map(([key, cat]) => {
             const isActive = activeCategory === key;
             const count = key === 'all'
@@ -270,9 +270,11 @@ export default function NotificationCenterPage() {
                   fontWeight: isActive ? 700 : 500,
                   background: isActive ? 'var(--brand)' : 'var(--bg-faint)',
                   color: isActive ? '#ffffff' : 'var(--ink)',
-                  border: 'none',
+                  border: '1px solid var(--border-default, #E5E5E5)',
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
+                  flex: '0 0 auto',
+                  flexShrink: 0,
                   transition: 'all 0.15s ease',
                 }}
               >
