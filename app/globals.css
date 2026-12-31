@@ -7905,17 +7905,17 @@ html[data-theme='dark'],
   color-scheme: dark;
 
   /* Authoritative Neutral Achromatic Surfaces — Dark */
-  --bg-app: #121212;
-  --bg-sidebar: #181818;
-  --bg-header: #181818;
-  --bg-surface: #1E1E1E;
-  --bg-surface-2: #181818;
-  --bg-surface-3: #242424;
-  --bg-hover: #2A2A2A;
-  --bg-active: #2E2E2E;
-  --bg-selected: #2E2E2E;
-  --bg-cell-highlight: #2A2A2A;
-  --bg-input: #1A1A1A;
+  --bg-app: #171A18;
+  --bg-sidebar: #1C211E;
+  --bg-header: #1C211E;
+  --bg-surface: #222824;
+  --bg-surface-2: #1C211E;
+  --bg-surface-3: #29312B;
+  --bg-hover: #303A33;
+  --bg-active: #314237;
+  --bg-selected: #314237;
+  --bg-cell-highlight: #27342B;
+  --bg-input: #1A201C;
   --bg-overlay: rgba(0, 0, 0, 0.72);
 
   /* Authoritative Neutral Text Hierarchy — Dark */
@@ -7948,25 +7948,26 @@ html[data-theme='dark'],
   --ui-grid-border: #363636;
   --ui-control-border: 1px solid #424242;
   --ui-control-shadow: none;
-  --btn-primary-bg: #DDEFE3;
-  --btn-primary-border: 1px solid #8BB79A;
-  --btn-primary-text: #153B25;
-  --btn-secondary-bg: #F7F8F3;
-  --btn-secondary-border: 1px solid #C7D2C9;
-  --btn-secondary-text: #23372A;
-  --btn-neutral-bg: #E8EEE9;
-  --btn-neutral-border: 1px solid #AAB8AD;
-  --btn-active-bg: #F5DFDC;
-  --btn-active-border: 1px solid #C4877F;
-  --btn-hover-bg: #D7E6DB;
-  --btn-pressed-bg: #C7D9CC;
-  --btn-disabled-bg: #E8EEE9;
+  --btn-primary-bg: #BFE3C8;
+  --btn-primary-border: 1px solid #74A984;
+  --btn-primary-text: #122C1B;
+  --btn-secondary-bg: #FFF4D6;
+  --btn-secondary-border: 1px solid #C9B77F;
+  --btn-secondary-text: #392A04;
+  --btn-neutral-bg: #2A322C;
+  --btn-neutral-border: 1px solid #56645A;
+  --btn-neutral-border-color: #56645A;
+  --btn-active-bg: #304A37;
+  --btn-active-border: 1px solid #75A583;
+  --btn-hover-bg: #3A473D;
+  --btn-pressed-bg: #415546;
+  --btn-disabled-bg: #252A26;
   --btn-destructive-bg: rgba(217, 45, 32, 0.16);
   --btn-destructive-border: 1px solid rgba(248, 113, 113, 0.45);
   --btn-destructive-text: #F87171;
-  --btn-bg: #242424;
-  --btn-border: 1px solid #424242;
-  --btn-text: #22342A;
+  --btn-bg: #2A322C;
+  --btn-border: 1px solid #56645A;
+  --btn-text: #F3F6F3;
 
   /* Neutral Monochrome Accent + Semantic States — Dark */
   --accent-primary: #F2F2F2;
@@ -7978,9 +7979,9 @@ html[data-theme='dark'],
   --accent-light: #F2F2F2;
   --accent-cyan: #F2F2F2;
   --accent-on-primary: #121212;
-  --rate-tab-active-bg: #2E2E2E;
-  --rate-tab-active-border: #525252;
-  --rate-tab-active-text: #F2F2F2;
+  --rate-tab-active-bg: #304A37;
+  --rate-tab-active-border: #75A583;
+  --rate-tab-active-text: #F3F6F3;
 
   --success: #4ADE80;
   --success-soft: rgba(74, 222, 128, 0.14);
@@ -9884,6 +9885,143 @@ html[data-theme='dark'] button[aria-label*="Remove" i] {
   background: #F5DFDC !important;
   color: #6E211B !important;
   border: 1px solid #C4877F !important;
+}
+
+/* Dark appearance correction: maintain visible hierarchy without turning every
+   control into a bright tile. Primary = mint, secondary = warm ivory, utility
+   = dark surface with a clear border, selected = green surface. */
+html[data-theme='dark'] button:not(.transparent):not([aria-hidden="true"]),
+html[data-theme='dark'] .btn,
+html[data-theme='dark'] .ui-btn,
+html[data-theme='dark'] .tab,
+html[data-theme='dark'] .tabs button,
+html[data-theme='dark'] .tabs a,
+html[data-theme='dark'] [role="tab"],
+html[data-theme='dark'] .pagination button,
+html[data-theme='dark'] .pagination a,
+html[data-theme='dark'] .sidelink,
+html[data-theme='dark'] [role="button"] {
+  background-color: var(--btn-neutral-bg) !important;
+  color: var(--btn-text) !important;
+  border: var(--btn-neutral-border) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark'] .btn-primary,
+html[data-theme='dark'] .ui-btn-primary,
+html[data-theme='dark'] button.primary,
+html[data-theme='dark'] .btn.primary,
+html[data-theme='dark'] .primary-btn,
+html[data-theme='dark'] button[type="submit"],
+html[data-theme='dark'] input[type="submit"],
+html[data-theme='dark'] .sendbtn,
+html[data-theme='dark'] .chatfab {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border: var(--btn-primary-border) !important;
+}
+
+html[data-theme='dark'] .btn-secondary,
+html[data-theme='dark'] .ui-btn-secondary,
+html[data-theme='dark'] .ui-btn-outline,
+html[data-theme='dark'] button.secondary,
+html[data-theme='dark'] .btn.secondary {
+  background-color: var(--btn-secondary-bg) !important;
+  color: var(--btn-secondary-text) !important;
+  border: var(--btn-secondary-border) !important;
+}
+
+html[data-theme='dark'] .btn.active,
+html[data-theme='dark'] .tab.active,
+html[data-theme='dark'] .tab.on,
+html[data-theme='dark'] [role="tab"][aria-selected="true"],
+html[data-theme='dark'] button[aria-pressed="true"],
+html[data-theme='dark'] button.rates-active-btn.is-active,
+html[data-theme='dark'] button.rates-active-btn[aria-pressed="true"],
+html[data-theme='dark'] .rates-desktop-tabs .tab.active,
+html[data-theme='dark'] .rates-desktop-tabs .tab[aria-pressed="true"] {
+  background-color: var(--btn-active-bg) !important;
+  color: var(--rate-tab-active-text) !important;
+  border: var(--btn-active-border) !important;
+  box-shadow: inset 0 -2px 0 #8FC49B !important;
+}
+
+html[data-theme='dark'] .btn-destructive,
+html[data-theme='dark'] .ui-btn-destructive,
+html[data-theme='dark'] .btn.danger,
+html[data-theme='dark'] .btn-danger,
+html[data-theme='dark'] button.danger,
+html[data-theme='dark'] button[aria-label*="Delete" i],
+html[data-theme='dark'] button[aria-label*="Remove" i] {
+  background-color: #482B2B !important;
+  color: #FFD8D3 !important;
+  border: 1px solid #A75D55 !important;
+}
+
+html[data-theme='dark'] button:disabled,
+html[data-theme='dark'] .btn:disabled,
+html[data-theme='dark'] .ui-btn:disabled,
+html[data-theme='dark'] button[aria-disabled="true"] {
+  background-color: var(--btn-disabled-bg) !important;
+  color: #89928B !important;
+  border-color: #3A423C !important;
+  opacity: 1 !important;
+}
+
+html[data-theme='dark'] button:not(.transparent):not(:disabled):hover,
+html[data-theme='dark'] .btn:not(:disabled):hover,
+html[data-theme='dark'] .ui-btn:not(:disabled):hover,
+html[data-theme='dark'] [role="button"]:not([aria-disabled="true"]):hover {
+  filter: brightness(1.12);
+}
+
+html[data-theme='dark'] button:focus-visible,
+html[data-theme='dark'] .btn:focus-visible,
+html[data-theme='dark'] .ui-btn:focus-visible,
+html[data-theme='dark'] [role="button"]:focus-visible,
+html[data-theme='dark'] [role="tab"]:focus-visible {
+  outline: 2px solid #BFE3C8 !important;
+  outline-offset: 2px !important;
+}
+
+/* Rates fullscreen used hard-coded white surfaces. Keep the expanded matrix
+   within the same theme as the rest of the workspace. */
+html[data-theme='dark'] .rates-table-expanded-overlay,
+html[data-theme='dark'] .rates-table-expanded-overlay .rates-search-deck,
+html[data-theme='dark'] .rates-table-expanded-overlay .rates-desktop-table-container,
+html[data-theme='dark'] .rates-table-expanded-overlay .rates-table-resize-wrapper,
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table {
+  background-color: var(--bg-app) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-default) !important;
+}
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table th,
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table td,
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tfoot td,
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table .rates-sticky-action-col {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--ui-grid-border) !important;
+}
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table th {
+  background-color: var(--bg-surface-3) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tbody tr:hover td {
+  background-color: var(--bg-hover) !important;
+}
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tbody tr.selected td,
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tbody tr.active td,
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table tbody tr[aria-selected="true"] td {
+  background-color: var(--ui-active-row-bg) !important;
+  color: var(--text-primary) !important;
+}
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table th[data-rate-financial="true"],
+html[data-theme='dark'] .rates-table-resize-wrapper .rates-compact-table td[data-rate-financial="true"] {
+  background-color: var(--ui-rate-column-bg) !important;
+}
+html[data-theme='dark'] .rates-table-expanded-overlay .rates-table-resize-wrapper {
+  border-color: var(--border-default) !important;
 }
 
 /* Respect Reduced Motion Globally */

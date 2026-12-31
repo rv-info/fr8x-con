@@ -1569,14 +1569,14 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
 
           {/* Device location is read from browser GPS; this is not a freight-hub selector. */}
           <div className="top-device-location" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
-            <div className="top-location-btn" role="status" aria-live="polite" title={deviceGeoStatus === 'denied' ? 'Location permission denied' : undefined}>
+            <div className="top-location-btn" role="status" aria-live="polite" title={deviceGeoStatus === 'denied' ? 'Allow location for this site in your browser settings, then retry.' : undefined}>
               <MapPin size={14} aria-hidden="true" />
               <span className="country-name">
-                {deviceGeoStatus === 'locating' ? 'Detecting location…' : deviceGeoStatus === 'granted' ? deviceLocationLabel : deviceGeoStatus === 'denied' ? 'Location permission denied' : 'Location unavailable'}
+                {deviceGeoStatus === 'locating' ? 'Detecting location…' : deviceGeoStatus === 'granted' ? deviceLocationLabel : deviceGeoStatus === 'denied' ? 'Location blocked' : 'Location unavailable'}
               </span>
             </div>
             {(deviceGeoStatus === 'denied' || deviceGeoStatus === 'unavailable') && (
-              <button type="button" className="btn secondary sm" onClick={detectDeviceLocation} aria-label="Retry device location detection" title={deviceGeoError || 'Retry location detection'}>
+              <button type="button" className="btn secondary sm" onClick={detectDeviceLocation} aria-label="Retry device location detection" title={deviceGeoStatus === 'denied' ? 'Allow location for this site in browser settings, then retry.' : deviceGeoError || 'Retry location detection'}>
                 Retry
               </button>
             )}
