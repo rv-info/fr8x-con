@@ -11,7 +11,7 @@ import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { MobileNav } from './MobileNav';
 import { MobileExperienceHost } from '@/mobile/MobileExperienceHost';
-import { Fr8xBlockingLoaderOverlay, RouteTransitionBar, useLoaderLifecycle } from '@/components/ui/LoadingSystem';
+import { Fr8xBlockingLoaderOverlay, RouteTransitionBar } from '@/components/ui/LoadingSystem';
 import dynamic from 'next/dynamic';
 import { Menu } from 'lucide-react';
 
@@ -42,7 +42,6 @@ function ShellLayout({ children }: { children: ReactNode }) {
   const pathname = rawPathname || '/';
   const router = useRouter();
   const { isAuthenticated, isLoading } = useAuth();
-  const sessionLoaderPhase = useLoaderLifecycle(isLoading, 0);
   // Start signed-in workspaces in compact mode; users can expand it whenever needed.
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(true);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
@@ -61,14 +60,14 @@ function ShellLayout({ children }: { children: ReactNode }) {
     pathname.startsWith('/ref/');
   const isGodfather = pathname.toLowerCase().startsWith('/godfather') || pathname.toLowerCase().startsWith('/godfatheron');
 
-  // Protect app routes if not authenticated
+  // Protect app routes immediately once auth resolution finishes
   React.useEffect(() => {
-    if (!isLoading && sessionLoaderPhase === 'idle' && !isAuthenticated && !isPublicPage && !isGodfather) {
+    if (!isLoading && !isAuthenticated && !isPublicPage && !isGodfather) {
       router.replace('/login');
     }
-  }, [isAuthenticated, isLoading, isPublicPage, isGodfather, router, sessionLoaderPhase]);
+  }, [isAuthenticated, isLoading, isPublicPage, isGodfather, router]);
 
-  // Fallback watchdog: an auth cache must never keep a protected route on a permanent loader.
+  // Fallback watchdog: if stuck on loading or unauthenticated on a protected route > 6s, transition to /login
   React.useEffect(() => {
     if (isGodfather || isPublicPage) return;
     if (isLoading || !isAuthenticated) {
@@ -150,7 +149,7 @@ function ShellLayout({ children }: { children: ReactNode }) {
         delayMs={0}
         footer={sessionFooter}
       />
-      {!isBlockingSession && sessionLoaderPhase !== 'exiting' && (
+      {!isBlockingSession && (
         <MobileExperienceHost withShellChrome={true} activePageTitle={activeTitle}>
       <RouteTransitionBar />
       <div className={`app ${isSidebarCollapsed ? 'collapsed-sidebar' : ''}`}>

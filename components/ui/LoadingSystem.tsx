@@ -307,7 +307,8 @@ export interface Fr8xBlockingLoaderOverlayProps {
 
 /**
  * Full-page blocking loader overlay tied to real application loading state.
- * Launches the FR8X mark forward on completion/error/cancel before unmounting.
+ * Unmounts immediately when `active` becomes false (never blocks ready UI with an exit timer).
+ * Includes inline viewport-centering fallback so it stays centered even if external CSS fails to load.
  */
 export function Fr8xBlockingLoaderOverlay({
   active,
@@ -318,30 +319,50 @@ export function Fr8xBlockingLoaderOverlay({
   footer,
 }: Fr8xBlockingLoaderOverlayProps) {
   const phase = useLoaderLifecycle(active, delayMs);
-  if (phase === 'idle') return null;
+  if (!active || phase === 'idle') return null;
 
-  const isExiting = phase === 'exiting';
   return (
     <div
-      role={isExiting ? undefined : 'status'}
+      role="status"
       aria-live="polite"
-      aria-busy={!isExiting}
-      data-phase={phase}
+      aria-busy="true"
+      data-phase="loading"
       className="fr8x-loader-overlay-fixed"
       style={{
-        fontFamily: 'var(--fr8x-font-family, "Calibri Light", Calibri, Carlito, "Segoe UI", Arial, sans-serif)',
-        fontSize: 'var(--fr8x-font-size, 14px)',
-        lineHeight: 1.4,
-        ...(darkBackdrop
-          ? { background: 'linear-gradient(135deg, #090d16 0%, #111827 100%)', color: '#1F2937' }
-          : {}),
+        position: 'fixed',
+        inset: 0,
+        zIndex: 9999,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '24px',
+        margin: 0,
+        boxSizing: 'border-box',
+        backgroundColor: darkBackdrop ? '#121212' : 'var(--bg-app, #FFFFFF)',
+        color: darkBackdrop ? '#F2F2F2' : 'var(--text-primary, #202020)',
+        fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
+        fontSize: 'var(--fr8x-font-size, 13px)',
+        lineHeight: 1.45,
+        textAlign: 'center',
       }}
     >
-      <div className={darkBackdrop ? 'fr8x-loader-surface-card' : undefined} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-        <Fr8xMarkLoader state={isExiting ? 'complete' : 'loading'} label={message} />
-        <p className="fr8x-loader-message">{message}</p>
-        {stage && <p className="fr8x-loader-stage">{stage}</p>}
-        {!isExiting && footer}
+      <div
+        className={darkBackdrop ? 'fr8x-loader-surface-card' : undefined}
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '10px',
+          maxWidth: '420px',
+          width: '100%',
+        }}
+      >
+        <Fr8xMarkLoader state="loading" label={message} />
+        <p className="fr8x-loader-message" style={{ margin: 0, fontWeight: 600 }}>{message}</p>
+        {stage && <p className="fr8x-loader-stage" style={{ margin: 0, color: 'var(--text-secondary, #666666)' }}>{stage}</p>}
+        {footer}
       </div>
     </div>
   );

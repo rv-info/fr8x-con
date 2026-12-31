@@ -151,10 +151,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const currentUserRef = React.useRef<UserProfile | null>(null);
   currentUserRef.current = currentUser;
+  // Monotonic generation counter guards against stale async auth callbacks
+  const authGenRef = React.useRef(0);
 
   // Supabase Auth & Session Hydration
   useEffect(() => {
     let isSubscribed = true;
+    const myGen = ++authGenRef.current;
+    const isCurrent = () => isSubscribed && authGenRef.current === myGen;
     const supabase = createClient();
 
     // 0. Fast safe hydration from localStorage cache BEFORE supabase.auth.getSession()
@@ -188,7 +192,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // Hard safety cap: never allow initial auth hydration to hang the shell indefinitely
     const sessionHydrationSafetyTimer = window.setTimeout(() => {
-      if (isSubscribed) setIsLoading(false);
+      if (isCurrent()) setIsLoading(false);
     }, 4500);
 
     // 1. Initial Session Check with bounded timeout so stalled Web Locks never freeze the app
@@ -196,7 +200,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setTimeout(() => resolve({ data: { session: null } }), 4000)
     );
     Promise.race([supabase.auth.getSession(), sessionTimeoutPromise]).then(async ({ data: { session } }: any) => {
-      if (!isSubscribed) return;
+      if (!isCurrent()) return;
       const activeSessionUid = typeof window !== 'undefined' ? localStorage.getItem(ACTIVE_SESSION_KEY) : null;
       const hasActiveSession = Boolean(activeSessionUid);
       if ((session?.user || hasActiveSession) && !checkIsSessionExpired()) {
@@ -261,10 +265,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUserStatusState('offline');
       }
       window.clearTimeout(sessionHydrationSafetyTimer);
-      if (isSubscribed) setIsLoading(false);
+      if (isCurrent()) setIsLoading(false);
     }).catch(() => {
       window.clearTimeout(sessionHydrationSafetyTimer);
-      if (isSubscribed) setIsLoading(false);
+      if (isCurrent()) setIsLoading(false);
     });
 
     // 2. Authoritative Supabase Auth State Change Listener
