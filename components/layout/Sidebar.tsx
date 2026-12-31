@@ -25,18 +25,29 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem('fr8x_theme');
-      if (saved === 'dark' || saved === 'light') {
-        setTheme(saved);
-        document.documentElement.setAttribute('data-theme', saved);
-        document.documentElement.style.colorScheme = saved;
-      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        setTheme('dark');
-        document.documentElement.setAttribute('data-theme', 'dark');
-        document.documentElement.style.colorScheme = 'dark';
-      }
-    } catch {}
+    const readTheme = () => {
+      const rootTheme = document.documentElement.getAttribute('data-theme');
+      let savedTheme: string | null = null;
+      try { savedTheme = localStorage.getItem('fr8x_theme'); } catch {}
+      const next = rootTheme === 'dark' || rootTheme === 'light'
+        ? rootTheme
+        : savedTheme === 'dark' || savedTheme === 'light'
+          ? savedTheme
+          : window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      setTheme(next);
+      document.documentElement.setAttribute('data-theme', next);
+      document.documentElement.style.colorScheme = next;
+    };
+    const onThemeChange = (event: Event) => {
+      const next = (event as CustomEvent<'light' | 'dark'>).detail;
+      if (next !== 'dark' && next !== 'light') return;
+      setTheme(next);
+      document.documentElement.setAttribute('data-theme', next);
+      document.documentElement.style.colorScheme = next;
+    };
+    readTheme();
+    window.addEventListener('fr8x:themechange', onThemeChange);
+    return () => window.removeEventListener('fr8x:themechange', onThemeChange);
   }, []);
 
   const applyTheme = (nextTheme: 'light' | 'dark') => {
@@ -46,6 +57,7 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
       document.documentElement.setAttribute('data-theme', nextTheme);
       document.documentElement.style.colorScheme = nextTheme;
     } catch {}
+    window.dispatchEvent(new CustomEvent('fr8x:themechange', { detail: nextTheme }));
   };
 
   // If this is rendered inside mobile drawer, force collapsed to false so full labels are shown

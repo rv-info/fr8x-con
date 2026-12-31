@@ -1220,7 +1220,7 @@ export default function DedicatedGodfatherLoginPage() {
           flex-direction: column;
           background: radial-gradient(circle at 20% 10%, #e8f1fb 0%, #f4f7fb 45%, #edf2f7 100%);
           color: #172b4d;
-          font-family: Inter, "Segoe UI", Arial, sans-serif;
+          font-family: var(--fr8x-font-family);
         }
         .gfl-clean-topbar {
           width: 100%;
@@ -1267,7 +1267,7 @@ export default function DedicatedGodfatherLoginPage() {
         }
         .gfl-topbar-node {
           color: #475569;
-          font-family: monospace;
+          font-family: var(--fr8x-font-family);
         }
         .gfl-topbar-clock {
           display: flex;
@@ -1277,7 +1277,7 @@ export default function DedicatedGodfatherLoginPage() {
           color: #475569;
         }
         .gfl-clock-live {
-          font-family: monospace;
+          font-family: var(--fr8x-font-family);
           font-weight: 700;
           color: #172b4d;
         }
@@ -1741,7 +1741,7 @@ export default function DedicatedGodfatherLoginPage() {
           display: block;
           background: #eef2f6;
           color: #12243a;
-          font-family: Arial, "Segoe UI", sans-serif;
+          font-family: var(--fr8x-font-family);
         }
         .gfl-clean-wrapper {
           width: 100%;
@@ -2058,7 +2058,7 @@ export default function DedicatedGodfatherLoginPage() {
           .gfl-clean-card { max-width: 480px; margin: 0 auto; }
           .gfl-clean-title { font-size: var(--fr8x-font-size, 13px); }
           .gfl-clean-form { gap: 15px; padding-top: 20px; }
-          .gfl-clean-input { height: 48px !important; font-size: 16px !important; }
+          .gfl-clean-input { height: 48px !important; font-size: 13px !important; }
           .gfl-clean-alert { margin-top: 16px; }
           .gfl-clean-card-footer { margin-top: 22px; }
         }

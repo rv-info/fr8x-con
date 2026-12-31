@@ -1,5 +1,5 @@
 .workspace {
-  --fr8x-font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+  --fr8x-font-family: "Calibri Light", Calibri, "Segoe UI", Arial, sans-serif;
   --fr8x-font-size: 13px;
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr) 280px;
