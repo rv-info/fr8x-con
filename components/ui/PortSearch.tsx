@@ -82,7 +82,7 @@ export function PortSearch({ value, onChange, placeholder = 'Type 3 letters…',
           style={{
             paddingLeft: '28px',
             paddingRight: '6px',
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             height: '32px',
             width: '100%',
             boxSizing: 'border-box',
@@ -112,7 +112,7 @@ export function PortSearch({ value, onChange, placeholder = 'Type 3 letters…',
               style={{
                 padding: '7px 10px',
                 cursor: 'pointer',
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 borderBottom: '1px solid var(--line-light)',
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -122,10 +122,10 @@ export function PortSearch({ value, onChange, placeholder = 'Type 3 letters…',
               onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--surface-primary, #FFFFFF)')}
             >
               <div>
-                <b style={{ color: 'var(--ink)', fontSize: '11.5px' }}>{port.name}</b>
-                <small style={{ display: 'block', color: 'var(--mut)', fontSize: '10px' }}>{port.country} · {port.region}</small>
+                <b style={{ color: 'var(--ink)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{port.name}</b>
+                <small style={{ display: 'block', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{port.country} · {port.region}</small>
               </div>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--accent-primary, #006B68)', fontWeight: 700, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '2px 5px', borderRadius: '3px' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)', fontWeight: 700, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '2px 5px', borderRadius: '3px' }}>
                 {port.locode}
               </span>
             </div>
@@ -210,7 +210,7 @@ export function CarrierSearch({ value, onChange, placeholder = 'Type carrier nam
           style={{
             paddingLeft: '28px',
             paddingRight: '6px',
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             height: '32px',
             width: '100%',
             boxSizing: 'border-box',
@@ -240,7 +240,7 @@ export function CarrierSearch({ value, onChange, placeholder = 'Type carrier nam
               style={{
                 padding: '7px 10px',
                 cursor: 'pointer',
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 borderBottom: '1px solid var(--line-light)',
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -250,10 +250,10 @@ export function CarrierSearch({ value, onChange, placeholder = 'Type carrier nam
               onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--surface-primary, #FFFFFF)')}
             >
               <div>
-                <b style={{ color: 'var(--ink)', fontSize: '11.5px' }}>{carrier.shortName}</b>
-                <small style={{ display: 'block', color: 'var(--mut)', fontSize: '10px' }}>{carrier.name} · {carrier.country}</small>
+                <b style={{ color: 'var(--ink)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{carrier.shortName}</b>
+                <small style={{ display: 'block', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{carrier.name} · {carrier.country}</small>
               </div>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--accent-primary, #006B68)', fontWeight: 700, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '2px 5px', borderRadius: '3px' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)', fontWeight: 700, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '2px 5px', borderRadius: '3px' }}>
                 {carrier.scac}
               </span>
             </div>

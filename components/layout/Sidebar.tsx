@@ -260,13 +260,13 @@ export function Sidebar({ isCollapsed, onToggleCollapse, onCloseMobile, isMobile
                 borderRadius: '8px',
                 background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
                 color: '#38BDF8',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 textDecoration: 'none',
                 border: '1px solid #334155',
               }}
             >
-              <span style={{ fontSize: '12px', lineHeight: 1 }}>⚡</span>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1 }}>⚡</span>
               {!collapsed && <span>Open Godfather Command Centre</span>}
             </Link>
           </div>

@@ -228,6 +228,7 @@ export interface RateRow {
   ft:             number | null;       // Free Time days
   validity:       string | null;        // DATE stored as ISO string
   transit_time:   string | null;
+  sailing?:       string | null;
   routing?:       string | null;
   remarks?:       string | null;       // Lossless multiline commercial remarks/surcharges
   remark?:        string | null;       // Legacy compatibility alias for remarks

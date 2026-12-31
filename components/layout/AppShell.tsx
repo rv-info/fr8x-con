@@ -117,7 +117,7 @@ function ShellLayout({ children }: { children: ReactNode }) {
       href="/login"
       style={{
         marginTop: '4px',
-        fontSize: '12.5px',
+        fontSize: 'var(--fr8x-font-size, 13px)',
         color: 'var(--accent-primary, #006B68)',
         textDecoration: 'none',
         fontWeight: 600,

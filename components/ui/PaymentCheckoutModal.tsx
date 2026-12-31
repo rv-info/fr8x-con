@@ -348,13 +348,13 @@ export function PaymentCheckoutModal({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#065f46' }}>
               <Sparkles size={20} color="#059669" />
-              <b style={{ fontSize: '15px' }}>100% Sovereign Free Access Active</b>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>100% Sovereign Free Access Active</b>
             </div>
-            <p style={{ margin: 0, fontSize: '13px', color: '#047857', lineHeight: 1.5 }}>
+            <p style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', color: '#047857', lineHeight: 1.5 }}>
               The Godfather Super Administration has enabled <b>Free Platform Mode</b> for <b>{displayTitle}</b>.
               All commercial publication fees and gateway transactions are 100% waived for your account ($0.00 / ₹0.00).
             </p>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: '#059669', fontWeight: 600 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#059669', fontWeight: 600 }}>
               <ShieldCheck size={14} /> Instant automated direct activation · No card or gateway required
             </div>
           </div>
@@ -373,13 +373,13 @@ export function PaymentCheckoutModal({
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '10px' }}>
               <div style={{ flex: 1, minWidth: '220px' }}>
-                <small style={{ fontSize: '11px', textTransform: 'uppercase', fontWeight: 700, color: 'var(--text-secondary, #64748B)', letterSpacing: '0.5px' }}>
+                <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', fontWeight: 700, color: 'var(--text-secondary, #64748B)', letterSpacing: '0.5px' }}>
                   Commercial Invoice Summary
                 </small>
-                <b style={{ display: 'block', fontSize: '15px', color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
+                <b style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
                   {displayTitle}
                 </b>
-                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                   {displayDescription}
                 </span>
               </div>
@@ -396,7 +396,7 @@ export function PaymentCheckoutModal({
                       setCurrency(next);
                     }}
                     style={{
-                      fontSize: '11.5px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 700,
                       padding: '3px 8px',
                       borderRadius: '4px',
@@ -414,16 +414,16 @@ export function PaymentCheckoutModal({
                   </select>
                 </div>
 
-                <div style={{ fontSize: '22px', fontWeight: 800, color: 'var(--accent-primary, #006B68)', fontFamily: 'monospace' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--accent-primary, #006B68)', fontFamily: 'monospace' }}>
                   {isGeneratingQuote ? (
-                    <span style={{ fontSize: '14px', color: 'var(--text-secondary, #64748B)' }}>Calculating...</span>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>Calculating...</span>
                   ) : (
                     currentDisplayAmount
                   )}
                 </div>
 
                 {selectedCurrency !== 'INR' && activeQuote && (
-                  <small style={{ display: 'block', fontSize: '10.5px', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>
+                  <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>
                     Base: ₹{activeQuote.basePriceINR.toLocaleString('en-IN')} (1 INR = {activeQuote.exchangeRate.toFixed(4)} {selectedCurrency})
                   </small>
                 )}
@@ -438,7 +438,7 @@ export function PaymentCheckoutModal({
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: isQuoteExpired ? '#dc2626' : '#64748b',
                 flexWrap: 'wrap',
                 gap: '6px',
@@ -458,7 +458,7 @@ export function PaymentCheckoutModal({
         {/* PAYMENT METHOD SELECTION (Hidden when Free Access is Active) */}
         {!isFree && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
+            <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
               Select Verified Payment Gateway
             </label>
 
@@ -487,10 +487,10 @@ export function PaymentCheckoutModal({
                 }}
               >
                 <CreditCard size={18} color={paymentMethod === 'razorpay' ? '#075B5B' : isRazorpayActive ? '#64748b' : '#94a3b8'} />
-                <span style={{ fontSize: '11.5px', fontWeight: 700, color: paymentMethod === 'razorpay' ? '#075B5B' : '#0f172a' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: paymentMethod === 'razorpay' ? '#075B5B' : '#0f172a' }}>
                   Online / Gateway
                 </span>
-                <small style={{ fontSize: '10px', color: isRazorpayActive ? '#15803d' : '#dc2626', fontWeight: 600 }}>
+                <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: isRazorpayActive ? '#15803d' : '#dc2626', fontWeight: 600 }}>
                   {isRazorpayActive ? '⚡ 0ms Auto-Live' : 'Deactivated'}
                 </small>
               </button>
@@ -512,10 +512,10 @@ export function PaymentCheckoutModal({
                 }}
               >
                 <QrCode size={18} color={paymentMethod === 'upi' ? '#075B5B' : '#64748b'} />
-                <span style={{ fontSize: '11.5px', fontWeight: 700, color: paymentMethod === 'upi' ? '#075B5B' : '#0f172a' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: paymentMethod === 'upi' ? '#075B5B' : '#0f172a' }}>
                   Instant UPI QR
                 </span>
-                <small style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>Zero Fee · Instant</small>
+                <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>Zero Fee · Instant</small>
               </button>
 
               <button
@@ -535,10 +535,10 @@ export function PaymentCheckoutModal({
                 }}
               >
                 <Building2 size={18} color={paymentMethod === 'bank_transfer' ? '#075B5B' : '#64748b'} />
-                <span style={{ fontSize: '11.5px', fontWeight: 700, color: paymentMethod === 'bank_transfer' ? '#075B5B' : '#0f172a' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: paymentMethod === 'bank_transfer' ? '#075B5B' : '#0f172a' }}>
                   Corporate Wire
                 </span>
-                <small style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>RTGS / Swift Wire</small>
+                <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>RTGS / Swift Wire</small>
               </button>
             </div>
 
@@ -548,17 +548,17 @@ export function PaymentCheckoutModal({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <ShieldCheck size={20} color="#16a34a" />
                   <div>
-                    <b style={{ fontSize: '13px', color: 'var(--text-primary, #1F2937)' }}>International Multi-Currency Gateway Rail</b>
-                    <small style={{ display: 'block', color: 'var(--text-secondary, #64748B)', fontSize: '11.5px' }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>International Multi-Currency Gateway Rail</b>
+                    <small style={{ display: 'block', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       Visa, MasterCard, Amex, RuPay, Corporate NetBanking &amp; Wallets · 256-Bit SSL
                     </small>
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span className="badge blue" style={{ fontSize: '9.5px', textTransform: 'uppercase' }}>
+                  <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>
                     {config.razorpayEnvironment === 'sandbox' ? 'SANDBOX TEST' : 'LIVE PRODUCTION'}
                   </span>
-                  <span className="badge green" style={{ fontSize: '9.5px' }}>
+                  <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                     ⚡ 0ms AUTO-LIVE
                   </span>
                 </div>
@@ -569,14 +569,14 @@ export function PaymentCheckoutModal({
               <div style={{ padding: '14px 16px', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#166534', textTransform: 'uppercase' }}>Official Platform VPA</span>
-                    <b style={{ display: 'block', fontSize: '14px', color: '#15803d', fontFamily: 'monospace' }}>fr8x@icici</b>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#166534', textTransform: 'uppercase' }}>Official Platform VPA</span>
+                    <b style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: '#15803d', fontFamily: 'monospace' }}>fr8x@icici</b>
                   </div>
                   <button
                     type="button"
                     className="btn secondary sm"
                     onClick={() => handleCopy('fr8x@icici', 'upi')}
-                    style={{ fontSize: '11px', padding: '3px 8px' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
                   >
                     {copiedKey === 'upi' ? <Check size={12} color="#16a34a" /> : <Copy size={12} />}
                     {copiedKey === 'upi' ? 'Copied' : 'Copy VPA'}
@@ -584,7 +584,7 @@ export function PaymentCheckoutModal({
                 </div>
 
                 <div className="field">
-                  <label style={{ fontSize: '11.5px', fontWeight: 700, color: '#166534' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#166534' }}>
                     Enter 12-Digit UPI Transaction ID / UTR <span style={{ color: '#dc2626' }}>*</span>
                   </label>
                   <input
@@ -592,10 +592,10 @@ export function PaymentCheckoutModal({
                     placeholder="e.g. 423981298412"
                     value={utrReference}
                     onChange={(e) => setUtrReference(e.target.value)}
-                    style={{ background: 'var(--surface-primary, #FFFFFF)', fontSize: '13px' }}
+                    style={{ background: 'var(--surface-primary, #FFFFFF)', fontSize: 'var(--fr8x-font-size, 13px)' }}
                     required
                   />
-                  <small style={{ color: '#15803d', fontSize: '10.5px', marginTop: '2px', display: 'block' }}>
+                  <small style={{ color: '#15803d', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '2px', display: 'block' }}>
                     Pay {currentDisplayAmount} via Google Pay, PhonePe, Paytm, or BHIM, then paste UTR reference above.
                   </small>
                 </div>
@@ -604,14 +604,14 @@ export function PaymentCheckoutModal({
 
             {paymentMethod === 'bank_transfer' && (
               <div style={{ padding: '14px 16px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div style={{ fontSize: '12px', lineHeight: 1.5, color: 'var(--text-secondary, #64748B)' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.5, color: 'var(--text-secondary, #64748B)' }}>
                   <b>Account Name:</b> FR8X FREIGHT EXCHANGE PRIVATE LIMITED<br />
                   <b>Bank:</b> ICICI Bank Ltd · <b>IFSC:</b> ICIC0000007<br />
                   <b>A/C No:</b> 000705018924 (Current Account) · <b>SWIFT:</b> ICICINBBCTS
                 </div>
 
                 <div className="field">
-                  <label style={{ fontSize: '11.5px', fontWeight: 700 }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
                     Enter Bank Transfer UTR / SWIFT Reference <span style={{ color: '#dc2626' }}>*</span>
                   </label>
                   <input
@@ -619,7 +619,7 @@ export function PaymentCheckoutModal({
                     placeholder="e.g. ICICR24091482914"
                     value={utrReference}
                     onChange={(e) => setUtrReference(e.target.value)}
-                    style={{ background: 'var(--surface-primary, #FFFFFF)', fontSize: '13px' }}
+                    style={{ background: 'var(--surface-primary, #FFFFFF)', fontSize: 'var(--fr8x-font-size, 13px)' }}
                     required
                   />
                 </div>

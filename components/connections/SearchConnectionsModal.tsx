@@ -452,7 +452,7 @@ export function SearchConnectionsModal({
                 width: '100%',
                 boxSizing: 'border-box',
                 padding: '10px 16px 10px 38px',
-                fontSize: '13px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 borderRadius: '8px',
                 border: '1.5px solid #cbd5e1',
                 background: 'var(--surface-primary, #FFFFFF)',
@@ -482,7 +482,7 @@ export function SearchConnectionsModal({
           {/* Recent Searches Chips */}
           {!searchTerm && recentSearches.length > 0 && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', padding: '2px 0' }}>
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <Clock size={11} /> Recent:
               </span>
               {recentSearches.map((item) => (
@@ -496,7 +496,7 @@ export function SearchConnectionsModal({
                     padding: '3px 8px',
                     borderRadius: '12px',
                     background: 'var(--surface-secondary, #F9FAFB)',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     color: 'var(--text-primary, #1F2937)',
                     cursor: 'pointer',
                     userSelect: 'none',
@@ -522,7 +522,7 @@ export function SearchConnectionsModal({
                   background: 'none',
                   border: 'none',
                   cursor: 'pointer',
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: 'var(--text-secondary, #64748B)',
                   padding: '2px 4px',
                   textDecoration: 'underline',
@@ -557,7 +557,7 @@ export function SearchConnectionsModal({
                 onClick={() => setActiveFilter(chip.id as FilterChip)}
                 style={{
                   padding: '5px 12px',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: activeFilter === chip.id ? 700 : 500,
                   borderRadius: '20px',
                   border: activeFilter === chip.id ? '1px solid var(--brand)' : '1px solid var(--border-subtle, #E5E7EB)',
@@ -580,7 +580,7 @@ export function SearchConnectionsModal({
             style={{
               padding: '8px 12px',
               borderRadius: '6px',
-              fontSize: '11.5px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 600,
               display: 'flex',
               alignItems: 'center',
@@ -602,7 +602,7 @@ export function SearchConnectionsModal({
                 color: 'inherit',
                 cursor: 'pointer',
                 fontWeight: 700,
-                fontSize: '13px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 padding: '0 4px',
               }}
             >
@@ -633,10 +633,10 @@ export function SearchConnectionsModal({
                 border: '1px solid rgba(239, 68, 68, 0.35)',
               }}
             >
-              <b style={{ fontSize: '13.5px', color: '#991b1b', display: 'block', marginBottom: '6px' }}>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#991b1b', display: 'block', marginBottom: '6px' }}>
                 Search Service Notice
               </b>
-              <p style={{ fontSize: '12px', color: '#b91c1c', margin: '0 0 14px 0' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#b91c1c', margin: '0 0 14px 0' }}>
                 {fetchError}
               </p>
               <button
@@ -665,7 +665,7 @@ export function SearchConnectionsModal({
               }}
             >
               <Search size={32} color="#94a3b8" style={{ margin: '0 auto 10px', display: 'block' }} />
-              <b style={{ fontSize: '14px', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
                 No matching members found. Try another name or company.
               </b>
               {searchTerm && (
@@ -727,7 +727,7 @@ export function SearchConnectionsModal({
                               else if (typeof window !== 'undefined') window.location.href = `/people/${candidate.uid}`;
                             }}
                             style={{
-                              fontSize: '13.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               color: 'var(--fr8x-text)',
                               cursor: 'pointer',
                               display: 'flex',
@@ -742,7 +742,7 @@ export function SearchConnectionsModal({
                           {/* Match Affinity Badge */}
                           <span
                             style={{
-                              fontSize: '10px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 800,
                               padding: '1px 7px',
                               borderRadius: '10px',
@@ -758,12 +758,12 @@ export function SearchConnectionsModal({
                           </span>
                         </div>
 
-                        <div style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
+                        <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
                           <span style={{ fontWeight: 600 }}>{candidate.designation || 'Trade Specialist'}</span> ·{' '}
                           <span style={{ fontWeight: 700, color: 'var(--brand)' }}>{candidate.company || 'Company not provided'}</span>
                         </div>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--text-secondary, #64748B)', marginTop: '3px', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '3px', flexWrap: 'wrap' }}>
                           {candidate.city && (
                             <span style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
                               <MapPin size={11} /> {candidate.city}, {candidate.country || 'India'}
@@ -783,7 +783,7 @@ export function SearchConnectionsModal({
                           if (onViewProfile) onViewProfile(candidate.uid, cName);
                           else if (typeof window !== 'undefined') window.location.href = `/people/${candidate.uid}`;
                         }}
-                        style={{ fontSize: '11px', padding: '5px 10px' }}
+                        style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 10px' }}
                       >
                         Passport
                       </button>
@@ -793,7 +793,7 @@ export function SearchConnectionsModal({
                           <span
                             className="badge green"
                             style={{
-                              fontSize: '10px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 700,
                               padding: '4px 8px',
                               display: 'inline-flex',
@@ -811,7 +811,7 @@ export function SearchConnectionsModal({
                               onOpenChat && onOpenChat(candidate.uid, cName);
                             }}
                             style={{
-                              fontSize: '11px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               padding: '5px 12px',
                               background: '#099889',
                             }}
@@ -823,7 +823,7 @@ export function SearchConnectionsModal({
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                           <span
                             style={{
-                              fontSize: '10.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 700,
                               padding: '4px 8px',
                               borderRadius: '4px',
@@ -842,7 +842,7 @@ export function SearchConnectionsModal({
                             className="btn secondary sm"
                             disabled={withdrawingUid === candidate.uid}
                             onClick={() => handleWithdrawRequest(candidate.uid)}
-                            style={{ fontSize: '10px', color: '#dc2626', padding: '4px 6px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#dc2626', padding: '4px 6px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                             title="Withdraw request"
                             aria-label={withdrawingUid === candidate.uid ? 'Withdrawing...' : 'Withdraw'}
                           >
@@ -859,7 +859,7 @@ export function SearchConnectionsModal({
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                           <span
                             style={{
-                              fontSize: '10px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 800,
                               padding: '4px 8px',
                               borderRadius: '4px',
@@ -879,7 +879,7 @@ export function SearchConnectionsModal({
                             className="btn primary sm"
                             disabled={acceptingUid === candidate.uid || rejectingUid === candidate.uid}
                             onClick={() => handleAcceptRequest(candidate.uid, cName)}
-                            style={{ fontSize: '11px', padding: '5px 12px', background: '#099889', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 12px', background: '#099889', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                             aria-label={acceptingUid === candidate.uid ? 'Accepting...' : 'Accept'}
                           >
                             {acceptingUid === candidate.uid ? (
@@ -897,7 +897,7 @@ export function SearchConnectionsModal({
                             className="btn secondary sm"
                             disabled={rejectingUid === candidate.uid || acceptingUid === candidate.uid}
                             onClick={() => handleDeclineRequest(candidate.uid)}
-                            style={{ fontSize: '11px', padding: '5px 8px', color: '#dc2626', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 8px', color: '#dc2626', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                             aria-label={rejectingUid === candidate.uid ? 'Rejecting...' : 'Reject'}
                           >
                             {rejectingUid === candidate.uid ? (
@@ -918,7 +918,7 @@ export function SearchConnectionsModal({
                             className="btn primary sm"
                             disabled={connectingUid === candidate.uid}
                             onClick={() => handleSendRequest(candidate)}
-                            style={{ fontSize: '11px', padding: '5px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                             aria-label={connectingUid === candidate.uid ? 'Sending...' : 'Connect'}
                           >
                             {connectingUid === candidate.uid ? (
@@ -940,7 +940,7 @@ export function SearchConnectionsModal({
                               setCustomNote('');
                             }}
                             title="Add personalized note"
-                            style={{ fontSize: '11px', padding: '5px 8px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 8px' }}
                           >
                             ✍️
                           </button>
@@ -962,7 +962,7 @@ export function SearchConnectionsModal({
                         gap: '6px',
                       }}
                     >
-                      <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
                         Include personalized connection message:
                       </span>
                       <textarea
@@ -973,7 +973,7 @@ export function SearchConnectionsModal({
                         style={{
                           width: '100%',
                           boxSizing: 'border-box',
-                          fontSize: '11.5px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           padding: '6px 8px',
                           borderRadius: '4px',
                           border: '1px solid var(--border-default, #D9DEE5)',
@@ -985,7 +985,7 @@ export function SearchConnectionsModal({
                           type="button"
                           className="btn secondary sm"
                           onClick={() => setNotePromptUid(null)}
-                          style={{ fontSize: '10.5px' }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
                         >
                           Cancel
                         </button>
@@ -993,7 +993,7 @@ export function SearchConnectionsModal({
                           type="button"
                           className="btn primary sm"
                           onClick={() => handleSendRequest(candidate, customNote)}
-                          style={{ fontSize: '10.5px' }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
                         >
                           <Send size={11} /> Send Invite with Note
                         </button>
@@ -1015,14 +1015,14 @@ export function SearchConnectionsModal({
                         border: '1px solid var(--border-subtle, #E5E7EB)',
                       }}
                     >
-                      <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>
                         Why Matched:
                       </span>
                       {reasons.map((r, i) => (
                         <span
                           key={i}
                           style={{
-                            fontSize: '10px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 600,
                             padding: '2px 6px',
                             borderRadius: '4px',
@@ -1040,7 +1040,7 @@ export function SearchConnectionsModal({
 
                   {/* Work History, Education & Certifications Snippets */}
                   {(candidate.experiences?.length || candidate.educations?.length || candidate.certifications?.length) ? (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', fontSize: '10.5px', color: 'var(--text-secondary, #64748B)' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                       {candidate.experiences && candidate.experiences.length > 0 && (
                         <div>
                           <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Work History:</strong>{' '}
@@ -1075,7 +1075,7 @@ export function SearchConnectionsModal({
             alignItems: 'center',
             borderTop: '1px solid var(--border-subtle, #E5E7EB)',
             paddingTop: '10px',
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: 'var(--text-secondary, #64748B)',
           }}
         >

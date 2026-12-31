@@ -65,10 +65,10 @@ export default function GodfatherNotFoundPage() {
           >
             <Shield className="w-7 h-7 text-white" />
           </div>
-          <h2 style={{ fontSize: '20px', fontWeight: 700, margin: '0 0 6px', color: '#f8fafc' }}>
+          <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '0 0 6px', color: '#f8fafc' }}>
             GODFATHER · FR8X
           </h2>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary, #64748B)', margin: 0, lineHeight: 1.5 }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: 0, lineHeight: 1.5 }}>
             {isAuthenticated
               ? 'Redirecting to Super Admin Overview Console…'
               : 'Privileged session unverified or route expired. Redirecting to operator login…'}
@@ -103,7 +103,7 @@ export default function GodfatherNotFoundPage() {
               borderRadius: '8px',
               background: '#0284c7',
               color: '#ffffff',
-              fontSize: '13px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 600,
               textDecoration: 'none',
               boxShadow: 'none',
@@ -126,7 +126,7 @@ export default function GodfatherNotFoundPage() {
                 borderRadius: '8px',
                 background: '#334155',
                 color: '#e2e8f0',
-                fontSize: '12.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 textDecoration: 'none',
               }}

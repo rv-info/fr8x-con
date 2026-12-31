@@ -29,8 +29,8 @@ export function RouteErrorFallback({
         fontFamily: "'Calibri Light', Calibri, Arial, sans-serif",
       }}
     >
-      <h2 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 8px' }}>{title}</h2>
-      <p style={{ fontSize: '13px', margin: '0 0 14px', lineHeight: 1.5 }}>
+      <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '0 0 8px' }}>{title}</h2>
+      <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: '0 0 14px', lineHeight: 1.5 }}>
         A temporary error occurred while rendering this view. Your saved data remains safe.
         {error?.digest ? ` Reference ID: ${error.digest}` : ''}
       </p>
@@ -44,7 +44,7 @@ export function RouteErrorFallback({
           border: '1px solid #DC2626',
           background: '#DC2626',
           color: '#FFFFFF',
-          fontSize: '13px',
+          fontSize: 'var(--fr8x-font-size, 13px)',
           fontWeight: 600,
           cursor: 'pointer',
         }}

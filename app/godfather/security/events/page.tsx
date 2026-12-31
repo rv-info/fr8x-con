@@ -113,7 +113,7 @@ export default function SecurityEventsPage() {
         loading={loading}
         emptyMessage="Zero security alerts matching your criteria."
         renderExpandedRow={(e) => (
-          <pre style={{ margin: 0, fontSize: '11px', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
+          <pre style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
             {JSON.stringify(e, null, 2)}
           </pre>
         )}

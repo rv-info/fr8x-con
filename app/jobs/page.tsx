@@ -379,8 +379,8 @@ export default function JobsPage() {
             <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line)', borderRadius: '8px', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '10px' }}>
               <UserAvatar name={applyingJob.postedBy} companyName={applyingJob.company} size={36} />
               <div>
-                <b style={{ fontSize: '13px', color: 'var(--ink)', display: 'block' }}>{applyingJob.title}</b>
-                <small style={{ fontSize: '11px', color: 'var(--mut)' }}>{applyingJob.company} · {applyingJob.location}</small>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'block' }}>{applyingJob.title}</b>
+                <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>{applyingJob.company} · {applyingJob.location}</small>
               </div>
             </div>
 
@@ -482,10 +482,10 @@ export default function JobsPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--surface-secondary, #F9FAFB)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--line)' }}>
               <div>
-                <b style={{ fontSize: '13px', color: 'var(--ink)', display: 'block' }}>{managingJobApps.title}</b>
-                <small style={{ fontSize: '11px', color: 'var(--mut)' }}>Posted by your organization on {managingJobApps.postedDate}</small>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'block' }}>{managingJobApps.title}</b>
+                <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>Posted by your organization on {managingJobApps.postedDate}</small>
               </div>
-              <span className="badge blue" style={{ fontSize: '11px' }}>
+              <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 {jobApplications.filter((a) => a.jobId === managingJobApps.id).length} Applicants
               </span>
             </div>
@@ -493,8 +493,8 @@ export default function JobsPage() {
             {jobApplications.filter((a) => a.jobId === managingJobApps.id).length === 0 ? (
               <div style={{ textAlign: 'center', padding: '32px 16px', color: 'var(--mut)' }}>
                 <Users size={32} style={{ margin: '0 auto 8px', opacity: 0.5 }} />
-                <p style={{ fontSize: '13px', margin: 0, fontWeight: 600 }}>No applications submitted yet.</p>
-                <small style={{ fontSize: '11.5px' }}>Your job opening is actively broadcast to freight network members.</small>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: 0, fontWeight: 600 }}>No applications submitted yet.</p>
+                <small style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Your job opening is actively broadcast to freight network members.</small>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '420px', overflowY: 'auto' }}>
@@ -515,14 +515,14 @@ export default function JobsPage() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <UserAvatar name={app.candidateName} size={34} />
                         <div>
-                          <b style={{ fontSize: '13px', color: 'var(--ink)', display: 'block' }}>{app.candidateName}</b>
-                          <small style={{ fontSize: '11px', color: 'var(--mut)' }}>{app.currentRole || 'Logistics Candidate'} · Exp: {app.experience}</small>
+                          <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'block' }}>{app.candidateName}</b>
+                          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>{app.currentRole || 'Logistics Candidate'} · Exp: {app.experience}</small>
                         </div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <select
                           className="input"
-                          style={{ fontSize: '11px', padding: '3px 8px', height: '28px' }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px', height: '28px' }}
                           value={app.status}
                           onChange={(e) => handleUpdateAppStatus(app.id, e.target.value as any)}
                         >
@@ -536,12 +536,12 @@ export default function JobsPage() {
                     </div>
 
                     {app.coverNote && (
-                      <p style={{ fontSize: '11.5px', color: 'var(--ink-secondary)', margin: 0, background: 'var(--surface-secondary, #F9FAFB)', padding: '6px 10px', borderRadius: '5px' }}>
+                      <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', margin: 0, background: 'var(--surface-secondary, #F9FAFB)', padding: '6px 10px', borderRadius: '5px' }}>
                         &ldquo;{app.coverNote}&rdquo;
                       </p>
                     )}
 
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle, #E5E7EB)', paddingTop: '6px', fontSize: '11px', color: 'var(--mut)', flexWrap: 'wrap', gap: '6px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-subtle, #E5E7EB)', paddingTop: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', flexWrap: 'wrap', gap: '6px' }}>
                       <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                         <a href={`mailto:${app.candidateEmail}`} style={{ color: 'var(--brand)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '3px', fontWeight: 600 }}>
                           <Mail size={11} /> {app.candidateEmail}
@@ -556,7 +556,7 @@ export default function JobsPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn secondary sm"
-                          style={{ padding: '2px 8px', fontSize: '10.5px' }}
+                          style={{ padding: '2px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                         >
                           <FileText size={11} /> View Resume
                         </a>
@@ -668,30 +668,30 @@ export default function JobsPage() {
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <b className="job-card-title">{job.title}</b>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '2px', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '11.5px', color: 'var(--brand)', fontWeight: 700 }}>{job.company}</span>
-                    <span className="badge green" style={{ fontSize: '8.5px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', fontWeight: 700 }}>{job.company}</span>
+                    <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                       <ShieldCheck size={9} /> Verified
                     </span>
                     {job.posterUid === user.uid && (
-                      <span className="badge blue" style={{ fontSize: '8.5px' }}>My Post</span>
+                      <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>My Post</span>
                     )}
                     {job.posterUid === user.uid && job.paymentStatus === 'pending_verification' && (
-                      <span className="badge amber" style={{ fontSize: '8.5px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                      <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '3px' }}>
                         <Clock size={9} /> Pending Verification {job.paymentReference ? `· ${job.paymentReference}` : ''}
                       </span>
                     )}
                     {job.posterUid === user.uid && job.paymentStatus === 'paid' && (
-                      <span className="badge green" style={{ fontSize: '8.5px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                      <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '3px' }}>
                         <CheckCircle2 size={9} /> Paid &amp; Active (₹{job.paidAmount || 300})
                       </span>
                     )}
                     {job.posterUid === user.uid && job.paymentStatus === 'waived_promotional' && (
-                      <span className="badge purple" style={{ fontSize: '8.5px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                      <span className="badge purple" style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '3px' }}>
                         <Sparkles size={9} /> Promotional Free
                       </span>
                     )}
                     {job.posterUid === user.uid && job.paymentStatus === 'unpaid' && (
-                      <span className="badge red" style={{ fontSize: '8.5px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                      <span className="badge red" style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '3px' }}>
                         <AlertTriangle size={9} /> Unpaid · Inactive
                       </span>
                     )}
@@ -716,7 +716,7 @@ export default function JobsPage() {
               </div>
 
               {job.packageDetails && (
-                <div style={{ color: 'var(--green)', fontSize: '11.5px', fontWeight: 700, padding: '4px 0' }}>
+                <div style={{ color: 'var(--green)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, padding: '4px 0' }}>
                   {job.packageDetails}
                 </div>
               )}
@@ -731,10 +731,10 @@ export default function JobsPage() {
                 return (
                   <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap', marginTop: '4px' }}>
                     {sList.slice(0, 4).map((s) => (
-                      <span key={s} className="badge grey" style={{ fontSize: '9px' }}>{s}</span>
+                      <span key={s} className="badge grey" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{s}</span>
                     ))}
                     {sList.length > 4 && (
-                      <span className="badge grey" style={{ fontSize: '9px' }}>+{sList.length - 4}</span>
+                      <span className="badge grey" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>+{sList.length - 4}</span>
                     )}
                   </div>
                 );
@@ -742,11 +742,11 @@ export default function JobsPage() {
 
               <div className="job-card-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--line-light, #edf2f7)', paddingTop: '8px', marginTop: '6px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <small style={{ color: 'var(--mut)', fontSize: '10.5px' }}>
+                  <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                     Posted {job.postedDate}
                   </small>
                   {jobApplications.filter((a) => a.jobId === job.id).length > 0 && (
-                    <small style={{ color: 'var(--brand)', fontSize: '10px', fontWeight: 600 }}>
+                    <small style={{ color: 'var(--brand)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>
                       {jobApplications.filter((a) => a.jobId === job.id).length} applicant{jobApplications.filter((a) => a.jobId === job.id).length === 1 ? '' : 's'}
                     </small>
                   )}
@@ -756,7 +756,7 @@ export default function JobsPage() {
                     <button
                       type="button"
                       className="btn secondary sm"
-                      style={{ padding: '3px 8px', fontSize: '11px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                      style={{ padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                       onClick={() => setManagingJobApps(job)}
                       title="Manage candidate applications"
                     >
@@ -766,7 +766,7 @@ export default function JobsPage() {
                   <button
                     type="button"
                     className="btn primary sm"
-                    style={{ fontWeight: 700, padding: '4px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px' }}
+                    style={{ fontWeight: 700, padding: '4px 12px', display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                     onClick={() => setSelectedJob(job)}
                   >
                     <Eye size={12} /> SHOW JOB

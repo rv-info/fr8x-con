@@ -179,10 +179,10 @@ export default function AuctionsPage() {
             {/* Header Strip */}
             <div className="snapshot-header-row">
               <div>
-                <h3 style={{ margin: 0, fontSize: '15px', color: 'var(--ink)' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
                   {selectedAuctionModal.title}
                 </h3>
-                <span style={{ fontSize: '11px', color: 'var(--mut)' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                   RFQ Reference: <b>{selectedAuctionModal.rfqId}</b> · Created by {selectedAuctionModal.creatorCompany}
                 </span>
               </div>
@@ -236,7 +236,7 @@ export default function AuctionsPage() {
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {selectedAuctionModal.containers.map((c, i) => (
-                  <div key={c.id || i} style={{ padding: '8px 10px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line)', borderRadius: '6px', fontSize: '11.5px', display: 'flex', justifyContent: 'space-between' }}>
+                  <div key={c.id || i} style={{ padding: '8px 10px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line)', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', justifyContent: 'space-between' }}>
                     <div>
                       <b>{c.quantity}x {c.equipmentType}</b> ({c.containerType}) · Commodity: {c.commodity}
                       <small style={{ display: 'block', color: 'var(--mut)', marginTop: '2px' }}>
@@ -255,15 +255,15 @@ export default function AuctionsPage() {
             {selectedAuctionModal.status === 'Awarded' && (
               <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1.5px solid #86efac', borderRadius: '8px', padding: '14px', margin: '12px 0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(16, 185, 129, 0.35)', paddingBottom: '6px' }}>
-                  <b style={{ color: '#15803d', fontSize: '13.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <b style={{ color: '#15803d', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Award size={16} /> Closed Bidding Awarded Dossier &amp; Contract Docket
                   </b>
-                  <span className="badge green" style={{ fontSize: '10.5px', fontWeight: 800 }}>
+                  <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800 }}>
                     {selectedAuctionModal.awardedDetails?.docketId || 'DOCKET-AWARD-SEALED'}
                   </span>
                 </div>
 
-                <div className="grid g2" style={{ gap: '12px', fontSize: '11.5px' }}>
+                <div className="grid g2" style={{ gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   {/* Bid Posting Party (Shipper) */}
                   <div style={{ background: 'var(--surface-primary, #FFFFFF)', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)' }}>
                     <small style={{ color: 'var(--accent-primary, #006B68)', fontWeight: 800, textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
@@ -285,14 +285,14 @@ export default function AuctionsPage() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', color: 'var(--ink)' }}>
                       <div>Winning Company: <b style={{ color: '#15803d' }}>{selectedAuctionModal.awardedDetails?.winningCompany || 'Verified Enterprise Carrier'}</b></div>
                       <div>Procurement Lead: <b>{selectedAuctionModal.awardedDetails?.winningContact || 'Authorized Procurement Desk'}</b></div>
-                      <div>Awarded Rate: <b style={{ color: '#15803d', fontSize: '13px' }}>${selectedAuctionModal.awardedDetails?.winningRateUSD?.toLocaleString() || 2990} USD</b> (L1 Lowest Bid)</div>
+                      <div>Awarded Rate: <b style={{ color: '#15803d', fontSize: 'var(--fr8x-font-size, 13px)' }}>${selectedAuctionModal.awardedDetails?.winningRateUSD?.toLocaleString() || 2990} USD</b> (L1 Lowest Bid)</div>
                       <div>Nominated Carrier: <b>{selectedAuctionModal.awardedDetails?.carrier || 'CMA CGM Direct'}</b> ({selectedAuctionModal.awardedDetails?.transitTime || '26 Days'})</div>
                       <div>Free Time Terms: <b>{selectedAuctionModal.awardedDetails?.freeTimeOrigin || '14d Origin'} / {selectedAuctionModal.awardedDetails?.freeTimeDest || '21d Destination'}</b></div>
                     </div>
                   </div>
                 </div>
 
-                <div style={{ background: 'var(--surface-primary, #FFFFFF)', padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '11px', color: 'var(--ink)' }}>
+                <div style={{ background: 'var(--surface-primary, #FFFFFF)', padding: '8px 12px', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
                   <b>Settlement Terms:</b> {selectedAuctionModal.awardedDetails?.settlementTerms || 'Net 45 Days against Clean OBL & Verified VGM'} · <b>Equipment Breakdown:</b> {selectedAuctionModal.awardedDetails?.equipmentBreakdown || '1x 40HC All-in Freight & Surcharges'}
                 </div>
               </div>
@@ -305,7 +305,7 @@ export default function AuctionsPage() {
                   <Gavel size={13} color="var(--brand)" /> <b>Participated Bidders Ledger &amp; Audited Ranks (L1 Lowest)</b>
                 </div>
                 <div className="tablewrap flush">
-                  <table className="table sub-table" style={{ fontSize: '11.5px' }}>
+                  <table className="table sub-table" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                     <thead>
                       <tr style={{ background: 'var(--surface-secondary, #F9FAFB)' }}>
                         <th>Bidder Ref &amp; Org</th>
@@ -371,12 +371,12 @@ export default function AuctionsPage() {
           maxWidth="520px"
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <div style={{ padding: '12px 14px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '8px', fontSize: '12.5px', color: '#dc2626', lineHeight: 1.5 }}>
+            <div style={{ padding: '12px 14px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#dc2626', lineHeight: 1.5 }}>
               <b>⚠️ Governance & Inactive Status Notice:</b>
               <p style={{ margin: '6px 0 0' }}>
                 Are you sure you want to cancel reverse auction <b>{cancellingAuction.id}</b> ({cancellingAuction.shipment?.pol?.split('(')[0]} → {cancellingAuction.shipment?.pod?.split('(')[0]})?
               </p>
-              <p style={{ margin: '6px 0 0', fontSize: '11.5px', color: '#b91c1c' }}>
+              <p style={{ margin: '6px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: '#b91c1c' }}>
                 Per FR8X Professional Trade Standards, deleting this auction marks the bidding room <b>INACTIVE</b> and sets the record status to <b>CANCELLED</b>. The audit history is preserved transparently.
               </p>
             </div>
@@ -580,7 +580,7 @@ export default function AuctionsPage() {
               width: '100%',
               height: '32px',
               padding: '0 28px 0 32px',
-              fontSize: '11.5px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               border: '1px solid var(--fr8x-outline, #cbd5e1)',
               borderRadius: '6px',
               background: 'var(--surface-primary, #FFFFFF)',
@@ -658,7 +658,7 @@ export default function AuctionsPage() {
                           <span className="badge blue">Rank #{b.rank}</span>
                         </td>
                         <td>
-                          <span className="badge green" style={{ fontSize: '10px', fontWeight: 700 }}>FREE (₹0)</span>
+                          <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>FREE (₹0)</span>
                         </td>
                         <td>{b.submittedAt}</td>
                         <td>
@@ -688,7 +688,7 @@ export default function AuctionsPage() {
           <div className="auctions-mobile-cards">
             {filteredSubmittedBids.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '24px 16px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px dashed #cbd5e1' }}>
-                <p style={{ color: 'var(--mut)', fontSize: '12px' }}>
+                <p style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   {searchTerm
                     ? `No submitted bids match "${searchTerm}".`
                     : 'No bids submitted yet. Explore the Live Bidding tab to submit verified quotes (100% Free).'}
@@ -700,31 +700,31 @@ export default function AuctionsPage() {
                 return (
                   <div key={`mob-bid-${b.id}`} className="auction-mobile-card">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                      <b style={{ color: 'var(--brand)', fontSize: '13px' }}>{b.auctionId}</b>
-                      <span className={`badge ${b.status === 'winning' ? 'green' : 'amber'}`} style={{ fontSize: '9.5px', padding: '1px 6px' }}>
+                      <b style={{ color: 'var(--brand)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{b.auctionId}</b>
+                      <span className={`badge ${b.status === 'winning' ? 'green' : 'amber'}`} style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 6px' }}>
                         {b.status === 'winning' ? 'WINNING OFFER' : b.status.toUpperCase()}
                       </span>
                     </div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
                       {targetAuction?.shipment?.pol?.split('(')[0] || 'POL'} ➔ {targetAuction?.shipment?.pod?.split('(')[0] || 'POD'}
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '8px 0', background: 'var(--surface-secondary, #F9FAFB)', padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
                       <div>
-                        <small style={{ display: 'block', fontSize: '9.5px', color: 'var(--text-secondary, #64748B)' }}>My Total Bid</small>
-                        <b style={{ fontSize: '13px', color: 'var(--brand)' }}>${b.grandTotalUSD.toLocaleString()} {b.currency}</b>
+                        <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>My Total Bid</small>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)' }}>${b.grandTotalUSD.toLocaleString()} {b.currency}</b>
                       </div>
                       <div style={{ textAlign: 'right' }}>
-                        <small style={{ display: 'block', fontSize: '9.5px', color: 'var(--text-secondary, #64748B)' }}>Current Standing</small>
-                        <span className="badge blue" style={{ fontSize: '10px' }}>Rank #{b.rank}</span>
+                        <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>Current Standing</small>
+                        <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Rank #{b.rank}</span>
                       </div>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', color: 'var(--text-secondary, #64748B)', marginTop: '6px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '6px' }}>
                       <span>Submitted: {b.submittedAt}</span>
                       {targetAuction && (
                         <button
                           type="button"
                           className="btn secondary sm"
-                          style={{ fontSize: '11px', padding: '3px 8px' }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
                           onClick={() => setSelectedAuctionModal(targetAuction)}
                         >
                           <Eye size={11} /> Details
@@ -787,10 +787,10 @@ export default function AuctionsPage() {
                       <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--surface-secondary, #F9FAFB)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', color: 'var(--text-secondary, #64748B)' }}>
                         <Gavel size={24} />
                       </div>
-                      <div style={{ fontWeight: 700, fontSize: '15px', color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
+                      <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
                         No auctions found in this view
                       </div>
-                      <div style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', marginBottom: '16px', maxWidth: '460px', marginLeft: 'auto', marginRight: 'auto' }}>
+                      <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginBottom: '16px', maxWidth: '460px', marginLeft: 'auto', marginRight: 'auto' }}>
                         {searchTerm ? (
                           `No reverse auctions match "${searchTerm}". Try searching by a different port, ID, or carrier.`
                         ) : activeTab === 'posted' ? (
@@ -809,7 +809,7 @@ export default function AuctionsPage() {
                           'There are currently no reverse auctions matching this view. Create an auction to get started!'
                         )}
                       </div>
-                      <Link href="/auctions/create" className="btn primary sm" style={{ fontSize: '12px', padding: '6px 14px', borderRadius: '5px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                      <Link href="/auctions/create" className="btn primary sm" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 14px', borderRadius: '5px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                         <Plus size={13} /> Create Reverse Auction
                       </Link>
                     </td>
@@ -928,13 +928,13 @@ export default function AuctionsPage() {
                 <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'var(--surface-secondary, #F9FAFB)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px', color: 'var(--text-secondary, #64748B)' }}>
                   <Gavel size={22} />
                 </div>
-                <div style={{ fontWeight: 700, fontSize: '14px', color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
+                <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
                   No auctions found in this view
                 </div>
-                <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: '12px', margin: '0 0 14px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
+                <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', margin: '0 0 14px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
                   Publish your RFQ cargo specifications and invite liners to compete.
                 </p>
-                <Link href="/auctions/create" className="btn primary sm" style={{ fontSize: '11.5px', padding: '6px 14px', borderRadius: '5px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <Link href="/auctions/create" className="btn primary sm" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 14px', borderRadius: '5px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                   <Plus size={13} /> Create Reverse Auction
                 </Link>
               </div>
@@ -950,7 +950,7 @@ export default function AuctionsPage() {
                     {/* Top Row: ID, Status Badge & Time/Date */}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '6px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <b style={{ color: 'var(--brand)', fontSize: '13px' }}>{auction.id}</b>
+                        <b style={{ color: 'var(--brand)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{auction.id}</b>
                         <span
                           className={`badge ${
                             auction.status === 'Live'
@@ -963,53 +963,53 @@ export default function AuctionsPage() {
                               ? 'amber'
                               : 'red'
                           }`}
-                          style={{ fontSize: '9.5px', padding: '1px 6px' }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 6px' }}
                         >
                           {auction.status.toUpperCase()}
                         </span>
                       </div>
                       {auction.status === 'Live' ? (
-                        <span style={{ color: '#dc2626', fontWeight: 700, fontSize: '11px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
+                        <span style={{ color: '#dc2626', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                           <Clock size={11} /> {auction.timeLeft || 'Live'}
                         </span>
                       ) : (
-                        <span style={{ color: 'var(--mut)', fontSize: '10.5px' }}>{auction.startDate}</span>
+                        <span style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{auction.startDate}</span>
                       )}
                     </div>
 
                     {/* Auction Title & Company */}
                     <div style={{ marginBottom: '6px' }}>
-                      <b style={{ fontSize: '12.5px', color: 'var(--text-primary, #1F2937)', display: 'block', lineHeight: 1.3 }}>
+                      <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'block', lineHeight: 1.3 }}>
                         {auction.title}
                       </b>
-                      <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11px' }}>{auction.creatorCompany}</small>
+                      <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{auction.creatorCompany}</small>
                     </div>
 
                     {/* Origin ➔ Destination Corridor Box */}
                     <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', padding: '7px 10px', margin: '8px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                       <div style={{ minWidth: 0 }}>
-                        <small style={{ display: 'block', fontSize: '9px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, textTransform: 'uppercase' }}>POL</small>
-                        <b style={{ fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>{auction.shipment.pol.split('(')[0].trim()}</b>
+                        <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 700, textTransform: 'uppercase' }}>POL</small>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>{auction.shipment.pol.split('(')[0].trim()}</b>
                       </div>
                       <div style={{ color: '#1985a1', padding: '0 8px', textAlign: 'center' }}>
-                        <span style={{ fontSize: '8.5px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', display: 'block' }}>DIRECT</span>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--accent-primary, #006B68)', display: 'block' }}>DIRECT</span>
                         <span>➔</span>
                       </div>
                       <div style={{ minWidth: 0, textAlign: 'right' }}>
-                        <small style={{ display: 'block', fontSize: '9px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, textTransform: 'uppercase' }}>POD</small>
-                        <b style={{ fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>{auction.shipment.pod.split('(')[0].trim()}</b>
+                        <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 700, textTransform: 'uppercase' }}>POD</small>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>{auction.shipment.pod.split('(')[0].trim()}</b>
                       </div>
                     </div>
 
                     {/* Equipment & Bids Info */}
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap', fontSize: '11px', color: 'var(--text-secondary, #64748B)', marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', flexWrap: 'wrap', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginBottom: '10px' }}>
                       <div>
                         <span style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{auction.containers.map((c) => `${c.quantity}x ${c.equipmentType}`).join(', ')}</span>
                         <span style={{ color: 'var(--text-secondary, #64748B)' }}> · {auction.shipment.commodity}</span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <span className="badge grey" style={{ fontSize: '9px', padding: '1px 5px' }}>{auction.shipment.incoterm.split('-')[0].trim()}</span>
-                        <span style={{ background: 'var(--surface-secondary, #F9FAFB)', color: 'var(--accent-primary, #006B68)', fontSize: '10px', fontWeight: 700, padding: '1px 6px', borderRadius: '4px' }}>
+                        <span className="badge grey" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 5px' }}>{auction.shipment.incoterm.split('-')[0].trim()}</span>
+                        <span style={{ background: 'var(--surface-secondary, #F9FAFB)', color: 'var(--accent-primary, #006B68)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, padding: '1px 6px', borderRadius: '4px' }}>
                           {auction.bidsSubmittedCount} {auction.bidsSubmittedCount === 1 ? 'bid' : 'bids'}
                         </span>
                       </div>
@@ -1020,7 +1020,7 @@ export default function AuctionsPage() {
                       <button
                         type="button"
                         className="btn secondary sm"
-                        style={{ flex: 1, justifyContent: 'center', fontSize: '11px', padding: '5px' }}
+                        style={{ flex: 1, justifyContent: 'center', fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px' }}
                         onClick={() => setSelectedAuctionModal(auction)}
                       >
                         <Eye size={12} /> {auction.status === 'Live' ? 'Details' : 'Audit Record'}
@@ -1029,7 +1029,7 @@ export default function AuctionsPage() {
                         <Link
                           href={`/auctions/${auction.id}`}
                           className="btn primary sm"
-                          style={{ flex: 1, justifyContent: 'center', fontSize: '11px', padding: '5px', background: '#1985a1', borderColor: '#1985a1' }}
+                          style={{ flex: 1, justifyContent: 'center', fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px', background: '#1985a1', borderColor: '#1985a1' }}
                         >
                           <Gavel size={12} /> Enter Bid Room
                         </Link>
@@ -1038,7 +1038,7 @@ export default function AuctionsPage() {
                         <Link
                           href="/auctions/create"
                           className="btn primary sm"
-                          style={{ flex: 1, justifyContent: 'center', fontSize: '11px', padding: '5px' }}
+                          style={{ flex: 1, justifyContent: 'center', fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px' }}
                         >
                           Resume Draft
                         </Link>
@@ -1047,7 +1047,7 @@ export default function AuctionsPage() {
                         <button
                           type="button"
                           className="btn secondary sm"
-                          style={{ fontSize: '11px', padding: '5px 8px', color: '#dc2626', borderColor: '#fca5a5' }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 8px', color: '#dc2626', borderColor: '#fca5a5' }}
                           onClick={() => setCancellingAuction(auction)}
                           title="Delete / Cancel Bidding Room"
                         >

@@ -118,7 +118,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
         {/* Title & Subtitle */}
         <h1
           style={{
-            fontSize: '22px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 700,
             color: '#f8fafc',
             margin: '0 0 8px',
@@ -129,7 +129,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
         </h1>
         <p
           style={{
-            fontSize: '14px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: 'var(--text-secondary, #64748B)',
             lineHeight: 1.6,
             margin: '0 0 24px',
@@ -147,7 +147,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
               borderRadius: '9999px',
               background: 'rgba(51, 65, 85, 0.5)',
               border: '1px solid rgba(148, 163, 184, 0.2)',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontFamily: 'monospace',
               color: '#38bdf8',
               marginBottom: '24px',
@@ -178,7 +178,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
               borderRadius: '10px',
               background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
               color: '#ffffff',
-              fontSize: '14px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 600,
               border: 'none',
               cursor: 'pointer',
@@ -203,7 +203,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
               background: 'rgba(30, 41, 59, 0.8)',
               border: '1px solid rgba(71, 85, 105, 0.5)',
               color: '#e2e8f0',
-              fontSize: '14px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 500,
               textDecoration: 'none',
               cursor: 'pointer',
@@ -223,7 +223,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
               background: 'transparent',
               border: 'none',
               color: 'var(--text-secondary, #64748B)',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -244,7 +244,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
                 borderRadius: '8px',
                 background: 'rgba(15, 23, 42, 0.95)',
                 border: '1px solid rgba(51, 65, 85, 0.5)',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontFamily: 'monospace',
                 color: '#f87171',
                 overflowX: 'auto',
@@ -264,7 +264,7 @@ export default function GlobalAppError({ error, reset }: ErrorProps) {
             marginTop: '28px',
             borderTop: '1px solid rgba(51, 65, 85, 0.4)',
             paddingTop: '16px',
-            fontSize: '12px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: 'var(--text-secondary, #64748B)',
             display: 'flex',
             alignItems: 'center',

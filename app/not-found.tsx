@@ -77,13 +77,13 @@ export default function NotFoundPage() {
               display: 'block',
             }}
           />
-          <div style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--accent-primary, #006B68)', letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1 }}>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 'bold', color: 'var(--accent-primary, #006B68)', letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1 }}>
             FR8X
           </div>
-          <h2 style={{ fontSize: '16px', fontWeight: 'bold', margin: '6px 0 2px', color: 'var(--accent-primary, #006B68)' }}>
+          <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 'bold', margin: '6px 0 2px', color: 'var(--accent-primary, #006B68)' }}>
             <span style={{ fontWeight: 'bold', color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase' }}>FR8X</span> Workspace
           </h2>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary, #64748B)', margin: 0, lineHeight: 1.5 }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: 0, lineHeight: 1.5 }}>
             {isLoading
               ? 'Verifying session and security credentials…'
               : isAuthenticated
@@ -120,7 +120,7 @@ export default function NotFoundPage() {
               borderRadius: '8px',
               background: '#0284c7',
               color: '#ffffff',
-              fontSize: '13px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 600,
               textDecoration: 'none',
               boxShadow: 'none',
@@ -143,7 +143,7 @@ export default function NotFoundPage() {
                 borderRadius: '8px',
                 background: 'var(--surface-secondary, #F9FAFB)',
                 color: 'var(--text-primary, #1F2937)',
-                fontSize: '12.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 textDecoration: 'none',
               }}

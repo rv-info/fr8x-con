@@ -83,7 +83,7 @@ export default function BlacklistManagementPage() {
       key: 'id',
       label: 'CASE ID',
       sortable: true,
-      render: (b) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{b.id}</span>,
+      render: (b) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>{b.id}</span>,
     },
     {
       key: 'companyName',
@@ -120,7 +120,7 @@ export default function BlacklistManagementPage() {
       key: 'blockId',
       label: 'BLOCK ID',
       sortable: true,
-      render: (b) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{b.blockId}</span>,
+      render: (b) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>{b.blockId}</span>,
     },
     {
       key: 'subjectName',
@@ -129,7 +129,7 @@ export default function BlacklistManagementPage() {
       render: (b) => (
         <div>
           <div style={{ fontWeight: 700 }}>{b.subjectName}</div>
-          <div style={{ fontSize: '11px', color: '#64748B' }}>{b.subjectEmail}</div>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B' }}>{b.subjectEmail}</div>
         </div>
       ),
     },
@@ -206,7 +206,7 @@ export default function BlacklistManagementPage() {
                   type="button"
                   onClick={() => handlePublishBlacklist(item)}
                   className="gf-btn gf-btn-primary"
-                  style={{ fontSize: '11px', padding: '3px 8px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
                 >
                   <ShieldAlert size={12} /> Publish
                 </button>
@@ -215,7 +215,7 @@ export default function BlacklistManagementPage() {
                   type="button"
                   onClick={() => handleRevokeBlacklist(item)}
                   className="gf-btn gf-btn-secondary"
-                  style={{ fontSize: '11px', padding: '3px 8px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
                 >
                   <Unlock size={12} /> Revoke
                 </button>
@@ -238,7 +238,7 @@ export default function BlacklistManagementPage() {
                 type="button"
                 onClick={() => handleLiftBlock(block)}
                 className="gf-btn gf-btn-primary"
-                style={{ fontSize: '11px', padding: '3px 8px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
               >
                 <Unlock size={12} /> Lift Block
               </button>

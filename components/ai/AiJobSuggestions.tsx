@@ -31,7 +31,7 @@ export function AiJobSuggestions({ onAppend }: AiJobSuggestionsProps) {
     >
       <p
         style={{
-          fontSize: 11,
+          fontSize: 'var(--fr8x-font-size, 13px)',
           fontWeight: 600,
           color: '#526174',
           textTransform: 'uppercase',
@@ -53,7 +53,7 @@ export function AiJobSuggestions({ onAppend }: AiJobSuggestionsProps) {
               border: '1px solid var(--border-interactive, #D1D5DB)',
               borderRadius: 6,
               padding: '6px 10px',
-              fontSize: 12,
+              fontSize: 'var(--fr8x-font-size, 13px)',
               color: 'var(--text-primary, #1F2937)',
               cursor: 'pointer',
               lineHeight: 1.4,

@@ -26,6 +26,7 @@ export interface RateItemDto {
   validity: string;
   transitTime?: string;
   transit_time?: string;
+  sailing?: string;
   remarks?: string;
   remark?: string;
   ownerUid?: string;
@@ -74,6 +75,7 @@ function mapToDbRate(r: any): any {
     ft: freeTime != null && Number.isFinite(freeTime) ? freeTime : null,
     validity: r.validity || r.valid || null,
     transit_time: r.transitTime || r.transit_time || r.tt || null,
+    sailing: (r.sailing || '').trim() || null,
     routing: r.routing || r.route || null,
     remarks: remarksText || null,
     owner_uid: r.ownerUid || r.owner_uid || null,
@@ -182,6 +184,7 @@ export function mapRateRowToItem(row: RateRow, viewerUid?: string): import('@/li
     h40Type: row.rate40_type || '40HC',
     ft: freeTime == null ? '' : `${freeTime} days`,
     tt: row.transit_time || '',
+    sailing: row.sailing || '',
     valid: row.validity || '',
     validityTo: row.validity || undefined,
     rateType: row.type || 'Direct Spot',

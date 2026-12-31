@@ -126,7 +126,7 @@ function Section({ title, icon, children }: { title: string; icon?: React.ReactN
         {icon}
         <h2
           style={{
-            fontSize: '12px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 800,
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
@@ -253,8 +253,8 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
             border: '1px solid var(--border-subtle, #E5E7EB)',
           }}
         >
-          <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary, #1F2937)' }}>Profile Not Found</h1>
-          <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: '0 0 24px' }}>
+          <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: '0 0 10px', color: 'var(--text-primary, #1F2937)' }}>Profile Not Found</h1>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '0 0 24px' }}>
             This member may have removed their profile, altered privacy visibility, or the account is restricted.
           </p>
           <Link
@@ -266,7 +266,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
               background: 'var(--surface-secondary, #F8FAFC)',
               color: 'var(--text-primary, #1F2937)',
               border: '1px solid var(--border-interactive, #D1D5DB)',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 700,
               textDecoration: 'none',
             }}
@@ -302,7 +302,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
           }}
         >
           <AlertTriangle size={28} style={{ color: 'var(--text-primary, #1F2937)', margin: '0 auto 14px' }} />
-          <p style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', margin: '0 0 24px', fontWeight: 600 }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', margin: '0 0 24px', fontWeight: 600 }}>
             {error || 'Unable to load member profile.'}
           </p>
           <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
@@ -313,7 +313,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                 borderRadius: '6px',
                 background: 'var(--surface-primary, #FFFFFF)',
                 color: 'var(--text-primary, #1F2937)',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 border: '1px solid var(--border-interactive, #D1D5DB)',
                 cursor: 'pointer',
@@ -331,7 +331,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                 background: 'var(--surface-secondary, #F8FAFC)',
                 color: 'var(--text-primary, #1F2937)',
                 border: '1px solid var(--border-interactive, #D1D5DB)',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 textDecoration: 'none',
               }}
@@ -385,7 +385,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',
-            fontSize: '12px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 700,
             color: 'var(--text-primary, #1F2937)',
             textDecoration: 'none',
@@ -403,7 +403,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span
             style={{
-              fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em',
+              fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em',
               color: 'var(--text-secondary, #64748B)',
             }}
           >
@@ -438,7 +438,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
 
         <div style={{ flex: 1, minWidth: '280px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '4px' }}>
-            <h1 style={{ fontSize: '12px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
+            <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
               {name}
             </h1>
             {profile.has_golden_tick && <GoldenTick size={20} />}
@@ -451,7 +451,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                   color: 'var(--accent-primary, #006B68)',
                   border: '1px solid var(--border-default, #D9DEE5)',
                   fontWeight: 700,
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   textTransform: 'uppercase',
                   letterSpacing: '0.04em',
                 }}
@@ -468,7 +468,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                   color: 'var(--text-primary, #1F2937)',
                   border: '1px solid var(--border-default, #D9DEE5)',
                   fontWeight: 700,
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   textTransform: 'uppercase',
                 }}
               >
@@ -478,7 +478,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
           </div>
 
           {headline && (
-            <p style={{ fontSize: '12px', fontWeight: 500, color: 'var(--text-secondary, #64748B)', margin: '4px 0 10px', lineHeight: 1.4 }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 500, color: 'var(--text-secondary, #64748B)', margin: '4px 0 10px', lineHeight: 1.4 }}>
               {headline}
             </p>
           )}
@@ -489,7 +489,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
               gap: '16px',
               alignItems: 'center',
               flexWrap: 'wrap',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               color: 'var(--text-primary, #1F2937)',
               marginBottom: '18px',
             }}
@@ -533,7 +533,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                 background: 'var(--surface-primary, #FFFFFF)',
                 color: 'var(--text-primary, #1F2937)',
                 border: '1px solid var(--border-interactive, #D1D5DB)',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -573,7 +573,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
             }}
           >
             <Section title="Professional Overview &amp; Biography" icon={<Award size={15} style={{ color: 'var(--accent-primary, #006B68)' }} />}>
-              <p style={{ fontSize: '12px', lineHeight: 1.7, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.7, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
                 {profile.bio || profile.summary || 'No professional bio provided by member.'}
               </p>
             </Section>
@@ -594,7 +594,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                         background: 'var(--surface-secondary, #F8FAFC)',
                         color: 'var(--text-primary, #1F2937)',
                         border: '1px solid var(--border-default, #D9DEE5)',
-                        fontSize: '12px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: 700,
                       }}
                     >
@@ -603,7 +603,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                   ))}
                 </div>
               ) : (
-                <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
                   Global freight forwarding and multimodal transportation corridor operations.
                 </p>
               )}
@@ -622,7 +622,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                         background: 'var(--surface-secondary, #F8FAFC)',
                         color: 'var(--text-primary, #1F2937)',
                         border: '1px solid var(--border-default, #D9DEE5)',
-                        fontSize: '12px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: 700,
                       }}
                     >
@@ -646,7 +646,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                         background: 'var(--surface-secondary, #F8FAFC)',
                         color: 'var(--text-primary, #1F2937)',
                         border: '1px solid var(--border-default, #D9DEE5)',
-                        fontSize: '12px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: 700,
                       }}
                     >
@@ -670,7 +670,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                         background: 'var(--surface-secondary, #F8FAFC)',
                         color: 'var(--text-primary, #1F2937)',
                         border: '1px solid var(--border-default, #D9DEE5)',
-                        fontSize: '12px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: 600,
                       }}
                     >
@@ -721,21 +721,21 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                         <Briefcase size={16} style={{ color: 'var(--accent-primary, #006B68)' }} />
                       </div>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontWeight: 800, fontSize: '13.5px', color: 'var(--text-primary, #1F2937)' }}>
+                        <div style={{ fontWeight: 800, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                           {exp.title ?? 'Logistics Specialist'}
                         </div>
                         {exp.company && (
-                          <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
                             {exp.company}
                           </div>
                         )}
                         {(exp.from || exp.to || exp.current) && (
-                          <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', marginTop: '2px', fontWeight: 600 }}>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '2px', fontWeight: 600 }}>
                             {exp.from ?? 'Start'} – {exp.current ? 'Present' : exp.to ?? 'End'}
                           </div>
                         )}
                         {exp.description && (
-                          <p style={{ fontSize: '12px', lineHeight: 1.5, color: 'var(--text-primary, #1F2937)', margin: '6px 0 0' }}>
+                          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.5, color: 'var(--text-primary, #1F2937)', margin: '6px 0 0' }}>
                             {exp.description}
                           </p>
                         )}
@@ -744,7 +744,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                   ))}
                 </div>
               ) : (
-                <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
                   No previous operational employment history recorded.
                 </p>
               )}
@@ -755,7 +755,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
               <Section title="Education &amp; Professional Qualifications" icon={<GraduationCap size={15} style={{ color: 'var(--accent-primary, #006B68)' }} />}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                   {profile.educations.map((edu, i) => (
-                    <div key={i} style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                    <div key={i} style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                       <div style={{ fontWeight: 700 }}>{edu.degree || 'Degree'} {edu.field ? `in ${edu.field}` : ''}</div>
                       <div style={{ fontWeight: 500, color: 'var(--text-secondary, #64748B)' }}>{edu.institution || 'University / Institute'} {edu.year ? `(${edu.year})` : ''}</div>
                     </div>
@@ -769,7 +769,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
               <Section title="Accreditations &amp; Professional Certifications">
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {profile.certifications.map((cert, i) => (
-                    <div key={i} style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                    <div key={i} style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                       <div style={{ fontWeight: 700 }}>{cert.name}</div>
                       <div style={{ fontWeight: 500, color: 'var(--text-secondary, #64748B)' }}>{cert.issuer} {cert.year ? `· ${cert.year}` : ''}</div>
                     </div>
@@ -798,19 +798,19 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
             }}
           >
             <Section title="Corporate Freight Entity" icon={<Building2 size={15} style={{ color: 'var(--accent-primary, #006B68)' }} />}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <div>
-                  <div style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-secondary, #64748B)' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-secondary, #64748B)' }}>
                     Entity Legal Name
                   </div>
-                  <div style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
                     {profile.company_name || profile.company || 'Company not provided'}
                   </div>
                 </div>
 
                 {profile.department && (
                   <div>
-                    <div style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-secondary, #64748B)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-secondary, #64748B)' }}>
                       Department / Division
                     </div>
                     <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
@@ -821,7 +821,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
 
                 {location && (
                   <div>
-                    <div style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-secondary, #64748B)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-secondary, #64748B)' }}>
                       Operational Jurisdiction
                     </div>
                     <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
@@ -832,7 +832,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
 
                 {profile.timezone && (
                   <div>
-                    <div style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-secondary, #64748B)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, textTransform: 'uppercase', color: 'var(--text-secondary, #64748B)' }}>
                       Operating Timezone
                     </div>
                     <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
@@ -845,7 +845,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
 
             {/* Statutory & Industry Accreditations */}
             <Section title="Statutory Accreditations" icon={<ShieldCheck size={15} style={{ color: 'var(--accent-primary, #006B68)' }} />}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '12px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '6px' }}>
                   <span style={{ fontWeight: 700, color: 'var(--text-secondary, #64748B)' }}>KYC Verification:</span>
                   <span style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{profile.is_verified ? 'VERIFIED' : 'PENDING'}</span>
@@ -882,7 +882,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
               {profile.email || profile.phone || profile.mobile ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {profile.email && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       <Mail size={14} style={{ color: 'var(--accent-primary, #006B68)' }} />
                       <a href={`mailto:${profile.email}`} style={{ color: 'var(--text-primary, #1F2937)', fontWeight: 700, textDecoration: 'none' }}>
                         {profile.email}
@@ -890,7 +890,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                     </div>
                   )}
                   {(profile.phone || profile.mobile) && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       <Phone size={14} style={{ color: 'var(--accent-primary, #006B68)' }} />
                       <a href={`tel:${profile.phone || profile.mobile}`} style={{ color: 'var(--text-primary, #1F2937)', fontWeight: 700, textDecoration: 'none' }}>
                         {profile.phone || profile.mobile}
@@ -905,7 +905,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                     borderRadius: '6px',
                     background: 'var(--surface-secondary, #F8FAFC)',
                     border: '1px solid var(--border-subtle, #E5E7EB)',
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     lineHeight: 1.5,
                     color: 'var(--text-primary, #1F2937)',
                   }}
@@ -926,7 +926,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
                 borderRadius: '6px',
                 background: 'var(--surface-secondary, #F8FAFC)',
                 border: '1px solid var(--border-subtle, #E5E7EB)',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',

@@ -99,7 +99,7 @@ export default function GodfatherSubscriptionsPage() {
       render: (u) => {
         const tx = txByUserId.get(u.uid);
         return tx ? (
-          <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>
+          <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             {tx.order_id} ({formatEnterpriseINR(tx.amount)})
           </span>
         ) : (
@@ -154,24 +154,24 @@ export default function GodfatherSubscriptionsPage() {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
         <div className="gf-card" style={{ padding: '12px 14px' }}>
-          <small style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 700 }}>VERIFIED REVENUE (INR)</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: '#0F4C81', marginTop: '4px' }}>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>VERIFIED REVENUE (INR)</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#0F4C81', marginTop: '4px' }}>
             {formatEnterpriseINR(paidRevenueINR)}
           </div>
         </div>
         <div className="gf-card" style={{ padding: '12px 14px' }}>
-          <small style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 700 }}>ENTERPRISE / PREMIUM</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: '#16A34A', marginTop: '4px' }}>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>ENTERPRISE / PREMIUM</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#16A34A', marginTop: '4px' }}>
             {planCounts.enterprise + planCounts.premium}
           </div>
         </div>
         <div className="gf-card" style={{ padding: '12px 14px' }}>
-          <small style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 700 }}>PROFESSIONAL</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px' }}>{planCounts.professional}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>PROFESSIONAL</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '4px' }}>{planCounts.professional}</div>
         </div>
         <div className="gf-card" style={{ padding: '12px 14px' }}>
-          <small style={{ fontSize: '10.5px', color: '#64748B', fontWeight: 700 }}>TRIAL ACCOUNTS</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px' }}>{planCounts.trial}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>TRIAL ACCOUNTS</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '4px' }}>{planCounts.trial}</div>
         </div>
       </div>
 
@@ -190,7 +190,7 @@ export default function GodfatherSubscriptionsPage() {
         storageKey="gf_subscriptions"
         loading={loading}
         renderRowActions={() => (
-          <Link href="/godfather/operations/users" className="gf-btn gf-btn-secondary" style={{ fontSize: '11px', padding: '4px 8px' }}>
+          <Link href="/godfather/operations/users" className="gf-btn gf-btn-secondary" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px' }}>
             Manage User →
           </Link>
         )}

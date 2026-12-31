@@ -134,7 +134,7 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
           background: pillBg,
           border: `1px solid ${pillBorder}`,
           color: pillText,
-          fontSize: '12px',
+          fontSize: 'var(--fr8x-font-size, 13px)',
           fontFamily: "'Calibri Light', Calibri, Arial, sans-serif",
           fontWeight: 600,
           cursor: 'pointer',
@@ -199,7 +199,7 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
             border: '1px solid var(--border-default, #E5EAF0)',
             zIndex: 1100,
             padding: '8px',
-            fontSize: '12px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontFamily: "var(--font-family-primary)",
             boxSizing: 'border-box',
           }}
@@ -222,7 +222,7 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0, flex: 1 }}>
               <span
                 style={{
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   textTransform: 'uppercase',
                   fontWeight: 700,
                   color: 'var(--text-primary, #243447)',
@@ -236,7 +236,7 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
               {isOnline && (
                 <span
                   style={{
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     color: 'var(--accent-primary, #1769AA)',
                     fontWeight: 600,
                     textTransform: 'none',
@@ -270,7 +270,7 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
                 background: 'var(--surface-elevated, #F8FAFC)',
                 borderRadius: '6px',
                 border: '1px solid var(--border-subtle, #E5E7EB)',
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: 'var(--text-primary, #1F2937)',
                 marginBottom: '6px',
                 display: 'flex',
@@ -356,8 +356,8 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
                   }}
                 />
                 <div style={{ minWidth: 0, flex: 1 }}>
-                  <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.2 }}>Online</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.25, whiteSpace: 'normal', wordBreak: 'break-word', marginTop: '2px' }}>
+                  <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.2 }}>Online</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.25, whiteSpace: 'normal', wordBreak: 'break-word', marginTop: '2px' }}>
                     Online & available for trade
                   </div>
                 </div>
@@ -413,8 +413,8 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
                   }}
                 />
                 <div style={{ minWidth: 0, flex: 1 }}>
-                  <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.2 }}>Away</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.25, whiteSpace: 'normal', wordBreak: 'break-word', marginTop: '2px' }}>
+                  <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.2 }}>Away</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.25, whiteSpace: 'normal', wordBreak: 'break-word', marginTop: '2px' }}>
                     Temporarily away
                   </div>
                 </div>
@@ -468,8 +468,8 @@ export function NetworkStatusPill({ isOpen: controlledIsOpen, onToggle, onClose 
                   }}
                 />
                 <div style={{ minWidth: 0, flex: 1 }}>
-                  <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.2 }}>Appear Offline</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.25, whiteSpace: 'normal', wordBreak: 'break-word', marginTop: '2px' }}>
+                  <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.2 }}>Appear Offline</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.25, whiteSpace: 'normal', wordBreak: 'break-word', marginTop: '2px' }}>
                     Appear offline to network
                   </div>
                 </div>

@@ -1010,7 +1010,7 @@ export default function FeedsPage() {
               {ad.businessName}
             </b>
           </div>
-          <span className="badge amber" style={{ fontSize: '8.5px', letterSpacing: '0.04em' }}>SPONSORED</span>
+          <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)', letterSpacing: '0.04em' }}>SPONSORED</span>
         </div>
 
         <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--ink)', lineHeight: 1.3 }}>{ad.headline}</b>
@@ -1315,7 +1315,7 @@ export default function FeedsPage() {
             )}
 
             <div>
-              <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--ink)', margin: '0 0 6px' }}>{fullAdPreviewModal.headline}</h2>
+              <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', margin: '0 0 6px' }}>{fullAdPreviewModal.headline}</h2>
               {fullAdPreviewModal.description && (
                 <p style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--ink-secondary)', lineHeight: 1.6, whiteSpace: 'pre-line', margin: 0 }}>
                   {fullAdPreviewModal.description}
@@ -1426,19 +1426,19 @@ export default function FeedsPage() {
 
       {/* LEFT COLUMN: Identity & Quick Shortcuts (Desktop-only to prevent cluttering mobile feed sequence) */}
       <aside className={styles.leftRail}>
-        <div className="card" style={{ marginBottom: '12px', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden' }}>
-          <div style={{ padding: '12px 14px', textAlign: 'center', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--surface-primary, #FFFFFF)' }}>
-            <div style={{ margin: '0 auto 8px', display: 'flex', justifyContent: 'center' }}>
-              <UserAvatar user={user} size={76} />
+        <div className="card" style={{ marginBottom: 0, border: '1px solid var(--border-default, #E5E5E5)', borderRadius: '8px', background: 'var(--bg-surface, #FFFFFF)', overflow: 'hidden' }}>
+          <div style={{ padding: '10px 12px', textAlign: 'center', borderBottom: '1px solid var(--border-default, #E5E5E5)', background: 'var(--bg-surface, #FFFFFF)' }}>
+            <div style={{ margin: '0 auto 6px', display: 'flex', justifyContent: 'center' }}>
+              <UserAvatar user={user} size={56} />
             </div>
-            <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', color: 'var(--text-primary, #1F2937)' }}>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', color: 'var(--text-primary, #202020)' }}>
               {user.displayName}
               {user.hasGoldenTick && <GoldenTick size={14} />}
             </b>
-            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 14px)', display: 'block', marginTop: '2px' }}>
+            <small style={{ color: 'var(--text-secondary, #666666)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginTop: '1px' }}>
               {user.designation}
             </small>
-            <small style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', marginTop: '2px' }}>
+            <small style={{ color: 'var(--text-primary, #202020)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', marginTop: '2px' }}>
               {user.companyLogoUrl && (
                 <img
                   src={user.companyLogoUrl}
@@ -1448,32 +1448,32 @@ export default function FeedsPage() {
               )}
               <span>{user.company}</span>
             </small>
-            <div style={{ marginTop: '6px' }}>
+            <div style={{ marginTop: '4px' }}>
               <LocalTimeBadge timezone={user.timezone} />
             </div>
           </div>
 
-          <div style={{ padding: '6px 12px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 4px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}>
-              <span style={{ color: 'var(--text-secondary, #64748B)' }}>My Plan</span>
+          <div style={{ padding: '4px 12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #202020)' }}>
+              <span style={{ color: 'var(--text-secondary, #666666)' }}>My Plan</span>
               <span className="badge">
                 {user.plan.toUpperCase()}
               </span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 4px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}>
-              <span style={{ color: 'var(--text-secondary, #64748B)' }}>Saved Posts</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #202020)' }}>
+              <span style={{ color: 'var(--text-secondary, #666666)' }}>Saved Posts</span>
               <b>{posts.filter((p) => p.isSaved).length}</b>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 4px', fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--text-primary, #1F2937)' }}>
-              <span style={{ color: 'var(--text-secondary, #64748B)' }}>Verification</span>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #202020)' }}>
+              <span style={{ color: 'var(--text-secondary, #666666)' }}>Verification</span>
               <span className="badge">VERIFIED</span>
             </div>
           </div>
 
           {/* Contact Details & Direct Contact Action below profile */}
-          <div style={{ padding: '10px 12px 12px', borderTop: '1px solid var(--border-subtle, #E5E7EB)', display: 'flex', flexDirection: 'column', gap: '6px', background: 'var(--surface-elevated, #F8FAFC)' }}>
+          <div style={{ padding: '8px 12px 10px', borderTop: '1px solid var(--border-default, #E5E5E5)', display: 'flex', flexDirection: 'column', gap: '5px', background: 'var(--bg-surface-2, #FAFAFA)' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-secondary, #666666)' }}>
                 Contact &amp; Trade Connect
               </div>
             </div>
@@ -1526,11 +1526,11 @@ export default function FeedsPage() {
         </div>
 
         {/* Quick Navigation Shortcuts */}
-        <div className="card" style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)' }}>
-          <div className="cardhead" style={{ fontSize: 'var(--fr8x-font-size, 14px)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', padding: '10px 12px' }}>
-            <b style={{ color: 'var(--text-primary, #1F2937)' }}>Quick Shortcuts</b>
+        <div className="card" style={{ border: '1px solid var(--border-default, #E5E5E5)', borderRadius: '8px', background: 'var(--bg-surface, #FFFFFF)' }}>
+          <div className="cardhead" style={{ fontSize: 'var(--fr8x-font-size, 13px)', borderBottom: '1px solid var(--border-default, #E5E5E5)', padding: '8px 12px' }}>
+            <b style={{ color: 'var(--text-primary, #202020)' }}>Quick Shortcuts</b>
           </div>
-          <div style={{ padding: '10px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <Link href="/auctions/create" className="feed-shortcut-link">
               <Gavel size={14} style={{ color: 'var(--accent-primary, #006B68)', flexShrink: 0 }} />
               <span>Create Reverse Auction</span>
@@ -1560,12 +1560,12 @@ export default function FeedsPage() {
         </div>
 
         {/* Added Contacts List (Requirement 5) */}
-        <div className="card" style={{ marginTop: '12px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-          <div className="cardhead" style={{ fontSize: 'var(--fr8x-font-size, 14px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <b style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--fr8x-text)' }}>
-              <UserCheck size={13} color="var(--brand)" /> Added Contacts
+        <div className="card" style={{ marginTop: 0, border: '1px solid var(--border-default, #E5E5E5)', borderRadius: '8px', background: 'var(--bg-surface, #FFFFFF)' }}>
+          <div className="cardhead" style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 12px' }}>
+            <b style={{ display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--text-primary, #202020)' }}>
+              <UserCheck size={14} color="var(--text-primary, #202020)" /> Added Contacts
             </b>
-            <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700 }}>
+            <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>
               {workspaceContacts.length} Added
             </span>
           </div>
@@ -1902,17 +1902,17 @@ export default function FeedsPage() {
         </div>
 
         {/* Compact Post Composer immediately below navigation (eliminates large blank space) */}
-        <div className="card compose-card" style={{ marginBottom: '12px', padding: '12px 14px' }}>
-          <div className="compose-top" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <UserAvatar user={user} size={48} style={{ flexShrink: 0 }} />
+        <div className="card compose-card" style={{ marginBottom: '10px', padding: '10px 12px' }}>
+          <div className="compose-top" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <UserAvatar user={user} size={36} style={{ flexShrink: 0 }} />
             <div style={{ flex: 1 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <span style={{ fontSize: 'var(--fr8x-font-size, 14px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #202020)' }}>
                   Publish B2B Trade Intelligence to Global Network
                 </span>
                 <select
                   className="input"
-                  style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 14px)', width: 'auto', padding: '0 8px', borderRadius: '4px' }}
+                  style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', width: 'auto', padding: '0 8px', borderRadius: '6px' }}
                   value={composerPostType}
                   onChange={(e) => setComposerPostType(e.target.value as PostType)}
                 >
@@ -1928,19 +1928,19 @@ export default function FeedsPage() {
           </div>
 
           <form onSubmit={handlePostSubmit}>
-            <div style={{ marginBottom: '8px' }}>
+            <div style={{ marginBottom: '6px' }}>
               <RichPostEditor
                 value={postText}
                 onChange={setPostText}
                 disabled={isPostingFeed}
                 placeholder="Share market intelligence, blank sailings alert, port operational updates, or rate trends…"
-                minHeight="70px"
+                minHeight="54px"
               />
             </div>
             <div className="compose-footer" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '8px', marginTop: '6px' }}>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginRight: 'auto', fontSize: 11, color: 'var(--text-secondary, #64748B)' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginRight: 'auto', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                 Audience
-                <select className="input" value={composerVisibility} onChange={(e) => setComposerVisibility(e.target.value as 'public' | 'private')} style={{ height: 30, width: 'auto', fontSize: 11 }}>
+                <select className="input" value={composerVisibility} onChange={(e) => setComposerVisibility(e.target.value as 'public' | 'private')} style={{ height: 30, width: 'auto', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <option value="public">All members</option>
                   <option value="private">Only me</option>
                 </select>
@@ -1976,6 +1976,7 @@ export default function FeedsPage() {
             icon={<MessageCircle size={36} />}
             title="No posts found matching criteria"
             description="Try adjusting your search query or category filters, or publish your first logistics industry update."
+            style={{ padding: '22px 18px', minHeight: '150px', boxSizing: 'border-box' }}
           />
         ) : (
           displayedPosts.map((post, postIndex) => {
@@ -2637,7 +2638,7 @@ export default function FeedsPage() {
                       <b className="job-title" style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>{job.title}</b>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '1px' }}>
                         <span className="job-company" style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--brand)', fontWeight: 600 }}>{job.company}</span>
-                        <span className="badge green" style={{ fontSize: '7.5px', padding: '0 4px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                        <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 4px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
                           <ShieldCheck size={8} /> Verified
                         </span>
                       </div>

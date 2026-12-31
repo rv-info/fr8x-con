@@ -67,7 +67,7 @@ export function EmptyState({
       <h3
         style={{
           margin: 0,
-          fontSize: '13px',
+          fontSize: 'var(--fr8x-font-size, 13px)',
           fontWeight: 700,
           color: 'var(--text-primary, #111827)',
         }}
@@ -78,7 +78,7 @@ export function EmptyState({
         <p
           style={{
             margin: '0 0 10px 0',
-            fontSize: '12px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: 'var(--text-secondary, #475569)',
             maxWidth: '380px',
             lineHeight: 1.5,

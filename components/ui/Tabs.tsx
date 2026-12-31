@@ -51,7 +51,7 @@ export function Tabs({ items, activeId, onChange, variant = 'pill', className = 
               height: '32px',
               padding: '0 12px',
               borderRadius: variant === 'segmented' ? 'var(--radius-sm, 6px)' : 'var(--radius-pill, 9999px)',
-              fontSize: '12.5px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: isActive ? 600 : 500,
               background: isActive
                 ? variant === 'segmented'
@@ -78,7 +78,7 @@ export function Tabs({ items, activeId, onChange, variant = 'pill', className = 
             {item.count !== undefined && (
               <span
                 style={{
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   padding: '1px 6px',
                   borderRadius: '9999px',

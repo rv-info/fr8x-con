@@ -192,7 +192,7 @@ export default function TokenVerifyEmailPage() {
             />
             <div
               style={{
-                fontSize: '20px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 'bold',
                 color: 'var(--accent-primary, #006B68)',
                 letterSpacing: '0.04em',
@@ -204,7 +204,7 @@ export default function TokenVerifyEmailPage() {
             </div>
             <div
               style={{
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.14em',
@@ -234,10 +234,10 @@ export default function TokenVerifyEmailPage() {
             >
               <Loader2 className="animate-spin" size={34} color="#0284c7" />
             </div>
-            <h2 style={{ fontSize: '19px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 8px' }}>
+            <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 8px' }}>
               Authenticating Security Token...
             </h2>
-            <p style={{ fontSize: '14px', color: 'var(--text-secondary, #64748B)', margin: 0, lineHeight: 1.5 }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: 0, lineHeight: 1.5 }}>
               Validating single-use cryptographic credentials and provisioning your enterprise workspace.
             </p>
           </div>
@@ -256,7 +256,7 @@ export default function TokenVerifyEmailPage() {
                   borderRadius: '20px',
                   backgroundColor: '#ecfdf5',
                   color: '#059669',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   letterSpacing: '0.04em',
                   textTransform: 'uppercase',
@@ -270,7 +270,7 @@ export default function TokenVerifyEmailPage() {
             <div style={{ textAlign: 'center', marginBottom: '24px' }}>
               <h1
                 style={{
-                  fontSize: '23px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 800,
                   color: 'var(--text-primary, #1F2937)',
                   letterSpacing: '-0.02em',
@@ -282,7 +282,7 @@ export default function TokenVerifyEmailPage() {
                   ? 'Welcome Back to FR8X Enterprise'
                   : 'Email Verified · Welcome to FR8X'}
               </h1>
-              <p style={{ fontSize: '14.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6, margin: 0 }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6, margin: 0 }}>
                 {verifiedUser ? (
                   <>
                     Your corporate credentials for <strong>{verifiedUser.displayName}</strong> at{' '}
@@ -307,7 +307,7 @@ export default function TokenVerifyEmailPage() {
             >
               <div
                 style={{
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   color: 'var(--text-secondary, #64748B)',
                   textTransform: 'uppercase',
@@ -321,16 +321,16 @@ export default function TokenVerifyEmailPage() {
                 <Building2 size={14} color="#0284c7" /> Enterprise Organization Dossier
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px 16px', fontSize: '13px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px 16px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <div>
-                  <div style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px', marginBottom: '2px' }}>Organization</div>
+                  <div style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', marginBottom: '2px' }}>Organization</div>
                   <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
                     {verifiedUser?.company || 'Company not provided'}
                   </div>
                 </div>
 
                 <div>
-                  <div style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px', marginBottom: '2px' }}>Corporate Email</div>
+                  <div style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', marginBottom: '2px' }}>Corporate Email</div>
                   <div
                     style={{
                       fontWeight: 600,
@@ -345,14 +345,14 @@ export default function TokenVerifyEmailPage() {
                 </div>
 
                 <div>
-                  <div style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px', marginBottom: '2px' }}>Workspace Access</div>
+                  <div style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', marginBottom: '2px' }}>Workspace Access</div>
                   <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'capitalize' }}>
                     {verifiedUser?.role ? verifiedUser.role.replace('_', ' ') : 'Corporate Admin'}
                   </div>
                 </div>
 
                 <div>
-                  <div style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px', marginBottom: '2px' }}>Security Session</div>
+                  <div style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', marginBottom: '2px' }}>Security Session</div>
                   <div
                     style={{
                       fontWeight: 600,
@@ -379,7 +379,7 @@ export default function TokenVerifyEmailPage() {
                 color: '#ffffff',
                 border: 'none',
                 fontWeight: 600,
-                fontSize: '15px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -420,7 +420,7 @@ export default function TokenVerifyEmailPage() {
               >
                 <Headphones size={17} color="#0284c7" />
               </div>
-              <div style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5 }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5 }}>
                 <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Dedicated Corporate Partner Desk:</strong> Need custom rate
                 matrix integrations, carrier bidding setups, or team member invitations? Contact your dedicated
                 operations manager at{' '}
@@ -434,7 +434,7 @@ export default function TokenVerifyEmailPage() {
             <div style={{ textAlign: 'center', marginTop: '20px' }}>
               <Link
                 href="/login"
-                style={{ fontSize: '13px', color: 'var(--text-secondary, #64748B)', textDecoration: 'none', fontWeight: 500 }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textDecoration: 'none', fontWeight: 500 }}
               >
                 Sign in with another corporate account &rarr;
               </Link>
@@ -461,7 +461,7 @@ export default function TokenVerifyEmailPage() {
               <AlertCircle size={34} />
             </div>
 
-            <h2 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 8px' }}>
+            <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 8px' }}>
               {errorCode === 'TOKEN_EXPIRED'
                 ? 'Verification Link Expired'
                 : errorCode === 'TOKEN_ALREADY_USED'
@@ -469,7 +469,7 @@ export default function TokenVerifyEmailPage() {
                 : 'Verification Notice'}
             </h2>
 
-            <p style={{ fontSize: '14px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: '0 0 24px' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: '0 0 24px' }}>
               {message}
             </p>
 
@@ -486,11 +486,11 @@ export default function TokenVerifyEmailPage() {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                 <Mail size={16} color="#0284c7" />
-                <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
                   Request Fresh Verification Link
                 </span>
               </div>
-              <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: '0 0 14px 0', lineHeight: 1.45 }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '0 0 14px 0', lineHeight: 1.45 }}>
                 Enter your registered corporate email address to receive a fresh verification link valid for 15 minutes.
               </p>
 
@@ -508,7 +508,7 @@ export default function TokenVerifyEmailPage() {
                       padding: '0 12px',
                       borderRadius: '8px',
                       border: '1px solid var(--border-default, #D9DEE5)',
-                      fontSize: '14px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       outline: 'none',
                       boxSizing: 'border-box',
                     }}
@@ -518,7 +518,7 @@ export default function TokenVerifyEmailPage() {
                 {resendError && (
                   <div
                     style={{
-                      fontSize: '12px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       color: '#b91c1c',
                       background: '#fee2e2',
                       padding: '8px 12px',
@@ -533,7 +533,7 @@ export default function TokenVerifyEmailPage() {
                 {resendMessage && (
                   <div
                     style={{
-                      fontSize: '12px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       color: '#15803d',
                       background: '#dcfce7',
                       padding: '8px 12px',
@@ -556,7 +556,7 @@ export default function TokenVerifyEmailPage() {
                     color: '#ffffff',
                     border: 'none',
                     fontWeight: 600,
-                    fontSize: '14px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     cursor: resendCooldown > 0 ? 'not-allowed' : 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -594,7 +594,7 @@ export default function TokenVerifyEmailPage() {
                   border: '1px solid var(--border-default, #D9DEE5)',
                   background: 'var(--surface-primary, #FFFFFF)',
                   color: 'var(--text-primary, #1F2937)',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   textDecoration: 'none',
                 }}
@@ -612,7 +612,7 @@ export default function TokenVerifyEmailPage() {
                   borderRadius: '8px',
                   background: '#0f172a',
                   color: '#ffffff',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   textDecoration: 'none',
                 }}
@@ -623,7 +623,7 @@ export default function TokenVerifyEmailPage() {
           </div>
         )}
 
-        <div style={{ textAlign: 'center', marginTop: '28px', fontSize: '11.5px', color: 'var(--text-secondary, #64748B)' }}>
+        <div style={{ textAlign: 'center', marginTop: '28px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
           Protected by FR8X Cryptographic Authority &bull; password@fr8x.in &bull; support@fr8x.in
         </div>
       </div>

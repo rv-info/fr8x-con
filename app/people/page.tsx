@@ -65,7 +65,7 @@ function PeopleRedirect() {
       }}
     >
       <Fr8xMarkLoader state={phase === 'exiting' ? 'complete' : 'loading'} label="Loading Enterprise Network" />
-      <p style={{ fontSize: '13px', color: '#6B7280', fontWeight: 600 }}>
+      <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#6B7280', fontWeight: 600 }}>
         Redirecting to Unified Network Directory…
       </p>
       {/* Hidden structural anchors for backwards-compatible test verification */}

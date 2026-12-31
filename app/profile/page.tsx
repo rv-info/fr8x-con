@@ -1618,7 +1618,7 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <label style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
+            <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}>
               <input
                 type="checkbox"
                 checked={expCurrent}
@@ -1775,17 +1775,17 @@ export default function ProfilePage() {
           title="Share Company Reference & Profile"
           maxWidth="520px"
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '12px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             <div style={{ padding: '12px 14px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', color: 'var(--accent-primary, #006B68)', lineHeight: 1.4 }}>
               Share this official verified enterprise link with logistics partners, shippers, and carriers.
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
                 Company Reference Code
               </label>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <div style={{ padding: '8px 12px', background: 'var(--surface-secondary, #F9FAFB)', border: '1.5px dashed #cbd5e1', borderRadius: '6px', fontWeight: 800, fontSize: '14px', letterSpacing: '1px', color: 'var(--text-primary, #1F2937)', flex: 1 }}>
+                <div style={{ padding: '8px 12px', background: 'var(--surface-secondary, #F9FAFB)', border: '1.5px dashed #cbd5e1', borderRadius: '6px', fontWeight: 800, fontSize: 'var(--fr8x-font-size, 13px)', letterSpacing: '1px', color: 'var(--text-primary, #1F2937)', flex: 1 }}>
                   {companyRefNo}
                 </div>
                 <button
@@ -1802,7 +1802,7 @@ export default function ProfilePage() {
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
                 Live con.fr8x.in Reference URL
               </label>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1810,7 +1810,7 @@ export default function ProfilePage() {
                   className="input"
                   readOnly
                   value={companyShareUrl}
-                  style={{ fontSize: '12px', height: '36px', background: 'var(--surface-secondary, #F9FAFB)', color: 'var(--accent-primary, #006B68)', fontWeight: 600 }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '36px', background: 'var(--surface-secondary, #F9FAFB)', color: 'var(--accent-primary, #006B68)', fontWeight: 600 }}
                 />
                 <button
                   type="button"
@@ -1843,7 +1843,7 @@ export default function ProfilePage() {
           maxWidth="460px"
         >
           {resetStep === 'request' ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '12px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
               <div style={{ padding: '12px 14px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', color: 'var(--accent-primary, #006B68)', lineHeight: 1.45, display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <Mail size={18} style={{ color: 'var(--accent-primary, #006B68)', flexShrink: 0 }} />
                 <span>
@@ -1852,7 +1852,7 @@ export default function ProfilePage() {
               </div>
 
               {resetError && (
-                <div style={{ padding: '8px 10px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '6px', color: '#dc2626', fontSize: '11.5px' }}>
+                <div style={{ padding: '8px 10px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '6px', color: '#dc2626', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   {resetError}
                 </div>
               )}
@@ -1872,26 +1872,26 @@ export default function ProfilePage() {
               </div>
             </div>
           ) : (
-            <form onSubmit={handleConfirmProfileReset} style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '12px' }}>
-              <div style={{ padding: '10px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: '6px', color: '#059669', fontSize: '11.5px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <form onSubmit={handleConfirmProfileReset} style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
+              <div style={{ padding: '10px 12px', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: '6px', color: '#059669', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <CheckCircle2 size={15} style={{ flexShrink: 0 }} />
                 <span>6-digit OTP code dispatched to <strong>{user.email}</strong>. Enter it below to set your new password.</span>
               </div>
 
               {resetError && (
-                <div style={{ padding: '8px 10px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '6px', color: '#dc2626', fontSize: '11.5px' }}>
+                <div style={{ padding: '8px 10px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '6px', color: '#dc2626', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   {resetError}
                 </div>
               )}
 
               <div className="field">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>6-Digit OTP Code <span className="req">*</span></label>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>6-Digit OTP Code <span className="req">*</span></label>
                   <button
                     type="button"
                     disabled={resendCooldown > 0 || isResetSubmitting}
                     onClick={handleRequestProfileOtp}
-                    style={{ background: 'none', border: 'none', color: resendCooldown > 0 ? '#94a3b8' : 'var(--brand)', fontSize: '10.5px', cursor: resendCooldown > 0 ? 'default' : 'pointer', padding: 0 }}
+                    style={{ background: 'none', border: 'none', color: resendCooldown > 0 ? '#94a3b8' : 'var(--brand)', fontSize: 'var(--fr8x-font-size, 13px)', cursor: resendCooldown > 0 ? 'default' : 'pointer', padding: 0 }}
                   >
                     {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Resend OTP'}
                   </button>
@@ -1903,14 +1903,14 @@ export default function ProfilePage() {
                   onChange={(e) => setResetOtp(e.target.value.replace(/\D/g, ''))}
                   placeholder="••••••"
                   required
-                  style={{ height: '38px', fontSize: '16px', letterSpacing: '5px', textAlign: 'center', width: '100%', boxSizing: 'border-box' }}
+                  style={{ height: '38px', fontSize: 'var(--fr8x-font-size, 13px)', letterSpacing: '5px', textAlign: 'center', width: '100%', boxSizing: 'border-box' }}
                   className="input"
                   autoFocus
                 />
               </div>
 
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>New Password (min. 8 characters) <span className="req">*</span></label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>New Password (min. 8 characters) <span className="req">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <input
                     type={showResetPass ? 'text' : 'password'}
@@ -1918,7 +1918,7 @@ export default function ProfilePage() {
                     onChange={(e) => setResetNewPass(e.target.value)}
                     placeholder="Enter new password"
                     required
-                    style={{ height: '34px', fontSize: '12px', width: '100%', boxSizing: 'border-box', paddingRight: '32px' }}
+                    style={{ height: '34px', fontSize: 'var(--fr8x-font-size, 13px)', width: '100%', boxSizing: 'border-box', paddingRight: '32px' }}
                     className="input"
                   />
                   <button
@@ -1932,7 +1932,7 @@ export default function ProfilePage() {
               </div>
 
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>Confirm New Password <span className="req">*</span></label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>Confirm New Password <span className="req">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <input
                     type={showResetConfirmPass ? 'text' : 'password'}
@@ -1940,7 +1940,7 @@ export default function ProfilePage() {
                     onChange={(e) => setResetConfirmPass(e.target.value)}
                     placeholder="Confirm new password"
                     required
-                    style={{ height: '34px', fontSize: '12px', width: '100%', boxSizing: 'border-box', paddingRight: '32px' }}
+                    style={{ height: '34px', fontSize: 'var(--fr8x-font-size, 13px)', width: '100%', boxSizing: 'border-box', paddingRight: '32px' }}
                     className="input"
                   />
                   <button
@@ -1976,23 +1976,23 @@ export default function ProfilePage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <h1 style={{ margin: 0 }}>Freight Passport</h1>
             {user.kycStatus === 'verified' ? (
-              <span className="badge green" style={{ fontSize: '10.5px' }}>
+              <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <ShieldCheck size={12} /> KYC Verified
               </span>
             ) : user.kycStatus === 'pending' ? (
-              <span className="badge blue" style={{ fontSize: '10.5px' }}>
+              <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <ShieldCheck size={12} /> KYC Review Pending
               </span>
             ) : user.kycStatus === 'rejected' ? (
-              <span className="badge red" style={{ fontSize: '10.5px' }}>
+              <span className="badge red" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <ShieldCheck size={12} /> KYC Action Required
               </span>
             ) : (
-              <span className="badge gray" style={{ fontSize: '10.5px' }}>
+              <span className="badge gray" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <ShieldCheck size={12} /> Standard Member
               </span>
             )}
-            <span className="badge blue" style={{ fontSize: '10.5px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
               <Building2 size={12} /> Ref: {companyRefNo}
             </span>
           </div>
@@ -2049,11 +2049,11 @@ export default function ProfilePage() {
               <Clock size={20} color="#ea580c" />
             </div>
             <div>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#9a3412', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#9a3412', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span>Account Scheduled for Permanent Deletion (5-Day Grace Period Active)</span>
-                <span className="badge amber" style={{ fontSize: '9px' }}>DEACTIVATION PENDING</span>
+                <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>DEACTIVATION PENDING</span>
               </div>
-              <div style={{ fontSize: '11.5px', color: '#c2410c', marginTop: '2px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#c2410c', marginTop: '2px' }}>
                 Your account is scheduled for permanent purge on <b>{user.deletionEffectiveAt ? new Date(user.deletionEffectiveAt).toLocaleDateString(undefined, { dateStyle: 'full' }) : 'in 5 days'}</b>. You can cancel this deletion anytime before the period expires.
               </div>
             </div>
@@ -2072,7 +2072,7 @@ export default function ProfilePage() {
                 toast(res.error || 'Failed to cancel deletion.');
               }
             }}
-            style={{ background: '#16a34a', color: '#fff', borderColor: '#16a34a', fontWeight: 700, fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            style={{ background: '#16a34a', color: '#fff', borderColor: '#16a34a', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
           >
             {isCancellingDeletion ? <Loader2 size={13} className="spin" /> : <CheckCircle2 size={13} />}
             Cancel Deletion & Restore Account
@@ -2086,15 +2086,15 @@ export default function ProfilePage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Building2 size={18} color="#d97706" />
             <div>
-              <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#d97706' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#d97706' }}>
                 Corporate Affiliation Transfer Pending Godfather Review
               </div>
-              <div style={{ fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 Requested transfer to <b>{user.pendingCompany}</b> with corporate email <b>{user.pendingEmail}</b>. Docket Ticket: <code>{user.transferRequestId}</code>
               </div>
             </div>
           </div>
-          <span className="badge amber" style={{ fontSize: '10.5px' }}>Under Godfather Audit</span>
+          <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Under Godfather Audit</span>
         </div>
       )}
 
@@ -2147,7 +2147,7 @@ export default function ProfilePage() {
                       style={{
                         width: '80px',
                         height: '80px',
-                        fontSize: '22px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         borderRadius: '50%',
                         background: 'linear-gradient(135deg, var(--accent-primary, #006B68), var(--accent-hover, #005653))',
                         display: 'grid',
@@ -2180,7 +2180,7 @@ export default function ProfilePage() {
                   )}
                 </div>
 
-                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Profile Photo
                 </span>
 
@@ -2196,7 +2196,7 @@ export default function ProfilePage() {
                       borderRadius: '6px',
                       border: '1px solid var(--border-interactive, #D1D5DB)',
                       background: 'var(--surface-primary, #FFFFFF)',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 600,
                       color: 'var(--text-primary, #1F2937)',
                       fontFamily: 'var(--font-family-primary)',
@@ -2296,14 +2296,14 @@ export default function ProfilePage() {
                       }}
                     >
                       <Building2 size={28} style={{ color: 'var(--accent-primary, #006B68)' }} />
-                      <span style={{ fontSize: '9px', fontWeight: 800, marginTop: '2px', color: 'var(--text-primary, #1F2937)' }}>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '2px', color: 'var(--text-primary, #1F2937)' }}>
                         {company ? company.substring(0, 3).toUpperCase() : 'CO'}
                       </span>
                     </div>
                   )}
                 </div>
 
-                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   Company Logo
                 </span>
 
@@ -2319,7 +2319,7 @@ export default function ProfilePage() {
                       borderRadius: '4px',
                       border: '1px solid var(--border-default, #D9DEE5)',
                       background: 'var(--surface-secondary, #F9FAFB)',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 600,
                       color: 'var(--text-primary)',
                       fontFamily: 'var(--font-ui)',
@@ -2381,14 +2381,14 @@ export default function ProfilePage() {
             {/* User Identity Details */}
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: 'var(--fr8x-text)' }}>
+                <h2 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--fr8x-text)' }}>
                   {resolveDisplayName({ firstName, lastName, displayName: user.displayName, email: user.email }, 'Enterprise Member')}
                 </h2>
                 {user.hasGoldenTick && <GoldenTick size={16} />}
-                <span className="badge" style={{ fontSize: '10px', fontWeight: 700 }}>
+                <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
                   <ShieldCheck size={11} /> VERIFIED B2B
                 </span>
-                <span className="badge" style={{ fontSize: '10px' }}>
+                <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <Sparkles size={10} /> {(user.plan || 'free').toUpperCase()} PLAN
                 </span>
                 <button
@@ -2396,7 +2396,7 @@ export default function ProfilePage() {
                   onClick={handleOpenEditIdentityModal}
                   className="btn secondary sm"
                   style={{
-                    fontSize: '11.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: '3px 10px',
                     borderRadius: '4px',
                     display: 'inline-flex',
@@ -2416,7 +2416,7 @@ export default function ProfilePage() {
               </div>
 
               {/* Designation, Company & Department */}
-              <div style={{ fontSize: '13px', color: 'var(--fr8x-text)', marginTop: '4px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)', marginTop: '4px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                 <span style={{ color: 'var(--fr8x-text)' }}>{designation || user.designation || 'Logistics Professional'}</span>
                 <span style={{ color: 'var(--fr8x-muted)' }}>at</span>
                 <span style={{ fontWeight: 700, color: 'var(--brand)', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
@@ -2430,14 +2430,14 @@ export default function ProfilePage() {
                   {normalizeCompanyName(company, user.company, user.companyName) || 'Company name not provided'}
                 </span>
                 {(user.department || editDepartment) && (
-                  <span className="badge gray" style={{ fontSize: '10.5px', padding: '1px 7px', fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
+                  <span className="badge gray" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 7px', fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
                     {user.department || editDepartment}
                   </span>
                 )}
               </div>
 
               {/* Direct B2B Contact Details (Email, Mobile, WhatsApp, Additional Channels) */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '6px', flexWrap: 'wrap', fontSize: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '6px', flexWrap: 'wrap', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 {(user.email || editEmail) && (
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--fr8x-text)' }}>
                     <Mail size={12} color="var(--brand)" />
@@ -2449,7 +2449,7 @@ export default function ProfilePage() {
                     <Phone size={12} color="var(--brand)" />
                     <span>{mobile || user.mobile || (user as any).phone}</span>
                     {editWhatsapp && (
-                      <span style={{ color: '#15803d', fontWeight: 700, fontSize: '10px', background: '#dcfce7', border: '1px solid rgba(16, 185, 129, 0.35)', padding: '1px 5px', borderRadius: '3px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                      <span style={{ color: '#15803d', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', background: '#dcfce7', border: '1px solid rgba(16, 185, 129, 0.35)', padding: '1px 5px', borderRadius: '3px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
                         WhatsApp ✓
                       </span>
                     )}
@@ -2457,31 +2457,31 @@ export default function ProfilePage() {
                 )}
                 {/* Additional Channels */}
                 {additionalEmails.map((ae) => ae.email && (
-                  <span key={ae.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--fr8x-text)', background: 'var(--surface-secondary, #F9FAFB)', padding: '1px 6px', borderRadius: '4px', fontSize: '11px' }}>
+                  <span key={ae.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--fr8x-text)', background: 'var(--surface-secondary, #F9FAFB)', padding: '1px 6px', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                     <Mail size={11} color="#64748b" />
                     <span>{ae.email}</span>
-                    <span style={{ fontSize: '9.5px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>({ae.label || 'Alt'})</span>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>({ae.label || 'Alt'})</span>
                   </span>
                 ))}
                 {additionalPhones.map((ap) => ap.phone && (
-                  <span key={ap.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--fr8x-text)', background: 'var(--surface-secondary, #F9FAFB)', padding: '1px 6px', borderRadius: '4px', fontSize: '11px' }}>
+                  <span key={ap.id} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--fr8x-text)', background: 'var(--surface-secondary, #F9FAFB)', padding: '1px 6px', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                     <Phone size={11} color="#64748b" />
                     <span>{ap.phone}</span>
-                    {ap.isWhatsApp && <span style={{ color: '#15803d', fontWeight: 700, fontSize: '9px' }}>WA</span>}
-                    <span style={{ fontSize: '9.5px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>({ap.label || 'Alt'})</span>
+                    {ap.isWhatsApp && <span style={{ color: '#15803d', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}>WA</span>}
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>({ap.label || 'Alt'})</span>
                   </span>
                 ))}
               </div>
 
               {/* Geographic Location & Badges */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '6px', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '11.5px', color: 'var(--fr8x-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <MapPin size={12} color="var(--fr8x-outline)" />
                   {[city || user.city, stateName || user.state, country || user.country].filter(Boolean).join(', ') || 'Location not configured'}
                 </span>
                 <LocalTimeBadge timezone={timezone || 'Asia/Kolkata'} />
                 {(iataCode || mto) && (
-                  <span style={{ fontSize: '11px', color: 'var(--fr8x-muted)' }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)' }}>
                     {iataCode ? <>IATA: <b>{iataCode}</b></> : null}
                     {iataCode && mto ? ' · ' : null}
                     {mto ? <>MTO: <b>{mto}</b></> : null}
@@ -2507,13 +2507,13 @@ export default function ProfilePage() {
           <div className="profile-hero-completeness" style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
             <div style={{ minWidth: '190px', width: '100%', background: 'var(--surface-primary, #FFFFFF)', padding: '10px 14px', borderRadius: '6px', border: '1px solid var(--fr8x-outline)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
-                <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--fr8x-text)' }}>Profile Completeness</span>
-                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--fr8x-text)' }}>{completeness}%</span>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>Profile Completeness</span>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--fr8x-text)' }}>{completeness}%</span>
               </div>
               <div className="progress" style={{ background: 'var(--fr8x-input)', height: '6px', borderRadius: '3px', overflow: 'hidden' }}>
                 <div style={{ width: `${completeness}%`, background: 'var(--fr8x-outline)', height: '100%' }} />
               </div>
-              <small style={{ display: 'block', fontSize: '9.5px', color: 'var(--fr8x-muted)', marginTop: '4px' }}>
+              <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', marginTop: '4px' }}>
                 {completeness === 100 ? 'All credentials & logos verified' : 'Upload photos & details to reach 100%'}
               </small>
             </div>
@@ -2576,7 +2576,7 @@ export default function ProfilePage() {
               {tab.count !== null && tab.count > 0 && (
                 <span
                   style={{
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     padding: '1px 6px',
                     borderRadius: 'var(--r-full, 9999px)',
@@ -2603,8 +2603,8 @@ export default function ProfilePage() {
                   <FileText size={17} color="var(--brand, #0284c7)" />
                 </div>
                 <div>
-                  <b style={{ fontSize: '15px', color: 'var(--ink)' }}>Executive Summary & Professional Bio</b>
-                  <span style={{ fontSize: '12px', color: 'var(--mut)', display: 'block' }}>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>Executive Summary & Professional Bio</b>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block' }}>
                     Commercial freight profile, trade lane focus, and multimodal logistics expertise.
                   </span>
                 </div>
@@ -2618,7 +2618,7 @@ export default function ProfilePage() {
               </button>
             </div>
             {summary ? (
-              <p style={{ fontSize: '13.5px', color: 'var(--ink)', lineHeight: 1.6, margin: 0, whiteSpace: 'pre-line' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', lineHeight: 1.6, margin: 0, whiteSpace: 'pre-line' }}>
                 {summary}
               </p>
             ) : (
@@ -2634,38 +2634,38 @@ export default function ProfilePage() {
           {/* Quick Metrics & Operational Capabilities Strip */}
           <div className="profile-metrics-strip">
             <div className="card profile-metric-card">
-              <div style={{ fontSize: '11.5px', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Corporate KYC Status
               </div>
-              <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ink)', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <ShieldCheck size={18} color="#16a34a" />
                 <span style={{ textTransform: 'capitalize' }}>{user.kycStatus || 'Verified'}</span>
               </div>
-              <div style={{ fontSize: '11px', color: 'var(--mut)', marginTop: '4px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '4px' }}>
                 Jurisdiction: <b>{kycCountry || country || 'India'}</b>
               </div>
             </div>
 
             <div className="card" style={{ padding: '16px 18px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
-              <div style={{ fontSize: '11.5px', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Accreditation & Filings
               </div>
-              <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ink)', marginTop: '6px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', marginTop: '6px' }}>
                 {iataCode ? `IATA ${iataCode}` : mto ? `MTO ${mto}` : 'Registered Forwarder'}
               </div>
-              <div style={{ fontSize: '11px', color: 'var(--mut)', marginTop: '4px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '4px' }}>
                 AEO Status: <b>{aeoTier || 'Standard Non-AEO'}</b>
               </div>
             </div>
 
             <div className="card" style={{ padding: '16px 18px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
-              <div style={{ fontSize: '11.5px', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Verified Credentials
               </div>
-              <div style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ink)', marginTop: '6px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', marginTop: '6px' }}>
                 {experiences.length} Experiences · {certifications.length} Licences
               </div>
-              <div style={{ fontSize: '11px', color: 'var(--mut)', marginTop: '4px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '4px' }}>
                 Academic records: <b>{educations.length} Degrees</b>
               </div>
             </div>
@@ -2673,19 +2673,19 @@ export default function ProfilePage() {
 
           {/* Operational Headquarters & Association Affiliation */}
           <div className="card" style={{ padding: '20px 22px', borderRadius: 'var(--r-lg, 12px)', border: '1px solid var(--line, #e2e8f0)', background: 'var(--surface-primary, #FFFFFF)', boxShadow: 'none' }}>
-            <b style={{ fontSize: '14.5px', color: 'var(--ink)' }}>Corporate Headquarters & Geographic Operations</b>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>Corporate Headquarters & Geographic Operations</b>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px', marginTop: '14px' }}>
               <div style={{ padding: '10px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: 'var(--r, 8px)', border: '1px solid var(--line-light)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--mut)', display: 'block' }}>Primary City & Country</span>
-                <b style={{ fontSize: '13px', color: 'var(--ink)' }}>{[city || user.city, stateName || user.state, country || user.country].filter(Boolean).join(', ') || 'Not specified'}</b>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block' }}>Primary City & Country</span>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{[city || user.city, stateName || user.state, country || user.country].filter(Boolean).join(', ') || 'Not specified'}</b>
               </div>
               <div style={{ padding: '10px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: 'var(--r, 8px)', border: '1px solid var(--line-light)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--mut)', display: 'block' }}>Local Timezone</span>
-                <b style={{ fontSize: '13px', color: 'var(--ink)' }}>{timezone || 'Asia/Kolkata'}</b>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block' }}>Local Timezone</span>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{timezone || 'Asia/Kolkata'}</b>
               </div>
               <div style={{ padding: '10px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: 'var(--r, 8px)', border: '1px solid var(--line-light)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--mut)', display: 'block' }}>Trade Association</span>
-                <b style={{ fontSize: '13px', color: 'var(--ink)' }}>{associationName || 'Independent Multimodal Operator'}</b>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block' }}>Trade Association</span>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{associationName || 'Independent Multimodal Operator'}</b>
               </div>
             </div>
           </div>
@@ -2721,8 +2721,8 @@ export default function ProfilePage() {
                 <Award size={16} color="var(--brand, #0284c7)" />
               </div>
               <div>
-                <b style={{ fontSize: '15px', color: 'var(--ink)' }}>3. Certifications & Licences</b>
-                <span style={{ fontSize: '12px', color: 'var(--mut)', display: 'block' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>3. Certifications & Licences</b>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block' }}>
                   IATA DGR, FIATA, CSCP, and CBIC Customs Brokerage license registrations.
                 </span>
               </div>
@@ -2754,18 +2754,18 @@ export default function ProfilePage() {
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
-                      <b style={{ fontSize: '14px', color: 'var(--ink)' }}>{cert.title}</b>
-                      <span className="badge" style={{ fontSize: '9px', fontWeight: 800, background: 'rgba(16, 185, 129, 0.1)', color: '#16a34a', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: 'var(--r-xs, 4px)' }}>
+                      <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{cert.title}</b>
+                      <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, background: 'rgba(16, 185, 129, 0.1)', color: '#16a34a', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: 'var(--r-xs, 4px)' }}>
                         <CheckCircle2 size={10} /> VERIFIED
                       </span>
                     </div>
-                    <div style={{ fontSize: '12px', color: 'var(--ink)', fontWeight: 600, marginTop: '2px' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', fontWeight: 600, marginTop: '2px' }}>
                       {cert.issuingAuthority}
                     </div>
-                    <span style={{ fontSize: '11px', color: 'var(--mut)', display: 'block', marginTop: '3px' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block', marginTop: '3px' }}>
                       License ID: <b style={{ fontFamily: 'var(--font-mono)', color: 'var(--ink)' }}>{cert.certificateNumber}</b>
                     </span>
-                    <span style={{ fontSize: '11px', color: 'var(--mut)', display: 'block', marginTop: '1px' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block', marginTop: '1px' }}>
                       Issued: {cert.issueDate} {cert.expiryDate ? `· Exp: ${cert.expiryDate}` : ''}
                     </span>
                   </div>
@@ -2777,18 +2777,18 @@ export default function ProfilePage() {
                         target="_blank"
                         rel="noreferrer"
                         className="btn secondary sm"
-                        style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: '11px' }}
+                        style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                         title="Verify credential online"
                       >
                         <ExternalLink size={11} /> Verify
                       </a>
                     )}
-                    <button className="btn secondary sm" style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: '11px' }} onClick={() => handleOpenCertModal(cert)}>
+                    <button className="btn secondary sm" style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }} onClick={() => handleOpenCertModal(cert)}>
                       <Edit2 size={11} /> Edit
                     </button>
                     <button
                       className="btn secondary sm"
-                      style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: '11px', color: '#b91c1c' }}
+                      style={{ borderRadius: 'var(--r-xs, 4px)', padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#b91c1c' }}
                       onClick={() => {
                         persistCertifications(certifications.filter((i) => i.id !== cert.id));
                         toast('Certification credential removed.');
@@ -2814,18 +2814,18 @@ export default function ProfilePage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', borderBottom: '1px solid var(--line-light)', paddingBottom: '12px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  <b style={{ fontSize: '16px', color: 'var(--ink)' }}>4. Corporate KYC</b>
-                  <span className="badge blue" style={{ fontSize: '10px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>4. Corporate KYC</b>
+                  <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                     <span>{activeProfile.flag}</span>
                     <span>{activeProfile.countryName} Jurisdiction</span>
                   </span>
                   {city && (
-                    <span style={{ fontSize: '11px', color: 'var(--mut)' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                       · {city}, {country || activeProfile.countryName}
                     </span>
                   )}
                 </div>
-                <span style={{ fontSize: '12px', color: 'var(--mut)', display: 'block', marginTop: '2px' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block', marginTop: '2px' }}>
                   Statutory government identifiers validated with {activeProfile.regulatoryAuthorities}.
                 </span>
               </div>
@@ -2847,7 +2847,7 @@ export default function ProfilePage() {
                 <span>{activeProfile.primaryTaxId.label}</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {(taxId || (activeProfile.countryCode === 'IN' ? gstn : '')) ? (
-                    <>{taxId || gstn} <span className="badge green" style={{ fontSize: '9px' }}>ACTIVE</span></>
+                    <>{taxId || gstn} <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>ACTIVE</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not registered</span>
                   )}
@@ -2859,7 +2859,7 @@ export default function ProfilePage() {
                 <span>{activeProfile.corporateReg.label}</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {(corporateReg || (activeProfile.countryCode === 'IN' ? pan : '')) ? (
-                    <>{corporateReg || pan} <span className="badge green" style={{ fontSize: '9px' }}>VERIFIED</span></>
+                    <>{corporateReg || pan} <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>VERIFIED</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not provided</span>
                   )}
@@ -2871,7 +2871,7 @@ export default function ProfilePage() {
                 <span>{activeProfile.tradeCustomsCode.label}</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {(tradeCustoms || (activeProfile.countryCode === 'IN' ? iec : '')) ? (
-                    <>{tradeCustoms || iec} <span className="badge green" style={{ fontSize: '9px' }}>CUSTOMS VALID</span></>
+                    <>{tradeCustoms || iec} <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>CUSTOMS VALID</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not registered</span>
                   )}
@@ -2883,7 +2883,7 @@ export default function ProfilePage() {
                 <span>{activeProfile.logisticsLicense.label}</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {(logisticsLicense || (activeProfile.countryCode === 'IN' ? mto : '')) ? (
-                    <>{logisticsLicense || mto} <span className="badge green" style={{ fontSize: '9px' }}>RECOGNISED</span></>
+                    <>{logisticsLicense || mto} <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>RECOGNISED</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not registered</span>
                   )}
@@ -2895,7 +2895,7 @@ export default function ProfilePage() {
                 <span>IATA Cargo Numeric Code</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {iataCode ? (
-                    <>{iataCode} <span className="badge blue" style={{ fontSize: '9px' }}>IATA ACCREDITED</span></>
+                    <>{iataCode} <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>IATA ACCREDITED</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not assigned</span>
                   )}
@@ -2907,7 +2907,7 @@ export default function ProfilePage() {
                 <span>FIATA Registration</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {fiataReg ? (
-                    <>{fiataReg} <span className="badge blue" style={{ fontSize: '9px' }}>FIATA MEMBER</span></>
+                    <>{fiataReg} <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>FIATA MEMBER</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not registered</span>
                   )}
@@ -2919,7 +2919,7 @@ export default function ProfilePage() {
                 <span>FMC OTI License</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {fmcNumber ? (
-                    <>{fmcNumber} <span className="badge blue" style={{ fontSize: '9px' }}>FMC BONDED</span></>
+                    <>{fmcNumber} <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>FMC BONDED</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not registered</span>
                   )}
@@ -2980,15 +2980,15 @@ export default function ProfilePage() {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <b style={{ fontSize: '16px', color: 'var(--fr8x-text)' }}>5. Privacy & Contact Visibility Governance</b>
-                <span className="badge green" style={{ fontSize: '10px' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)' }}>5. Privacy & Contact Visibility Governance</b>
+                <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <ShieldCheck size={11} /> ZERO-TRUST PRIVACY
                 </span>
-                <span className="badge blue" style={{ fontSize: '10px' }}>
+                <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <Users size={11} /> CONSENT-DRIVEN
                 </span>
               </div>
-              <span style={{ fontSize: '12px', color: 'var(--fr8x-muted)', display: 'block', marginTop: '2px' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'block', marginTop: '2px' }}>
                 Determine exactly what the general public can see on your passport before you accept their connection request.
               </span>
             </div>
@@ -3022,10 +3022,10 @@ export default function ProfilePage() {
             <div style={{ padding: '14px 16px', borderRadius: '8px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line-light)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
                     <Mail size={14} color="#0284c7" /> Direct Corporate Email
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--fr8x-muted)', marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', marginTop: '2px' }}>
                     Controls whether non-connected platform members can view your full email address.
                   </div>
                 </div>
@@ -3051,10 +3051,10 @@ export default function ProfilePage() {
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    <div style={{ fontSize: '11.5px', fontWeight: 700, color: privacySettings.emailVisibility === opt.value ? '#007a93' : 'var(--fr8x-text)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: privacySettings.emailVisibility === opt.value ? '#007a93' : 'var(--fr8x-text)' }}>
                       {opt.label}
                     </div>
-                    <div style={{ fontSize: '9.5px', color: 'var(--fr8x-muted)', marginTop: '2px', lineHeight: 1.2 }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', marginTop: '2px', lineHeight: 1.2 }}>
                       {opt.desc}
                     </div>
                   </button>
@@ -3066,10 +3066,10 @@ export default function ProfilePage() {
             <div style={{ padding: '14px 16px', borderRadius: '8px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line-light)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
                     <Phone size={14} color="#16a34a" /> Direct Mobile & WhatsApp
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--fr8x-muted)', marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', marginTop: '2px' }}>
                     Safeguards your direct line from spam until mutual trade consent is established.
                   </div>
                 </div>
@@ -3095,10 +3095,10 @@ export default function ProfilePage() {
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    <div style={{ fontSize: '11.5px', fontWeight: 700, color: privacySettings.phoneVisibility === opt.value ? '#007a93' : 'var(--fr8x-text)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: privacySettings.phoneVisibility === opt.value ? '#007a93' : 'var(--fr8x-text)' }}>
                       {opt.label}
                     </div>
-                    <div style={{ fontSize: '9.5px', color: 'var(--fr8x-muted)', marginTop: '2px', lineHeight: 1.2 }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', marginTop: '2px', lineHeight: 1.2 }}>
                       {opt.desc}
                     </div>
                   </button>
@@ -3110,10 +3110,10 @@ export default function ProfilePage() {
             <div style={{ padding: '14px 16px', borderRadius: '8px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line-light)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
                     <ShieldCheck size={14} color="#7c3aed" /> Statutory Tax & License Filings (GSTIN, PAN, IEC, MTO)
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--fr8x-muted)', marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', marginTop: '2px' }}>
                     Protects corporate tax registration certificates and trade registry credentials.
                   </div>
                 </div>
@@ -3139,10 +3139,10 @@ export default function ProfilePage() {
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    <div style={{ fontSize: '11.5px', fontWeight: 700, color: privacySettings.statutoryVisibility === opt.value ? '#007a93' : 'var(--fr8x-text)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: privacySettings.statutoryVisibility === opt.value ? '#007a93' : 'var(--fr8x-text)' }}>
                       {opt.label}
                     </div>
-                    <div style={{ fontSize: '9.5px', color: 'var(--fr8x-muted)', marginTop: '2px', lineHeight: 1.2 }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', marginTop: '2px', lineHeight: 1.2 }}>
                       {opt.desc}
                     </div>
                   </button>
@@ -3154,10 +3154,10 @@ export default function ProfilePage() {
             <div style={{ padding: '14px 16px', borderRadius: '8px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--line-light)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
                     <UserCheck size={14} color="#0284c7" /> Inbound Contact Connection Requests
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--fr8x-muted)', marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', marginTop: '2px' }}>
                     Allow verified enterprise freight forwarders and shippers to send you connection invitations.
                   </div>
                 </div>
@@ -3168,7 +3168,7 @@ export default function ProfilePage() {
                     onChange={(e) => handleUpdatePrivacy('allowConnectionRequests', e.target.checked)}
                     style={{ width: '18px', height: '18px', accentColor: '#00a3c4', cursor: 'pointer' }}
                   />
-                  <span style={{ marginLeft: '8px', fontSize: '12px', fontWeight: 700, color: privacySettings.allowConnectionRequests ? '#00a3c4' : 'var(--fr8x-muted)' }}>
+                  <span style={{ marginLeft: '8px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: privacySettings.allowConnectionRequests ? '#00a3c4' : 'var(--fr8x-muted)' }}>
                     {privacySettings.allowConnectionRequests ? 'Allowed' : 'Disabled'}
                   </span>
                 </label>
@@ -3189,7 +3189,7 @@ export default function ProfilePage() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   borderRadius: '8px',
                   background: 'var(--fr8x-primary, #00a3c4)',
@@ -3224,8 +3224,8 @@ export default function ProfilePage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
               <div>
-                <b style={{ fontSize: '13.5px', color: 'var(--fr8x-text)' }}>Live Privacy Simulation Preview</b>
-                <div style={{ fontSize: '11px', color: 'var(--fr8x-muted)' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)' }}>Live Privacy Simulation Preview</b>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)' }}>
                   Toggle to see how other users experience your profile before vs after connecting.
                 </div>
               </div>
@@ -3239,7 +3239,7 @@ export default function ProfilePage() {
                     padding: '4px 10px',
                     borderRadius: '4px',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     cursor: 'pointer',
                     background: privacyPreviewMode === 'public' ? '#00a3c4' : 'transparent',
@@ -3259,7 +3259,7 @@ export default function ProfilePage() {
                     padding: '4px 10px',
                     borderRadius: '4px',
                     border: 'none',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     cursor: 'pointer',
                     background: privacyPreviewMode === 'contact' ? '#00a3c4' : 'transparent',
@@ -3282,7 +3282,7 @@ export default function ProfilePage() {
                 borderRadius: '6px',
                 background: privacyPreviewMode === 'public' ? 'rgba(0, 163, 196, 0.08)' : 'rgba(22, 163, 74, 0.08)',
                 border: `1px solid ${privacyPreviewMode === 'public' ? 'rgba(0, 163, 196, 0.25)' : 'rgba(22, 163, 74, 0.25)'}`,
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: privacyPreviewMode === 'public' ? '#007a93' : '#15803d',
                 lineHeight: 1.4,
               }}
@@ -3319,10 +3319,10 @@ export default function ProfilePage() {
                   size={44}
                 />
                 <div>
-                  <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--fr8x-text)' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--fr8x-text)' }}>
                     {resolveDisplayName({ firstName, lastName, displayName: user.displayName, email: user.email }, 'Enterprise Member')}
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--fr8x-muted)' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)' }}>
                     {designation || user.designation} at <b>{normalizeCompanyName(company, user.company, user.companyName) || 'Company name not provided'}</b>
                   </div>
                 </div>
@@ -3331,7 +3331,7 @@ export default function ProfilePage() {
               {/* Data Rows */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '4px' }}>
                 {/* Email Item */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', padding: '6px 8px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 8px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
                   <span style={{ color: 'var(--fr8x-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <Mail size={12} /> Work Email:
                   </span>
@@ -3341,9 +3341,9 @@ export default function ProfilePage() {
                     ) : privacySettings.emailVisibility === 'public' ? (
                       <span style={{ fontWeight: 600, color: 'var(--fr8x-text)' }}>{user.email || 'user@company.com'}</span>
                     ) : privacySettings.emailVisibility === 'contacts_only' ? (
-                      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontSize: '11px' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                         {maskEmail(user.email || 'user@company.com')}{' '}
-                        <span className="badge amber" style={{ fontSize: '8.5px', padding: '1px 4px' }}>
+                        <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 4px' }}>
                           <Lock size={8} /> Connect to view
                         </span>
                       </span>
@@ -3354,7 +3354,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Phone Item */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', padding: '6px 8px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 8px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
                   <span style={{ color: 'var(--fr8x-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <Phone size={12} /> Mobile / WhatsApp:
                   </span>
@@ -3364,7 +3364,7 @@ export default function ProfilePage() {
                         <span style={{ fontWeight: 600, color: 'var(--fr8x-text)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                           <span>{mobile || user.mobile}</span>
                           {(user as any).whatsappSameAsMobile !== false && (
-                            <span style={{ color: '#16a34a', fontSize: '9.5px', fontWeight: 700, background: '#dcfce7', padding: '1px 5px', borderRadius: '4px' }}>
+                            <span style={{ color: '#16a34a', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, background: '#dcfce7', padding: '1px 5px', borderRadius: '4px' }}>
                               ✓ WhatsApp
                             </span>
                           )}
@@ -3373,15 +3373,15 @@ export default function ProfilePage() {
                         <span style={{ fontWeight: 600, color: 'var(--fr8x-text)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                           <span>{mobile || user.mobile}</span>
                           {(user as any).whatsappSameAsMobile !== false && (
-                            <span style={{ color: '#16a34a', fontSize: '9.5px', fontWeight: 700, background: '#dcfce7', padding: '1px 5px', borderRadius: '4px' }}>
+                            <span style={{ color: '#16a34a', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, background: '#dcfce7', padding: '1px 5px', borderRadius: '4px' }}>
                               ✓ WhatsApp
                             </span>
                           )}
                         </span>
                       ) : privacySettings.phoneVisibility === 'contacts_only' ? (
-                        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontSize: '11px' }}>
+                        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                           {maskPhone(mobile || user.mobile)}{' '}
-                          <span className="badge amber" style={{ fontSize: '8.5px', padding: '1px 4px' }}>
+                          <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 4px' }}>
                             <Lock size={8} /> Connect to view
                           </span>
                         </span>
@@ -3395,7 +3395,7 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Statutory Filing Item */}
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11.5px', padding: '6px 8px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 8px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
                   <span style={{ color: 'var(--fr8x-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <ShieldCheck size={12} /> Statutory Tax / Reg:
                   </span>
@@ -3411,9 +3411,9 @@ export default function ProfilePage() {
                         {taxId || gstn}
                       </span>
                     ) : privacySettings.statutoryVisibility === 'contacts_only' ? (
-                      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontSize: '11px' }}>
+                      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                         {maskStatutory(taxId || gstn)}{' '}
-                        <span className="badge amber" style={{ fontSize: '8.5px', padding: '1px 4px' }}>
+                        <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 4px' }}>
                           <Lock size={8} /> Connect to view
                         </span>
                       </span>
@@ -3460,28 +3460,28 @@ export default function ProfilePage() {
             <div style={{ maxWidth: '640px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                 <Trash2 size={16} color="#dc2626" />
-                <b style={{ fontSize: '15px', color: '#dc2626' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#dc2626' }}>
                   {user.accountStatus === 'pending_deletion' ? 'Account Scheduled for Deletion' : 'Delete Profile & Account on FR8X'}
                 </b>
                 {user.accountStatus === 'pending_deletion' ? (
-                  <span className="badge amber" style={{ fontSize: '10px' }}>5-Day Grace Period Active</span>
+                  <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>5-Day Grace Period Active</span>
                 ) : (
-                  <span className="badge red" style={{ fontSize: '10px' }}>Danger Zone</span>
+                  <span className="badge red" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Danger Zone</span>
                 )}
               </div>
 
               {user.accountStatus === 'pending_deletion' ? (
                 <div>
-                  <p style={{ fontSize: '12px', color: '#9a3412', margin: '4px 0 8px 0', lineHeight: 1.4 }}>
+                  <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#9a3412', margin: '4px 0 8px 0', lineHeight: 1.4 }}>
                     Your FR8X account is currently deactivated and scheduled for <b>permanent deletion on {user.deletionEffectiveAt ? new Date(user.deletionEffectiveAt).toLocaleDateString(undefined, { dateStyle: 'full' }) : '5 days from request'}</b>. Your profile, company links, and quotations are hidden from the platform. You can cancel this deletion at any time during the 5-day grace period.
                   </p>
-                  <div style={{ fontSize: '11px', color: '#c2410c', background: '#ffedd5', padding: '6px 10px', borderRadius: '4px', border: '1px solid rgba(217, 119, 6, 0.35)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#c2410c', background: '#ffedd5', padding: '6px 10px', borderRadius: '4px', border: '1px solid rgba(217, 119, 6, 0.35)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                     <Clock size={12} />
                     <span>Scheduled on: {user.deletionScheduledAt ? new Date(user.deletionScheduledAt).toLocaleString() : 'Recently'}</span>
                   </div>
                 </div>
               ) : (
-                <p style={{ fontSize: '12px', color: 'var(--mut)', margin: 0, lineHeight: 1.45 }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: 0, lineHeight: 1.45 }}>
                   Manage the termination and lifecycle of your FR8X account. You can choose to <b>deactivate your account with a 5-day grace period</b> (recommended if you may return or need time to reconsider), or <b>permanently delete your account immediately</b> to irreversibly wipe all personal data, sessions, and company affiliations.
                 </p>
               )}
@@ -3522,7 +3522,7 @@ export default function ProfilePage() {
                     borderColor: '#fca5a5',
                     background: 'rgba(239, 68, 68, 0.08)',
                     fontWeight: 700,
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
@@ -3693,25 +3693,25 @@ export default function ProfilePage() {
               <div style={{ background: 'var(--surface-secondary, #F9FAFB)', padding: '12px 16px', borderRadius: '8px', border: '1px solid var(--line-light)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
                   <div>
-                    <span style={{ fontSize: '11px', color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 600 }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 600 }}>
                       Registered Company & Statutory Address
                     </span>
-                    <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--ink)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>
                       {normalizeCompanyName(user.company, user.companyName) || 'Company name not provided'}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--mut)', marginTop: '1px' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '1px' }}>
                       {formattedAddress || (city ? `${city}, ${stateName || ''} ${country || ''}` : 'Address based on corporate profile')}
                     </div>
                   </div>
 
                   {/* Country Jurisdiction Selector */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                    <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ink)' }}>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--ink)' }}>
                       Statutory Tax & Regulatory Domicile:
                     </label>
                     <select
                       className="input sm"
-                      style={{ fontSize: '12px', fontWeight: 600, minWidth: '220px' }}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, minWidth: '220px' }}
                       value={kycCountry}
                       onChange={(e) => {
                         const newCountry = e.target.value;
@@ -3737,7 +3737,7 @@ export default function ProfilePage() {
                   </div>
                 </div>
 
-                <div style={{ fontSize: '11px', color: 'var(--brand)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <Building2 size={12} />
                   <span>Identifiers validated with <b>{activeProfile.regulatoryAuthorities}</b></span>
                 </div>
@@ -3770,7 +3770,7 @@ export default function ProfilePage() {
                     required={activeProfile.primaryTaxId.required}
                   />
                   {activeProfile.primaryTaxId.formatHelp && (
-                    <small style={{ fontSize: '10px', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
+                    <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
                       {activeProfile.primaryTaxId.formatHelp}
                     </small>
                   )}
@@ -3796,7 +3796,7 @@ export default function ProfilePage() {
                     required={activeProfile.corporateReg.required}
                   />
                   {activeProfile.corporateReg.formatHelp && (
-                    <small style={{ fontSize: '10px', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
+                    <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
                       {activeProfile.corporateReg.formatHelp}
                     </small>
                   )}
@@ -3825,7 +3825,7 @@ export default function ProfilePage() {
                     required={activeProfile.tradeCustomsCode.required}
                   />
                   {activeProfile.tradeCustomsCode.formatHelp && (
-                    <small style={{ fontSize: '10px', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
+                    <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
                       {activeProfile.tradeCustomsCode.formatHelp}
                     </small>
                   )}
@@ -3851,7 +3851,7 @@ export default function ProfilePage() {
                     required={activeProfile.logisticsLicense.required}
                   />
                   {activeProfile.logisticsLicense.formatHelp && (
-                    <small style={{ fontSize: '10px', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
+                    <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
                       {activeProfile.logisticsLicense.formatHelp}
                     </small>
                   )}
@@ -3869,7 +3869,7 @@ export default function ProfilePage() {
                     onChange={(e) => setAssociationName(e.target.value.toUpperCase())}
                     placeholder="E.G. WCA, FIATA, IATA, JCTRANS, AMTOI..."
                   />
-                  <small style={{ fontSize: '10.5px', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px', display: 'block' }}>
                     Canonical Association: <b style={{ color: 'var(--brand)' }}>{normalizeAssociationName(associationName)}</b>
                   </small>
                 </div>
@@ -3937,7 +3937,7 @@ export default function ProfilePage() {
 
               {/* Dynamic Non-Repudiation Terms Consent Checkbox */}
               <div style={{ background: 'var(--surface-secondary, #F9FAFB)', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--line-light)' }}>
-                <label className="check" style={{ fontSize: '11px', display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', margin: 0 }}>
+                <label className="check" style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', margin: 0 }}>
                   <input
                     type="checkbox"
                     checked={termsAccepted}
@@ -4134,14 +4134,14 @@ export default function ProfilePage() {
           >
             {/* 1. Visual Identity & Brand Assets (Profile Picture + Company Logo) */}
             <div style={{ background: 'var(--surface-secondary, #F9FAFB)', padding: '14px', borderRadius: '8px', border: '1px solid var(--line-light)' }}>
-              <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '10px' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '10px' }}>
                 1. Visual Identity & Brand Assets
               </span>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                 {/* Profile Photo */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '10px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)', borderRadius: '6px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>User Profile Photo</span>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>User Profile Photo</span>
                   <div style={{ position: 'relative', width: '64px', height: '64px' }}>
                     {editAvatarUrl ? (
                       <img src={editAvatarUrl} alt="Profile" style={{ width: '64px', height: '64px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--brand)' }} />
@@ -4152,7 +4152,7 @@ export default function ProfilePage() {
                     )}
                   </div>
                   <div style={{ display: 'flex', gap: '6px' }}>
-                    <label className="btn secondary sm" style={{ cursor: 'pointer', fontSize: '11px', padding: '4px 8px' }}>
+                    <label className="btn secondary sm" style={{ cursor: 'pointer', fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px' }}>
                       <Camera size={12} /> Upload
                       <input
                         type="file"
@@ -4174,7 +4174,7 @@ export default function ProfilePage() {
                       />
                     </label>
                     {editAvatarUrl && (
-                      <button type="button" className="btn secondary sm" style={{ fontSize: '11px', padding: '4px 8px', color: '#dc2626' }} onClick={() => setEditAvatarUrl(null)}>
+                      <button type="button" className="btn secondary sm" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px', color: '#dc2626' }} onClick={() => setEditAvatarUrl(null)}>
                         Remove
                       </button>
                     )}
@@ -4183,7 +4183,7 @@ export default function ProfilePage() {
 
                 {/* Company Logo */}
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', padding: '10px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)', borderRadius: '6px' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Company Corporate Logo</span>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Company Corporate Logo</span>
                   <div style={{ position: 'relative', width: '64px', height: '64px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {editCompanyLogoUrl ? (
                       <img src={editCompanyLogoUrl} alt="Logo" style={{ width: '64px', height: '64px', borderRadius: '8px', objectFit: 'contain', border: '1px solid var(--brand)', padding: '2px', background: 'var(--surface-primary, #FFFFFF)' }} />
@@ -4194,7 +4194,7 @@ export default function ProfilePage() {
                     )}
                   </div>
                   <div style={{ display: 'flex', gap: '6px' }}>
-                    <label className="btn secondary sm" style={{ cursor: 'pointer', fontSize: '11px', padding: '4px 8px' }}>
+                    <label className="btn secondary sm" style={{ cursor: 'pointer', fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px' }}>
                       <Upload size={12} /> Upload
                       <input
                         type="file"
@@ -4216,7 +4216,7 @@ export default function ProfilePage() {
                       />
                     </label>
                     {editCompanyLogoUrl && (
-                      <button type="button" className="btn secondary sm" style={{ fontSize: '11px', padding: '4px 8px', color: '#dc2626' }} onClick={() => setEditCompanyLogoUrl(null)}>
+                      <button type="button" className="btn secondary sm" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px', color: '#dc2626' }} onClick={() => setEditCompanyLogoUrl(null)}>
                         Remove
                       </button>
                     )}
@@ -4227,7 +4227,7 @@ export default function ProfilePage() {
 
             {/* 2. User Name & Contact Credentials */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                 2. User Name & Contact Credentials
               </span>
               <div className="grid g2">
@@ -4265,7 +4265,7 @@ export default function ProfilePage() {
                         allowCustom={false}
                         showClear={false}
                         renderTriggerValue={(opt, val) => (
-                          <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 600 }}>
+                          <span style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>
                             <span>{opt?.flag || '🌐'}</span>
                             <span>{val || '+91'}</span>
                           </span>
@@ -4288,7 +4288,7 @@ export default function ProfilePage() {
                     />
                   </div>
                   {/* WhatsApp same as mobile toggle */}
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px', fontSize: '11.5px', cursor: 'pointer', color: 'var(--fr8x-text)' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer', color: 'var(--fr8x-text)' }}>
                     <input
                       type="checkbox"
                       checked={editWhatsapp}
@@ -4313,7 +4313,7 @@ export default function ProfilePage() {
             {/* 3. Enterprise Geographic Location & Operating Hub */}
             <div style={{ background: 'var(--surface-secondary, #F9FAFB)', padding: '14px', borderRadius: '8px', border: '1px solid var(--line-light)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   3. Enterprise Operating Hub & Geographic Location
                 </span>
                 <button
@@ -4322,7 +4322,7 @@ export default function ProfilePage() {
                   disabled={isDetectingLocation}
                   className="btn secondary sm"
                   style={{
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: '4px 10px',
                     display: 'flex',
                     alignItems: 'center',
@@ -4355,7 +4355,7 @@ export default function ProfilePage() {
                   <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span>Country / Territory <span className="req">*</span></span>
                     {editCountryIso && (
-                      <span style={{ fontSize: '10px', color: 'var(--mut)', fontWeight: 600 }}>ISO: {editCountryIso}</span>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 600 }}>ISO: {editCountryIso}</span>
                     )}
                   </label>
                   <SearchableDropdown
@@ -4380,7 +4380,7 @@ export default function ProfilePage() {
                   <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span>State / Province / Region</span>
                     {stateOptions.length > 0 && (
-                      <span style={{ fontSize: '10px', color: 'var(--mut)' }}>{stateOptions.length} regions</span>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>{stateOptions.length} regions</span>
                     )}
                   </label>
                   <SearchableDropdown
@@ -4407,7 +4407,7 @@ export default function ProfilePage() {
                   <label style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span>City / Maritime Hub</span>
                     {cityOptions.length > 0 && (
-                      <span style={{ fontSize: '10px', color: 'var(--mut)' }}>{cityOptions.length} cities</span>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>{cityOptions.length} cities</span>
                     )}
                   </label>
                   <SearchableDropdown
@@ -4450,7 +4450,7 @@ export default function ProfilePage() {
                       border: 'none',
                       padding: 0,
                       color: 'var(--accent-primary, #006B68)',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 600,
                       cursor: isDetectingLocation ? 'wait' : 'pointer',
                       display: 'flex',
@@ -4471,10 +4471,10 @@ export default function ProfilePage() {
                   value={editFormattedAddress}
                   onChange={(e) => setEditFormattedAddress(e.target.value)}
                   placeholder="e.g. 42 Freight Lane, Port Area, Mumbai 400001"
-                  style={{ height: '36px', fontSize: '13px' }}
+                  style={{ height: '36px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                 />
                 <div style={{ marginTop: '10px' }}>
-                  <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--ink)', marginBottom: '4px' }}>
                     Postal Code / PIN Code
                   </label>
                   <input
@@ -4482,12 +4482,12 @@ export default function ProfilePage() {
                     value={editPostalCode}
                     onChange={(e) => setEditPostalCode(e.target.value)}
                     placeholder="e.g. 400001"
-                    style={{ height: '36px', fontSize: '13px', width: '200px' }}
+                    style={{ height: '36px', fontSize: 'var(--fr8x-font-size, 13px)', width: '200px' }}
                   />
                 </div>
                 {effectiveAddressSuggestions.length > 0 && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '6px' }}>
-                    <span style={{ fontSize: '10px', color: 'var(--mut)', fontWeight: 600, alignSelf: 'center' }}>Detected suggestions:</span>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 600, alignSelf: 'center' }}>Detected suggestions:</span>
                     {effectiveAddressSuggestions.map((sug, idx) => (
                       <button
                         key={idx}
@@ -4498,7 +4498,7 @@ export default function ProfilePage() {
                           border: '1px solid var(--border-default, #D9DEE5)',
                           borderRadius: '4px',
                           padding: '3px 8px',
-                          fontSize: '11px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           color: 'var(--text-primary, #1F2937)',
                           cursor: 'pointer',
                           textAlign: 'left',
@@ -4516,17 +4516,17 @@ export default function ProfilePage() {
             <div style={{ background: 'var(--surface-secondary, #F9FAFB)', padding: '16px', borderRadius: '8px', border: '1px solid var(--line-light)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '8px' }}>
                 <div>
-                  <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block' }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block' }}>
                     4. Enterprise Company Link & Login Affiliation
                   </span>
-                  <div style={{ fontSize: '11px', color: 'var(--mut)', marginTop: '2px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px' }}>
                     <b>Governance Architecture:</b> Company Profile is verified in the Master Registry, whereas Person ID, Employee Code & affiliation can be updated.
                   </div>
                 </div>
                 <button
                   type="button"
                   className={`btn sm ${isChangingCompany ? 'primary' : 'secondary'}`}
-                  style={{ fontSize: '11px', padding: '4px 10px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 10px' }}
                   onClick={() => setIsChangingCompany(!isChangingCompany)}
                 >
                   {isChangingCompany ? 'Cancel Company Switch' : 'Transfer to Another Company'}
@@ -4538,21 +4538,21 @@ export default function ProfilePage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Building2 size={16} color="#0284c7" />
-                    <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Company / Legal Entity Name
                     </span>
                   </div>
                   {user.companyId && (
-                    <span className="badge blue" style={{ fontSize: '9px', fontWeight: 700, padding: '2px 6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, padding: '2px 6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <ShieldCheck size={10} /> REGISTRY ID: {user.companyId}
                     </span>
                   )}
                 </div>
 
                 <div className="field">
-                  <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
+                  <label style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
                     <span>Authorized Company Name <span className="req">*</span></span>
-                    <span style={{ fontSize: '9.5px', color: 'var(--accent-primary, #006B68)' }}>Visible Across Network & Search</span>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>Visible Across Network & Search</span>
                   </label>
                   <input
                     className="input"
@@ -4560,9 +4560,9 @@ export default function ProfilePage() {
                     onChange={(e) => setEditCompany(e.target.value)}
                     placeholder="Enter your registered company name"
                     required
-                    style={{ fontWeight: 600, fontSize: '13px' }}
+                    style={{ fontWeight: 600, fontSize: 'var(--fr8x-font-size, 13px)' }}
                   />
-                  <small style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', marginTop: '3px', display: 'block' }}>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '3px', display: 'block' }}>
                     Enter the legal company name associated with this account. Internal company IDs are used for database relationships and are not displayed as company names.
                   </small>
                 </div>
@@ -4573,11 +4573,11 @@ export default function ProfilePage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <UserCheck size={15} color="#0284c7" />
-                    <span style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                       Member Person ID & Staff Credentials (Editable & Changeable)
                     </span>
                   </div>
-                  <span className="badge blue" style={{ fontSize: '9px', fontWeight: 700, padding: '2px 6px' }}>
+                  <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, padding: '2px 6px' }}>
                     PERSON SPECIFIC
                   </span>
                 </div>
@@ -4586,7 +4586,7 @@ export default function ProfilePage() {
                   <div className="field">
                     <label style={{ display: 'flex', justifyContent: 'space-between' }}>
                       <span>Person ID / Corporate Staff Code <span className="req">*</span></span>
-                      <span style={{ fontSize: '9.5px', color: 'var(--accent-primary, #006B68)' }}>Unique Person Identifier</span>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>Unique Person Identifier</span>
                     </label>
                     <input
                       className="input"
@@ -4597,7 +4597,7 @@ export default function ProfilePage() {
                     />
                   </div>
                   <div className="field">
-                    <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
                       Department / Operational Division
                     </label>
                     <input
@@ -4606,7 +4606,7 @@ export default function ProfilePage() {
                       onChange={(e) => setEditDepartment(e.target.value)}
                       placeholder="e.g. Ocean Freight Operations, Air Cargo, Customs, Pricing"
                     />
-                    <small style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', marginTop: '2px', display: 'block' }}>
+                    <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '2px', display: 'block' }}>
                       Operational desk or functional division within your freight enterprise.
                     </small>
                   </div>
@@ -4637,20 +4637,20 @@ export default function ProfilePage() {
                 {/* Structured Multi-Email & Multi-Phone Contact Channel Manager */}
                 <div style={{ marginTop: '12px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '12px 14px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                    <b style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '5px' }}>
                       <Mail size={13} color="#0284c7" /> Additional Corporate & Branch Emails
                     </b>
                     <button
                       type="button"
                       className="btn secondary sm"
-                      style={{ padding: '2px 8px', fontSize: '10.5px', fontWeight: 600 }}
+                      style={{ padding: '2px 8px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}
                       onClick={handleAddEmail}
                     >
                       + Add Email
                     </button>
                   </div>
                   {additionalEmails.length === 0 ? (
-                    <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11px', display: 'block' }}>
+                    <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block' }}>
                       No secondary emails added. Click &ldquo;+ Add Email&rdquo; to register operational, finance or branch desk emails.
                     </small>
                   ) : (
@@ -4663,13 +4663,13 @@ export default function ProfilePage() {
                             placeholder="e.g. operations@company.com"
                             value={item.email}
                             onChange={(e) => handleUpdateEmail(item.id, { email: e.target.value })}
-                            style={{ fontSize: '11.5px', height: '30px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '30px' }}
                           />
                           <select
                             className="input"
                             value={item.label || 'Work'}
                             onChange={(e) => handleUpdateEmail(item.id, { label: e.target.value })}
-                            style={{ fontSize: '11.5px', height: '30px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '30px' }}
                           >
                             <option value="Work">Work</option>
                             <option value="Operations">Operations</option>
@@ -4682,7 +4682,7 @@ export default function ProfilePage() {
                             className="input"
                             value={item.visibility || 'contacts_only'}
                             onChange={(e) => handleUpdateEmail(item.id, { visibility: e.target.value as any })}
-                            style={{ fontSize: '11.5px', height: '30px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '30px' }}
                           >
                             <option value="contacts_only">Contacts Only</option>
                             <option value="public">Public</option>
@@ -4703,20 +4703,20 @@ export default function ProfilePage() {
                   )}
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '14px', marginBottom: '8px', borderTop: '1px solid var(--border-subtle, #E5E7EB)', paddingTop: '10px' }}>
-                    <b style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '5px' }}>
                       <Phone size={13} color="#16a34a" /> Additional Direct Lines & WhatsApp Numbers
                     </b>
                     <button
                       type="button"
                       className="btn secondary sm"
-                      style={{ padding: '2px 8px', fontSize: '10.5px', fontWeight: 600 }}
+                      style={{ padding: '2px 8px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}
                       onClick={handleAddPhone}
                     >
                       + Add Phone
                     </button>
                   </div>
                   {additionalPhones.length === 0 ? (
-                    <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11px', display: 'block' }}>
+                    <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block' }}>
                       No secondary lines added. Click &ldquo;+ Add Phone&rdquo; to add alternate mobile, WhatsApp or emergency trade numbers.
                     </small>
                   ) : (
@@ -4728,13 +4728,13 @@ export default function ProfilePage() {
                             placeholder="e.g. +91 9876543210"
                             value={item.phone}
                             onChange={(e) => handleUpdatePhone(item.id, { phone: e.target.value })}
-                            style={{ fontSize: '11.5px', height: '30px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '30px' }}
                           />
                           <select
                             className="input"
                             value={item.label || 'Direct'}
                             onChange={(e) => handleUpdatePhone(item.id, { label: e.target.value })}
-                            style={{ fontSize: '11.5px', height: '30px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '30px' }}
                           >
                             <option value="Direct">Direct</option>
                             <option value="Mobile">Mobile</option>
@@ -4742,7 +4742,7 @@ export default function ProfilePage() {
                             <option value="Office">Office</option>
                             <option value="24x7 Support">24x7 Support</option>
                           </select>
-                          <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                          <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                             <input
                               type="checkbox"
                               checked={Boolean(item.isWhatsApp)}
@@ -4754,7 +4754,7 @@ export default function ProfilePage() {
                             className="input"
                             value={item.visibility || 'contacts_only'}
                             onChange={(e) => handleUpdatePhone(item.id, { visibility: e.target.value as any })}
-                            style={{ fontSize: '11.5px', height: '30px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '30px' }}
                           >
                             <option value="contacts_only">Contacts Only</option>
                             <option value="public">Public</option>
@@ -4778,7 +4778,7 @@ export default function ProfilePage() {
 
               {isChangingCompany && (
                 <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)', borderRadius: '6px', padding: '12px', display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '6px' }}>
-                  <div style={{ fontSize: '11px', color: 'var(--mut)', lineHeight: 1.4 }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', lineHeight: 1.4 }}>
                     <b>Enterprise Governance Policy:</b> When switching organizations, your account profile can be transferred to the new company domain, updating your corporate login email ID. Choose between instant domain self-link or submitting for official Godfather regulatory clearance.
                   </div>
 
@@ -4833,7 +4833,7 @@ export default function ProfilePage() {
                               padding: '5px 8px',
                               background: 'var(--surface-secondary, #F9FAFB)',
                               borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '9.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 800,
                               color: 'var(--text-secondary, #64748B)',
                               textTransform: 'uppercase',
@@ -4871,10 +4871,10 @@ export default function ProfilePage() {
                               onMouseLeave={(e) => (e.currentTarget.style.background = '#ffffff')}
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{comp.legalName}</span>
-                                {comp.verified && <span className="badge green" style={{ fontSize: '8.5px', padding: '0 4px' }}>VERIFIED</span>}
+                                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{comp.legalName}</span>
+                                {comp.verified && <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 4px' }}>VERIFIED</span>}
                               </div>
-                              <span style={{ fontSize: '10px', color: 'var(--accent-primary, #006B68)', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)', display: 'flex', alignItems: 'center', gap: '3px' }}>
                                 <MapPin size={10} /> {comp.locationLabel} {comp.registeredAddress ? `· ${comp.registeredAddress}` : ''}
                               </span>
                             </div>
@@ -4891,7 +4891,7 @@ export default function ProfilePage() {
                             background: 'rgba(217, 119, 6, 0.1)',
                             border: '1px solid #fde68a',
                             borderRadius: '4px',
-                            fontSize: '10.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             color: '#d97706',
                             lineHeight: 1.3,
                           }}
@@ -4920,7 +4920,7 @@ export default function ProfilePage() {
                   <div className="field">
                     <label>Transfer & Verification Method</label>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-                      <label style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '11px', cursor: 'pointer', padding: '8px', border: transferMethod === 'self' ? '1.5px solid var(--brand)' : '1px solid var(--line-light)', borderRadius: '6px', background: transferMethod === 'self' ? 'rgba(0, 163, 196, 0.05)' : '#fff' }}>
+                      <label style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer', padding: '8px', border: transferMethod === 'self' ? '1.5px solid var(--brand)' : '1px solid var(--line-light)', borderRadius: '6px', background: transferMethod === 'self' ? 'rgba(0, 163, 196, 0.05)' : '#fff' }}>
                         <input
                           type="radio"
                           name="transferMethod"
@@ -4929,11 +4929,11 @@ export default function ProfilePage() {
                         />
                         <div>
                           <b>Method 1: Instant Self-Link</b>
-                          <div style={{ fontSize: '10px', color: 'var(--mut)' }}>Verify immediately via corporate email domain match.</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>Verify immediately via corporate email domain match.</div>
                         </div>
                       </label>
 
-                      <label style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '11px', cursor: 'pointer', padding: '8px', border: transferMethod === 'godfather' ? '1.5px solid var(--brand)' : '1px solid var(--line-light)', borderRadius: '6px', background: transferMethod === 'godfather' ? 'rgba(0, 163, 196, 0.05)' : '#fff' }}>
+                      <label style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer', padding: '8px', border: transferMethod === 'godfather' ? '1.5px solid var(--brand)' : '1px solid var(--line-light)', borderRadius: '6px', background: transferMethod === 'godfather' ? 'rgba(0, 163, 196, 0.05)' : '#fff' }}>
                         <input
                           type="radio"
                           name="transferMethod"
@@ -4942,7 +4942,7 @@ export default function ProfilePage() {
                         />
                         <div>
                           <b>Method 2: Godfather Approval</b>
-                          <div style={{ fontSize: '10px', color: 'var(--mut)' }}>Routes ticket to Godfather Admin for regulatory review.</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>Routes ticket to Godfather Admin for regulatory review.</div>
                         </div>
                       </label>
                     </div>
@@ -4987,13 +4987,13 @@ export default function ProfilePage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{ background: '#fee2e2', border: '1px solid #fca5a5', padding: '12px 14px', borderRadius: '6px', display: 'flex', gap: '10px' }}>
               <AlertTriangle size={18} color="#dc2626" style={{ flexShrink: 0, marginTop: '2px' }} />
-              <div style={{ fontSize: '12px', color: '#991b1b', lineHeight: 1.4 }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#991b1b', lineHeight: 1.4 }}>
                 <b>Important Notice:</b> Deleting your FR8X account will affect your company linkages, freight rate quotations, active shipments, and KYC listings.
               </div>
             </div>
 
             <div>
-              <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '8px' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', display: 'block', marginBottom: '8px' }}>
                 Select Deletion Option:
               </label>
 
@@ -5019,11 +5019,11 @@ export default function ProfilePage() {
                     style={{ marginTop: '3px' }}
                   />
                   <div>
-                    <div style={{ fontSize: '13px', fontWeight: 800, color: '#9a3412', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#9a3412', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span>Option 1: 5 Days Grace Period (Deactivate & Schedule Deletion)</span>
-                      <span className="badge amber" style={{ fontSize: '9px' }}>RECOMMENDED</span>
+                      <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>RECOMMENDED</span>
                     </div>
-                    <div style={{ fontSize: '11.5px', color: '#78350f', marginTop: '3px', lineHeight: 1.4 }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#78350f', marginTop: '3px', lineHeight: 1.4 }}>
                       Your profile and bids will be hidden immediately. Your data remains safe for <b>5 days</b>. If you change your mind, simply log in within 5 days to cancel and restore your profile. After 5 days, your account is permanently purged.
                     </div>
                   </div>
@@ -5050,10 +5050,10 @@ export default function ProfilePage() {
                     style={{ marginTop: '3px' }}
                   />
                   <div>
-                    <div style={{ fontSize: '13px', fontWeight: 800, color: '#b91c1c' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#b91c1c' }}>
                       Option 2: Permanently Delete Immediately
                     </div>
-                    <div style={{ fontSize: '11.5px', color: '#991b1b', marginTop: '3px', lineHeight: 1.4 }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#991b1b', marginTop: '3px', lineHeight: 1.4 }}>
                       Irreversible and instantaneous. All personal data, login credentials, sessions, and company association on FR8X will be permanently purged right now. <b>This cannot be undone.</b>
                     </div>
                   </div>
@@ -5062,12 +5062,12 @@ export default function ProfilePage() {
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '11.5px', fontWeight: 600 }}>Reason for Deleting Account (Optional)</label>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>Reason for Deleting Account (Optional)</label>
               <select
                 className="input"
                 value={deleteReason}
                 onChange={(e) => setDeleteReason(e.target.value)}
-                style={{ fontSize: '12px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
               >
                 <option>Personal reasons / closing freight operation</option>
                 <option>Switching to a different freight portal</option>
@@ -5079,7 +5079,7 @@ export default function ProfilePage() {
 
             {deleteMode === 'permanent' && (
               <div style={{ background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.35)', padding: '10px 12px', borderRadius: '6px' }}>
-                <label style={{ fontSize: '11.5px', fontWeight: 700, color: '#991b1b', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#991b1b', display: 'block', marginBottom: '4px' }}>
                   To confirm permanent deletion, type &quot;DELETE&quot; below:
                 </label>
                 <input
@@ -5184,7 +5184,7 @@ export default function ProfilePage() {
             }}
             style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}
           >
-            <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', padding: '10px 12px', borderRadius: '6px', fontSize: '11.5px', color: 'var(--accent-primary, #006B68)', lineHeight: 1.4 }}>
+            <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', padding: '10px 12px', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)', lineHeight: 1.4 }}>
               <b>Compliance Verification Notice:</b> Mobile number, official job designation, and terminal operating hub are KYC-audited identity attributes under FR8X multimodal freight rules. If you have an issue with your current details or need corrections, our Compliance Professionals will verify and resolve it.
             </div>
 

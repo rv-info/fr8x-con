@@ -731,6 +731,7 @@ export interface RateItem {
   validityFrom?: string;
   validityTo?: string;
   rateType?: string;
+  sailing?: string;
   route: string;
   remark: string;
   remarks?: string;

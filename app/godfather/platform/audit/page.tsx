@@ -96,7 +96,7 @@ export default function AuditLogsPage() {
     {
       key: 'id',
       label: 'ACTIVITY ID',
-      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{r.id.slice(0, 14)}</span>,
+      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>{r.id.slice(0, 14)}</span>,
     },
     {
       key: 'createdAt',
@@ -115,7 +115,7 @@ export default function AuditLogsPage() {
       key: 'actorRole',
       label: 'ROLE',
       sortable: true,
-      render: (r) => <span style={{ fontSize: '10.5px', color: '#64748B', fontFamily: 'monospace' }}>{r.actorRole}</span>,
+      render: (r) => <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontFamily: 'monospace' }}>{r.actorRole}</span>,
     },
     {
       key: 'module',
@@ -128,7 +128,7 @@ export default function AuditLogsPage() {
       label: 'ACTIVITY TYPE',
       sortable: true,
       render: (r) => (
-        <span className="gf-badge gf-badge-blue" style={{ fontFamily: 'monospace', fontSize: '10.5px' }}>
+        <span className="gf-badge gf-badge-blue" style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>
           {r.activityType}
         </span>
       ),
@@ -137,7 +137,7 @@ export default function AuditLogsPage() {
       key: 'recordRef',
       label: 'RECORD REF',
       sortable: true,
-      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{r.recordRef}</span>,
+      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>{r.recordRef}</span>,
     },
     {
       key: 'description',
@@ -151,7 +151,7 @@ export default function AuditLogsPage() {
     {
       key: 'ipSession',
       label: 'IP / CORRELATION',
-      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#475569' }}>{r.ipSession}</span>,
+      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)', color: '#475569' }}>{r.ipSession}</span>,
     },
     {
       key: 'status',
@@ -186,7 +186,7 @@ export default function AuditLogsPage() {
             aria-label="From date"
             style={{ height: '32px', padding: '0 8px' }}
           />
-          <span style={{ fontSize: '12px', color: '#64748B' }}>to</span>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B' }}>to</span>
           <input
             type="date"
             value={dateTo}
@@ -251,7 +251,7 @@ export default function AuditLogsPage() {
         loading={loading}
         error={error}
         renderExpandedRow={(r) => (
-          <pre style={{ margin: 0, fontSize: '11px', fontFamily: 'monospace', color: '#0F172A', whiteSpace: 'pre-wrap' }}>
+          <pre style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontFamily: 'monospace', color: '#0F172A', whiteSpace: 'pre-wrap' }}>
             {JSON.stringify(r.raw, null, 2)}
           </pre>
         )}
@@ -260,7 +260,7 @@ export default function AuditLogsPage() {
             type="button"
             onClick={() => setSelectedRow(r)}
             className="gf-btn gf-btn-secondary"
-            style={{ fontSize: '11px', padding: '4px 8px' }}
+            style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px' }}
           >
             <Eye size={12} /> Inspect
           </button>
@@ -272,8 +272,8 @@ export default function AuditLogsPage() {
           <div className="gf-modal-card" style={{ maxWidth: '680px' }} onClick={(e) => e.stopPropagation()}>
             <div className="gf-modal-header">
               <div>
-                <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>{selectedRow.activityType}</h3>
-                <p style={{ margin: '2px 0 0', fontSize: '11.5px', color: '#64748B' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>{selectedRow.activityType}</h3>
+                <p style={{ margin: '2px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B' }}>
                   {selectedRow.actor} · {formatEnterpriseDate(selectedRow.createdAt)}
                 </p>
               </div>
@@ -282,7 +282,7 @@ export default function AuditLogsPage() {
               </button>
             </div>
             <div className="gf-modal-body" style={{ padding: '16px', maxHeight: '65vh', overflowY: 'auto' }}>
-              <pre style={{ margin: 0, fontSize: '11.5px', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
+              <pre style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
                 {JSON.stringify(selectedRow.raw, null, 2)}
               </pre>
             </div>

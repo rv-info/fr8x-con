@@ -28,16 +28,16 @@ export default function GodfatherSupportPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       <div className="gf-card" style={{ padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '16px', fontWeight: 700 }}>Support Desk &amp; Case Resolution</h1>
-          <p style={{ margin: '2px 0 0', fontSize: '11.5px', color: '#64748B' }}>
+          <h1 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Support Desk &amp; Case Resolution</h1>
+          <p style={{ margin: '2px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B' }}>
             Centralized complaints, disputes, suggestions, and support tickets from Supabase.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '8px' }}>
-          <Link href="/godfather/support/cases" className="gf-btn gf-btn-secondary" style={{ fontSize: '11px' }}>
+          <Link href="/godfather/support/cases" className="gf-btn gf-btn-secondary" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
             Case Remediation <ArrowUpRight size={12} />
           </Link>
-          <Link href="/godfather/support/desk" className="gf-btn gf-btn-primary" style={{ fontSize: '11px' }}>
+          <Link href="/godfather/support/desk" className="gf-btn gf-btn-primary" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
             Full Support Desk <ArrowUpRight size={12} />
           </Link>
         </div>
@@ -51,10 +51,10 @@ export default function GodfatherSupportPage() {
             placeholder="Search case ID, title, company, or description…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            style={{ width: '100%', paddingLeft: '30px', fontSize: '12px' }}
+            style={{ width: '100%', paddingLeft: '30px', fontSize: 'var(--fr8x-font-size, 13px)' }}
           />
         </div>
-        <select className="gf-input" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ width: '180px', fontSize: '12px' }}>
+        <select className="gf-input" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ width: '180px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
           <option value="all">All Statuses</option>
           <option value="open">Open</option>
           <option value="under_investigation">Under Investigation</option>
@@ -63,7 +63,7 @@ export default function GodfatherSupportPage() {
       </div>
 
       <div className="gf-card" style={{ padding: 0, overflow: 'hidden' }}>
-        <table className="gf-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
+        <table className="gf-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fr8x-font-size, 13px)' }}>
           <thead>
             <tr style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-default, #E5EAF0)', textAlign: 'left' }}>
               <th style={{ padding: '10px 12px' }}>Case ID</th>
@@ -83,12 +83,12 @@ export default function GodfatherSupportPage() {
             ) : (
               filtered.map((c: any) => (
                 <tr key={c.id} style={{ borderBottom: '1px solid var(--border-subtle, #F1F5F9)' }}>
-                  <td style={{ padding: '9px 12px', fontFamily: 'monospace', fontSize: '11px' }}>{c.id}</td>
+                  <td style={{ padding: '9px 12px', fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>{c.id}</td>
                   <td style={{ padding: '9px 12px', fontWeight: 600 }}>{c.title || c.companyName || 'Support Ticket'}</td>
                   <td style={{ padding: '9px 12px' }}>{c.category || c.reason || 'General'}</td>
                   <td style={{ padding: '9px 12px' }}>{c.priority || c.severity || 'medium'}</td>
                   <td style={{ padding: '9px 12px' }}>
-                    <span className="badge blue" style={{ fontSize: '10.5px' }}>{c.status || 'open'}</span>
+                    <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{c.status || 'open'}</span>
                   </td>
                 </tr>
               ))

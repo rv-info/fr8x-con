@@ -108,10 +108,10 @@ export default function TokenResetPasswordPage() {
           >
             <KeyRound size={24} />
           </div>
-          <h1 style={{ fontSize: '20px', fontWeight: 800, margin: 0, color: 'var(--text-primary, #1F2937)' }}>
+          <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: 0, color: 'var(--text-primary, #1F2937)' }}>
             RESET PASSWORD
           </h1>
-          <p style={{ fontSize: '13px', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0' }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0' }}>
             Verified Security Token Link
           </p>
         </div>
@@ -128,7 +128,7 @@ export default function TokenResetPasswordPage() {
               gap: '10px',
               alignItems: 'flex-start',
               color: '#dc2626',
-              fontSize: '13px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
             }}
           >
             <AlertCircle size={18} style={{ flexShrink: 0, marginTop: '2px' }} />
@@ -153,10 +153,10 @@ export default function TokenResetPasswordPage() {
             >
               <CheckCircle2 size={32} />
             </div>
-            <h3 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 8px' }}>
+            <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '0 0 8px' }}>
               Password Reset Complete
             </h3>
-            <p style={{ fontSize: '13px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: '0 0 24px' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: '0 0 24px' }}>
               {successMessage || 'Your credentials have been updated. A confirmation notice was dispatched from password@fr8x.in.'}
             </p>
             <button
@@ -170,7 +170,7 @@ export default function TokenResetPasswordPage() {
                 border: 'none',
                 borderRadius: '8px',
                 fontWeight: 600,
-                fontSize: '14px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -184,7 +184,7 @@ export default function TokenResetPasswordPage() {
         ) : (
           <form onSubmit={handleSubmit}>
             <div style={{ marginBottom: '14px' }}>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginBottom: '6px' }}>
                 New Password (minimum 8 characters)
               </label>
               <div style={{ position: 'relative' }}>
@@ -202,7 +202,7 @@ export default function TokenResetPasswordPage() {
                     paddingRight: '36px',
                     border: '1px solid var(--border-default, #D9DEE5)',
                     borderRadius: '6px',
-                    fontSize: '13px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                   }}
                 />
                 <button
@@ -216,7 +216,7 @@ export default function TokenResetPasswordPage() {
             </div>
 
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', marginBottom: '6px' }}>
                 Confirm New Password
               </label>
               <div style={{ position: 'relative' }}>
@@ -234,7 +234,7 @@ export default function TokenResetPasswordPage() {
                     paddingRight: '36px',
                     border: '1px solid var(--border-default, #D9DEE5)',
                     borderRadius: '6px',
-                    fontSize: '13px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                   }}
                 />
                 <button
@@ -258,7 +258,7 @@ export default function TokenResetPasswordPage() {
                 border: 'none',
                 borderRadius: '8px',
                 fontWeight: 600,
-                fontSize: '14px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 cursor: 'pointer',
                 opacity: isSubmitting ? 0.7 : 1,
                 display: 'flex',
@@ -278,7 +278,7 @@ export default function TokenResetPasswordPage() {
           </form>
         )}
 
-        <div style={{ textAlign: 'center', marginTop: '20px', fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
+        <div style={{ textAlign: 'center', marginTop: '20px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
           <Link href="/login" style={{ color: 'var(--accent-primary, #006B68)', fontWeight: 600 }}>
             Back to Sign In
           </Link>

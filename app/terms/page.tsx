@@ -26,12 +26,12 @@ export default function TermsPage() {
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'nowrap' }}>
           <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none', flexShrink: 0 }}>
             <BrandLogo size={26} />
-            <span style={{ fontSize: '17px', fontWeight: 900, color: 'var(--accent-primary, #006B68)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: 'var(--accent-primary, #006B68)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
               FR8X
             </span>
           </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)', flexShrink: 0 }}>
             <Link
               href="/privacy"
               style={{
@@ -58,7 +58,7 @@ export default function TermsPage() {
                 gap: '5px',
                 color: 'var(--text-primary, #1F2937)',
                 textDecoration: 'none',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 padding: '6px 10px',
                 borderRadius: '6px',
@@ -96,8 +96,8 @@ export default function TermsPage() {
               <Scale size={24} color="#fff" />
             </div>
             <div>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>FR8X Enterprise Platform</div>
-              <h1 style={{ margin: 0, fontSize: '26px', fontWeight: 900, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.02em' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>FR8X Enterprise Platform</div>
+              <h1 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.02em' }}>
                 Master Terms of Service & Commercial Agreement
               </h1>
             </div>
@@ -109,8 +109,8 @@ export default function TermsPage() {
               { label: 'Version', value: 'v3.1 — Enterprise' },
             ].map((item) => (
               <div key={item.label} style={{ background: 'var(--surface-primary, #FFFFFF)', borderRadius: '8px', padding: '10px 14px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                <div style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '3px' }}>{item.label}</div>
-                <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{item.value}</div>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '3px' }}>{item.label}</div>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{item.value}</div>
               </div>
             ))}
           </div>
@@ -243,10 +243,10 @@ export default function TermsPage() {
           <TermsSection icon={<Building2 size={18} />} title="13. Contact & Grievance Redressal">
             <div style={{ background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', padding: '16px 20px', border: '1px solid var(--border-subtle, #E5E7EB)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
               <div>
-                <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>Platform, Legal, Privacy &amp; Security Support</div>
-                <div style={{ color: 'var(--text-primary, #1F2937)', fontSize: '12.5px' }}>For all legal, privacy, security, and general platform inquiries:</div>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>Platform, Legal, Privacy &amp; Security Support</div>
+                <div style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)' }}>For all legal, privacy, security, and general platform inquiries:</div>
               </div>
-              <a href="mailto:support@fr8x.in" style={{ color: 'var(--accent-primary, #006B68)', fontWeight: 700, fontSize: '14px', textDecoration: 'none' }}>support@fr8x.in</a>
+              <a href="mailto:support@fr8x.in" style={{ color: 'var(--accent-primary, #006B68)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textDecoration: 'none' }}>support@fr8x.in</a>
             </div>
             <p style={{ marginTop: '16px', color: 'var(--text-primary, #1F2937)' }}>
               <strong style={{ color: 'var(--text-primary, #1F2937)' }}>Registered Office:</strong> FR8X Technology Private Limited, Mumbai, Maharashtra, India.<br />
@@ -264,7 +264,7 @@ export default function TermsPage() {
           padding: '28px 32px',
           textAlign: 'center',
         }}>
-          <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: '14px', margin: '0 0 20px' }}>
+          <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', margin: '0 0 20px' }}>
             By registering on FR8X, you confirm you have read and agree to the above Terms.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -274,7 +274,7 @@ export default function TermsPage() {
                 display: 'inline-flex', alignItems: 'center', gap: '8px',
                 background: 'var(--accent-primary, #006B68)',
                 border: '1px solid var(--accent-primary, #006B68)',
-                color: '#fff', fontWeight: 700, fontSize: '14px',
+                color: '#fff', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)',
                 padding: '12px 28px', borderRadius: '8px', textDecoration: 'none',
                 boxShadow: 'none',
               }}
@@ -305,11 +305,11 @@ function TermsSection({ icon, title, children }: { icon: React.ReactNode; title:
         borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
       }}>
         <span style={{ color: 'var(--accent-primary, #006B68)' }}>{icon}</span>
-        <h2 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{title}</h2>
+        <h2 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{title}</h2>
       </div>
       <div style={{
         padding: '20px',
-        fontSize: '13.5px',
+        fontSize: 'var(--fr8x-font-size, 13px)',
         color: 'var(--text-secondary, #64748B)',
         lineHeight: 1.7,
       }}>

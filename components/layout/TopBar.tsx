@@ -83,11 +83,56 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
 
   const [showNetworkModal, setShowNetworkModal] = useState(false);
   const [showCurrencyModal, setShowCurrencyModal] = useState(false);
-  const [showLocationModal, setShowLocationModal] = useState(false);
-  const [selectedHub, setSelectedHub] = useState<string>('');
   const [deviceGeoStatus, setDeviceGeoStatus] = useState<'idle' | 'locating' | 'granted' | 'denied' | 'unavailable'>('idle');
-  const [deviceCoords, setDeviceCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [deviceLocationLabel, setDeviceLocationLabel] = useState('');
+  const [deviceGeoError, setDeviceGeoError] = useState<string>('');
   const [showUserDropdown, setShowUserDropdown] = useState(false);
+
+  const detectDeviceLocation = React.useCallback(() => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setDeviceGeoStatus('unavailable');
+      setDeviceLocationLabel('');
+      setDeviceGeoError('Location unavailable on this browser.');
+      return;
+    }
+    setDeviceGeoStatus('locating');
+    setDeviceGeoError('');
+    setDeviceLocationLabel('');
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const params = new URLSearchParams({ lat: String(pos.coords.latitude), lng: String(pos.coords.longitude), gpsOnly: '1' });
+          const response = await fetch(`/api/geo/detect?${params.toString()}`, { cache: 'no-store' });
+          const result = await response.json();
+          if (!response.ok || !result.success || result.source !== 'gps') throw new Error('Location unavailable');
+          const label = [result.city, result.state, result.country].filter(Boolean).filter((part: string, index: number, all: string[]) => all.indexOf(part) === index).join(', ');
+          if (!label) throw new Error('Location unavailable');
+          setDeviceLocationLabel(label);
+          setDeviceGeoStatus('granted');
+        } catch {
+          setDeviceLocationLabel('');
+          setDeviceGeoStatus('unavailable');
+          setDeviceGeoError('Location unavailable. Please retry.');
+        }
+      },
+      (err) => {
+        setDeviceLocationLabel('');
+        if (err.code === err.PERMISSION_DENIED) {
+          setDeviceGeoStatus('denied');
+          setDeviceGeoError('Location permission denied');
+        } else {
+          setDeviceGeoStatus('unavailable');
+          setDeviceGeoError('Location unavailable');
+        }
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+    );
+  }, []);
+
+  // Ask the browser for device location once. The browser owns the permission prompt.
+  useEffect(() => {
+    detectDeviceLocation();
+  }, [detectDeviceLocation]);
   const [showSupportCentre, setShowSupportCentre] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [selectedNotifCategory, setSelectedNotifCategory] = useState<string | null>(null);
@@ -97,11 +142,9 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
   const notifRef = useRef<HTMLDivElement>(null);
   const userDropdownRef = useRef<HTMLDivElement>(null);
   const currencyRef = useRef<HTMLDivElement>(null);
-  const locationRef = useRef<HTMLDivElement>(null);
 
   const closeAllHeaderMenus = () => {
     setShowNetworkModal(false);
-    setShowLocationModal(false);
     setShowCurrencyModal(false);
     setShowNotifications(false);
     setShowUserDropdown(false);
@@ -127,9 +170,6 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
       }
       if (currencyRef.current && !currencyRef.current.contains(target)) {
         setShowCurrencyModal(false);
-      }
-      if (locationRef.current && !locationRef.current.contains(target)) {
-        setShowLocationModal(false);
       }
     };
 
@@ -777,7 +817,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                             borderRadius: '4px',
                             padding: '2px 6px',
                             cursor: 'pointer',
-                            fontSize: '11px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             color: 'var(--text-primary, #243447)',
                             fontWeight: 700,
                           }}
@@ -797,7 +837,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               padding: '4px 9px',
                               borderRadius: '12px',
                               background: 'var(--surface-elevated, #F8FAFC)',
-                              fontSize: '11px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               color: 'var(--text-primary, #243447)',
                               cursor: 'pointer',
                               border: '1px solid var(--border-default, #E5EAF0)',
@@ -838,8 +878,8 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                         >
                           <span className="gs-icon">{mod.icon}</span>
                           <div style={{ flex: 1, minWidth: 0 }}>
-                            <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)' }}>{mod.name}</div>
-                            <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '10.5px' }}>{mod.desc}</small>
+                            <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>{mod.name}</div>
+                            <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{mod.desc}</small>
                           </div>
                           <ChevronRight size={13} color="var(--text-secondary, #68778A)" />
                         </Link>
@@ -847,16 +887,16 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     </div>
                   </div>
 
-                  <div style={{ padding: '16px 14px 6px', fontSize: '12px', color: 'var(--text-secondary, #68778A)', textAlign: 'center' }}>
+                  <div style={{ padding: '16px 14px 6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)', textAlign: 'center' }}>
                     Type at least 2 characters to search across People, Companies, Rates, Auctions, Jobs & Discussions
                   </div>
                 </div>
               ) : totalResultsCount === 0 ? (
-                <div style={{ padding: '36px 16px', textAlign: 'center', color: 'var(--text-secondary, #68778A)', fontSize: '12px' }}>
+                <div style={{ padding: '36px 16px', textAlign: 'center', color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <Search size={26} style={{ display: 'block', margin: '0 auto 10px', opacity: 0.45, color: 'var(--accent-primary, #1769AA)' }} />
-                  <b style={{ color: 'var(--text-primary, #243447)', fontSize: '13px' }}>No records matching &ldquo;{globalSearchQuery}&rdquo;</b>
+                  <b style={{ color: 'var(--text-primary, #243447)', fontSize: 'var(--fr8x-font-size, 13px)' }}>No records matching &ldquo;{globalSearchQuery}&rdquo;</b>
                   <br />
-                  <small style={{ fontSize: '12px', color: 'var(--text-secondary, #68778A)', display: 'block', marginTop: '4px' }}>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)', display: 'block', marginTop: '4px' }}>
                     Try searching by Person Name, Company, Port UN/LOCODE (INNSA, NLRTM), Ocean Carrier, or Job Title.
                   </small>
                 </div>
@@ -883,8 +923,8 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           >
                             <span className="gs-icon">{m.icon}</span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)' }}>{m.name}</div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px' }}>{m.desc}</small>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>{m.name}</div>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{m.desc}</small>
                             </div>
                             <span className="gs-action-btn view">
                               Open <ArrowRight size={10} />
@@ -918,12 +958,12 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               <UserPlus size={14} />
                             </span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>{pName}</span>
                                 {p.hasGoldenTick && <GoldenTick size={13} />}
                                 <span style={{ color: 'var(--text-secondary, #68778A)', fontWeight: 500 }}>· {p.company}</span>
                               </div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px' }}>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 {p.designation} · {p.city}, {p.country}
                               </small>
                             </div>
@@ -965,12 +1005,12 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               <UserCheck size={14} />
                             </span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>{pName}</span>
                                 {p.hasGoldenTick && <GoldenTick size={13} />}
                                 <span style={{ color: 'var(--text-secondary, #68778A)', fontWeight: 500 }}>· {p.company}</span>
                               </div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px' }}>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 {p.designation} · {p.city}, {p.country}
                               </small>
                             </div>
@@ -1019,12 +1059,12 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               size={28}
                             />
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>{pName}</span>
                                 {p.hasGoldenTick && <GoldenTick size={13} />}
                                 <span style={{ color: 'var(--text-secondary, #68778A)', fontWeight: 500 }}>· {p.company}</span>
                               </div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px' }}>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 {p.designation} · {p.city}, {p.country}
                               </small>
                             </div>
@@ -1072,8 +1112,8 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               <Building2 size={14} />
                             </span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)' }}>{c.name}</div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px' }}>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>{c.name}</div>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 {c.type} · 📍 {c.location}
                               </small>
                             </div>
@@ -1109,10 +1149,10 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               <BarChart3 size={14} />
                             </span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)' }}>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>
                                 {r.carrier} ({r.sp}) · 40HC: ${r.h40 || (r as any).rate40 || '—'} USD
                               </div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px' }}>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 POL: {r.pol} → POD: {r.pod} · Valid till: {r.valid || 'Spot Validity'}
                               </small>
                             </div>
@@ -1146,10 +1186,10 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               <Gavel size={14} />
                             </span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)' }}>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>
                                 {a.id} · {a.title}
                               </div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px' }}>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 {a.shipment?.pol} → {a.shipment?.pod} · Commodity: {a.shipment?.commodity || 'General Cargo'} · Status: {a.status}
                               </small>
                             </div>
@@ -1183,10 +1223,10 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               <Briefcase size={14} />
                             </span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)' }}>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>
                                 {j.title} · {j.company}
                               </div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px' }}>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 📍 {j.location} · {j.packageDetails}
                               </small>
                             </div>
@@ -1220,10 +1260,10 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               <MessageSquare size={14} />
                             </span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)' }}>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>
                                 {p.author} ({p.authorCompany || 'Trade Member'})
                               </div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                 {p.text}
                               </small>
                             </div>
@@ -1253,14 +1293,14 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                               setGlobalSearchQuery('');
                             }}
                           >
-                            <span className="gs-icon" style={{ fontSize: '11px' }}>
+                            <span className="gs-icon" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                               {getLocationTypeIcon(l.type)}
                             </span>
                             <div style={{ flex: 1, minWidth: 0 }}>
-                              <div style={{ fontWeight: 700, fontSize: '12px', color: 'var(--text-primary, #243447)' }}>
+                              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>
                                 {l.unLocode} · {l.name}
                               </div>
-                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px' }}>
+                              <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 {l.country} ({l.region}) · {l.type}
                               </small>
                             </div>
@@ -1297,7 +1337,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
         </div>
       )}
 
-      <header className="top" style={{ backgroundColor: 'var(--surface-primary, #FFFFFF)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', fontFamily: "var(--font-family-primary)", fontSize: '12px', height: '48px', boxSizing: 'border-box' }}>
+      <header className="top" style={{ backgroundColor: 'var(--surface-primary, #FFFFFF)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', fontFamily: "var(--font-family-primary)", fontSize: 'var(--fr8x-font-size, 13px)', height: '48px', boxSizing: 'border-box' }}>
         {/* Left Section: Mobile brand link, breadcrumbs, and global search */}
         <div className="top-left-section" style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flexShrink: 1 }}>
           <Link
@@ -1323,7 +1363,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
           <div className="desktop-only" style={{ width: '1px', height: '18px', background: 'var(--border-subtle, #E5EAF0)', flexShrink: 0 }} />
 
           {/* Desktop Breadcrumbs */}
-          <div className="crumb desktop-only" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: 'var(--text-secondary, #68778A)', whiteSpace: 'nowrap', minWidth: 0 }}>
+          <div className="crumb desktop-only" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)', whiteSpace: 'nowrap', minWidth: 0 }}>
             <span className="crumb-prefix" style={{ color: 'var(--text-secondary, #68778A)' }}>Workspace / </span>
             <b style={{ color: 'var(--text-primary, #243447)', fontWeight: 700 }}>{activePageTitle}</b>
           </div>
@@ -1344,7 +1384,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
               border: '1px solid var(--border-default, #E5EAF0)',
               borderRadius: '8px',
               cursor: 'pointer',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               color: 'var(--text-secondary, #68778A)',
               boxSizing: 'border-box',
               whiteSpace: 'nowrap',
@@ -1355,7 +1395,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
               <NavigationIcon name="search" size={13} style={{ color: 'var(--text-secondary, #68778A)', flexShrink: 0 }} />
               <span className="search-text" style={{ color: 'var(--text-secondary, #68778A)' }}>Search…</span>
             </div>
-            <kbd className="search-kbd desktop-only" style={{ fontSize: '12px', fontWeight: 600, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-default, #E5EAF0)', borderRadius: '4px', padding: '2px 5px', color: 'var(--text-secondary, #68778A)', lineHeight: 1 }}>Ctrl+K</kbd>
+            <kbd className="search-kbd desktop-only" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-default, #E5EAF0)', borderRadius: '4px', padding: '2px 5px', color: 'var(--text-secondary, #68778A)', lineHeight: 1 }}>Ctrl+K</kbd>
           </button>
         </div>
 
@@ -1375,7 +1415,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     color: '#FFFFFF',
                     padding: '4px 9px',
                     borderRadius: '14px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     textDecoration: 'none',
                     whiteSpace: 'nowrap',
@@ -1407,7 +1447,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     color: '#FFFFFF',
                     padding: '4px 9px',
                     borderRadius: '14px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
@@ -1438,7 +1478,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     color: '#FFFFFF',
                     padding: '4px 9px',
                     borderRadius: '14px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
@@ -1469,7 +1509,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     color: '#FFFFFF',
                     padding: '4px 9px',
                     borderRadius: '14px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
@@ -1501,7 +1541,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   color: '#FFFFFF',
                   padding: '4px 9px',
                   borderRadius: '14px',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
@@ -1527,200 +1567,20 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
             />
           </div>
 
-          {/* Interactive Location Selector - Desktop */}
-          <div ref={locationRef} className="desktop-only" style={{ position: 'relative' }}>
-            <button
-              type="button"
-              className="top-location-btn"
-              onClick={() => {
-                const next = !showLocationModal;
-                closeAllHeaderMenus();
-                setShowLocationModal(next);
-              }}
-              title={`Operating Location: ${selectedHub || `${user.city}, ${user.country}`}. Click to switch trade hub`}
-              style={{
-                height: '32px',
-                padding: '0 8px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                background: 'var(--surface-primary, #FFFFFF)',
-                border: '1px solid var(--border-default, #E5EAF0)',
-                borderRadius: '8px',
-                color: 'var(--text-primary, #202020)',
-                fontSize: 'var(--fr8x-font-size, 13px)',
-                fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
-                fontWeight: 600,
-                cursor: 'pointer',
-                boxSizing: 'border-box',
-                whiteSpace: 'nowrap',
-                transition: 'all 0.15s ease',
-              }}
-            >
-              <MapPin size={14} style={{ color: 'var(--text-primary, #202020)', flexShrink: 0 }} />
-              <span className="country-name" style={{ maxWidth: '170px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {selectedHub ? `Hub: ${selectedHub}` : 'Select Operating Hub'}
+          {/* Device location is read from browser GPS; this is not a freight-hub selector. */}
+          <div className="top-device-location" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
+            <div className="top-location-btn" role="status" aria-live="polite" title={deviceGeoStatus === 'denied' ? 'Location permission denied' : undefined}>
+              <MapPin size={14} aria-hidden="true" />
+              <span className="country-name">
+                {deviceGeoStatus === 'locating' ? 'Detecting location…' : deviceGeoStatus === 'granted' ? deviceLocationLabel : deviceGeoStatus === 'denied' ? 'Location permission denied' : 'Location unavailable'}
               </span>
-              <ChevronDown size={12} style={{ color: 'var(--text-secondary, #666666)', flexShrink: 0 }} />
-            </button>
-
-            {showLocationModal && (
-              <>
-                <div
-                  className="dropdown-backdrop mobile-only"
-                  onClick={() => setShowLocationModal(false)}
-                  style={{
-                    position: 'fixed',
-                    inset: 0,
-                    top: '50px',
-                    backgroundColor: 'rgba(18, 18, 18, 0.35)',
-                    zIndex: 1099,
-                  }}
-                />
-                <div
-                  className="location-dropdown-menu"
-                  role="dialog"
-                  aria-label="Device Location and Active Operating Hub"
-                  style={{
-                    position: 'absolute',
-                    top: 'calc(100% + 6px)',
-                    right: 0,
-                    width: '300px',
-                    maxWidth: 'calc(100vw - 20px)',
-                    backgroundColor: 'var(--bg-surface, #FFFFFF)',
-                    border: '1px solid var(--border-default, #E5E5E5)',
-                    borderRadius: '8px',
-                    boxShadow: 'none',
-                    zIndex: 1100,
-                    overflow: 'hidden',
-                    color: 'var(--text-primary, #202020)',
-                    fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
-                    fontSize: 'var(--fr8x-font-size, 13px)',
-                    boxSizing: 'border-box',
-                  }}
-                >
-                <div style={{ padding: '10px 12px', borderBottom: '1px solid var(--border-default, #E5E5E5)', background: 'var(--bg-surface-2, #FAFAFA)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <MapPin size={14} style={{ color: 'var(--text-primary, #202020)' }} />
-                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #202020)' }}>Active Operating Hub</b>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowLocationModal(false)}
-                    className="close-red-box"
-                    aria-label="Close operating hub selector"
-                  >
-                    <X size={12} />
-                  </button>
-                </div>
-
-                {/* A. Actual Device Location (Browser Geolocation API — never spoofed) */}
-                <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--border-default, #E5E5E5)', background: 'var(--bg-surface, #FFFFFF)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                    <span style={{ color: 'var(--text-secondary, #666666)', fontWeight: 600 }}>Device Location</span>
-                    <button
-                      type="button"
-                      className="btn secondary sm"
-                      onClick={() => {
-                        if (typeof navigator === 'undefined' || !navigator.geolocation) {
-                          setDeviceGeoStatus('unavailable');
-                          setDeviceCoords(null);
-                          return;
-                        }
-                        setDeviceGeoStatus('locating');
-                        navigator.geolocation.getCurrentPosition(
-                          (pos) => {
-                            setDeviceCoords({
-                              lat: pos.coords.latitude,
-                              lng: pos.coords.longitude,
-                            });
-                            setDeviceGeoStatus('granted');
-                          },
-                          (err) => {
-                            setDeviceCoords(null);
-                            setDeviceGeoStatus(err.code === err.PERMISSION_DENIED ? 'denied' : 'unavailable');
-                          },
-                          { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
-                        );
-                      }}
-                      style={{ height: '28px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
-                    >
-                      {deviceGeoStatus === 'locating' ? 'Detecting…' : 'Detect GPS'}
-                    </button>
-                  </div>
-                  <div style={{ marginTop: '4px', color: 'var(--text-secondary, #666666)' }}>
-                    {deviceGeoStatus === 'idle' && 'Not requested. Click Detect GPS to read browser coordinates.'}
-                    {deviceGeoStatus === 'locating' && 'Requesting permission from your browser…'}
-                    {deviceGeoStatus === 'granted' && deviceCoords && (
-                      <span style={{ color: 'var(--text-primary, #202020)', fontFamily: 'var(--font-mono, monospace)' }}>
-                        {deviceCoords.lat.toFixed(4)}, {deviceCoords.lng.toFixed(4)}
-                      </span>
-                    )}
-                    {deviceGeoStatus === 'denied' && 'Location permission denied by browser settings.'}
-                    {deviceGeoStatus === 'unavailable' && 'Physical device location unavailable.'}
-                  </div>
-                </div>
-
-                {/* B. Manual Business Operating Hub (Separate from device GPS) */}
-                <div style={{ padding: '7px 12px', background: 'var(--bg-surface-2, #FAFAFA)', borderBottom: '1px solid var(--border-default, #E5E5E5)', color: 'var(--text-secondary, #666666)' }}>
-                  Selected Hub: <b style={{ color: 'var(--text-primary, #202020)' }}>{selectedHub || 'None selected'}</b>
-                </div>
-                <div style={{ maxHeight: '220px', overflowY: 'auto', padding: '4px 0' }}>
-                  {[
-                    { city: 'Gurugram', region: 'NCR Hub', country: 'India', code: 'DEL-ICD' },
-                    { city: 'Mumbai', region: 'Nhava Sheva (JNPT)', country: 'India', code: 'INNSA' },
-                    { city: 'Mundra', region: 'Kutch Gateway', country: 'India', code: 'INMUN' },
-                    { city: 'Chennai', region: 'Coromandel Hub', country: 'India', code: 'INMAA' },
-                    { city: 'Kolkata', region: 'Eastern Gateway', country: 'India', code: 'INCCU' },
-                    { city: 'Pipavav', region: 'Gujarat Maritime', country: 'India', code: 'INPAV' },
-                    { city: 'Tuticorin', region: 'V.O.C. Port', country: 'India', code: 'INTUT' },
-                    { city: 'Dubai', region: 'Jebel Ali Port', country: 'UAE', code: 'AEJEA' },
-                    { city: 'Singapore', region: 'Jurong Gateway', country: 'Singapore', code: 'SGSIN' },
-                  ].map((hub) => {
-                    const label = `${hub.city} (${hub.region}), ${hub.country}`;
-                    const isCurrent = selectedHub === label;
-                    return (
-                      <button
-                        key={hub.code}
-                        type="button"
-                        onClick={() => {
-                          setSelectedHub(label);
-                          setShowLocationModal(false);
-                          toast(`Active operating hub set to ${hub.city} [${hub.code}].`);
-                        }}
-                        style={{
-                          width: '100%',
-                          textAlign: 'left',
-                          padding: '7px 12px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          background: isCurrent ? 'var(--bg-active, #E8E8E8)' : 'var(--bg-surface, #FFFFFF)',
-                          border: 'none',
-                          borderBottom: '1px solid var(--border-subtle, #EAEAEA)',
-                          cursor: 'pointer',
-                          fontSize: 'var(--fr8x-font-size, 13px)',
-                          color: 'var(--text-primary, #202020)',
-                          transition: 'background-color 0.1s ease',
-                        }}
-                      >
-                        <div>
-                          <b style={{ color: 'var(--text-primary, #202020)', display: 'block' }}>{hub.city} · {hub.region}</b>
-                          <span style={{ color: 'var(--text-secondary, #666666)' }}>{hub.country} · Gateway {hub.code}</span>
-                        </div>
-                        {isCurrent && <Check size={14} style={{ color: 'var(--success, #166534)', flexShrink: 0 }} />}
-                      </button>
-                    );
-                  })}
-                </div>
-                <div style={{ padding: '6px 12px', borderTop: '1px solid var(--border-default, #E5E5E5)', background: 'var(--bg-surface-2, #FAFAFA)', textAlign: 'center' }}>
-                  <span style={{ color: 'var(--text-secondary, #666666)' }}>Manual business hub · separate from device GPS</span>
-                </div>
-              </div>
-              </>
+            </div>
+            {(deviceGeoStatus === 'denied' || deviceGeoStatus === 'unavailable') && (
+              <button type="button" className="btn secondary sm" onClick={detectDeviceLocation} aria-label="Retry device location detection" title={deviceGeoError || 'Retry location detection'}>
+                Retry
+              </button>
             )}
           </div>
-
           {/* Currency Converter - Desktop */}
           <div ref={currencyRef} className="desktop-only" style={{ position: 'relative' }}>
             <button
@@ -1741,7 +1601,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                 border: '1px solid var(--border-default, #E5EAF0)',
                 borderRadius: '8px',
                 color: 'var(--text-primary, #243447)',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontFamily: 'var(--font-family-primary)',
                 fontWeight: 600,
                 cursor: 'pointer',
@@ -1785,7 +1645,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     overflow: 'hidden',
                     color: 'var(--text-primary, #243447)',
                     fontFamily: 'var(--font-family-primary)',
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     boxSizing: 'border-box',
                   }}
                 >
@@ -1800,16 +1660,16 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   {/* Live Feed Status Bar & Sync Control */}
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', background: 'var(--surface-elevated, #F8FAFC)', padding: '6px 10px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5EAF0)', gap: '8px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, flex: 1, overflow: 'hidden' }}>
-                      <span className="badge green" style={{ fontSize: '10px', fontWeight: 700, padding: '2px 6px', whiteSpace: 'nowrap', flexShrink: 0 }}>
+                      <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, padding: '2px 6px', whiteSpace: 'nowrap', flexShrink: 0 }}>
                         🟢 {isLiveRates ? 'LIVE FEED' : 'FOREX SYNCED'}
                       </span>
-                      <span style={{ fontSize: '10.5px', color: 'var(--text-secondary, #68778A)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lastUpdatedTime}</span>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{lastUpdatedTime}</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => refreshLiveRates()}
                       style={{
-                        fontSize: '10.5px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         color: 'var(--accent-primary, #1769AA)',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -1831,10 +1691,10 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   {/* Curated Quick Workspace Currency Shortcuts */}
                   <div style={{ marginBottom: '10px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
-                      <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: '11px', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.03em' }}>
+                      <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.03em' }}>
                         Workspace Currency
                       </small>
-                      <span style={{ fontSize: '10.5px', color: 'var(--accent-primary, #1769AA)', fontWeight: 700 }}>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #1769AA)', fontWeight: 700 }}>
                         Active: {currentCurrency}
                       </span>
                     </div>
@@ -1849,7 +1709,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                             title={`Set workspace active currency to ${code}`}
                             style={{
                               padding: '5px 0',
-                              fontSize: '11px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: isCur ? 800 : 600,
                               borderRadius: '6px',
                               border: isCur ? '1px solid var(--accent-primary, #1769AA)' : '1px solid var(--border-default, #E5EAF0)',
@@ -1877,7 +1737,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           onClick={() => setCalcSourceAmount(amt)}
                           style={{
                             padding: '2px 7px',
-                            fontSize: '11px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: calcSourceAmount === amt ? 700 : 500,
                             borderRadius: '4px',
                             border: calcSourceAmount === amt ? '1px solid var(--accent-primary, #1769AA)' : '1px solid var(--border-default, #E5EAF0)',
@@ -1894,7 +1754,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
 
                     <div className="calc-row">
                       <div>
-                        <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary, #243447)', display: 'block', marginBottom: '3px' }}>Amount</label>
+                        <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #243447)', display: 'block', marginBottom: '3px' }}>Amount</label>
                         <input
                           type="number"
                           value={calcSourceAmount}
@@ -1904,7 +1764,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                             boxSizing: 'border-box',
                             padding: '6px 10px',
                             height: '34px',
-                            fontSize: '11px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 600,
                             borderRadius: '6px',
                             border: '1px solid var(--border-default, #E5EAF0)',
@@ -1914,7 +1774,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                         />
                       </div>
                       <div>
-                        <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary, #243447)', display: 'block', marginBottom: '3px' }}>From</label>
+                        <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #243447)', display: 'block', marginBottom: '3px' }}>From</label>
                         <SearchableDropdown
                           options={Object.entries(availableCurrencies).map(([c, info]) => ({
                             value: c,
@@ -1939,7 +1799,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                         }}
                         className="btn secondary sm"
                         title="Swap currencies"
-                        style={{ padding: '3px 12px', fontSize: '11px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                        style={{ padding: '3px 12px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                       >
                         <ArrowRightLeft size={11} /> Swap
                       </button>
@@ -1947,7 +1807,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
 
                     <div className="calc-row">
                       <div>
-                        <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary, #243447)', display: 'block', marginBottom: '3px' }}>Converted Amount</label>
+                        <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #243447)', display: 'block', marginBottom: '3px' }}>Converted Amount</label>
                         <div
                           style={{
                             width: '100%',
@@ -1961,7 +1821,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                             borderRadius: '6px',
                             fontWeight: 800,
                             color: 'var(--text-primary, #243447)',
-                            fontSize: '11px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             whiteSpace: 'nowrap',
@@ -1971,7 +1831,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                         </div>
                       </div>
                       <div>
-                        <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary, #243447)', display: 'block', marginBottom: '3px' }}>To</label>
+                        <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #243447)', display: 'block', marginBottom: '3px' }}>To</label>
                         <SearchableDropdown
                           options={Object.entries(availableCurrencies).map(([c, info]) => ({
                             value: c,
@@ -1988,18 +1848,18 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
 
                     {/* Live Reciprocal & Calculation Options */}
                     <div style={{ background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', padding: '6px 8px', marginTop: '8px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', color: 'var(--text-primary, #243447)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>
                         <span>Direct: <b>1 {calcSourceCurrency} = {directRate.toFixed(4)} {calcTargetCurrency}</b></span>
                         <span>Inverse: <b>1 {calcTargetCurrency} = {(1 / (directRate || 1)).toFixed(4)} {calcSourceCurrency}</b></span>
                       </div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px', paddingTop: '4px', borderTop: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                        <span style={{ fontSize: '11px', color: 'var(--text-secondary, #68778A)' }}>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)' }}>
                           Live Forex Rate · Real-time Interbank Feed
                         </span>
                         <button
                           type="button"
                           onClick={() => refreshLiveRates()}
-                          style={{ fontSize: '11px', color: 'var(--accent-primary, #1769AA)', textDecoration: 'underline', cursor: 'pointer', background: 'none', border: 'none', padding: 0 }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #1769AA)', textDecoration: 'underline', cursor: 'pointer', background: 'none', border: 'none', padding: 0 }}
                         >
                           Sync Now
                         </button>
@@ -2051,7 +1911,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   borderRadius: '999px',
                   background: '#1769AA',
                   color: '#FFFFFF',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -2112,7 +1972,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     borderRadius: '8px',
                     background: '#C0392B',
                     color: '#ffffff',
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 800,
                     display: 'flex',
                     alignItems: 'center',
@@ -2160,7 +2020,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   overflow: 'hidden',
                   color: 'var(--text-primary, #243447)',
                   fontFamily: 'var(--font-family-primary)',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   boxSizing: 'border-box',
                 }}
               >
@@ -2176,13 +2036,13 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <b style={{ fontSize: '13px', color: 'var(--text-primary, #243447)' }}>Notifications</b>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>Notifications</b>
                     <span
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '4px',
-                        fontSize: '10px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         color: '#16834A',
                         background: 'var(--surface-primary, #FFFFFF)',
                         border: '1px solid var(--border-subtle, #E5E7EB)',
@@ -2221,7 +2081,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '3px',
-                        fontSize: '11px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         color: 'var(--accent-primary, #1769AA)',
                         fontWeight: 600,
                         background: 'var(--surface-primary, #FFFFFF)',
@@ -2235,13 +2095,13 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                       {isSyncingNotifs ? 'Syncing…' : 'Sync'}
                     </button>
                     {unreadCount > 0 && (
-                      <span className="badge blue" style={{ fontSize: '11px', background: 'var(--accent-primary, #1769AA)', color: '#FFFFFF', borderColor: 'var(--accent-primary, #1769AA)' }}>{unreadCount} Unread</span>
+                      <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--accent-primary, #1769AA)', color: '#FFFFFF', borderColor: 'var(--accent-primary, #1769AA)' }}>{unreadCount} Unread</span>
                     )}
                     {unreadCount > 0 && (
                       <button
                         onClick={() => markAllNotificationsRead()}
                         title="Mark all as read"
-                        style={{ display: 'flex', alignItems: 'center', gap: '3px', fontSize: '11px', color: 'var(--accent-primary, #1769AA)', fontWeight: 600, background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '4px', padding: '2px 6px', cursor: 'pointer' }}
+                        style={{ display: 'flex', alignItems: 'center', gap: '3px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #1769AA)', fontWeight: 600, background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '4px', padding: '2px 6px', cursor: 'pointer' }}
                       >
                         <CheckCheck size={12} /> All Read
                       </button>
@@ -2250,7 +2110,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                       <button
                         onClick={() => clearAllNotifications()}
                         title="Clear all notifications"
-                        style={{ display: 'flex', alignItems: 'center', gap: '3px', fontSize: '11px', color: 'var(--text-secondary, #68778A)', fontWeight: 600, background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '4px', padding: '2px 6px', cursor: 'pointer' }}
+                        style={{ display: 'flex', alignItems: 'center', gap: '3px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)', fontWeight: 600, background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '4px', padding: '2px 6px', cursor: 'pointer' }}
                       >
                         <Trash2 size={12} /> Clear All
                       </button>
@@ -2295,7 +2155,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                       background: selectedNotifCategory === null ? 'var(--accent-primary, #1769AA)' : 'var(--surface-elevated, #F8FAFC)',
                       color: selectedNotifCategory === null ? '#FFFFFF' : 'var(--text-primary, #243447)',
                       border: selectedNotifCategory === null ? '1px solid var(--accent-primary, #1769AA)' : '1px solid var(--border-default, #E5EAF0)',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: selectedNotifCategory === null ? 700 : 600,
                       cursor: 'pointer',
                       lineHeight: 1,
@@ -2326,7 +2186,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           background: isSelected ? 'var(--accent-primary, #1769AA)' : 'var(--surface-elevated, #F8FAFC)',
                           color: isSelected ? '#FFFFFF' : 'var(--text-primary, #243447)',
                           border: isSelected ? '1px solid var(--accent-primary, #1769AA)' : '1px solid var(--border-default, #E5EAF0)',
-                          fontSize: '11px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           fontWeight: isSelected ? 700 : 600,
                           cursor: 'pointer',
                           lineHeight: 1,
@@ -2346,7 +2206,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                         {count > 0 && (
                           <span
                             style={{
-                              fontSize: '9.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 800,
                               background: isSelected ? '#FFFFFF' : 'var(--accent-primary, #1769AA)',
                               color: isSelected ? 'var(--accent-primary, #1769AA)' : '#FFFFFF',
@@ -2376,10 +2236,10 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                       return (
                         <div style={{ padding: '36px 16px', textAlign: 'center', color: 'var(--text-secondary, #68778A)', background: 'var(--surface-primary, #FFFFFF)' }}>
                           <Bell size={24} color="var(--text-secondary, #68778A)" style={{ margin: '0 auto 8px', display: 'block' }} />
-                          <b style={{ color: 'var(--text-primary, #243447)', fontSize: '13px', display: 'block', marginBottom: '2px' }}>
+                          <b style={{ color: 'var(--text-primary, #243447)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginBottom: '2px' }}>
                             {selectedNotifCategory ? `No ${selectedNotifCategory} notifications` : 'No notifications yet'}
                           </b>
-                          <span style={{ fontSize: '12px', color: 'var(--text-secondary, #68778A)' }}>
+                          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)' }}>
                             You&apos;re completely up to date with tenders, rates, and messages.
                           </span>
                         </div>
@@ -2398,15 +2258,15 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                             {categoryMap[n.category]?.icon}
                           </span>
                           <div style={{ flex: 1, minWidth: 0 }}>
-                            <b style={{ fontSize: '12px', display: 'block', color: 'var(--text-primary, #243447)' }}>{n.title}</b>
-                            <p style={{ fontSize: '11px', color: 'var(--text-secondary, #68778A)', margin: '2px 0 0', lineHeight: '1.4' }}>{n.desc}</p>
+                            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', color: 'var(--text-primary, #243447)' }}>{n.title}</b>
+                            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)', margin: '2px 0 0', lineHeight: '1.4' }}>{n.desc}</p>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px' }}>
-                              <small style={{ fontSize: '11px', color: 'var(--text-secondary, #68778A)' }}>{n.time}</small>
+                              <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)' }}>{n.time}</small>
                               {n.actionLabel && n.targetUrl && (
                                 <Link
                                   href={n.targetUrl.startsWith('/connections') ? n.targetUrl.replace('/connections', '/network') : n.targetUrl.startsWith('/people') ? n.targetUrl.replace('/people', '/network') : n.targetUrl}
                                   className="badge blue"
-                                  style={{ fontSize: '11px', background: 'var(--accent-primary, #1769AA)', color: '#FFFFFF', borderColor: 'var(--accent-primary, #1769AA)' }}
+                                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--accent-primary, #1769AA)', color: '#FFFFFF', borderColor: 'var(--accent-primary, #1769AA)' }}
                                   onClick={() => setShowNotifications(false)}
                                 >
                                   {n.actionLabel}
@@ -2437,7 +2297,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                   <Link
                     href="/notifications"
                     onClick={() => setShowNotifications(false)}
-                    style={{ fontSize: '12px', color: 'var(--accent-primary, #1769AA)', fontWeight: 700, textDecoration: 'none' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #1769AA)', fontWeight: 700, textDecoration: 'none' }}
                   >
                     Open Notification Center →
                   </Link>
@@ -2473,7 +2333,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
               }}
             >
               <UserAvatar user={user} size={20} />
-              <span className="user-name-text desktop-only" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #243447)' }}>
+              <span className="user-name-text desktop-only" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #243447)' }}>
                 {user?.displayName || `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || user?.email || 'User'}
               </span>
               {user?.hasGoldenTick && <GoldenTick className="desktop-only" size={12} />}
@@ -2510,7 +2370,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     overflow: 'hidden',
                     color: 'var(--text-primary, #243447)',
                     fontFamily: "var(--font-family-primary)",
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: 0,
                     boxSizing: 'border-box',
                   }}
@@ -2519,16 +2379,16 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     <div style={{ display: 'flex', gap: '10px', alignItems: 'center', minWidth: 0, flex: 1 }}>
                       <UserAvatar user={user} size={36} />
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <b style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--text-primary, #243447)' }}>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '5px', color: 'var(--text-primary, #243447)' }}>
                           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                             {user?.displayName || `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || user?.email || 'User'}
                           </span>
                           {user?.hasGoldenTick && <GoldenTick size={12} />}
                         </b>
-                        <small style={{ fontSize: '11px', color: 'var(--text-secondary, #68778A)', display: 'block', fontWeight: 600, marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)', display: 'block', fontWeight: 600, marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {user.designation}
                         </small>
-                        <small style={{ fontSize: '11px', color: 'var(--text-secondary, #68778A)', display: 'flex', alignItems: 'center', gap: '5px', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)', display: 'flex', alignItems: 'center', gap: '5px', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {user?.companyLogoUrl ? (
                             <img
                               src={user.companyLogoUrl}
@@ -2544,7 +2404,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           <span
                             className="user-plan-badge"
                             style={{
-                              fontSize: '10px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 800,
                               background: 'var(--surface-primary, #FFFFFF)',
                               color: '#075B5B',
@@ -2561,7 +2421,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           </span>
                           <span
                             style={{
-                              fontSize: '10px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 700,
                               background: 'rgba(21, 128, 61, 0.1)',
                               color: '#15803D',
@@ -2595,7 +2455,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     href="/profile"
                     onClick={() => setShowUserDropdown(false)}
                     className="user-switch-item"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: '12px', color: 'var(--text-primary, #243447)', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent' }}
                   >
                     <UserIcon size={14} style={{ color: 'var(--accent-primary, #1769AA)' }} />
                     <span>Freight Passport & Profile</span>
@@ -2605,7 +2465,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     href="/profile"
                     onClick={() => setShowUserDropdown(false)}
                     className="user-switch-item"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: '12px', color: 'var(--text-primary, #243447)', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent' }}
                   >
                     <ShieldCheck size={14} style={{ color: '#16834A' }} />
                     <span>KYC & Accreditations</span>
@@ -2615,7 +2475,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     href="/dashboard"
                     onClick={() => setShowUserDropdown(false)}
                     className="user-switch-item"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: '12px', color: 'var(--text-primary, #243447)', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent' }}
                   >
                     <Settings size={14} style={{ color: 'var(--text-secondary, #68778A)' }} />
                     <span>Workspace Preferences</span>
@@ -2628,7 +2488,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                       setShowSupportCentre(true);
                     }}
                     className="user-switch-item"
-                    style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: '12px', color: 'var(--text-primary, #243447)', textAlign: 'left', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent', background: 'transparent', cursor: 'pointer' }}
+                    style={{ width: '100%', display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', textAlign: 'left', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent', background: 'transparent', cursor: 'pointer' }}
                   >
                     <MessageCircle size={14} style={{ color: 'var(--accent-primary, #1769AA)' }} />
                     <span>Online Complaint &amp; Suggestion</span>
@@ -2643,7 +2503,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                       logout();
                     }}
                     className="user-switch-item"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: '12px', color: '#DC2626', textDecoration: 'none', borderRadius: '4px', fontWeight: 600 }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#DC2626', textDecoration: 'none', borderRadius: '4px', fontWeight: 600 }}
                   >
                     <LogOut size={14} />
                     <span>Sign Out</span>

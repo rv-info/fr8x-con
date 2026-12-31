@@ -99,7 +99,7 @@ export default function GodfatherCommandCentrePage() {
       label: 'ACTIVITY ID',
       width: '120px',
       sortable: true,
-      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#475569' }}>{String(r.id || '').slice(0, 12)}</span>,
+      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)', color: '#475569' }}>{String(r.id || '').slice(0, 12)}</span>,
     },
     {
       key: 'created_at',
@@ -107,14 +107,14 @@ export default function GodfatherCommandCentrePage() {
       sortable: true,
       sortValue: (r) => new Date(r.created_at || 0).getTime(),
       exportValue: (r) => r.created_at || '',
-      render: (r) => <span style={{ fontSize: '11.5px', whiteSpace: 'nowrap' }}>{formatEnterpriseDate(r.created_at)}</span>,
+      render: (r) => <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', whiteSpace: 'nowrap' }}>{formatEnterpriseDate(r.created_at)}</span>,
     },
     {
       key: 'action',
       label: 'ACTIVITY TYPE',
       sortable: true,
       render: (r) => (
-        <span className="gf-badge gf-badge-blue" style={{ fontFamily: 'monospace', fontSize: '10.5px' }}>
+        <span className="gf-badge gf-badge-blue" style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>
           {r.action || 'EVENT'}
         </span>
       ),
@@ -129,14 +129,14 @@ export default function GodfatherCommandCentrePage() {
       key: 'target_id',
       label: 'RECORD REF',
       sortable: true,
-      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{r.target_id || r.entity_id || '—'}</span>,
+      render: (r) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>{r.target_id || r.entity_id || '—'}</span>,
     },
     {
       key: 'actor',
       label: 'ADMIN / ACTOR',
       exportValue: (r) => r.new_data?.email || r.new_data?.deletedBy || r.new_data?.updatedBy || r.actor_uid || 'System',
       render: (r) => (
-        <span style={{ fontSize: '11.5px', color: '#334155' }}>
+        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#334155' }}>
           {r.new_data?.email || r.new_data?.deletedBy || r.new_data?.updatedBy || r.actor_uid || 'System'}
         </span>
       ),
@@ -178,7 +178,7 @@ export default function GodfatherCommandCentrePage() {
       key: 'plan',
       label: 'PLAN',
       sortable: true,
-      render: (u) => <span style={{ textTransform: 'uppercase', fontWeight: 700, fontSize: '11px' }}>{u.plan || 'trial'}</span>,
+      render: (u) => <span style={{ textTransform: 'uppercase', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}>{u.plan || 'trial'}</span>,
     },
     {
       key: 'isVerified',
@@ -202,7 +202,7 @@ export default function GodfatherCommandCentrePage() {
       render: (c) => (
         <div>
           <div style={{ fontWeight: 700 }}>{c.legalName || c.name}</div>
-          <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'monospace' }}>{c.companyId || c.id}</div>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontFamily: 'monospace' }}>{c.companyId || c.id}</div>
         </div>
       ),
     },
@@ -216,7 +216,7 @@ export default function GodfatherCommandCentrePage() {
       key: 'gstn',
       label: 'GSTIN / TAX ID',
       sortable: true,
-      render: (c) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{c.gstn || c.gstin || '—'}</span>,
+      render: (c) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>{c.gstn || c.gstin || '—'}</span>,
     },
     {
       key: 'status',
@@ -236,7 +236,7 @@ export default function GodfatherCommandCentrePage() {
       key: 'order_id',
       label: 'ORDER ID',
       sortable: true,
-      render: (tx) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{tx.order_id}</span>,
+      render: (tx) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>{tx.order_id}</span>,
     },
     {
       key: 'user_email',
@@ -312,36 +312,36 @@ export default function GodfatherCommandCentrePage() {
       {/* Compact Real-Data KPI Strip */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(155px, 1fr))', gap: '10px' }}>
         <Link href="/godfather/operations/users" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
-          <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>REGISTERED USERS</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{users.length}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>REGISTERED USERS</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{users.length}</div>
         </Link>
         <Link href="/godfather/operations/companies" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
-          <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>COMPANIES</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{companies.length}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>COMPANIES</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{companies.length}</div>
         </Link>
         <Link href="/godfather/payments" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
-          <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>VERIFIED REVENUE</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: '#0F4C81', marginTop: '4px' }}>{formatEnterpriseINR(paidRevenueINR)}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>VERIFIED REVENUE</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#0F4C81', marginTop: '4px' }}>{formatEnterpriseINR(paidRevenueINR)}</div>
         </Link>
         <Link href="/godfather/payments" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
-          <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>PENDING PAYMENTS</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: pendingPaymentsCount > 0 ? '#D97706' : '#16A34A', marginTop: '4px' }}>{pendingPaymentsCount}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>PENDING PAYMENTS</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: pendingPaymentsCount > 0 ? '#D97706' : '#16A34A', marginTop: '4px' }}>{pendingPaymentsCount}</div>
         </Link>
         <Link href="/godfather/operations/auctions" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
-          <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>AUCTIONS</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{auctions.length}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>AUCTIONS</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{auctions.length}</div>
         </Link>
         <Link href="/godfather/support" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
-          <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>SUPPORT CASES</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{openReportsCount}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>SUPPORT CASES</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{openReportsCount}</div>
         </Link>
         <Link href="/godfather/security/events" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
-          <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>SECURITY EVENTS</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{securityStats.securityEventsCount}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>SECURITY EVENTS</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{securityStats.securityEventsCount}</div>
         </Link>
         <Link href="/godfather/platform/audit" className="gf-card" style={{ padding: '12px 14px', textDecoration: 'none', color: 'inherit' }}>
-          <small style={{ fontSize: '10px', color: '#64748B', fontWeight: 700 }}>AUDIT ENTRIES</small>
-          <div style={{ fontSize: '20px', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{dbAuditTotal}</div>
+          <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B', fontWeight: 700 }}>AUDIT ENTRIES</small>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '4px', color: '#0F172A' }}>{dbAuditTotal}</div>
         </Link>
       </div>
 
@@ -388,7 +388,7 @@ export default function GodfatherCommandCentrePage() {
           error={auditError}
           emptyMessage="No audit events have been recorded yet."
           renderExpandedRow={(r) => (
-            <pre style={{ margin: 0, fontSize: '11px', fontFamily: 'monospace', color: '#1E293B', whiteSpace: 'pre-wrap' }}>
+            <pre style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontFamily: 'monospace', color: '#1E293B', whiteSpace: 'pre-wrap' }}>
               {JSON.stringify(r.new_data || r, null, 2)}
             </pre>
           )}
@@ -406,7 +406,7 @@ export default function GodfatherCommandCentrePage() {
           exportFilename="FR8X_Users_Summary"
           storageKey="gf_cmd_users"
           renderRowActions={() => (
-            <Link href="/godfather/operations/users" className="gf-btn gf-btn-secondary" style={{ fontSize: '11px', padding: '4px 8px' }}>
+            <Link href="/godfather/operations/users" className="gf-btn gf-btn-secondary" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px' }}>
               Manage →
             </Link>
           )}
@@ -424,7 +424,7 @@ export default function GodfatherCommandCentrePage() {
           exportFilename="FR8X_Companies_Summary"
           storageKey="gf_cmd_companies"
           renderRowActions={() => (
-            <Link href="/godfather/operations/companies" className="gf-btn gf-btn-secondary" style={{ fontSize: '11px', padding: '4px 8px' }}>
+            <Link href="/godfather/operations/companies" className="gf-btn gf-btn-secondary" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px' }}>
               Manage →
             </Link>
           )}
@@ -443,7 +443,7 @@ export default function GodfatherCommandCentrePage() {
           storageKey="gf_cmd_tx"
           loading={loading}
           renderRowActions={() => (
-            <Link href="/godfather/payments" className="gf-btn gf-btn-secondary" style={{ fontSize: '11px', padding: '4px 8px' }}>
+            <Link href="/godfather/payments" className="gf-btn gf-btn-secondary" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px' }}>
               Reconcile →
             </Link>
           )}

@@ -527,8 +527,8 @@ export default function BidRoomPage() {
       <div style={{ maxWidth: '720px', margin: '60px auto', padding: '0 16px' }}>
         <div className="card" style={{ padding: '56px 24px', textAlign: 'center', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '12px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
           <AlertTriangle size={44} style={{ color: '#eab308', margin: '0 auto 14px' }} />
-          <h2 style={{ margin: '0 0 8px', fontSize: '18px', color: 'var(--ink)' }}>Reverse Auction Not Found</h2>
-          <p style={{ margin: '0 0 20px', fontSize: '13px', color: 'var(--mut)' }}>
+          <h2 style={{ margin: '0 0 8px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>Reverse Auction Not Found</h2>
+          <p style={{ margin: '0 0 20px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
             The requested auction ID does not exist or has been removed from active records.
           </p>
           <Link href="/auctions" className="btn primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
@@ -547,18 +547,18 @@ export default function BidRoomPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <h1 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: 0, color: 'var(--ink)' }}>
               <span>{auction.id}</span>
-              <span style={{ fontSize: '15px', color: 'var(--mut)', fontWeight: 600 }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 600 }}>
                 · {auction.title}
               </span>
             </h1>
-            <span className="badge green" style={{ fontSize: '10.5px', fontWeight: 700 }}>
+            <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
               <Activity size={11} /> LIVE BIDDING ACTIVE
             </span>
-            <span className="badge blue" style={{ fontSize: '10.5px', fontWeight: 700 }}>
+            <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
               FR8X Reverse Auction Protocol
             </span>
           </div>
-          <p style={{ marginTop: '4px', color: 'var(--mut)', fontSize: '12.5px' }}>
+          <p style={{ marginTop: '4px', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             Enterprise Reverse Auction Bid Room · Dynamic Decrement Sourcing with Itemized Cost Matrix.
           </p>
         </div>
@@ -593,23 +593,23 @@ export default function BidRoomPage() {
         <div style={{ display: 'flex', gap: '20px', alignItems: 'center', flexWrap: 'wrap' }}>
           {/* Countdown Clock */}
           <div style={{ borderRight: '1px solid rgba(255, 255, 255, 0.15)', paddingRight: '20px' }}>
-            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <Clock size={11} color="#38bdf8" /> Time Remaining in Event
             </small>
-            <div style={{ fontSize: '24px', fontWeight: 800, fontFamily: 'var(--font-mono)', color: '#38bdf8', marginTop: '2px' }}>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, fontFamily: 'var(--font-mono)', color: '#38bdf8', marginTop: '2px' }}>
               {formatCountdown(timeLeftSeconds)}
             </div>
           </div>
 
           {/* Sourcing Parameters */}
           <div>
-            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10px', fontWeight: 700, textTransform: 'uppercase' }}>
+            <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, textTransform: 'uppercase' }}>
               Procurement Category & Buyer
             </small>
-            <div style={{ fontSize: '14px', fontWeight: 700, marginTop: '2px' }}>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, marginTop: '2px' }}>
               {auction.creatorCompany} · {auction.shipment.shipmentType} Ocean Sourcing
             </div>
-            <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '2px' }}>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#cbd5e1', marginTop: '2px' }}>
               POR/POL: <b>{auction.shipment.por || auction.shipment.pol}</b> → POD: <b>{auction.shipment.pod}</b> · Ready: {auction.shipment.cargoReadyDate}
             </div>
           </div>
@@ -619,7 +619,7 @@ export default function BidRoomPage() {
         <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
           <div style={{ textAlign: 'right' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '5px' }}>
-              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
+              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', letterSpacing: '0.4px' }}>
                 {showCompetitionCeiling ? 'COMPETITION CEILING (REVERSE AUCTION)' : 'COMPETITION CEILING'}
               </small>
               <button
@@ -629,7 +629,7 @@ export default function BidRoomPage() {
                   background: 'none',
                   border: 'none',
                   color: showCompetitionCeiling ? '#38bdf8' : '#94a3b8',
-                  fontSize: '9.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   cursor: 'pointer',
                   padding: '1px 3px',
@@ -641,24 +641,24 @@ export default function BidRoomPage() {
               </button>
             </div>
             {showCompetitionCeiling ? (
-              <div style={{ fontSize: '18px', fontWeight: 800, color: '#fbbf24' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#fbbf24' }}>
                 ${ceiling.toFixed(2)} USD
               </div>
             ) : (
-              <div style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', marginTop: '3px', background: 'rgba(255,255,255,0.08)', padding: '2px 8px', borderRadius: '4px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', marginTop: '3px', background: 'rgba(255,255,255,0.08)', padding: '2px 8px', borderRadius: '4px' }}>
                 Blind Sourcing (Masked)
               </div>
             )}
           </div>
           <div style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '6px 10px', borderRadius: '8px', textAlign: 'center' }}>
-            <small style={{ color: '#38bdf8', fontSize: '9px', fontWeight: 800, display: 'block' }}>DYNAMIC OVERTIME</small>
-            <span style={{ fontSize: '10.5px', color: '#ffffff', fontWeight: 600 }}>+3m auto-extension active</span>
+            <small style={{ color: '#38bdf8', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, display: 'block' }}>DYNAMIC OVERTIME</small>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#ffffff', fontWeight: 600 }}>+3m auto-extension active</span>
           </div>
           <div style={{ background: isLiveConnected ? 'rgba(22, 163, 74, 0.18)' : 'rgba(255, 255, 255, 0.1)', border: `1px solid ${isLiveConnected ? '#16a34a' : 'rgba(255, 255, 255, 0.2)'}`, padding: '6px 10px', borderRadius: '8px', textAlign: 'center' }}>
-            <small style={{ color: isLiveConnected ? '#4ade80' : '#38bdf8', fontSize: '9px', fontWeight: 800, display: 'block' }}>
+            <small style={{ color: isLiveConnected ? '#4ade80' : '#38bdf8', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, display: 'block' }}>
               {isLiveConnected ? '⚡ LIVE REALTIME' : 'SOCKET SYNC'}
             </small>
-            <span style={{ fontSize: '10.5px', color: '#ffffff', fontWeight: 600 }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#ffffff', fontWeight: 600 }}>
               {realtimeLatency ? `${realtimeLatency}ms latency` : 'Sub-100ms push'}
             </span>
           </div>
@@ -704,16 +704,16 @@ export default function BidRoomPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {/* Top Title Bar */}
           <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', alignItems: 'center', background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', padding: '6px 10px' }}>
-            <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>AUCTION TITLE</span>
-            <input className="input" readOnly value={auction.title} style={{ height: '30px', fontSize: '12.5px', background: 'var(--surface-primary, #FFFFFF)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }} />
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>AUCTION TITLE</span>
+            <input className="input" readOnly value={auction.title} style={{ height: '30px', fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-primary, #FFFFFF)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }} />
           </div>
 
           {/* Top 5 Information Blocks */}
           <div className="bidding-info-blocks">
             {/* Box 1: AUCTION DETAILS */}
             <div style={{ border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden' }}>
-              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: '10px', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>AUCTION DETAILS</div>
-              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}>
+              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>AUCTION DETAILS</div>
+              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>AUCTION ID</span><b>{auction.id} 🔒</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>RFQ / QUERY ID</span><b>{auction.rfqId}</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>AUCTION TYPE</span><b>{auction.auctionType}</b></div>
@@ -729,8 +729,8 @@ export default function BidRoomPage() {
 
             {/* Box 2: SHIPMENT DETAILS */}
             <div style={{ border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden' }}>
-              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: '10px', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>SHIPMENT DETAILS</div>
-              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}>
+              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>SHIPMENT DETAILS</div>
+              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>POR</span><b>{auction.shipment.por || auction.shipment.pol}</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>POL</span><b>{auction.shipment.pol}</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>POD</span><b>{auction.shipment.pod}</b></div>
@@ -746,8 +746,8 @@ export default function BidRoomPage() {
 
             {/* Box 3: CARGO DETAILS */}
             <div style={{ border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden' }}>
-              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: '10px', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>CARGO DETAILS</div>
-              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}>
+              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>CARGO DETAILS</div>
+              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>COMMODITY</span><b>{auction.shipment.commodity}</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>HS CODE</span><b>{auction.shipment.hsCode}</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>CARGO TYPE</span><b>General</b></div>
@@ -761,8 +761,8 @@ export default function BidRoomPage() {
 
             {/* Box 4: ROUTING REQUIREMENT */}
             <div style={{ border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden' }}>
-              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: '10px', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>BUYER ROUTING TARGET</div>
-              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}>
+              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>BUYER ROUTING TARGET</div>
+              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>TARGET CARRIER</span><b>Tier-1 Lines</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>ROUTING</span><b>Direct Preferred</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>MAX TRANSIT</span><b>≤ 30 Days</b></div>
@@ -772,8 +772,8 @@ export default function BidRoomPage() {
 
             {/* Box 5: FREE TIME REQUIREMENT */}
             <div style={{ border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden' }}>
-              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: '10px', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>FREE TIME SPECIFICATION</div>
-              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}>
+              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, padding: '5px 6px', textAlign: 'center', letterSpacing: '0.5px' }}>FREE TIME SPECIFICATION</div>
+              <div style={{ padding: '8px', display: 'flex', flexDirection: 'column', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>ORIGIN FREE</span><b>14 DAYS COMBINED</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>DEST. FREE</span><b>21 DAYS COMBINED</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>DEMURRAGE CAP</span><b>$75/day after free</b></div>
@@ -800,10 +800,10 @@ export default function BidRoomPage() {
               >
                 <ShieldCheck size={22} color="var(--accent-primary, #006B68)" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <div>
-                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '13px', display: 'block', marginBottom: '2px' }}>
+                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginBottom: '2px' }}>
                     AUCTION OWNER TENDER MANAGEMENT CONSOLE
                   </b>
-                  <p style={{ margin: 0, color: 'var(--text-secondary, #64748B)', fontSize: '12px', lineHeight: 1.45 }}>
+                  <p style={{ margin: 0, color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.45 }}>
                     You published this reverse auction on behalf of <b>{auction.creatorCompany || user?.company || 'Your Organization'}</b>. Under reverse-auction anti-collusion integrity rules, the auction creator and owning company members are strictly prohibited from submitting competing bids against their own auction. Use this console to evaluate incoming competitive offers from verified freight forwarders and award the tender.
                   </p>
                 </div>
@@ -812,34 +812,34 @@ export default function BidRoomPage() {
               {/* Owner Realtime Metric Cards */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
                 <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '12px 14px' }}>
-                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase' }}>INVITED BIDDERS</small>
-                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '18px', display: 'block', marginTop: '2px' }}>
+                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, textTransform: 'uppercase' }}>INVITED BIDDERS</small>
+                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginTop: '2px' }}>
                     {isGeneralBidding ? 'Open Network' : `${selectedBiddersList.length} Selected`}
                   </b>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10.5px' }}>{isGeneralBidding ? 'All verified freight forwarders' : 'Restricted invitation manifest'}</span>
+                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{isGeneralBidding ? 'All verified freight forwarders' : 'Restricted invitation manifest'}</span>
                 </div>
                 <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '12px 14px' }}>
-                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase' }}>ACTIVE PARTICIPATING BIDDERS</small>
-                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '18px', display: 'block', marginTop: '2px' }}>
+                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, textTransform: 'uppercase' }}>ACTIVE PARTICIPATING BIDDERS</small>
+                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginTop: '2px' }}>
                     {new Set(currentBids.map((b) => b.bidderCompany || b.bidderUid)).size} Forwarders
                   </b>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10.5px' }}>Submitted at least one competitive offer</span>
+                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>Submitted at least one competitive offer</span>
                 </div>
                 <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '12px 14px' }}>
-                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase' }}>TOTAL BIDS RECEIVED</small>
-                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '18px', display: 'block', marginTop: '2px' }}>
+                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, textTransform: 'uppercase' }}>TOTAL BIDS RECEIVED</small>
+                  <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginTop: '2px' }}>
                     {currentBids.length} Offers
                   </b>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10.5px' }}>Cryptographically signed audit entries</span>
+                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>Cryptographically signed audit entries</span>
                 </div>
                 <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '12px 14px' }}>
-                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10.5px', fontWeight: 700, textTransform: 'uppercase' }}>LEADING L1 TENDER OFFER</small>
-                  <b style={{ color: currentBids.length > 0 ? '#16A34A' : 'var(--text-secondary, #64748B)', fontSize: '18px', display: 'block', marginTop: '2px' }}>
+                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, textTransform: 'uppercase' }}>LEADING L1 TENDER OFFER</small>
+                  <b style={{ color: currentBids.length > 0 ? '#16A34A' : 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginTop: '2px' }}>
                     {currentBids.length > 0
                       ? `$${Math.min(...currentBids.map((b) => Number(b.grandTotalUSD || 0))).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`
                       : 'Awaiting First Bid'}
                   </b>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10.5px' }}>Lowest evaluated price across network</span>
+                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>Lowest evaluated price across network</span>
                 </div>
               </div>
 
@@ -857,11 +857,11 @@ export default function BidRoomPage() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Gavel size={15} />
-                    <b style={{ fontSize: '12px', letterSpacing: '0.5px' }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', letterSpacing: '0.5px' }}>
                       TENDERED BIDS &amp; AUDITED STANDINGS (LOWEST OFFER L1)
                     </b>
                   </div>
-                  <span style={{ fontSize: '11px', background: 'rgba(255, 255, 255, 0.2)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', background: 'rgba(255, 255, 255, 0.2)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                     {currentBids.length} Bid{currentBids.length === 1 ? '' : 's'} Received
                   </span>
                 </div>
@@ -869,16 +869,16 @@ export default function BidRoomPage() {
                 {currentBids.length === 0 ? (
                   <div style={{ padding: '48px 20px', textAlign: 'center', color: 'var(--text-secondary, #64748B)' }}>
                     <Activity size={32} color="var(--text-secondary, #64748B)" style={{ margin: '0 auto 10px', display: 'block' }} />
-                    <b style={{ fontSize: '14px', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
                       No Bids Received Yet
                     </b>
-                    <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
+                    <p style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                       This reverse auction is live on the network. Competitive bids from independent freight forwarders will populate here in real time.
                     </p>
                   </div>
                 ) : (
                   <div style={{ overflowX: 'auto' }}>
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       <thead>
                         <tr style={{ background: 'var(--surface-elevated, #F8FAFC)', borderBottom: '1px solid var(--border-default, #D9DEE5)', textAlign: 'left' }}>
                           <th style={{ padding: '10px 12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>RANK</th>
@@ -902,7 +902,7 @@ export default function BidRoomPage() {
                                     padding: '2px 8px',
                                     borderRadius: '4px',
                                     fontWeight: 800,
-                                    fontSize: '11px',
+                                    fontSize: 'var(--fr8x-font-size, 13px)',
                                     background: idx === 0 ? '#16A34A' : 'var(--text-secondary, #64748B)',
                                     color: '#FFFFFF',
                                   }}
@@ -919,7 +919,7 @@ export default function BidRoomPage() {
                               <td style={{ padding: '10px 12px', color: 'var(--text-secondary, #64748B)' }}>
                                 {b.evidenceDocket?.proposedCarrier || (b.charges?.[0] as any)?.carrier || 'Premier Carrier'}
                               </td>
-                              <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: 'var(--text-primary, #1F2937)', fontSize: '13px' }}>
+                              <td style={{ padding: '10px 12px', textAlign: 'right', fontWeight: 700, color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 ${Number(b.grandTotalUSD || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                               </td>
                               <td style={{ padding: '10px 12px', color: 'var(--text-secondary, #64748B)' }}>
@@ -930,7 +930,7 @@ export default function BidRoomPage() {
                                   type="button"
                                   className="btn primary sm"
                                   onClick={() => toast(`Tender awarded to ${b.bidderCompany || 'L1 Bidder'}. Official contract generated.`)}
-                                  style={{ padding: '4px 10px', fontSize: '11px', fontWeight: 700 }}
+                                  style={{ padding: '4px 10px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}
                                 >
                                   Award Tender
                                 </button>
@@ -947,10 +947,10 @@ export default function BidRoomPage() {
             /* RESTRICTED ACCESS: Non-invited forwarders cannot view or bid on private auctions */
             <div style={{ border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)', padding: '36px 24px', textAlign: 'center' }}>
               <ShieldAlert size={36} color="#DC2626" style={{ margin: '0 auto 12px', display: 'block' }} />
-              <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '15px', display: 'block', marginBottom: '6px' }}>
+              <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginBottom: '6px' }}>
                 Private Specific-Bidder Reverse Auction
               </b>
-              <p style={{ maxWidth: '480px', margin: '0 auto 16px', color: 'var(--text-secondary, #64748B)', fontSize: '12.5px', lineHeight: 1.5 }}>
+              <p style={{ maxWidth: '480px', margin: '0 auto 16px', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.5 }}>
                 This reverse auction tender is restricted exclusively to specifically selected logistics enterprises invited by <b>{auction.creatorCompany || 'the procurement issuer'}</b>. Your organization (<b>{user.company || 'Current User'}</b>) is not on the authorized bidder manifest.
               </p>
               <Link href="/auctions" className="btn secondary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
@@ -967,39 +967,39 @@ export default function BidRoomPage() {
                   return (
                     <div style={{ background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.4)', borderRadius: '6px', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '20px' }}>🏆</span>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>🏆</span>
                         <div>
-                          <b style={{ color: '#059669', fontSize: '13px', display: 'block' }}>You are currently Rank #1 (Lowest Valid Offer) — L1 Tender Leader</b>
-                          <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px' }}>Your commercial offer is the leading bid. You will be awarded the contract if your rank is maintained at close.</span>
+                          <b style={{ color: '#059669', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block' }}>You are currently Rank #1 (Lowest Valid Offer) — L1 Tender Leader</b>
+                          <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>Your commercial offer is the leading bid. You will be awarded the contract if your rank is maintained at close.</span>
                         </div>
                       </div>
-                      <span style={{ background: '#10B981', color: '#FFFFFF', padding: '4px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: 800 }}>RANK 1 (L1)</span>
+                      <span style={{ background: '#10B981', color: '#FFFFFF', padding: '4px 10px', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800 }}>RANK 1 (L1)</span>
                     </div>
                   );
                 } else if (userActiveRank && userActiveRank > 1) {
                   return (
                     <div style={{ background: 'rgba(239, 68, 68, 0.12)', border: '1px solid rgba(239, 68, 68, 0.4)', borderRadius: '6px', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '20px' }}>⚠️</span>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>⚠️</span>
                         <div>
-                          <b style={{ color: '#dc2626', fontSize: '13px', display: 'block' }}>You have been outbid (Current Standing: Rank #{userActiveRank})</b>
-                          <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px' }}>Another verified forwarder has submitted a lower evaluated price. Decrease your offer below L1 to reclaim the lead.</span>
+                          <b style={{ color: '#dc2626', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block' }}>You have been outbid (Current Standing: Rank #{userActiveRank})</b>
+                          <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>Another verified forwarder has submitted a lower evaluated price. Decrease your offer below L1 to reclaim the lead.</span>
                         </div>
                       </div>
-                      <span style={{ background: '#EF4444', color: '#FFFFFF', padding: '4px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: 800 }}>RANK #{userActiveRank} (OUTBID)</span>
+                      <span style={{ background: '#EF4444', color: '#FFFFFF', padding: '4px 10px', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800 }}>RANK #{userActiveRank} (OUTBID)</span>
                     </div>
                   );
                 } else {
                   return (
                     <div style={{ background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '20px' }}>🎯</span>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>🎯</span>
                         <div>
-                          <b style={{ color: 'var(--accent-primary, #006B68)', fontSize: '13px', display: 'block' }}>Authorized Participant — Ready for Tender Submission</b>
-                          <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px' }}>Configure your ocean routing, free time commitments, and line charges below to submit your competitive L1 bid.</span>
+                          <b style={{ color: 'var(--accent-primary, #006B68)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block' }}>Authorized Participant — Ready for Tender Submission</b>
+                          <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>Configure your ocean routing, free time commitments, and line charges below to submit your competitive L1 bid.</span>
                         </div>
                       </div>
-                      <span style={{ background: 'var(--accent-primary, #006B68)', color: '#FFFFFF', padding: '4px 10px', borderRadius: '4px', fontSize: '11.5px', fontWeight: 800 }}>ELIGIBLE BIDDER</span>
+                      <span style={{ background: 'var(--accent-primary, #006B68)', color: '#FFFFFF', padding: '4px 10px', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800 }}>ELIGIBLE BIDDER</span>
                     </div>
                   );
                 }
@@ -1007,16 +1007,16 @@ export default function BidRoomPage() {
           {/* BIDDER PROPOSAL INPUTS: ROUTING & FREE TIME (Requirement 1) */}
           <div className="card" style={{ padding: '14px 16px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', borderBottom: '1px solid var(--line)', paddingBottom: '8px' }}>
-              <b style={{ fontSize: '13px', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Truck size={15} color="var(--brand)" /> 1. Bidder Routing Proposal & Free Time Commitment
               </b>
-              <span className="badge green" style={{ fontSize: '10px', fontWeight: 700 }}>Mandatory Bidder Parameters</span>
+              <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Mandatory Bidder Parameters</span>
             </div>
 
             <div className="grid g4" style={{ gap: '10px' }}>
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Proposed Ocean Carrier</label>
-                <select className="input" value={proposedCarrier} onChange={(e) => setProposedCarrier(e.target.value)} style={{ fontSize: '12px', height: '32px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Proposed Ocean Carrier</label>
+                <select className="input" value={proposedCarrier} onChange={(e) => setProposedCarrier(e.target.value)} style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px' }}>
                   <option value="MSC">MSC (Mediterranean Shipping Co.)</option>
                   <option value="Maersk">Maersk Line</option>
                   <option value="CMA CGM">CMA CGM</option>
@@ -1028,35 +1028,35 @@ export default function BidRoomPage() {
               </div>
 
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Proposed Routing / Transshipment</label>
-                <input className="input" value={proposedRouting} onChange={(e) => setProposedRouting(e.target.value)} placeholder="e.g. Direct via Suez / Transshipment via Colombo" style={{ fontSize: '12px', height: '32px' }} />
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Proposed Routing / Transshipment</label>
+                <input className="input" value={proposedRouting} onChange={(e) => setProposedRouting(e.target.value)} placeholder="e.g. Direct via Suez / Transshipment via Colombo" style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px' }} />
               </div>
 
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Committed Transit Time</label>
-                <input className="input" value={proposedTransitTime} onChange={(e) => setProposedTransitTime(e.target.value)} placeholder="e.g. 24 Days" style={{ fontSize: '12px', height: '32px' }} />
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Committed Transit Time</label>
+                <input className="input" value={proposedTransitTime} onChange={(e) => setProposedTransitTime(e.target.value)} placeholder="e.g. 24 Days" style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px' }} />
               </div>
 
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Target Vessel Sailing (ETD)</label>
-                <input className="input" type="date" value={proposedVesselDate} onChange={(e) => setProposedVesselDate(e.target.value)} style={{ fontSize: '12px', height: '32px' }} />
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Target Vessel Sailing (ETD)</label>
+                <input className="input" type="date" value={proposedVesselDate} onChange={(e) => setProposedVesselDate(e.target.value)} style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px' }} />
               </div>
             </div>
 
             <div className="grid g3" style={{ gap: '10px', marginTop: '8px' }}>
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Origin Free Days Offered (Demurrage & Detention)</label>
-                <input className="input" type="number" min={0} value={offeredOriginFreeDays} onChange={(e) => setOfferedOriginFreeDays(Number(e.target.value))} style={{ fontSize: '12px', height: '32px' }} />
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Origin Free Days Offered (Demurrage & Detention)</label>
+                <input className="input" type="number" min={0} value={offeredOriginFreeDays} onChange={(e) => setOfferedOriginFreeDays(Number(e.target.value))} style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px' }} />
               </div>
 
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Destination Free Days Offered (Combined)</label>
-                <input className="input" type="number" min={0} value={offeredDestFreeDays} onChange={(e) => setOfferedDestFreeDays(Number(e.target.value))} style={{ fontSize: '12px', height: '32px' }} />
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Destination Free Days Offered (Combined)</label>
+                <input className="input" type="number" min={0} value={offeredDestFreeDays} onChange={(e) => setOfferedDestFreeDays(Number(e.target.value))} style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px' }} />
               </div>
 
               <div className="field">
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Special Detention / Demurrage Remarks</label>
-                <input className="input" value={specialFreeTimeRemarks} onChange={(e) => setSpecialFreeTimeRemarks(e.target.value)} placeholder="Free days terms, CFS storage..." style={{ fontSize: '12px', height: '32px' }} />
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Special Detention / Demurrage Remarks</label>
+                <input className="input" value={specialFreeTimeRemarks} onChange={(e) => setSpecialFreeTimeRemarks(e.target.value)} placeholder="Free days terms, CFS storage..." style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px' }} />
               </div>
             </div>
           </div>
@@ -1065,10 +1065,10 @@ export default function BidRoomPage() {
           <div className="card" style={{ border: '1px solid var(--border-subtle, #E5E7EB)', overflowX: 'auto', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '8px' }}>
             <div style={{ background: 'var(--surface-secondary, #F8FAFC)', padding: '10px 14px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', color: 'var(--text-primary, #1F2937)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
               <div>
-                <b style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-primary, #1F2937)', display: 'block' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--text-primary, #1F2937)', display: 'block' }}>
                   2. Bidding Rate Matrix — Enter Component Breakdown
                 </b>
-                <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                   Live Forex Synced · Select applicable currency with each charge head
                 </span>
               </div>
@@ -1078,11 +1078,11 @@ export default function BidRoomPage() {
                 {/* Tax Option */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--surface-primary, #FFFFFF)', padding: '4px 8px', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)' }}>
                   <Receipt size={13} style={{ color: 'var(--text-primary, #1F2937)' }} />
-                  <span style={{ fontSize: '11px', color: 'var(--text-primary, #1F2937)', fontWeight: 600 }}>Tax Option:</span>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', fontWeight: 600 }}>Tax Option:</span>
                   <select
                     value={taxOption}
                     onChange={(e) => setTaxOption(e.target.value as any)}
-                    style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, fontSize: '11px', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', padding: '2px 6px' }}
+                    style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', padding: '2px 6px' }}
                   >
                     <option value="exempt_as_applicable">Exempt / As Applicable (GST extra at actuals)</option>
                     <option value="tax_inclusive">Tax Inclusive (All-in rate)</option>
@@ -1093,7 +1093,7 @@ export default function BidRoomPage() {
 
             {/* Desktop Rate Matrix Table */}
             <div className="tablewrap bidding-desktop-matrix">
-              <table className="table" style={{ fontSize: '11px', borderCollapse: 'collapse', width: '100%', minWidth: '1350px' }}>
+              <table className="table" style={{ fontSize: 'var(--fr8x-font-size, 13px)', borderCollapse: 'collapse', width: '100%', minWidth: '1350px' }}>
                 <thead>
                   <tr style={{ background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
                     <th style={{ padding: '8px 6px', textAlign: 'left', width: asksContainerNo ? '130px' : '170px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>EQUIPMENT</th>
@@ -1111,7 +1111,7 @@ export default function BidRoomPage() {
                         <select
                           value={oceanCurrency}
                           onChange={(e) => setOceanCurrency(e.target.value)}
-                          style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: '10px', fontWeight: 800, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 4px', borderRadius: '4px' }}
+                          style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 4px', borderRadius: '4px' }}
                           title="Ocean Freight Currency"
                         >
                           {Object.keys(availableCurrencies).map((c) => <option key={c} value={c}>{c}</option>)}
@@ -1129,7 +1129,7 @@ export default function BidRoomPage() {
                         <select
                           value={originCurrency}
                           onChange={(e) => setOriginCurrency(e.target.value)}
-                          style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: '10px', fontWeight: 800, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 4px', borderRadius: '4px' }}
+                          style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 4px', borderRadius: '4px' }}
                           title="Origin Charges Currency"
                         >
                           {Object.keys(availableCurrencies).map((c) => <option key={c} value={c}>{c}</option>)}
@@ -1153,7 +1153,7 @@ export default function BidRoomPage() {
                         <select
                           value={destCurrency}
                           onChange={(e) => setDestCurrency(e.target.value)}
-                          style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: '10px', fontWeight: 800, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 4px', borderRadius: '4px' }}
+                          style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 4px', borderRadius: '4px' }}
                           title="Destination Charges Currency"
                         >
                           {Object.keys(availableCurrencies).map((c) => <option key={c} value={c}>{c}</option>)}
@@ -1194,7 +1194,7 @@ export default function BidRoomPage() {
                             <input
                               type="text"
                               className="input"
-                              style={{ height: '28px', fontSize: '11px', textAlign: 'left', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 600, borderRadius: '4px' }}
+                              style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'left', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 600, borderRadius: '4px' }}
                               placeholder="MSCU1234567"
                               value={r.containerNo || ''}
                               onChange={(e) => {
@@ -1211,47 +1211,47 @@ export default function BidRoomPage() {
 
                         {/* Ocean inputs */}
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, borderRadius: '4px' }}
                             value={r.oceanFreight} onChange={(e) => updateCharge(i, 'oceanFreight', Number(e.target.value))} />
                         </td>
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, borderRadius: '4px' }}
                             value={r.surcharges} onChange={(e) => updateCharge(i, 'surcharges', Number(e.target.value))} />
                         </td>
 
                         {/* Origin inputs */}
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
                             value={r.originTransport} onChange={(e) => updateCharge(i, 'originTransport', Number(e.target.value))} />
                         </td>
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
                             value={r.originClearance} onChange={(e) => updateCharge(i, 'originClearance', Number(e.target.value))} />
                         </td>
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
                             value={r.originLocal} onChange={(e) => updateCharge(i, 'originLocal', Number(e.target.value))} />
                         </td>
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
                             value={0} onChange={() => {}} />
                         </td>
 
                         {/* Destination inputs */}
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
                             value={r.destTransport} onChange={(e) => updateCharge(i, 'destTransport', Number(e.target.value))} />
                         </td>
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
                             value={r.destClearance} onChange={(e) => updateCharge(i, 'destClearance', Number(e.target.value))} />
                         </td>
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
                             value={r.destLocal} onChange={(e) => updateCharge(i, 'destLocal', Number(e.target.value))} />
                         </td>
                         <td style={{ padding: '4px', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                          <input type="number" className="input" style={{ height: '28px', fontSize: '11px', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
+                          <input type="number" className="input" style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'right', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px' }}
                             value={0} onChange={() => {}} />
                         </td>
 
@@ -1259,7 +1259,7 @@ export default function BidRoomPage() {
                         <td style={{ textAlign: 'right', padding: '6px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', borderRight: '1px solid var(--border-subtle, #E5E7EB)' }}>
                           ${lineUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </td>
-                        <td style={{ textAlign: 'right', padding: '6px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', fontSize: '10.5px' }}>
+                        <td style={{ textAlign: 'right', padding: '6px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                           €{lineEUR.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / ₹{lineINR.toLocaleString('en-IN', { maximumFractionDigits: 0 })}
                         </td>
                       </tr>
@@ -1282,21 +1282,21 @@ export default function BidRoomPage() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '8px' }}>
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span style={{ fontSize: '11px', fontWeight: 800, background: 'var(--accent-primary, #006B68)', color: '#ffffff', borderRadius: '4px', padding: '2px 6px' }}>
+                          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, background: 'var(--accent-primary, #006B68)', color: '#ffffff', borderRadius: '4px', padding: '2px 6px' }}>
                             {r.qty}x Qty
                           </span>
-                          <b style={{ fontSize: '13px', color: 'var(--text-primary, #1F2937)' }}>{r.equipment.split(' (')[0]}</b>
+                          <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>{r.equipment.split(' (')[0]}</b>
                         </div>
-                        <small style={{ fontSize: '10.5px', color: 'var(--text-secondary, #64748B)', display: 'block', marginTop: '2px' }}>
+                        <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', display: 'block', marginTop: '2px' }}>
                           {r.equipment}
                         </small>
                         {asksContainerNo && (
                           <div style={{ marginTop: '6px' }}>
-                            <label style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Container No. (Asked by Buyer)</label>
+                            <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Container No. (Asked by Buyer)</label>
                             <input
                               type="text"
                               className="input"
-                              style={{ height: '26px', fontSize: '11px', marginTop: '2px' }}
+                              style={{ height: '26px', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '2px' }}
                               placeholder="e.g. MSCU1234567"
                               value={r.containerNo || ''}
                               onChange={(e) => {
@@ -1309,21 +1309,21 @@ export default function BidRoomPage() {
                         )}
                       </div>
                       <div style={{ textAlign: 'right' }}>
-                        <span style={{ fontSize: '9.5px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block' }}>ROW TOTAL</span>
-                        <b style={{ fontSize: '15px', color: 'var(--accent-primary, #006B68)' }}>${lineUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block' }}>ROW TOTAL</span>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>${lineUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
                       </div>
                     </div>
 
                     {/* Ocean Freight Section */}
                     <div style={{ background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', padding: '10px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                        <b style={{ fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>🌊 Ocean Freight &amp; Surcharges</b>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>🌊 Ocean Freight &amp; Surcharges</b>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>Curr:</span>
+                          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>Curr:</span>
                           <select
                             value={oceanCurrency}
                             onChange={(e) => setOceanCurrency(e.target.value)}
-                            style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: '10.5px', fontWeight: 700, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 6px', borderRadius: '4px' }}
+                            style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 6px', borderRadius: '4px' }}
                           >
                             {Object.keys(availableCurrencies).map((c) => <option key={c} value={c}>{c}</option>)}
                           </select>
@@ -1331,21 +1331,21 @@ export default function BidRoomPage() {
                       </div>
                       <div className="grid g2" style={{ gap: '8px' }}>
                         <div className="field">
-                          <label style={{ fontSize: '10.5px' }}>Base Ocean Freight ({oceanCurrency})</label>
+                          <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Base Ocean Freight ({oceanCurrency})</label>
                           <input
                             type="number"
                             className="input"
-                            style={{ height: '34px', fontSize: '12.5px', fontWeight: 700 }}
+                            style={{ height: '34px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}
                             value={r.oceanFreight}
                             onChange={(e) => updateCharge(i, 'oceanFreight', Number(e.target.value))}
                           />
                         </div>
                         <div className="field">
-                          <label style={{ fontSize: '10.5px' }}>Bunker / Surcharges ({oceanCurrency})</label>
+                          <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Bunker / Surcharges ({oceanCurrency})</label>
                           <input
                             type="number"
                             className="input"
-                            style={{ height: '34px', fontSize: '12.5px', fontWeight: 700 }}
+                            style={{ height: '34px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}
                             value={r.surcharges}
                             onChange={(e) => updateCharge(i, 'surcharges', Number(e.target.value))}
                           />
@@ -1356,13 +1356,13 @@ export default function BidRoomPage() {
                     {/* Origin Local Charges Section */}
                     <div style={{ background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', padding: '10px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                        <b style={{ fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>📍 Origin Local Charges</b>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>📍 Origin Local Charges</b>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>Curr:</span>
+                          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>Curr:</span>
                           <select
                             value={originCurrency}
                             onChange={(e) => setOriginCurrency(e.target.value)}
-                            style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: '10.5px', fontWeight: 700, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 6px', borderRadius: '4px' }}
+                            style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 6px', borderRadius: '4px' }}
                           >
                             {Object.keys(availableCurrencies).map((c) => <option key={c} value={c}>{c}</option>)}
                           </select>
@@ -1370,31 +1370,31 @@ export default function BidRoomPage() {
                       </div>
                       <div className="grid g3" style={{ gap: '6px' }}>
                         <div className="field">
-                          <label style={{ fontSize: '10px' }}>Transport</label>
+                          <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Transport</label>
                           <input
                             type="number"
                             className="input"
-                            style={{ height: '32px', fontSize: '11.5px' }}
+                            style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                             value={r.originTransport}
                             onChange={(e) => updateCharge(i, 'originTransport', Number(e.target.value))}
                           />
                         </div>
                         <div className="field">
-                          <label style={{ fontSize: '10px' }}>Clearance</label>
+                          <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Clearance</label>
                           <input
                             type="number"
                             className="input"
-                            style={{ height: '32px', fontSize: '11.5px' }}
+                            style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                             value={r.originClearance}
                             onChange={(e) => updateCharge(i, 'originClearance', Number(e.target.value))}
                           />
                         </div>
                         <div className="field">
-                          <label style={{ fontSize: '10px' }}>Local (OTHC)</label>
+                          <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Local (OTHC)</label>
                           <input
                             type="number"
                             className="input"
-                            style={{ height: '32px', fontSize: '11.5px' }}
+                            style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                             value={r.originLocal}
                             onChange={(e) => updateCharge(i, 'originLocal', Number(e.target.value))}
                           />
@@ -1405,13 +1405,13 @@ export default function BidRoomPage() {
                     {/* Destination Local Charges Section */}
                     <div style={{ background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', padding: '10px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                        <b style={{ fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>🏁 Destination Local Charges</b>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>🏁 Destination Local Charges</b>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>Curr:</span>
+                          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>Curr:</span>
                           <select
                             value={destCurrency}
                             onChange={(e) => setDestCurrency(e.target.value)}
-                            style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: '10.5px', fontWeight: 700, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 6px', borderRadius: '4px' }}
+                            style={{ background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 6px', borderRadius: '4px' }}
                           >
                             {Object.keys(availableCurrencies).map((c) => <option key={c} value={c}>{c}</option>)}
                           </select>
@@ -1419,31 +1419,31 @@ export default function BidRoomPage() {
                       </div>
                       <div className="grid g3" style={{ gap: '6px' }}>
                         <div className="field">
-                          <label style={{ fontSize: '10px' }}>Transport</label>
+                          <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Transport</label>
                           <input
                             type="number"
                             className="input"
-                            style={{ height: '32px', fontSize: '11.5px' }}
+                            style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                             value={r.destTransport}
                             onChange={(e) => updateCharge(i, 'destTransport', Number(e.target.value))}
                           />
                         </div>
                         <div className="field">
-                          <label style={{ fontSize: '10px' }}>Clearance</label>
+                          <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Clearance</label>
                           <input
                             type="number"
                             className="input"
-                            style={{ height: '32px', fontSize: '11.5px' }}
+                            style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                             value={r.destClearance}
                             onChange={(e) => updateCharge(i, 'destClearance', Number(e.target.value))}
                           />
                         </div>
                         <div className="field">
-                          <label style={{ fontSize: '10px' }}>Local (DTHC)</label>
+                          <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Local (DTHC)</label>
                           <input
                             type="number"
                             className="input"
-                            style={{ height: '32px', fontSize: '11.5px' }}
+                            style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                             value={r.destLocal}
                             onChange={(e) => updateCharge(i, 'destLocal', Number(e.target.value))}
                           />
@@ -1452,7 +1452,7 @@ export default function BidRoomPage() {
                     </div>
 
                     {/* Row Multi-Currency Subtotal Bar */}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 10px', borderRadius: '6px', fontSize: '11px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 10px', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       <span style={{ color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>Multi-Currency:</span>
                       <b style={{ color: 'var(--text-primary, #1F2937)' }}>
                         €{lineEUR.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} EUR · ₹{lineINR.toLocaleString('en-IN', { maximumFractionDigits: 0 })} INR
@@ -1465,7 +1465,7 @@ export default function BidRoomPage() {
 
             {/* Live Exchange Engine & Grand Total in 4 Currencies Bar */}
             <div style={{ padding: '10px 14px', background: 'var(--surface-secondary, #F8FAFC)', borderTop: '1px solid var(--border-subtle, #E5E7EB)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <span style={{ width: '8px', height: '8px', background: '#16a34a', display: 'inline-block', borderRadius: '50%' }} />
                   <b style={{ color: 'var(--text-primary, #1F2937)' }}>Live Interbank Rates (Google Database API):</b>
@@ -1473,25 +1473,25 @@ export default function BidRoomPage() {
                     1 USD = ₹{(availableCurrencies['INR']?.rateFromUSD || 83.92).toFixed(2)} INR · 1 EUR = ${(1 / (availableCurrencies['EUR']?.rateFromUSD || 0.92)).toFixed(3)} USD · 1 GBP = ${(1 / (availableCurrencies['GBP']?.rateFromUSD || 0.78)).toFixed(3)} USD
                   </span>
                 </div>
-                <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>{lastUpdatedTime}</span>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>{lastUpdatedTime}</span>
               </div>
 
               <div className="bidding-currency-grid">
                 <div style={{ padding: '8px 10px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', textAlign: 'center' }}>
-                  <small style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', display: 'block' }}>TOTAL IN USD ($)</small>
-                  <b style={{ fontSize: '15px', color: 'var(--text-primary, #1F2937)' }}>${grandTotalUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', display: 'block' }}>TOTAL IN USD ($)</small>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>${grandTotalUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
                 </div>
                 <div style={{ padding: '8px 10px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', textAlign: 'center' }}>
-                  <small style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', display: 'block' }}>TOTAL IN EUR (€)</small>
-                  <b style={{ fontSize: '15px', color: 'var(--text-primary, #1F2937)' }}>€{grandTotalEUR.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', display: 'block' }}>TOTAL IN EUR (€)</small>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>€{grandTotalEUR.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
                 </div>
                 <div style={{ padding: '8px 10px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', textAlign: 'center' }}>
-                  <small style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', display: 'block' }}>TOTAL IN GBP (£)</small>
-                  <b style={{ fontSize: '15px', color: 'var(--text-primary, #1F2937)' }}>£{grandTotalGBP.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', display: 'block' }}>TOTAL IN GBP (£)</small>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>£{grandTotalGBP.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
                 </div>
                 <div style={{ padding: '8px 10px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', textAlign: 'center' }}>
-                  <small style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', display: 'block' }}>TOTAL IN LOCAL (₹ INR)</small>
-                  <b style={{ fontSize: '15px', color: 'var(--text-primary, #1F2937)' }}>₹{grandTotalINR.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', display: 'block' }}>TOTAL IN LOCAL (₹ INR)</small>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>₹{grandTotalINR.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
                 </div>
               </div>
             </div>
@@ -1501,10 +1501,10 @@ export default function BidRoomPage() {
           <div className="bidding-footer-grid">
             {/* Audit Box */}
             <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden' }}>
-              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', fontSize: '11px', fontWeight: 800, padding: '6px 8px', textAlign: 'center', borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
+              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, padding: '6px 8px', textAlign: 'center', borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
                 AUDIT TRAIL
               </div>
-              <div style={{ padding: '10px', display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}>
+              <div style={{ padding: '10px', display: 'flex', flexDirection: 'column', gap: '5px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>BIDDER ORG</span><b>{user.company}</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>CREATED DATE</span><b>{auction.startDate || '2026-08-29'}</b></div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary, #64748B)' }}>EMAIL ID</span><b>{user.email}</b></div>
@@ -1514,14 +1514,14 @@ export default function BidRoomPage() {
 
             {/* Conditions & Information Box */}
             <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)', overflow: 'hidden', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', fontSize: '11px', fontWeight: 800, padding: '6px 8px', textAlign: 'center', borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
+              <div style={{ background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, padding: '6px 8px', textAlign: 'center', borderBottom: '1px solid var(--border-subtle, #E5E7EB)' }}>
                 CONDITIONS &amp; INFORMATION
               </div>
               <div style={{ padding: '10px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 <button
                   type="button"
                   className="btn secondary sm"
-                  style={{ justifyContent: 'flex-start', fontSize: '11px', padding: '6px 8px', color: 'var(--ink)', fontWeight: 600, borderRadius: '0px' }}
+                  style={{ justifyContent: 'flex-start', fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 8px', color: 'var(--ink)', fontWeight: 600, borderRadius: '0px' }}
                   onClick={() => setShowRfqTermsModal(true)}
                 >
                   <FileText size={13} color="var(--brand)" /> RFQ Terms
@@ -1530,7 +1530,7 @@ export default function BidRoomPage() {
                 <button
                   type="button"
                   className="btn secondary sm"
-                  style={{ justifyContent: 'flex-start', fontSize: '11px', padding: '6px 8px', color: 'var(--ink)', fontWeight: 600, borderRadius: '0px' }}
+                  style={{ justifyContent: 'flex-start', fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 8px', color: 'var(--ink)', fontWeight: 600, borderRadius: '0px' }}
                   onClick={() => setShowMsdsModal(true)}
                 >
                   <ShieldAlert size={13} color="var(--red)" /> MSDS Sheet
@@ -1539,7 +1539,7 @@ export default function BidRoomPage() {
                 <button
                   type="button"
                   className="btn secondary sm"
-                  style={{ justifyContent: 'flex-start', fontSize: '11px', padding: '6px 8px', color: 'var(--ink)', fontWeight: 600, borderRadius: '0px' }}
+                  style={{ justifyContent: 'flex-start', fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 8px', color: 'var(--ink)', fontWeight: 600, borderRadius: '0px' }}
                   onClick={() => setShowDimensionModal(true)}
                 >
                   <Maximize2 size={13} color="var(--teal)" /> Dimension Table
@@ -1555,7 +1555,7 @@ export default function BidRoomPage() {
                     background: auctionConditionsAccepted ? '#16a34a' : 'var(--accent-primary, #006B68)',
                     borderColor: auctionConditionsAccepted ? '#16a34a' : 'var(--accent-primary, #006B68)',
                     color: '#ffffff',
-                    fontSize: '11.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     borderRadius: '6px',
                     transition: 'all 0.2s ease',
@@ -1581,16 +1581,16 @@ export default function BidRoomPage() {
             <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', background: 'var(--surface-primary, #FFFFFF)', padding: '12px 14px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: '10px', alignItems: 'center' }}>
                 <div style={{ textAlign: 'center', background: 'var(--surface-secondary, #F8FAFC)', padding: '8px', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px' }}>
-                  <small style={{ fontSize: '9px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>YOUR RANK (LOWEST OFFER)</small>
-                  <div style={{ fontSize: '38px', fontWeight: 900, color: 'var(--text-primary, #1F2937)', lineHeight: 1, margin: '4px 0' }}>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>YOUR RANK (LOWEST OFFER)</small>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: 'var(--text-primary, #1F2937)', lineHeight: 1, margin: '4px 0' }}>
                     {calculatedRank}
                   </div>
-                  <small style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>Reverse Sourcing</small>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>Reverse Sourcing</small>
                 </div>
 
-                <div style={{ background: 'var(--surface-primary, #FFFFFF)', padding: '10px', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', fontSize: '11px', color: 'var(--text-primary, #1F2937)' }}>
+                <div style={{ background: 'var(--surface-primary, #FFFFFF)', padding: '10px', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
-                    <b style={{ color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', fontSize: '10.5px' }}>
+                    <b style={{ color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       COMPETITION CEILING (REVERSE AUCTION)
                     </b>
                     <button
@@ -1600,7 +1600,7 @@ export default function BidRoomPage() {
                         background: 'none',
                         border: 'none',
                         color: showCompetitionCeiling ? 'var(--accent-primary, #006B68)' : 'var(--text-secondary, #64748B)',
-                        fontSize: '9.5px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         cursor: 'pointer',
                         textDecoration: 'underline',
                         fontWeight: 700,
@@ -1625,12 +1625,12 @@ export default function BidRoomPage() {
                         <span style={{ color: 'var(--text-secondary, #64748B)' }}>L3 (3rd Lowest):</span>
                         <b style={{ color: 'var(--text-secondary, #64748B)' }}>${l3Display.toFixed(2)} USD</b>
                       </div>
-                      <div style={{ marginTop: '4px', fontSize: '9.5px', color: '#16a34a', fontWeight: 600 }}>
+                      <div style={{ marginTop: '4px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#16a34a', fontWeight: 600 }}>
                         ✓ Fair Competition Active: Ceiling ${ceiling.toFixed(2)} USD
                       </div>
                     </>
                   ) : (
-                    <div style={{ padding: '6px 0', color: 'var(--text-secondary, #64748B)', fontSize: '10.5px' }}>
+                    <div style={{ padding: '6px 0', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       <i>Blind Reverse Auction Active · Competition Ceiling Hidden by Buyer to encourage aggressive pricing.</i>
                     </div>
                   )}
@@ -1640,23 +1640,23 @@ export default function BidRoomPage() {
               {/* Total & Submit Action */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '10px', background: 'var(--surface-secondary, #F8FAFC)', padding: '8px 12px', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', flexWrap: 'wrap', gap: '8px' }}>
                 <div>
-                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10px', display: 'block', fontWeight: 700 }}>TOTAL BID OFFER</small>
-                  <b style={{ fontSize: '16px', color: 'var(--text-primary, #1F2937)' }}>
+                  <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', fontWeight: 700 }}>TOTAL BID OFFER</small>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                     ${grandTotalUSD.toFixed(2)} USD
                   </b>
-                  <small style={{ display: 'block', color: 'var(--text-secondary, #64748B)', fontSize: '10.5px', fontWeight: 600 }}>
+                  <small style={{ display: 'block', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>
                     (€{grandTotalEUR.toFixed(2)} EUR · ₹{grandTotalINR.toFixed(2)} INR)
                   </small>
-                  <small style={{ display: 'block', color: bidsRemaining ? 'var(--accent-primary, #006B68)' : '#dc2626', fontSize: '10.5px', fontWeight: 800, marginTop: '3px' }}>
+                  <small style={{ display: 'block', color: bidsRemaining ? 'var(--accent-primary, #006B68)' : '#dc2626', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, marginTop: '3px' }}>
                     {bidsRemaining} of {bidLimit} bid submission{bidLimit === 1 ? '' : 's'} remaining
                   </small>
                 </div>
 
                 <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                  <button className="btn secondary" style={{ fontSize: '12px', padding: '7px 14px', fontWeight: 700, borderRadius: '6px' }} onClick={() => toast('Edit mode active.')}>
+                  <button className="btn secondary" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '7px 14px', fontWeight: 700, borderRadius: '6px' }} onClick={() => toast('Edit mode active.')}>
                     EDIT
                   </button>
-                  <button className="btn primary" disabled={bidsRemaining === 0} style={{ fontSize: '12px', padding: '7px 18px', fontWeight: 800, background: bidsRemaining ? 'var(--accent-primary, #006B68)' : '#94a3b8', borderRadius: '6px', cursor: bidsRemaining ? 'pointer' : 'not-allowed' }} onClick={() => setShowConfirmModal(true)}>
+                  <button className="btn primary" disabled={bidsRemaining === 0} style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '7px 18px', fontWeight: 800, background: bidsRemaining ? 'var(--accent-primary, #006B68)' : '#94a3b8', borderRadius: '6px', cursor: bidsRemaining ? 'pointer' : 'not-allowed' }} onClick={() => setShowConfirmModal(true)}>
                     <Gavel size={13} /> Confirm &amp; Submit Bid
                   </button>
                 </div>
@@ -1674,10 +1674,10 @@ export default function BidRoomPage() {
           <div className="grid g2">
             {/* Origin & Port Details */}
             <div className="card cardbody" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-              <small style={{ color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '10.5px', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <small style={{ color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <Anchor size={13} style={{ color: 'var(--accent-primary, #006B68)' }} /> Origin Logistics & Handover
               </small>
-              <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+              <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 <div className="kv">
                   <span>Place of Receipt (POR)</span>
                   <b>{auction.shipment.por || 'Nhava Sheva CFS, Maharashtra'}</b>
@@ -1703,10 +1703,10 @@ export default function BidRoomPage() {
 
             {/* Destination & Delivery */}
             <div className="card cardbody" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-              <small style={{ color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '10.5px', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <small style={{ color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <Truck size={13} style={{ color: 'var(--accent-primary, #006B68)' }} /> Destination Logistics & Discharge
               </small>
-              <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+              <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 <div className="kv">
                   <span>Port of Discharge (POD)</span>
                   <b>{auction.shipment.pod} (UN/LOCODE: NLRTM)</b>
@@ -1733,10 +1733,10 @@ export default function BidRoomPage() {
 
           {/* Cargo Classification & Dangerous Goods */}
           <div className="card cardbody" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-            <small style={{ color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '10.5px', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
+            <small style={{ color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
               Cargo Technical Classification & Specifications
             </small>
-            <div className="grid g3" style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+            <div className="grid g3" style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
               <div className="kv">
                 <span>Commodity Description</span>
                 <b>{auction.shipment.commodity}</b>
@@ -1770,36 +1770,36 @@ export default function BidRoomPage() {
       {activeTab === 'terms' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div className="card cardbody" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-            <b style={{ fontSize: '15px', color: 'var(--text-primary, #1F2937)' }}>FR8X Master Reverse Auction SLA Terms</b>
-            <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>FR8X Master Reverse Auction SLA Terms</b>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
               These terms govern bidder qualification, rate validity, detention penalties, and settlement protocol.
             </p>
 
             <div style={{ marginTop: '14px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div style={{ background: 'var(--surface-secondary, #F8FAFC)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                <b style={{ fontSize: '13px', color: 'var(--accent-primary, #006B68)' }}>1. Incoterms & Cost Division (Incoterms 2020)</b>
-                <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.5 }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>1. Incoterms & Cost Division (Incoterms 2020)</b>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.5 }}>
                   Governed strictly under FOB (Free On Board) terms. The winning service provider is responsible for international ocean carriage, fuel/bunker adjustments (BAF), destination terminal handling charges (DTHC), and destination customs clearance documentation.
                 </p>
               </div>
 
               <div style={{ background: 'var(--surface-secondary, #F8FAFC)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                <b style={{ fontSize: '13px', color: 'var(--accent-primary, #006B68)' }}>2. Payment Terms & Currency Pegging</b>
-                <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.5 }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>2. Payment Terms & Currency Pegging</b>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.5 }}>
                   Invoices shall be processed in USD ($) payable within <b>Net 45 Days</b> upon receipt of clean on-board Bill of Lading, Verified Gross Mass (VGM) certificate, and approved itemized billing vouchers.
                 </p>
               </div>
 
               <div style={{ background: 'var(--surface-secondary, #F8FAFC)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                <b style={{ fontSize: '13px', color: 'var(--accent-primary, #006B68)' }}>3. Demurrage & Detention Free Time SLA</b>
-                <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.5 }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>3. Demurrage & Detention Free Time SLA</b>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.5 }}>
                   The quoted rate must incorporate a minimum of <b>14 calendar days free time at origin</b> and <b>21 calendar days combined free time at destination</b>. Daily demurrage thereafter is capped at $75/day for 40HC.
                 </p>
               </div>
 
               <div style={{ background: 'var(--surface-secondary, #F8FAFC)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-                <b style={{ fontSize: '13px', color: 'var(--accent-primary, #006B68)' }}>4. Carrier Nomination Constraints</b>
-                <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.5 }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>4. Carrier Nomination Constraints</b>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0', lineHeight: 1.5 }}>
                   Quotes are restricted to Tier-1 container liner carriers (MSC, Maersk, CMA CGM, Hapag-Lloyd, ONE, Evergreen). Transshipment is permitted with a maximum of 1 hub and total transit time ≤ 32 days.
                 </p>
               </div>
@@ -1814,8 +1814,8 @@ export default function BidRoomPage() {
           <div className="card" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
             <div className="cardhead" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '14px' }}>Real-Time Anonymized Reverse Auction Bidding Stream</b>
-                <span className="sub" style={{ display: 'block', fontSize: '11.5px', color: 'var(--text-secondary, #64748B)' }}>
+                <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)' }}>Real-Time Anonymized Reverse Auction Bidding Stream</b>
+                <span className="sub" style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                   Audited event log with cryptographic timestamps and price decrement history (Lowest bid = Rank #1).
                 </span>
               </div>
@@ -1825,7 +1825,7 @@ export default function BidRoomPage() {
             </div>
 
             <div className="tablewrap flush">
-              <table className="table" style={{ fontSize: '11.5px' }}>
+              <table className="table" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <thead>
                   <tr style={{ background: 'var(--surface-secondary, #F8FAFC)' }}>
                     <th>Timestamp</th>
@@ -1853,22 +1853,22 @@ export default function BidRoomPage() {
 
                         return (
                           <tr key={b.id || idx} style={{ background: isUser ? 'rgba(22, 163, 74, 0.08)' : undefined }}>
-                            <td style={{ fontFamily: 'var(--font-mono)', fontSize: '11px' }}>{timeStr}</td>
+                            <td style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{timeStr}</td>
                             <td><b>{alias}</b></td>
-                            <td style={{ fontWeight: 800, color: idx === 0 ? '#16a34a' : 'var(--text-primary, #1F2937)', fontSize: '12.5px' }}>
+                            <td style={{ fontWeight: 800, color: idx === 0 ? '#16a34a' : 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                               ${Number(b.grandTotalUSD || 0).toFixed(2)} USD
                             </td>
                             <td><span className={badgeClass}>{`#${idx + 1} ${rankLabel}`}</span></td>
-                            <td style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px', color: 'var(--text-secondary, #64748B)' }}>{hash}</td>
+                            <td style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>{hash}</td>
                           </tr>
                         );
                       })
                   ) : (
                     <tr>
-                      <td colSpan={5} style={{ padding: '36px 16px', textAlign: 'center', color: 'var(--text-secondary, #64748B)', fontSize: '12px' }}>
+                      <td colSpan={5} style={{ padding: '36px 16px', textAlign: 'center', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                         <Activity size={24} style={{ color: 'var(--text-secondary, #64748B)', margin: '0 auto 8px', display: 'block' }} />
-                        <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: '13px', display: 'block', marginBottom: '2px' }}>No bids submitted yet</b>
-                        <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+                        <b style={{ color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginBottom: '2px' }}>No bids submitted yet</b>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                           All valid competitive bids from verified freight forwarders will populate here in real time.
                         </span>
                       </td>
@@ -1885,8 +1885,8 @@ export default function BidRoomPage() {
       {activeTab === 'docs' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div className="card cardbody" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
-            <b style={{ fontSize: '14px', color: 'var(--text-primary, #1F2937)' }}>RFQ Document Vault & Regulatory Annexures</b>
-            <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>RFQ Document Vault & Regulatory Annexures</b>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
               Download official sourcing documentation, commercial annexures, and packing specifications.
             </p>
 
@@ -1895,8 +1895,8 @@ export default function BidRoomPage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <FileText size={20} color="var(--brand)" />
                   <div>
-                    <b style={{ fontSize: '12.5px', color: 'var(--ink)' }}>RFQ_Specification_Sheet_{auction?.id || 'RFQ'}.pdf</b>
-                    <span style={{ fontSize: '11px', color: 'var(--mut)', display: 'block' }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>RFQ_Specification_Sheet_{auction?.id || 'RFQ'}.pdf</b>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block' }}>
                       Official Tender Dossier · 2.4 MB · Cryptographically Signed
                     </span>
                   </div>
@@ -1910,8 +1910,8 @@ export default function BidRoomPage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <FileSpreadsheet size={20} color="var(--green)" />
                   <div>
-                    <b style={{ fontSize: '12.5px', color: 'var(--text-primary, #1F2937)' }}>FR8X_Itemized_Bid_Matrix_Template.xlsx</b>
-                    <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', display: 'block' }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>FR8X_Itemized_Bid_Matrix_Template.xlsx</b>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', display: 'block' }}>
                       Standard Excel Rate Matrix with Formula Verification · 480 KB
                     </span>
                   </div>
@@ -1930,10 +1930,10 @@ export default function BidRoomPage() {
         {isAuctionOwner ? (
           <>
             <div>
-              <small style={{ display: 'block', color: 'var(--text-primary, #1F2937)', fontSize: '12px', fontWeight: 700 }}>
+              <small style={{ display: 'block', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
                 Reverse Auction Owner Console · {currentBids.length} Bid{currentBids.length === 1 ? '' : 's'} Received
               </small>
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                 {currentBids.length > 0
                   ? `Lowest competitive offer: $${Math.min(...currentBids.map((b) => Number(b.grandTotalUSD || 0))).toFixed(2)} USD (L1)`
                   : 'Awaiting incoming forwarder tenders · Real-time cryptographic ledger'}
@@ -1949,7 +1949,7 @@ export default function BidRoomPage() {
                   backgroundColor: 'var(--accent-primary, #006B68)',
                   color: '#FFFFFF',
                   borderRadius: '6px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   fontFamily: 'var(--font-family-primary)',
                 }}
@@ -1961,24 +1961,24 @@ export default function BidRoomPage() {
         ) : (
           <>
             <div>
-              <small style={{ display: 'block', color: 'var(--text-primary, #1F2937)', fontSize: '12px' }}>
+              <small style={{ display: 'block', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 Current Competition Ceiling: <b>${ceiling.toFixed(2)} USD</b>
               </small>
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                 Bidder identity protected under FR8X verified anonymized sourcing protocol.
               </span>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
               <div style={{ textAlign: 'right' }}>
-                <small style={{ color: 'var(--text-secondary, #64748B)', display: 'block', fontSize: '10px', fontWeight: 700 }}>
+                <small style={{ color: 'var(--text-secondary, #64748B)', display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
                   YOUR TOTAL OFFER
                 </small>
-                <b style={{ fontSize: '18px', color: 'var(--text-primary, #1F2937)' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                   ${grandTotalUSD.toFixed(2)} USD
                 </b>
               </div>
-              <button className="btn primary" onClick={() => setShowConfirmModal(true)} style={{ fontSize: '12px', padding: '9px 20px', fontWeight: 800, borderRadius: '4px' }}>
+              <button className="btn primary" onClick={() => setShowConfirmModal(true)} style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '9px 20px', fontWeight: 800, borderRadius: '4px' }}>
                 <Gavel size={14} /> Confirm &amp; Submit Bid
               </button>
             </div>
@@ -2002,7 +2002,7 @@ export default function BidRoomPage() {
           </>
         }
       >
-        <p style={{ fontSize: '13px', color: 'var(--ink)', lineHeight: 1.5, marginBottom: '12px' }}>
+        <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', lineHeight: 1.5, marginBottom: '12px' }}>
           You are submitting an offer of <b>USD ${grandTotalUSD.toFixed(2)}</b> for Reverse Auction{' '}
           <b>{auction.id}</b> on behalf of <b>{user.company}</b>.
         </p>
@@ -2034,13 +2034,13 @@ export default function BidRoomPage() {
           </div>
           <div className="kv">
             <span>Audit Trail Integrity Hash</span>
-            <b style={{ fontFamily: 'var(--font-mono)', fontSize: '10.5px' }}>
+            <b style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
               SHA-256-BID-{Date.now()}-AUTH
             </b>
           </div>
         </div>
 
-        <small style={{ color: 'var(--mut)', fontSize: '11px', display: 'block' }}>
+        <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block' }}>
           By confirming, your bid becomes an immutable commercial offer recorded in the reverse auction audit registry.
         </small>
       </Modal>
@@ -2052,7 +2052,7 @@ export default function BidRoomPage() {
         title="RFQ Commercial Terms & Master SLA Clauses"
         maxWidth="720px"
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6 }}>
           <div style={{ padding: '10px 14px', background: 'var(--surface-secondary, #F8FAFC)', borderRadius: '8px', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--accent-primary, #006B68)' }}>
             <b>Tender Reference: {auction.rfqId} · Auction ID: {auction.id}</b>
           </div>
@@ -2083,7 +2083,7 @@ export default function BidRoomPage() {
         title="Material Safety Data Sheet (MSDS) & Hazard Declaration"
         maxWidth="720px"
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12.5px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.6 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.6 }}>
           <div style={{ padding: '10px 14px', background: 'rgba(220, 38, 38, 0.1)', borderRadius: '8px', border: '1px solid rgba(220, 38, 38, 0.3)', color: '#dc2626' }}>
             <b>Commodity Classification: {auction.shipment.commodity} (HS: {auction.shipment.hsCode})</b>
           </div>
@@ -2118,7 +2118,7 @@ export default function BidRoomPage() {
         title="Container Dimensions & Cargo Weight Specification"
         maxWidth="760px"
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
           <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: 'var(--surface-secondary, #F8FAFC)' }}>
@@ -2158,20 +2158,20 @@ export default function BidRoomPage() {
         title="Submit Binding Reverse Auction Offer · Legal Evidence Docket"
         maxWidth="840px"
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
           {/* Auction & Bid Offer Summary Header */}
           <div style={{ background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', padding: '12px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
             <div>
-              <span className="badge blue" style={{ fontSize: '10px', fontWeight: 800 }}>{auction.id} · REVERSE AUCTION</span>
-              <h3 style={{ margin: '4px 0 2px', fontSize: '14px', color: 'var(--text-primary, #1F2937)', fontWeight: 800 }}>{auction.title}</h3>
-              <p style={{ margin: 0, color: 'var(--text-secondary, #64748B)', fontSize: '11px' }}>
+              <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800 }}>{auction.id} · REVERSE AUCTION</span>
+              <h3 style={{ margin: '4px 0 2px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', fontWeight: 800 }}>{auction.title}</h3>
+              <p style={{ margin: 0, color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 Route: <b>{auction.shipment.pol}</b> → <b>{auction.shipment.pod}</b> | Commodity: <b>{auction.shipment.commodity}</b>
               </p>
             </div>
             <div style={{ textAlign: 'right' }}>
-              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10px', fontWeight: 700, display: 'block' }}>TOTAL BINDING OFFER</small>
-              <b style={{ fontSize: '18px', color: '#16a34a' }}>${grandTotalUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</b>
-              <small style={{ display: 'block', color: 'var(--text-secondary, #64748B)', fontSize: '10.5px' }}>
+              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, display: 'block' }}>TOTAL BINDING OFFER</small>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#16a34a' }}>${grandTotalUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD</b>
+              <small style={{ display: 'block', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 (€{grandTotalEUR.toFixed(2)} EUR · ₹{grandTotalINR.toFixed(2)} INR)
               </small>
             </div>
@@ -2181,19 +2181,19 @@ export default function BidRoomPage() {
           <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', padding: '14px', background: 'var(--surface-primary, #FFFFFF)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '6px' }}>
               <Truck size={14} style={{ color: 'var(--accent-primary, #006B68)' }} />
-              <b style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>REQUIRED OPERATIONAL INFORMATION</b>
-              <span style={{ fontSize: '10px', color: '#dc2626', fontWeight: 700 }}>*Mandatory for Godfather Audit Log</span>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>REQUIRED OPERATIONAL INFORMATION</b>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#dc2626', fontWeight: 700 }}>*Mandatory for Godfather Audit Log</span>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
                   Nominated Ocean Carrier / Shipping Line *
                 </label>
                 <select
                   value={proposedCarrier}
                   onChange={(e) => setProposedCarrier(e.target.value)}
-                  style={{ width: '100%', padding: '6px 8px', fontSize: '12px', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
+                  style={{ width: '100%', padding: '6px 8px', fontSize: 'var(--fr8x-font-size, 13px)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
                 >
                   <option value="MSC Mediterranean Shipping Co.">MSC Mediterranean Shipping Co.</option>
                   <option value="Maersk Line">Maersk Line</option>
@@ -2208,13 +2208,13 @@ export default function BidRoomPage() {
               </div>
 
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
                   Proposed Routing / Service String *
                 </label>
                 <select
                   value={proposedRouting}
                   onChange={(e) => setProposedRouting(e.target.value)}
-                  style={{ width: '100%', padding: '6px 8px', fontSize: '12px', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
+                  style={{ width: '100%', padding: '6px 8px', fontSize: 'var(--fr8x-font-size, 13px)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
                 >
                   <option value="Direct Express Service (No Transshipment)">Direct Express Service (No Transshipment)</option>
                   <option value="Transshipment via Colombo Hub">Transshipment via Colombo Hub</option>
@@ -2225,7 +2225,7 @@ export default function BidRoomPage() {
               </div>
 
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
                   Guaranteed Transit Time (Port-to-Port) *
                 </label>
                 <input
@@ -2233,24 +2233,24 @@ export default function BidRoomPage() {
                   value={proposedTransitTime}
                   onChange={(e) => setProposedTransitTime(e.target.value)}
                   placeholder="e.g. 24 Days Port-to-Port"
-                  style={{ width: '100%', padding: '6px 8px', fontSize: '12px', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
+                  style={{ width: '100%', padding: '6px 8px', fontSize: 'var(--fr8x-font-size, 13px)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
                 />
               </div>
 
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
                   Target Vessel Departure / ETD *
                 </label>
                 <input
                   type="date"
                   value={proposedVesselDate}
                   onChange={(e) => setProposedVesselDate(e.target.value)}
-                  style={{ width: '100%', padding: '6px 8px', fontSize: '12px', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
+                  style={{ width: '100%', padding: '6px 8px', fontSize: 'var(--fr8x-font-size, 13px)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
                 />
               </div>
 
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
                   Origin Free Time (Demurrage &amp; Detention Days)
                 </label>
                 <input
@@ -2258,12 +2258,12 @@ export default function BidRoomPage() {
                   min={0}
                   value={offeredOriginFreeDays}
                   onChange={(e) => setOfferedOriginFreeDays(Number(e.target.value))}
-                  style={{ width: '100%', padding: '6px 8px', fontSize: '12px', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
+                  style={{ width: '100%', padding: '6px 8px', fontSize: 'var(--fr8x-font-size, 13px)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
                 />
               </div>
 
               <div>
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>
                   Destination Free Time (Detention Days)
                 </label>
                 <input
@@ -2271,12 +2271,12 @@ export default function BidRoomPage() {
                   min={0}
                   value={offeredDestFreeDays}
                   onChange={(e) => setOfferedDestFreeDays(Number(e.target.value))}
-                  style={{ width: '100%', padding: '6px 8px', fontSize: '12px', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
+                  style={{ width: '100%', padding: '6px 8px', fontSize: 'var(--fr8x-font-size, 13px)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)' }}
                 />
               </div>
             </div>
 
-            <div style={{ marginTop: '10px', padding: '8px 10px', background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px' }}>
+            <div style={{ marginTop: '10px', padding: '8px 10px', background: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)' }}>
               <div>
                 <span style={{ color: 'var(--text-secondary, #64748B)' }}>Authorized Signatory: </span>
                 <b style={{ color: 'var(--text-primary, #1F2937)' }}>{user.displayName}</b> ({user.designation || 'Signatory Representative'})
@@ -2290,12 +2290,12 @@ export default function BidRoomPage() {
 
           {/* Section 2: Mandatory Terms & Conditions Acceptance */}
           <div style={{ border: '1px solid rgba(217, 119, 6, 0.35)', borderRadius: '6px', background: 'rgba(217, 119, 6, 0.08)', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#d97706', fontWeight: 800, fontSize: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#d97706', fontWeight: 800, fontSize: 'var(--fr8x-font-size, 13px)' }}>
               <ShieldAlert size={15} />
               <span>TERMS &amp; CONDITIONS ACCEPTANCE &amp; GODFATHER AUDIT SEAL</span>
             </div>
 
-            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.5 }}>
+            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.5 }}>
               <input
                 type="checkbox"
                 checked={confirmInformationVerified}
@@ -2307,7 +2307,7 @@ export default function BidRoomPage() {
               </span>
             </label>
 
-            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.5 }}>
+            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', cursor: 'pointer', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.5 }}>
               <input
                 type="checkbox"
                 checked={confirmTermsAccepted}
@@ -2338,7 +2338,7 @@ export default function BidRoomPage() {
                 borderColor: (!confirmTermsAccepted || !confirmInformationVerified || grandTotalUSD <= 0) ? '#94a3b8' : '#16a34a',
                 fontWeight: 800,
                 padding: '8px 20px',
-                fontSize: '12.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 cursor: (!confirmTermsAccepted || !confirmInformationVerified || grandTotalUSD <= 0) ? 'not-allowed' : 'pointer'
               }}
               onClick={handleConfirmBid}
@@ -2363,13 +2363,13 @@ export default function BidRoomPage() {
         title="Bid Submitted & Sealed in Godfather Audit Vault"
         maxWidth="680px"
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
           <div style={{ textAlign: 'center', padding: '12px', background: 'rgba(22, 163, 74, 0.1)', border: '1px solid rgba(22, 163, 74, 0.3)', borderRadius: '6px' }}>
             <CheckCircle size={36} color="#16a34a" style={{ margin: '0 auto 6px' }} />
-            <h3 style={{ margin: 0, color: '#16a34a', fontSize: '16px', fontWeight: 800 }}>
+            <h3 style={{ margin: 0, color: '#16a34a', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800 }}>
               Bid Recorded as Authoritative Evidence
             </h3>
-            <p style={{ margin: '4px 0 0', color: 'var(--text-primary, #1F2937)', fontSize: '11.5px' }}>
+            <p style={{ margin: '4px 0 0', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
               Your reverse auction offer of <b>${grandTotalUSD.toFixed(2)} USD</b> has been cryptographically sealed and logged into the Godfather Compliance Repository.
             </p>
           </div>
@@ -2398,7 +2398,7 @@ export default function BidRoomPage() {
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <span style={{ color: 'var(--mut)', fontWeight: 600 }}>CRYPTOGRAPHIC EVIDENCE HASH</span>
-                <span className="font-mono badge grey" style={{ fontSize: '10px' }}>{lastSubmittedDocket.evidenceHash}</span>
+                <span className="font-mono badge grey" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{lastSubmittedDocket.evidenceHash}</span>
               </div>
             </div>
           )}

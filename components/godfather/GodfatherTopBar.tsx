@@ -37,7 +37,7 @@ function LiveClock() {
         display: 'flex',
         alignItems: 'center',
         gap: '6px',
-        fontSize: '11px',
+        fontSize: 'var(--fr8x-font-size, 13px)',
         fontFamily: 'Consolas, Monaco, monospace',
         color: 'var(--text-secondary, #64748B)',
         background: 'var(--surface-secondary, #F9FAFB)',
@@ -111,10 +111,10 @@ export function GodfatherTopBar({ activeTitle = 'Overview Dashboard', onMobileMe
             </button>
           )}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
-            <span style={{ color: 'var(--text-secondary, #64748B)', fontFamily: 'Consolas, Monaco, monospace', fontWeight: 800, fontSize: '11px' }}>
+            <span style={{ color: 'var(--text-secondary, #64748B)', fontFamily: 'Consolas, Monaco, monospace', fontWeight: 800, fontSize: 'var(--fr8x-font-size, 13px)' }}>
               GODFATHER /
             </span>
-            <h1 style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {activeTitle}
             </h1>
           </div>
@@ -134,7 +134,7 @@ export function GodfatherTopBar({ activeTitle = 'Overview Dashboard', onMobileMe
               borderRadius: '6px',
               background: 'var(--surface-secondary, #F9FAFB)',
               border: '1px solid var(--border-subtle, #E5E7EB)',
-              fontSize: '11.5px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               color: 'var(--text-secondary, #64748B)',
               cursor: 'pointer',
               transition: 'all 0.15s ease',
@@ -152,7 +152,7 @@ export function GodfatherTopBar({ activeTitle = 'Overview Dashboard', onMobileMe
                 alignItems: 'center',
                 gap: '2px',
                 fontFamily: 'Consolas, monospace',
-                fontSize: '10px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 background: 'var(--surface-primary, #FFFFFF)',
                 border: '1px solid var(--border-default, #D9DEE5)',
                 padding: '1px 5px',
@@ -179,7 +179,7 @@ export function GodfatherTopBar({ activeTitle = 'Overview Dashboard', onMobileMe
               display: 'inline-flex',
               alignItems: 'center',
               gap: '5px',
-              fontSize: '11px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontFamily: 'Consolas, monospace',
               color: '#047857',
               background: '#ecfdf5',
@@ -198,7 +198,7 @@ export function GodfatherTopBar({ activeTitle = 'Overview Dashboard', onMobileMe
             type="button"
             onClick={() => requestStepUpVerification('Manual Privilege Refresh')}
             style={{
-              fontSize: '11px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               padding: '3px 8px',
               borderRadius: '5px',
               border: `1px solid ${isStepUpValid ? '#86efac' : '#fde047'}`,
@@ -215,12 +215,12 @@ export function GodfatherTopBar({ activeTitle = 'Overview Dashboard', onMobileMe
             {isStepUpValid ? (
               <>
                 <ShieldCheck style={{ width: '13px', height: '13px', color: '#16a34a' }} />
-                <span style={{ fontFamily: 'Consolas, monospace', fontSize: '10px' }}>ELEVATED</span>
+                <span style={{ fontFamily: 'Consolas, monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>ELEVATED</span>
               </>
             ) : (
               <>
                 <ShieldAlert style={{ width: '13px', height: '13px', color: '#ca8a04' }} />
-                <span style={{ fontFamily: 'Consolas, monospace', fontSize: '10px' }}>STEP-UP</span>
+                <span style={{ fontFamily: 'Consolas, monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>STEP-UP</span>
               </>
             )}
           </button>
@@ -279,7 +279,7 @@ export function GodfatherTopBar({ activeTitle = 'Overview Dashboard', onMobileMe
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 flexShrink: 0,
               }}
             >
@@ -287,7 +287,7 @@ export function GodfatherTopBar({ activeTitle = 'Overview Dashboard', onMobileMe
             </div>
             <span
               style={{
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 color: 'var(--text-primary, #1F2937)',
                 fontFamily: 'Consolas, monospace',

@@ -163,7 +163,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
 
   const insertTable = () => {
     const tableHtml = `
-      <table style="width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px;">
+      <table style="width: 100%; border-collapse: collapse; margin: 12px 0; font-size: var(--fr8x-font-size, 13px);">
         <thead>
           <tr style="background: #F8FAFC; border-bottom: 2px solid #E2E8F0;">
             <th style="padding: 8px 12px; text-align: left; border: 1px solid var(--border-subtle, #E5E7EB); font-weight: 700;">Trade Lane / Port</th>
@@ -261,10 +261,10 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
       // Append clean attachment badge to content
       const sizeStr = (file.size / 1024).toFixed(0) + ' KB';
       const attachmentHtml = `
-        <div style="display: inline-flex; align-items: center; gap: 8px; margin: 8px 4px 8px 0; padding: 6px 12px; background: #F8FAFC; border: 1px solid var(--border-default, #D9DEE5); border-radius: 8px; font-size: 12px; font-weight: 600; color: #1E293B;">
+        <div style="display: inline-flex; align-items: center; gap: 8px; margin: 8px 4px 8px 0; padding: 6px 12px; background: #F8FAFC; border: 1px solid var(--border-default, #D9DEE5); border-radius: 8px; font-size: var(--fr8x-font-size, 13px); font-weight: 600; color: #1E293B;">
           <span>📎 ${file.name}</span>
-          <span style="color: #64748B; font-size: 11px;">(${sizeStr})</span>
-          <span style="color: #16A34A; font-size: 10px; background: #DCFCE7; padding: 2px 6px; border-radius: 4px;">✓ Verified Safe</span>
+          <span style="color: #64748B; font-size: var(--fr8x-font-size, 13px);">(${sizeStr})</span>
+          <span style="color: #16A34A; font-size: var(--fr8x-font-size, 13px); background: #DCFCE7; padding: 2px 6px; border-radius: 4px;">✓ Verified Safe</span>
         </div>
       `;
       if (editorRef.current) {
@@ -323,7 +323,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               alignItems: 'center',
               gap: '6px',
               padding: '6px 14px',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 700,
               borderRadius: '7px',
               border: activeTab === 'write' ? '1px solid var(--border-default, #D9DEE5)' : '1px solid transparent',
@@ -344,7 +344,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               alignItems: 'center',
               gap: '6px',
               padding: '6px 14px',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 700,
               borderRadius: '7px',
               border: activeTab === 'preview' ? '1px solid var(--border-default, #D9DEE5)' : '1px solid transparent',
@@ -359,7 +359,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
           </button>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
           <ShieldCheck size={14} color="#16A34A" />
           <span>HTML Sanitized &amp; XSS Protected</span>
         </div>
@@ -584,7 +584,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                 ...toolBtnStyle,
                 width: 'auto',
                 padding: '0 8px',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 color: '#2563EB',
                 display: 'flex',
@@ -593,7 +593,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               }}
             >
               <span>Symbols</span>
-              <span style={{ fontSize: '9px' }}>▼</span>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>▼</span>
             </button>
 
             {showSymbolMenu && (
@@ -623,7 +623,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                     title={s.tip}
                     style={{
                       padding: '5px 4px',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 600,
                       background: 'var(--surface-secondary, #F9FAFB)',
                       border: '1px solid var(--border-subtle, #E5E7EB)',
@@ -664,7 +664,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               minHeight,
               padding: '16px',
               outline: 'none',
-              fontSize: '14px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               lineHeight: 1.65,
               color: '#0F172A',
               background: 'var(--surface-primary, #FFFFFF)',
@@ -680,7 +680,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                 top: '16px',
                 left: '16px',
                 color: 'var(--text-secondary, #64748B)',
-                fontSize: '14px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 pointerEvents: 'none',
                 lineHeight: 1.65,
               }}
@@ -696,7 +696,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
             minHeight,
             padding: '20px',
             background: 'var(--surface-primary, #FFFFFF)',
-            fontSize: '14px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             lineHeight: 1.7,
             color: '#1E293B',
             overflowY: 'auto',
@@ -745,7 +745,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                 alignItems: 'center',
                 gap: '6px',
                 padding: '5px 12px',
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 color: 'var(--accent-primary, #006B68)',
                 background: 'var(--surface-elevated, #F8FAFC)',
@@ -758,12 +758,12 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               {isScanning ? 'Scanning File Integrity...' : 'Attach Document (PDF, PNG, JPG, DOCX, XLSX ≤ 10MB)'}
             </button>
             {isScanning && (
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>SHA-256 Malware scan in progress...</span>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>SHA-256 Malware scan in progress...</span>
             )}
           </div>
 
           {/* Counts */}
-          <div style={{ display: 'flex', gap: '12px', fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>
+          <div style={{ display: 'flex', gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>
             <span>Words: <b>{wordCount}</b></span>
             <span>Characters: <b>{charCount}</b></span>
           </div>
@@ -779,7 +779,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               background: 'rgba(239, 68, 68, 0.1)',
               border: '1px solid #FCA5A5',
               borderRadius: '6px',
-              fontSize: '11.5px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               color: '#dc2626',
             }}
           >
@@ -802,7 +802,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                   background: 'var(--surface-secondary, #F9FAFB)',
                   border: '1px solid var(--border-default, #D9DEE5)',
                   borderRadius: '5px',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: '#1E293B',
                 }}
               >
@@ -855,12 +855,12 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <h4 style={{ margin: '0 0 12px', fontSize: '15px', fontWeight: 800, color: '#0F172A' }}>
+            <h4 style={{ margin: '0 0 12px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#0F172A' }}>
               Insert Secure Hyperlink
             </h4>
             <form onSubmit={handleInsertLink} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 700, marginBottom: '4px', color: 'var(--text-secondary, #64748B)' }}>
+                <label style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, marginBottom: '4px', color: 'var(--text-secondary, #64748B)' }}>
                   Destination URL <span style={{ color: '#EF4444' }}>*</span>
                 </label>
                 <input
@@ -871,7 +871,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                   style={{
                     width: '100%',
                     padding: '8px 10px',
-                    fontSize: '13px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     border: '1px solid var(--border-default, #D9DEE5)',
                     borderRadius: '6px',
                     outline: 'none',
@@ -881,7 +881,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '11.5px', fontWeight: 700, marginBottom: '4px', color: 'var(--text-secondary, #64748B)' }}>
+                <label style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, marginBottom: '4px', color: 'var(--text-secondary, #64748B)' }}>
                   Anchor Text (Optional)
                 </label>
                 <input
@@ -892,7 +892,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                   style={{
                     width: '100%',
                     padding: '8px 10px',
-                    fontSize: '13px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     border: '1px solid var(--border-default, #D9DEE5)',
                     borderRadius: '6px',
                     outline: 'none',
@@ -901,7 +901,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
               </div>
 
               {linkError && (
-                <div style={{ fontSize: '11px', color: '#EF4444' }}>{linkError}</div>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#EF4444' }}>{linkError}</div>
               )}
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '6px' }}>
@@ -910,7 +910,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                   onClick={() => setShowLinkModal(false)}
                   style={{
                     padding: '6px 12px',
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 600,
                     background: 'var(--surface-secondary, #F9FAFB)',
                     border: '1px solid var(--border-default, #D9DEE5)',
@@ -924,7 +924,7 @@ export const NexusRichTextEditor: React.FC<NexusRichTextEditorProps> = ({
                   type="submit"
                   style={{
                     padding: '6px 14px',
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     background: '#2563EB',
                     color: '#FFFFFF',

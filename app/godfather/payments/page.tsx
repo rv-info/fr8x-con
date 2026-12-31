@@ -181,7 +181,7 @@ export default function GodfatherPaymentsPage() {
         storageKey="gf_payments_ledger"
         loading={loading}
         renderExpandedRow={(tx) => (
-          <pre style={{ margin: 0, fontSize: '11px', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
+          <pre style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
             {JSON.stringify(tx, null, 2)}
           </pre>
         )}
@@ -193,7 +193,7 @@ export default function GodfatherPaymentsPage() {
                 disabled={busyId === tx.id}
                 onClick={() => handleReconcile(tx.id, 'approve_manual_utr')}
                 className="gf-btn gf-btn-primary"
-                style={{ fontSize: '11px', padding: '3px 8px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
               >
                 Verify UTR
               </button>
@@ -204,7 +204,7 @@ export default function GodfatherPaymentsPage() {
                 disabled={busyId === tx.id}
                 onClick={() => handleReconcile(tx.id, 'mark_refunded')}
                 className="gf-btn gf-btn-secondary"
-                style={{ fontSize: '11px', padding: '3px 8px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
               >
                 Refund
               </button>
@@ -215,7 +215,7 @@ export default function GodfatherPaymentsPage() {
                 disabled={busyId === tx.id}
                 onClick={() => handleReconcile(tx.id, 'mark_cancelled')}
                 className="gf-btn gf-btn-secondary"
-                style={{ fontSize: '11px', padding: '3px 8px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
               >
                 Cancel
               </button>
@@ -226,7 +226,7 @@ export default function GodfatherPaymentsPage() {
                 disabled={busyId === tx.id}
                 onClick={() => handleArchiveTransaction(tx)}
                 className="gf-btn gf-btn-secondary"
-                style={{ fontSize: '11px', padding: '3px 8px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
                 title="Archive Financial Record"
               >
                 <Archive size={12} />

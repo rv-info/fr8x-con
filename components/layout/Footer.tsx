@@ -11,7 +11,7 @@ export function Footer() {
         padding: '32px 24px 24px',
         color: 'var(--text-secondary, #64748B)',
         fontFamily: 'var(--font-family-primary)',
-        fontSize: '12px',
+        fontSize: 'var(--fr8x-font-size, 13px)',
         width: '100%',
       }}
     >
@@ -29,22 +29,22 @@ export function Footer() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
             <BrandLogo size={24} />
-            <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', letterSpacing: '0.04em' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', letterSpacing: '0.04em' }}>
               FR8X CONNECT
             </span>
           </div>
-          <p style={{ margin: '0 0 8px', fontSize: '12px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5 }}>
+          <p style={{ margin: '0 0 8px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5 }}>
             Enterprise B2B Freight Logistics &amp; Digital Tender Platform. Connecting global freight forwarders, cargo
             owners, and carriers with operational accuracy.
           </p>
-          <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
             FR8X Technology Private Limited · Mumbai, India
           </div>
         </div>
 
         {/* Platform Modules */}
         <div>
-          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Platform Modules
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -83,7 +83,7 @@ export function Footer() {
 
         {/* Corporate & Legal */}
         <div>
-          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Legal &amp; Governance
           </div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -112,13 +112,13 @@ export function Footer() {
 
         {/* Security & Verification */}
         <div>
-          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '10px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Security &amp; Standards
           </div>
-          <p style={{ margin: '0 0 6px', fontSize: '12px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5 }}>
+          <p style={{ margin: '0 0 6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5 }}>
             Enterprise Zero-Trust data governance, DPDPA 2023 compliance architecture, and verified digital identity.
           </p>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 8px', backgroundColor: 'var(--surface-elevated, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', fontSize: '11px', fontWeight: 700 }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '3px 8px', backgroundColor: 'var(--surface-elevated, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
             <span>🔒 256-Bit SSL Encrypted</span>
           </div>
         </div>
@@ -136,7 +136,7 @@ export function Footer() {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '12px',
-          fontSize: '11px',
+          fontSize: 'var(--fr8x-font-size, 13px)',
           color: 'var(--text-secondary, #64748B)',
         }}
       >

@@ -188,7 +188,7 @@ export function PwaLifecycleHost() {
             background: 'var(--surface-primary, #FFFFFF)',
             border: '1px solid var(--border-default, #E8E8E8)',
             color: 'var(--text-primary, #263238)',
-            fontSize: 12.5,
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 500,
           }}
         >
@@ -197,7 +197,7 @@ export function PwaLifecycleHost() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            style={{ padding: '4px 10px', borderRadius: 6, fontSize: 11.5, fontWeight: 600 }}
+            style={{ padding: '4px 10px', borderRadius: 6, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}
           >
             Retry
           </button>
@@ -224,7 +224,7 @@ export function PwaLifecycleHost() {
             background: 'var(--surface-primary, #FFFFFF)',
             border: '1px solid var(--border-default, #E8E8E8)',
             color: 'var(--text-primary, #263238)',
-            fontSize: 12.5,
+            fontSize: 'var(--fr8x-font-size, 13px)',
           }}
         >
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
@@ -236,14 +236,14 @@ export function PwaLifecycleHost() {
               type="button"
               className="btn-primary"
               onClick={applyUpdate}
-              style={{ padding: '4px 10px', borderRadius: 6, fontSize: 11.5, fontWeight: 600 }}
+              style={{ padding: '4px 10px', borderRadius: 6, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}
             >
               Update Now
             </button>
             <button
               type="button"
               onClick={() => setUpdateDismissed(true)}
-              style={{ padding: '4px 8px', borderRadius: 6, fontSize: 11.5 }}
+              style={{ padding: '4px 8px', borderRadius: 6, fontSize: 'var(--fr8x-font-size, 13px)' }}
             >
               Later
             </button>
@@ -271,19 +271,19 @@ export function PwaLifecycleHost() {
             background: 'var(--surface-primary, #FFFFFF)',
             border: '1px solid var(--border-default, #E8E8E8)',
             color: 'var(--text-primary, #263238)',
-            fontSize: 12,
+            fontSize: 'var(--fr8x-font-size, 13px)',
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-            <strong style={{ fontSize: 12.5, lineHeight: 1.2 }}>Install FR8X</strong>
-            <span style={{ fontSize: 11, color: 'var(--text-secondary, #5F6B75)' }}>Access FR8X as an app</span>
+            <strong style={{ fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.2 }}>Install FR8X</strong>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #5F6B75)' }}>Access FR8X as an app</span>
           </div>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
             <button
               type="button"
               className="btn-primary"
               onClick={() => window.dispatchEvent(new Event('fr8x:pwa-install'))}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 10px', borderRadius: 6, fontSize: 11.5, fontWeight: 600 }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '6px 10px', borderRadius: 6, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}
             >
               <Download size={13} aria-hidden="true" />
               <span>Install</span>

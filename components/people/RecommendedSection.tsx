@@ -54,7 +54,7 @@ export function RecommendedSection() {
     <section className="people-recommended-section" aria-label="Recommended professionals">
       <div className="people-recommended-header" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
         <Sparkles size={16} style={{ color: 'var(--accent-primary, #006B68)' }} aria-hidden="true" />
-        <h2 style={{ fontSize: '13px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)' }}>People You May Know</h2>
+        <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)' }}>People You May Know</h2>
       </div>
 
       <div
@@ -93,7 +93,7 @@ export function RecommendedSection() {
                 <div style={{ minWidth: 0, flex: 1 }}>
                   <Link
                     href={`/network/${person.id}`}
-                    style={{ fontWeight: 600, fontSize: '12px', color: 'var(--text-primary, #1F2937)', textDecoration: 'none', lineHeight: 1.35, letterSpacing: '-0.005em' }}
+                    style={{ fontWeight: 600, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', textDecoration: 'none', lineHeight: 1.35, letterSpacing: '-0.005em' }}
                   >
                     {person.full_name}
                     {person.has_golden_tick && (
@@ -104,12 +104,12 @@ export function RecommendedSection() {
                     )}
                   </Link>
                   {person.headline && (
-                    <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: '2px 0 4px', lineHeight: 1.4 }}>
+                    <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '2px 0 4px', lineHeight: 1.4 }}>
                       {person.headline}
                     </p>
                   )}
                   {person.location && (
-                    <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.25rem', lineHeight: 1.3 }}>
+                    <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: 0, display: 'flex', alignItems: 'center', gap: '0.25rem', lineHeight: 1.3 }}>
                       <MapPin size={11} aria-hidden="true" style={{ color: 'var(--text-secondary, #64748B)' }} /> {person.location}
                     </p>
                   )}
@@ -122,7 +122,7 @@ export function RecommendedSection() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.25rem',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 500,
                   padding: '3px 8px',
                   borderRadius: '4px',

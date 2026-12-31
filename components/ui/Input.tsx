@@ -47,7 +47,7 @@ export function Input({
         <label
           htmlFor={inputId}
           style={{
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 500,
             textTransform: 'uppercase',
             letterSpacing: '0.04em',
@@ -67,7 +67,7 @@ export function Input({
               display: 'inline-flex',
               alignItems: 'center',
               color: 'var(--icon-inactive, #64748B)',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 500,
               pointerEvents: 'none',
             }}
@@ -97,7 +97,7 @@ export function Input({
               alignItems: 'center',
               gap: '4px',
               color: 'var(--text-muted, #64748B)',
-              fontSize: '11px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 500,
             }}
           >
@@ -122,7 +122,7 @@ export function Input({
               (shortcutHint ? (
                 <kbd
                   style={{
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: '2px 5px',
                     borderRadius: '5px',
                     background: 'var(--surface-secondary, #F0F2F5)',
@@ -140,7 +140,7 @@ export function Input({
       {(error || success || helperText) && (
         <span
           style={{
-            fontSize: '10.5px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: error
               ? 'var(--accent-danger, #B42318)'
               : success
@@ -181,7 +181,7 @@ export function Textarea({
         <label
           htmlFor={inputId}
           style={{
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 500,
             textTransform: 'uppercase',
             letterSpacing: '0.04em',
@@ -202,7 +202,7 @@ export function Textarea({
       {(error || success || helperText) && (
         <span
           style={{
-            fontSize: '10.5px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: error
               ? 'var(--accent-danger, #B42318)'
               : success
@@ -243,7 +243,7 @@ export function Select({
         <label
           htmlFor={selectId}
           style={{
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 500,
             textTransform: 'uppercase',
             letterSpacing: '0.04em',
@@ -272,7 +272,7 @@ export function Select({
       {(error || helperText) && (
         <span
           style={{
-            fontSize: '10.5px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: error ? 'var(--accent-primary, #C95038)' : 'var(--text-muted, #96999F)',
           }}
         >

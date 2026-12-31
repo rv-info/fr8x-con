@@ -107,10 +107,10 @@ function LiveClockPanel() {
           alt="FR8X"
           style={{ width: '28px', height: '28px', objectFit: 'contain', display: 'block', margin: '0 auto 2px' }}
         />
-        <div style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--text-primary, #1F2937)', letterSpacing: '0.04em', lineHeight: 1, textTransform: 'uppercase' }}>
+        <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 'bold', color: 'var(--text-primary, #1F2937)', letterSpacing: '0.04em', lineHeight: 1, textTransform: 'uppercase' }}>
           FR8X
         </div>
-        <div style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>Enterprise Logistics Platform</div>
+        <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.14em', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>Enterprise Logistics Platform</div>
       </div>
 
       {/* Digital Clock */}
@@ -123,15 +123,15 @@ function LiveClockPanel() {
         marginBottom: '20px',
       }}>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: '4px' }}>
-          <span style={{ fontSize: '52px', fontWeight: 900, color: 'var(--text-primary, #1F2937)', fontFamily: 'monospace', letterSpacing: '-0.02em', lineHeight: 1 }}>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: 'var(--text-primary, #1F2937)', fontFamily: 'monospace', letterSpacing: '-0.02em', lineHeight: 1 }}>
             {String(h12).padStart(2,'0')}:{mm}
           </span>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', fontFamily: 'monospace' }}>{ampm}</span>
-            <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', fontFamily: 'monospace' }}>{ss}s</span>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--accent-primary, #006B68)', fontFamily: 'monospace' }}>{ampm}</span>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', fontFamily: 'monospace' }}>{ss}s</span>
           </div>
         </div>
-        <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', marginTop: '6px', letterSpacing: '0.05em' }}>
+        <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '6px', letterSpacing: '0.05em' }}>
           {displayDayName} · {displayMonthName} {displayDateNum}, {displayYearNum}
         </div>
       </div>
@@ -148,17 +148,17 @@ function LiveClockPanel() {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '12px' }}>
           <Calendar size={14} color="var(--accent-primary, #006B68)" />
-          <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
             {displayMonthName} {displayYearNum}
           </span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '2px', textAlign: 'center' }}>
           {['S','M','T','W','T','F','S'].map((d,i) => (
-            <div key={i} style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', padding: '3px 0', textTransform: 'uppercase' }}>{d}</div>
+            <div key={i} style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', padding: '3px 0', textTransform: 'uppercase' }}>{d}</div>
           ))}
           {calDays.map((d, i) => (
             <div key={i} style={{
-              fontSize: '11px', fontWeight: d === displayTodayNum ? 800 : 500,
+              fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: d === displayTodayNum ? 800 : 500,
               color: d === displayTodayNum ? '#fff' : d ? 'var(--text-primary, #1F2937)' : 'transparent',
               background: d === displayTodayNum ? 'var(--accent-primary, #006B68)' : 'transparent',
               borderRadius: '4px', padding: '3px 0',
@@ -170,7 +170,7 @@ function LiveClockPanel() {
 
       {/* Tagline */}
       <div style={{ marginTop: '28px', textAlign: 'center', maxWidth: '220px' }}>
-        <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6, margin: 0, fontStyle: 'italic' }}>
+        <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.6, margin: 0, fontStyle: 'italic' }}>
           Trusted by freight professionals across 40+ countries for enterprise logistics procurement.
         </p>
       </div>
@@ -228,10 +228,10 @@ function TnCModal({
             <Scale size={20} color="#0284c7" />
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-primary, #1F2937)' }}>FR8X Master Terms of Service & Commercial Agreement</div>
-            <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>Review platform terms, commercial rules & trade compliance</div>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)' }}>FR8X Master Terms of Service & Commercial Agreement</div>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>Review platform terms, commercial rules & trade compliance</div>
           </div>
-          <Link href="/terms" target="_blank" style={{ fontSize: '11px', color: 'var(--accent-primary, #006B68)', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap', padding: '4px 8px', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', background: 'var(--surface-secondary, #F9FAFB)' }}>
+          <Link href="/terms" target="_blank" style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap', padding: '4px 8px', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', background: 'var(--surface-secondary, #F9FAFB)' }}>
             Full Page ↗
           </Link>
           <button
@@ -261,12 +261,12 @@ function TnCModal({
           onScroll={handleScroll}
           style={{
             flex: 1, overflowY: 'auto', padding: '24px',
-            fontSize: '13px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.7,
+            fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.7,
             background: 'var(--surface-primary, #FFFFFF)',
           }}
         >
           {!hasRead && !checked && (
-            <div style={{ padding: '10px 14px', background: '#fef9c3', border: '1px solid #fde047', borderRadius: '8px', marginBottom: '16px', fontSize: '12px', color: '#92400e' }}>
+            <div style={{ padding: '10px 14px', background: '#fef9c3', border: '1px solid #fde047', borderRadius: '8px', marginBottom: '16px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#92400e' }}>
               ℹ Please review the terms below and tick the checkbox to accept.
             </div>
           )}
@@ -290,7 +290,7 @@ function TnCModal({
               }}
               style={{ width: '16px', height: '16px', marginTop: '1px', flexShrink: 0, accentColor: 'var(--accent-primary, #006B68)', cursor: 'pointer' }}
             />
-            <span style={{ fontSize: '13px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.5 }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.5 }}>
               I have read and understood the FR8X Master Terms of Service, Commercial Agreement, Trade Compliance Policy, and Privacy Policy, and I agree to be legally bound by them on behalf of the corporate entity I represent.
             </span>
           </label>
@@ -301,7 +301,7 @@ function TnCModal({
               style={{
                 height: '40px', padding: '0 20px', borderRadius: '8px',
                 border: '1px solid var(--border-interactive, #D1D5DB)', background: 'var(--surface-primary, #FFFFFF)',
-                color: '#ef4444', fontWeight: 700, fontSize: '13.5px',
+                color: '#ef4444', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)',
                 cursor: 'pointer',
               }}
             >
@@ -315,7 +315,7 @@ function TnCModal({
                 height: '40px', padding: '0 26px', borderRadius: '8px',
                 border: 'none',
                 background: checked ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : '#94a3b8',
-                color: '#fff', fontWeight: 700, fontSize: '13.5px',
+                color: '#fff', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)',
                 cursor: checked ? 'pointer' : 'not-allowed',
                 boxShadow: 'none',
                 transition: 'all 0.2s',
@@ -349,11 +349,11 @@ function TnCBodyText() {
         { title: '12. Amendments', body: 'FR8X may amend these Terms with 15 days notice via registered email. Continued use constitutes acceptance. Refusing amended terms requires cessation of use and account closure request.' },
       ].map((section) => (
         <div key={section.title}>
-          <div style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px', fontSize: '13.5px' }}>{section.title}</div>
+          <div style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px', fontSize: 'var(--fr8x-font-size, 13px)' }}>{section.title}</div>
           <div style={{ color: 'var(--text-secondary, #64748B)', lineHeight: 1.7 }}>{section.body}</div>
         </div>
       ))}
-      <div style={{ marginTop: '8px', padding: '12px 16px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '12px', color: 'var(--accent-primary, #006B68)' }}>
+      <div style={{ marginTop: '8px', padding: '12px 16px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>
         <strong>Contact:</strong> support@fr8x.in<br />
         FR8X Technology Private Limited, Mumbai, Maharashtra, India. Effective September 2026 · Version 3.1
       </div>
@@ -1102,7 +1102,7 @@ export default function RegisterPage() {
             />
             <div
               style={{
-                fontSize: '20px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 'bold',
                 color: 'var(--accent-primary, #006B68)',
                 letterSpacing: '0.04em',
@@ -1114,7 +1114,7 @@ export default function RegisterPage() {
             </div>
             <div
               style={{
-                fontSize: '10.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.12em',
@@ -1125,10 +1125,10 @@ export default function RegisterPage() {
               Enterprise Logistics Platform
             </div>
           </Link>
-          <h1 style={{ fontSize: '12pt', fontWeight: 700, margin: '4px 0 0', color: 'var(--ink)', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif", textTransform: 'uppercase', letterSpacing: '0.3px' }}>
+          <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '4px 0 0', color: 'var(--ink)', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif", textTransform: 'uppercase', letterSpacing: '0.3px' }}>
             Enterprise Freight Entity Registration
           </h1>
-          <p style={{ fontSize: '11pt', color: 'var(--mut)', margin: '4px 0 0', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif" }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: '4px 0 0', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif" }}>
             {isFreePlatformMode
               ? 'Corporate KYC validation, corporate email verification, and 100% complimentary Premium Enterprise access.'
               : 'Corporate KYC validation, corporate email verification, and plan provisioning.'}
@@ -1143,7 +1143,7 @@ export default function RegisterPage() {
               background: 'rgba(239, 68, 68, 0.08)',
               border: '1px solid #f0c8ce',
               color: 'var(--red)',
-              fontSize: '11pt',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif",
               marginBottom: '14px',
               display: 'flex',
@@ -1161,7 +1161,7 @@ export default function RegisterPage() {
               <Link
                 href={`/login?email=${encodeURIComponent(email || '')}`}
                 className="btn primary sm"
-                style={{ flexShrink: 0, textDecoration: 'none', fontSize: '11px', padding: '5px 12px' }}
+                style={{ flexShrink: 0, textDecoration: 'none', fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 12px' }}
               >
                 Sign In Now →
               </Link>
@@ -1179,7 +1179,7 @@ export default function RegisterPage() {
                 background: 'rgba(16, 185, 129, 0.1)',
                 border: '1px solid rgba(16, 185, 129, 0.35)',
                 color: '#059669',
-                fontSize: '11pt',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif",
                 marginBottom: '14px',
                 display: 'flex',
@@ -1317,15 +1317,15 @@ export default function RegisterPage() {
                           }} />
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px' }}>
-                          <span style={{ fontSize: '10px', fontWeight: 700, color: passwordStrength.color }}>
+                          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: passwordStrength.color }}>
                             {passwordStrength.label}
                           </span>
-                          <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>
+                          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                             {password.length >= 8 ? '' : `${8 - password.length} more chars`}
                           </span>
                         </div>
                         {passwordStrength.level === 'too_weak' || passwordStrength.level === 'weak' ? (
-                          <div style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '2px' }}>
                             Add uppercase, numbers &amp; symbols to strengthen
                           </div>
                         ) : null}
@@ -1338,7 +1338,7 @@ export default function RegisterPage() {
                         Mobile Contact <span className="req" style={{ color: 'var(--red, #dc2626)' }}>*</span>
                       </span>
                       {isdCode === '+91' && (
-                        <span className="reg-label-extra" style={{ color: 'var(--brand)', fontSize: '10px' }}>
+                        <span className="reg-label-extra" style={{ color: 'var(--brand)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                           10 Digits
                         </span>
                       )}
@@ -1363,8 +1363,8 @@ export default function RegisterPage() {
                             background: 'var(--surface-secondary, #F9FAFB)',
                           }}
                           renderTriggerValue={(opt, val) => (
-                            <span style={{ fontWeight: 700, fontSize: '11pt', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif", display: 'flex', alignItems: 'center', gap: '4px' }}>
-                              <span style={{ fontSize: '13pt' }}>{opt?.flag || '🌐'}</span>
+                            <span style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif", display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{opt?.flag || '🌐'}</span>
                               <span>{val || isdCode}</span>
                             </span>
                           )}
@@ -1485,7 +1485,7 @@ export default function RegisterPage() {
                               'Mumbai';
                             setCity(fallback);
                           }}
-                          style={{ whiteSpace: 'nowrap', fontSize: '11pt', height: '38px', padding: '0 12px', borderRadius: '4px', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif", fontWeight: 700 }}
+                          style={{ whiteSpace: 'nowrap', fontSize: 'var(--fr8x-font-size, 13px)', height: '38px', padding: '0 12px', borderRadius: '4px', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif", fontWeight: 700 }}
                         >
                           Preset List
                         </button>
@@ -1540,7 +1540,7 @@ export default function RegisterPage() {
                             background: 'none',
                             border: 'none',
                             color: 'var(--accent-primary, #006B68)',
-                            fontSize: '10.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 700,
                             cursor: 'pointer',
                             padding: 0,
@@ -1602,7 +1602,7 @@ export default function RegisterPage() {
                             padding: '6px 10px',
                             background: 'var(--surface-secondary, #F9FAFB)',
                             borderBottom: '1px solid var(--border-subtle, #E5E7EB)',
-                            fontSize: '10px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 800,
                             color: 'var(--text-secondary, #64748B)',
                             textTransform: 'uppercase',
@@ -1639,16 +1639,16 @@ export default function RegisterPage() {
                             onMouseLeave={(e) => (e.currentTarget.style.background = '#ffffff')}
                           >
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
                                 {comp.legalName}
                               </span>
                               {comp.verified && (
-                                <span className="badge green" style={{ fontSize: '9px', padding: '1px 6px' }}>
+                                <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 6px' }}>
                                   VERIFIED
                                 </span>
                               )}
                             </div>
-                            <div style={{ fontSize: '11px', color: 'var(--accent-primary, #006B68)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                               <MapPin size={11} style={{ flexShrink: 0 }} />
                               <span>{comp.locationLabel}</span>
                               {comp.registeredAddress && (
@@ -1668,7 +1668,7 @@ export default function RegisterPage() {
                               padding: '8px 12px',
                               background: 'var(--surface-secondary, #F9FAFB)',
                               borderTop: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '11px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 600,
                               color: 'var(--accent-primary, #006B68)',
                               cursor: 'pointer',
@@ -1689,7 +1689,7 @@ export default function RegisterPage() {
                           background: 'rgba(16, 185, 129, 0.1)',
                           border: '1px solid rgba(16, 185, 129, 0.35)',
                           borderRadius: '4px',
-                          fontSize: '11px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           color: '#059669',
                           display: 'flex',
                           alignItems: 'center',
@@ -1712,7 +1712,7 @@ export default function RegisterPage() {
                           background: 'rgba(217, 119, 6, 0.1)',
                           border: '1px solid #fde68a',
                           borderRadius: '6px',
-                          fontSize: '11px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           color: '#d97706',
                           lineHeight: 1.4,
                         }}
@@ -1733,14 +1733,14 @@ export default function RegisterPage() {
                                 border: 'none',
                                 padding: '3px 8px',
                                 borderRadius: '4px',
-                                fontSize: '10.5px',
+                                fontSize: 'var(--fr8x-font-size, 13px)',
                                 fontWeight: 700,
                                 cursor: 'pointer',
                               }}
                             >
                               Link with {duplicateAdvisory.matchedCompanies[0].legalName}
                             </button>
-                            <span style={{ fontSize: '10px', color: '#b45309' }}>
+                            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#b45309' }}>
                               You can proceed with registration if this is a distinct branch or separate corporate entity.
                             </span>
                           </div>
@@ -1872,7 +1872,7 @@ export default function RegisterPage() {
                             background: '#dcfce7',
                             color: '#15803d',
                             border: '1px solid rgba(16, 185, 129, 0.35)',
-                            fontSize: '10.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 800,
                             padding: '3px 8px',
                             borderRadius: '4px',
@@ -1887,7 +1887,7 @@ export default function RegisterPage() {
                             background: 'rgba(217, 119, 6, 0.1)',
                             color: '#d97706',
                             border: '1px solid #fde68a',
-                            fontSize: '10.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 800,
                             padding: '3px 8px',
                             borderRadius: '4px',
@@ -1899,15 +1899,15 @@ export default function RegisterPage() {
                         </span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
-                        <span style={{ fontSize: '11pt', color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through' }}>₹3,000/mo</span>
-                        <span style={{ fontSize: '18px', fontWeight: 900, color: '#15803d' }}>₹0 / Free Access</span>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through' }}>₹3,000/mo</span>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: '#15803d' }}>₹0 / Free Access</span>
                       </div>
                     </div>
 
-                    <h3 style={{ fontSize: '13pt', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: '0 0 6px', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif" }}>
+                    <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: '0 0 6px', fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif" }}>
                       Complimentary Premium Enterprise Tier Included
                     </h3>
-                    <p style={{ fontSize: '11pt', color: 'var(--text-primary, #1F2937)', margin: '0 0 14px', lineHeight: 1.5, fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif" }}>
+                    <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', margin: '0 0 14px', lineHeight: 1.5, fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif" }}>
                       The Godfather Sovereign Administration has enabled 100% free open access across FR8X. All newly registered freight forwarders, shippers, and logistics entities receive complete, unrestricted Premium Enterprise access with zero subscription fees, zero tender bidding fees, and no credit card required.
                     </p>
 
@@ -1915,36 +1915,36 @@ export default function RegisterPage() {
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', background: 'var(--surface-primary, #FFFFFF)', padding: '10px 12px', borderRadius: '6px', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
                         <CheckCircle2 size={16} color="#16a34a" style={{ flexShrink: 0, marginTop: '2px' }} />
                         <div>
-                          <div style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Unrestricted Reverse RFQs</div>
-                          <div style={{ fontSize: '10pt', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>Publish container tenders & bid across all air and sea lanes for ₹0.</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Unrestricted Reverse RFQs</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>Publish container tenders & bid across all air and sea lanes for ₹0.</div>
                         </div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', background: 'var(--surface-primary, #FFFFFF)', padding: '10px 12px', borderRadius: '6px', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
                         <CheckCircle2 size={16} color="#16a34a" style={{ flexShrink: 0, marginTop: '2px' }} />
                         <div>
-                          <div style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Real-Time Spot Tariffs</div>
-                          <div style={{ fontSize: '10pt', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>Instant search across verified carrier tariffs and historical market rates.</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Real-Time Spot Tariffs</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>Instant search across verified carrier tariffs and historical market rates.</div>
                         </div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', background: 'var(--surface-primary, #FFFFFF)', padding: '10px 12px', borderRadius: '6px', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
                         <CheckCircle2 size={16} color="#16a34a" style={{ flexShrink: 0, marginTop: '2px' }} />
                         <div>
-                          <div style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Golden Verified Entity Status</div>
-                          <div style={{ fontSize: '10pt', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>Complimentary verified partner badge issued upon KYC approval.</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Golden Verified Entity Status</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>Complimentary verified partner badge issued upon KYC approval.</div>
                         </div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', background: 'var(--surface-primary, #FFFFFF)', padding: '10px 12px', borderRadius: '6px', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
                         <CheckCircle2 size={16} color="#16a34a" style={{ flexShrink: 0, marginTop: '2px' }} />
                         <div>
-                          <div style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Zero Credit Card Required</div>
-                          <div style={{ fontSize: '10pt', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>Immediate platform access upon email verification with no billing forms.</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Zero Credit Card Required</div>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '1px' }}>Immediate platform access upon email verification with no billing forms.</div>
                         </div>
                       </div>
                     </div>
 
                     {/* Collapsible toggle for standard commercial pricing */}
                     <div style={{ borderTop: '1px solid rgba(16, 185, 129, 0.35)', paddingTop: '10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                      <span style={{ fontSize: '11pt', color: '#166534', fontWeight: 600 }}>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#166534', fontWeight: 600 }}>
                         Automatic Entitlement: <strong>Premium Enterprise Tier (₹0 / 100% Free)</strong>
                       </span>
                       <button
@@ -1954,7 +1954,7 @@ export default function RegisterPage() {
                           background: 'transparent',
                           border: 'none',
                           color: 'var(--accent-primary, #006B68)',
-                          fontSize: '11pt',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           fontWeight: 700,
                           cursor: 'pointer',
                           padding: '2px 4px',
@@ -1974,12 +1974,12 @@ export default function RegisterPage() {
                         <div className="reg-plan-card" style={{ border: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--surface-primary, #FFFFFF)', opacity: 0.85 }}>
                           <div>
                             <div className="reg-plan-header">
-                              <b style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--ink)' }}>Trial Tier</b>
-                              <span style={{ fontSize: '9px', fontWeight: 800, color: '#16a34a', background: '#dcfce7', padding: '1px 6px', borderRadius: '3px' }}>WAIVED</span>
+                              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Trial Tier</b>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#16a34a', background: '#dcfce7', padding: '1px 6px', borderRadius: '3px' }}>WAIVED</span>
                             </div>
                             <div className="reg-plan-price">
-                              <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-secondary, #64748B)' }}>₹0</span>
-                              <small style={{ color: 'var(--mut)', fontSize: '10pt', marginTop: '2px', display: 'block' }}>Standard {membershipPricing.trialDays}-Day Evaluation</small>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-secondary, #64748B)' }}>₹0</span>
+                              <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '2px', display: 'block' }}>Standard {membershipPricing.trialDays}-Day Evaluation</small>
                             </div>
                           </div>
                           <ul className="reg-plan-features">
@@ -1992,13 +1992,13 @@ export default function RegisterPage() {
                         <div className="reg-plan-card" style={{ border: '1px solid var(--border-subtle, #E5E7EB)', background: 'var(--surface-primary, #FFFFFF)', opacity: 0.85 }}>
                           <div>
                             <div className="reg-plan-header">
-                              <b style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--ink)' }}>Professional Tier</b>
-                              <span style={{ fontSize: '9px', fontWeight: 800, color: '#16a34a', background: '#dcfce7', padding: '1px 6px', borderRadius: '3px' }}>100% WAIVED</span>
+                              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Professional Tier</b>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#16a34a', background: '#dcfce7', padding: '1px 6px', borderRadius: '3px' }}>100% WAIVED</span>
                             </div>
                             <div className="reg-plan-price">
-                              <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through' }}>₹{membershipPricing.stdPro.toLocaleString()}/mo</span>
-                              <span style={{ fontSize: '15px', fontWeight: 800, color: '#15803d', marginLeft: '6px' }}>₹0</span>
-                              <small style={{ color: 'var(--mut)', fontSize: '10pt', marginTop: '2px', display: 'block' }}>Standard rate during paid commercial cycle</small>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through' }}>₹{membershipPricing.stdPro.toLocaleString()}/mo</span>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#15803d', marginLeft: '6px' }}>₹0</span>
+                              <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '2px', display: 'block' }}>Standard rate during paid commercial cycle</small>
                             </div>
                           </div>
                           <ul className="reg-plan-features">
@@ -2011,13 +2011,13 @@ export default function RegisterPage() {
                         <div className="reg-plan-card" style={{ border: '1.5px solid #16a34a', background: 'rgba(16, 185, 129, 0.1)' }}>
                           <div>
                             <div className="reg-plan-header">
-                              <b style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--ink)' }}>Premium Enterprise Tier</b>
-                              <span style={{ fontSize: '9px', fontWeight: 800, color: '#16a34a', background: '#dcfce7', padding: '1px 6px', borderRadius: '3px' }}>ACTIVE (₹0)</span>
+                              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Premium Enterprise Tier</b>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#16a34a', background: '#dcfce7', padding: '1px 6px', borderRadius: '3px' }}>ACTIVE (₹0)</span>
                             </div>
                             <div className="reg-plan-price">
-                              <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through' }}>₹{membershipPricing.stdPremium.toLocaleString()}/mo</span>
-                              <span style={{ fontSize: '16px', fontWeight: 900, color: '#15803d', marginLeft: '6px' }}>₹0 / Free</span>
-                              <small style={{ color: '#166534', fontSize: '10pt', marginTop: '2px', display: 'block', fontWeight: 600 }}>Golden Verified Tick + Zero Bid Fees Included</small>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through' }}>₹{membershipPricing.stdPremium.toLocaleString()}/mo</span>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: '#15803d', marginLeft: '6px' }}>₹0 / Free</span>
+                              <small style={{ color: '#166534', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '2px', display: 'block', fontWeight: 600 }}>Golden Verified Tick + Zero Bid Fees Included</small>
                             </div>
                           </div>
                           <ul className="reg-plan-features">
@@ -2050,10 +2050,10 @@ export default function RegisterPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <Sparkles size={16} color="#0284c7" />
                           <div>
-                            <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--accent-primary, #006B68)' }}>
+                            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--accent-primary, #006B68)' }}>
                               {membershipPricing.campaignHeadline}
                             </div>
-                            <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+                            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                               {membershipPricing.campaignDescription}
                             </div>
                           </div>
@@ -2065,7 +2065,7 @@ export default function RegisterPage() {
                             padding: '3px 8px',
                             borderRadius: '4px',
                             fontWeight: 800,
-                            fontSize: '10.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             letterSpacing: '0.04em',
                             textTransform: 'uppercase',
                           }}
@@ -2088,13 +2088,13 @@ export default function RegisterPage() {
                       >
                         <div>
                           <div className="reg-plan-header">
-                            <b style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--ink)' }}>Trial Tier</b>
+                            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Trial Tier</b>
                           </div>
                           <div className="reg-plan-price">
-                            <span style={{ fontSize: '16px', fontWeight: 800, color: 'var(--ink)', lineHeight: '1.2' }}>
+                            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--ink)', lineHeight: '1.2' }}>
                               Free
                             </span>
-                            <small style={{ color: 'var(--mut)', fontSize: '10pt', marginTop: '2px', display: 'block' }}>
+                            <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '2px', display: 'block' }}>
                               {membershipPricing.trialDays}-Day Guided Access · Single trial per company
                             </small>
                           </div>
@@ -2117,23 +2117,23 @@ export default function RegisterPage() {
                       >
                         <div>
                           <div className="reg-plan-header">
-                            <b style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--ink)' }}>Professional Tier</b>
+                            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Professional Tier</b>
                             {membershipPricing.isDiscounted && (
-                              <span style={{ fontSize: '9px', fontWeight: 800, color: 'var(--accent-primary, #006B68)', background: '#e0f2fe', padding: '1px 6px', borderRadius: '3px', border: '1px solid var(--border-default, #D9DEE5)' }}>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--accent-primary, #006B68)', background: '#e0f2fe', padding: '1px 6px', borderRadius: '3px', border: '1px solid var(--border-default, #D9DEE5)' }}>
                                 {membershipPricing.discountPercent}% OFF
                               </span>
                             )}
                           </div>
                           <div className="reg-plan-price">
                             {membershipPricing.isDiscounted && (
-                              <span style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through', marginRight: '6px' }}>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through', marginRight: '6px' }}>
                                 ₹{membershipPricing.stdPro.toLocaleString()}
                               </span>
                             )}
-                            <span style={{ fontSize: '16px', fontWeight: 800, color: 'var(--brand)', lineHeight: '1.2' }}>
-                              ₹{membershipPricing.currentPro.toLocaleString()} <small style={{ fontSize: '10pt', color: 'var(--mut)', fontWeight: 500 }}>/month</small>
+                            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--brand)', lineHeight: '1.2' }}>
+                              ₹{membershipPricing.currentPro.toLocaleString()} <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 500 }}>/month</small>
                             </span>
-                            <small style={{ color: membershipPricing.isDiscounted ? '#0369a1' : 'var(--mut)', fontSize: '10pt', marginTop: '2px', display: 'block' }}>
+                            <small style={{ color: membershipPricing.isDiscounted ? '#0369a1' : 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '2px', display: 'block' }}>
                               {membershipPricing.isDiscounted ? `${membershipPricing.discountPercent}% Promotional Discount Applied` : 'Inclusive of all applicable taxes'}
                             </small>
                           </div>
@@ -2156,21 +2156,21 @@ export default function RegisterPage() {
                       >
                         <div>
                           <div className="reg-plan-header">
-                            <b style={{ fontSize: '11pt', fontWeight: 700, color: 'var(--ink)' }}>Premium Enterprise Tier</b>
-                            <span className="badge amber" style={{ fontSize: '9pt', padding: '1px 6px', fontWeight: 700 }}>
+                            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Premium Enterprise Tier</b>
+                            <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 6px', fontWeight: 700 }}>
                               {membershipPricing.isDiscounted ? `${membershipPricing.discountPercent}% OFF` : 'Recommended'}
                             </span>
                           </div>
                           <div className="reg-plan-price">
                             {membershipPricing.isDiscounted && (
-                              <span style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through', marginRight: '6px' }}>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textDecoration: 'line-through', marginRight: '6px' }}>
                                 ₹{membershipPricing.stdPremium.toLocaleString()}
                               </span>
                             )}
-                            <span style={{ fontSize: '16px', fontWeight: 800, color: 'var(--gold)', lineHeight: '1.2' }}>
-                              ₹{membershipPricing.currentPremium.toLocaleString()} <small style={{ fontSize: '10pt', color: 'var(--mut)', fontWeight: 500 }}>/month</small>
+                            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--gold)', lineHeight: '1.2' }}>
+                              ₹{membershipPricing.currentPremium.toLocaleString()} <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 500 }}>/month</small>
                             </span>
-                            <small style={{ color: membershipPricing.isDiscounted ? '#b45309' : 'var(--mut)', fontSize: '10pt', marginTop: '2px', display: 'block' }}>
+                            <small style={{ color: membershipPricing.isDiscounted ? '#b45309' : 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '2px', display: 'block' }}>
                               {membershipPricing.isDiscounted ? `Golden Verified Badge + ${membershipPricing.discountPercent}% Discount` : 'Golden Verified Badge + 40% Bid Discount'}
                             </small>
                           </div>
@@ -2263,7 +2263,7 @@ export default function RegisterPage() {
               {termsAccepted && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '6px', marginLeft: '28px' }}>
                   <ShieldCheck size={13} color="#16a34a" />
-                  <span style={{ fontSize: '11px', color: '#16a34a', fontWeight: 600 }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#16a34a', fontWeight: 600 }}>
                     Master Terms accepted for {companyName || 'this corporate entity'}
                   </span>
                 </div>
@@ -2277,7 +2277,7 @@ export default function RegisterPage() {
               style={{
                 width: '100%',
                 height: '42px',
-                fontSize: '13.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 letterSpacing: '0.3px',
                 display: 'flex',
@@ -2316,11 +2316,11 @@ export default function RegisterPage() {
               <Mail size={32} />
             </div>
 
-            <h2 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--fr8x-text)', margin: '0 0 8px' }}>
+            <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)', margin: '0 0 8px' }}>
               Verify Your Email Address
             </h2>
 
-            <p style={{ fontSize: '13.5px', color: 'var(--ink-secondary)', margin: '0 0 20px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', margin: '0 0 20px', lineHeight: 1.5 }}>
               We have dispatched a single-use verification link to:
               <br />
               <strong style={{ color: 'var(--text-primary, #1F2937)', wordBreak: 'break-all' }}>{email}</strong>
@@ -2334,7 +2334,7 @@ export default function RegisterPage() {
                 padding: '16px',
                 textAlign: 'left',
                 marginBottom: '24px',
-                fontSize: '12.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: 'var(--text-primary, #1F2937)',
                 lineHeight: 1.5,
               }}
@@ -2353,7 +2353,7 @@ export default function RegisterPage() {
               {resendError && (
                 <div
                   style={{
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     color: '#b91c1c',
                     background: '#fee2e2',
                     padding: '8px 12px',
@@ -2369,7 +2369,7 @@ export default function RegisterPage() {
               {resendMessage && (
                 <div
                   style={{
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     color: '#15803d',
                     background: '#dcfce7',
                     padding: '8px 12px',
@@ -2390,7 +2390,7 @@ export default function RegisterPage() {
                 style={{
                   width: '100%',
                   height: '42px',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   display: 'flex',
                   alignItems: 'center',
@@ -2420,7 +2420,7 @@ export default function RegisterPage() {
                 style={{
                   width: '100%',
                   height: '40px',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -2440,7 +2440,7 @@ export default function RegisterPage() {
                   background: 'none',
                   border: 'none',
                   color: 'var(--brand)',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   cursor: 'pointer',
                   textDecoration: 'underline',
                   padding: '6px 0',
@@ -2452,7 +2452,7 @@ export default function RegisterPage() {
           </div>
         )}
 
-        <div style={{ textAlign: 'center', marginTop: '16px', fontSize: '12px', color: 'var(--mut)' }}>
+        <div style={{ textAlign: 'center', marginTop: '16px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
           Already registered?{' '}
           <Link href="/login" style={{ color: 'var(--brand)', fontWeight: 700 }}>
             Sign In

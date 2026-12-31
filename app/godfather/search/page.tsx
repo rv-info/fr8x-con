@@ -51,7 +51,7 @@ export default function GodfatherSearchPage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by Entity Name, Email, GSTN (27AABCA...), PAN, Auction (RA-2026...), Rate ID, RFQ..."
               className="gf-input"
-              style={{ width: '100%', paddingLeft: '34px', fontSize: '13px', fontWeight: 600 }}
+              style={{ width: '100%', paddingLeft: '34px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}
             />
           </div>
 
@@ -61,7 +61,7 @@ export default function GodfatherSearchPage() {
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
               className="gf-select"
-              style={{ fontSize: '11.5px', fontWeight: 700, minWidth: '150px' }}
+              style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, minWidth: '150px' }}
             >
               <option value="all">All Record Types</option>
               <option value="user">Users & Profiles</option>
@@ -75,7 +75,7 @@ export default function GodfatherSearchPage() {
         </div>
 
         {/* Quick query tags */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '10px', fontSize: '11px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '10px', fontSize: 'var(--fr8x-font-size, 13px)', flexWrap: 'wrap' }}>
           <span style={{ fontWeight: 800, color: 'var(--text-secondary, #64748B)' }}>Quick Searches:</span>
           {['Maersk', '27AABCA1234F1Z5', 'Nhava Sheva', 'Rotterdam', 'FCL'].map((tag) => (
             <button
@@ -89,7 +89,7 @@ export default function GodfatherSearchPage() {
                 border: '1px solid var(--border-default, #D9DEE5)',
                 color: 'var(--text-primary, #1F2937)',
                 fontFamily: 'Consolas, monospace',
-                fontSize: '10.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}

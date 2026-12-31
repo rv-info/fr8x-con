@@ -602,6 +602,7 @@ export default function RatesPage() {
   const [fpod, setFpod] = useState('');
   const [routing, setRouting] = useState('');
   const [transitTime, setTransitTime] = useState('');
+  const [sailing, setSailing] = useState('');
   const [d20, setD20] = useState<number | ''>('');
   const [d20Type, setD20Type] = useState('20DV');
   const [h40, setH40] = useState<number | ''>('');
@@ -657,6 +658,7 @@ Port of Loading  : ${r.pol}
 Port of Discharge: ${r.pod}
 Final Delivery   : ${r.fpod || '—'}
 Transit Time     : ${r.tt || '28 days'}
+Sailing          : ${r.sailing || 'Not specified'}
 Free Time Terms  : ${freeTimeTerms}
 -------------------------------------------------------
 ocean FREIGHT CHARGES (USD)
@@ -1057,6 +1059,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
     setFpod('');
     setRouting('');
     setTransitTime('');
+    setSailing('');
     setD20('');
     setD20Type('20DV');
     setH40('');
@@ -1266,14 +1269,14 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                 <b style={{ color: 'var(--text-primary)' }}>Freight Rate Matrix</b>
-                <span className="badge grey font-mono">{getRateSeq(selectedRateDetail, allAvailableRates.indexOf(selectedRateDetail))}</span>
+                <span className="badge grey" aria-label={`Rate reference ${selectedRateDetail.id}`}>Ref {selectedRateDetail.id}</span>
                 <span className="badge blue">{selectedRateDetail.rateType || 'Direct Spot'}</span>
               </div>
               <div style={{ marginTop: '4px', color: 'var(--text-primary)', fontWeight: 700 }}>
                 {getFullCarrierName(selectedRateDetail.carrier)}
               </div>
               <div style={{ marginTop: '2px', color: 'var(--text-secondary)' }}>
-                Provider: <b style={{ color: 'var(--text-primary)' }}>{selectedRateDetail.sp || '—'}</b> · Valid: <b>{selectedRateDetail.valid || '—'}</b> · T/T: <b>{selectedRateDetail.tt || '—'}</b>
+                Provider: <b style={{ color: 'var(--text-primary)' }}>{selectedRateDetail.sp || '—'}</b> · Valid To: <b>{selectedRateDetail.valid || '—'}</b> · Tentative Transit Time: <b>{selectedRateDetail.tt ? (String(selectedRateDetail.tt).toUpperCase().includes('DAY') ? String(selectedRateDetail.tt) : `${selectedRateDetail.tt} days`) : '—'}</b>
               </div>
             </div>
             <button
@@ -1335,7 +1338,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               <b>Free Time &amp; Liner Terms</b>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary)' }}>Free Time</span><b>{selectedRateDetail.ft || '—'}</b></div>
               <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary)' }}>Rate Type</span><b>{selectedRateDetail.rateType || 'Direct Spot'}</b></div>
-              <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary)' }}>Transit Time</span><b>{selectedRateDetail.tt || '—'}</b></div>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary)' }}>Tentative Transit Time</span><b>{selectedRateDetail.tt ? (String(selectedRateDetail.tt).toUpperCase().includes('DAY') ? String(selectedRateDetail.tt) : `${selectedRateDetail.tt} days`) : '—'}</b></div>
+              {selectedRateDetail.sailing && <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}><span style={{ color: 'var(--text-secondary)' }}>Sailing</span><b style={{ textAlign: 'right' }}>{selectedRateDetail.sailing}</b></div>}
               <div style={{ display: 'flex', justifyContent: 'space-between' }}><span style={{ color: 'var(--text-secondary)' }}>Routing</span><b>{selectedRateDetail.route || '—'}</b></div>
             </div>
 
@@ -1349,52 +1353,66 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           </div>
 
           <div className="rate-details-drawer-foot">
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                flexWrap: 'nowrap',
+                overflowX: 'auto',
+                width: '100%',
+              }}
+            >
               <button
                 type="button"
                 className="btn primary sm"
+                style={{ flex: '1 1 auto', whiteSpace: 'nowrap', height: '32px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                 onClick={() => handleOpenEmailModal(selectedRateDetail)}
               >
-                <Mail size={12} /> Email Rate Quote
+                <Mail size={13} /> Email Quote
               </button>
               <button
                 type="button"
                 className="btn secondary sm"
+                style={{ flex: '0 0 auto', whiteSpace: 'nowrap', height: '32px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                 onClick={() => {
                   handleToggleCompare(selectedRateDetail.id);
                   setShowComparisonModal(true);
                 }}
               >
-                <ArrowRightLeft size={12} /> Compare Rate
+                <ArrowRightLeft size={13} /> Compare
               </button>
-            </div>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 className="btn secondary sm"
+                style={{ flex: '0 0 auto', whiteSpace: 'nowrap', height: '32px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                 onClick={() => handleCopyQuote(selectedRateDetail, allAvailableRates.indexOf(selectedRateDetail))}
               >
-                <Copy size={12} /> Copy Dossier
+                <Copy size={13} /> Copy
               </button>
               <button
                 type="button"
                 className="btn secondary sm"
+                style={{ flex: '0 0 auto', whiteSpace: 'nowrap', height: '32px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                 onClick={() => {
                   const url = `https://con.fr8x.in/r/${selectedRateDetail.id}`;
                   navigator.clipboard?.writeText?.(url);
                   toast(`Smart i-Rate link copied: ${url}`);
                 }}
               >
-                <Share2 size={12} /> Share
+                <Share2 size={13} /> Share
               </button>
               <button
                 type="button"
                 className="btn secondary sm"
+                style={{ flex: '0 0 auto', whiteSpace: 'nowrap', height: '32px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                 onClick={() => toggleFavoriteRate(selectedRateDetail.id)}
               >
-                <Star size={12} fill={favoriteRateIdSet.has(selectedRateDetail.id) ? '#f59e0b' : 'none'} />
+                <Star size={13} fill={favoriteRateIdSet.has(selectedRateDetail.id) ? '#f59e0b' : 'none'} />
                 {favoriteRateIdSet.has(selectedRateDetail.id) ? 'Favorited' : 'Favorite'}
               </button>
+            </div>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
               {isRateOwnedByViewer(selectedRateDetail) && (
                 <>
                   <button
@@ -1414,6 +1432,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                       setFreeTime(r.ft || '');
                       setValidDate(r.valid || '');
                       setTransitTime(r.tt || '');
+                      setSailing(r.sailing || '');
                       setRouting(r.route || '');
                       setRateType(r.rateType || 'Direct Spot');
                       setRemarks(r.remark || '');
@@ -1456,7 +1475,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             </>
           }
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             {/* Smart Rate Capsule Link Box */}
             <div
               style={{
@@ -1472,17 +1491,17 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               }}
             >
               <div>
-                <b style={{ color: 'var(--brand)', fontSize: '11.5px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <b style={{ color: 'var(--brand)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <Sparkles size={12} /> FR8X Smart Rate Link: con.fr8x.in/r/{emailTargetRate.id}
                 </b>
-                <span style={{ fontSize: '10.5px', color: 'var(--mut)', display: 'block' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block' }}>
                   Recipients can open this link to view live validity, liner terms, and request 1-click space booking.
                 </span>
               </div>
               <button
                 type="button"
                 className="btn secondary sm"
-                style={{ height: '26px', fontSize: '11px', padding: '0 8px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                style={{ height: '26px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 8px', display: 'flex', alignItems: 'center', gap: '4px' }}
                 onClick={() => {
                   const url = `https://con.fr8x.in/r/${emailTargetRate.id}`;
                   navigator.clipboard?.writeText?.(url);
@@ -1494,32 +1513,32 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Recipient Email (Service Provider / Booking Desk)</label>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Recipient Email (Service Provider / Booking Desk)</label>
               <input
                 className="input"
                 value={emailRecipient}
                 onChange={(e) => setEmailRecipient(e.target.value)}
-                style={{ fontSize: '12px', height: '32px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px' }}
               />
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Subject Line</label>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Subject Line</label>
               <input
                 className="input"
                 value={emailSubject}
                 onChange={(e) => setEmailSubject(e.target.value)}
-                style={{ fontSize: '12px', height: '32px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px' }}
               />
             </div>
 
             <div className="field">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>Structured Quotation Body</label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>Structured Quotation Body</label>
                 <button
                   type="button"
                   className="btn secondary sm"
-                  style={{ padding: '2px 6px', fontSize: '10.5px' }}
+                  style={{ padding: '2px 6px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                   onClick={() => handleCopyQuote(emailTargetRate)}
                 >
                   <Copy size={11} /> Copy Text
@@ -1530,11 +1549,11 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 rows={12}
                 value={emailBody}
                 onChange={(e) => setEmailBody(e.target.value)}
-                style={{ fontSize: '11.5px', fontFamily: 'var(--font-mono)', lineHeight: 1.45, resize: 'vertical' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)', lineHeight: 1.45, resize: 'vertical' }}
               />
             </div>
 
-            <small style={{ color: 'var(--mut)', fontSize: '10.5px' }}>
+            <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
               Clicking send will format and launch your standard default desktop/web email client (Outlook, Gmail, etc.) pre-filled with this verified quotation dossier.
             </small>
           </div>
@@ -1607,7 +1626,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     <tr>
                       <td><b>Remarks / Surcharges</b></td>
                       {comparedRatesList.map((r) => (
-                        <td key={r.id} style={{ fontSize: '10.5px', color: 'var(--mut)' }}>{r.remark}</td>
+                        <td key={r.id} style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>{r.remark}</td>
                       ))}
                     </tr>
                   </tbody>
@@ -1640,13 +1659,13 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {/* Step Progress Indicators */}
             <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--line)', paddingBottom: '10px' }}>
-              <span style={{ fontSize: '11px', fontWeight: bulkStep === 'upload' ? 700 : 500, color: bulkStep === 'upload' ? 'var(--brand)' : 'var(--mut)' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: bulkStep === 'upload' ? 700 : 500, color: bulkStep === 'upload' ? 'var(--brand)' : 'var(--mut)' }}>
                 1. Upload CSV
               </span>
-              <span style={{ fontSize: '11px', fontWeight: bulkStep === 'preview' ? 700 : 500, color: bulkStep === 'preview' ? 'var(--brand)' : 'var(--mut)' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: bulkStep === 'preview' ? 700 : 500, color: bulkStep === 'preview' ? 'var(--brand)' : 'var(--mut)' }}>
                 2. Validate & Deduplicate
               </span>
-              <span style={{ fontSize: '11px', fontWeight: bulkStep === 'result' ? 700 : 500, color: bulkStep === 'result' ? 'var(--green)' : 'var(--mut)' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: bulkStep === 'result' ? 700 : 500, color: bulkStep === 'result' ? 'var(--green)' : 'var(--mut)' }}>
                 3. Ingestion Complete
               </span>
             </div>
@@ -1654,10 +1673,10 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             {bulkStep === 'upload' && (
               <div style={{ textAlign: 'center', padding: '24px', border: '2px dashed var(--line)', borderRadius: '8px' }}>
                 <FileSpreadsheet size={36} color="var(--brand)" style={{ margin: '0 auto 10px' }} />
-                <b style={{ display: 'block', fontSize: '13px', marginBottom: '4px' }}>
+                <b style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', marginBottom: '4px' }}>
                   Select Freight Rate Matrix (.CSV)
                 </b>
-                <p style={{ fontSize: '11.5px', color: 'var(--mut)', marginBottom: '14px' }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginBottom: '14px' }}>
                   CSVs are inspected on the server before any rate rows are written. Maximum file size: 5 MB.
                 </p>
                 <input
@@ -1684,7 +1703,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             {bulkStep === 'preview' && (
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <b style={{ fontSize: '12px' }}>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                     Valid Rate Rows Detected: <span style={{ color: 'var(--green)' }}>{parsedRows.length}</span>
                   </b>
                   {validationErrors.length > 0 && (
@@ -1693,7 +1712,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </div>
 
                 {bulkImportError && (
-                  <div role="alert" style={{ marginBottom: '10px', padding: '9px 11px', borderRadius: '6px', border: '1px solid #fca5a5', background: '#fef2f2', color: '#991b1b', fontSize: '12px' }}>
+                  <div role="alert" style={{ marginBottom: '10px', padding: '9px 11px', borderRadius: '6px', border: '1px solid #fca5a5', background: '#fef2f2', color: '#991b1b', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                     {bulkImportError}
                   </div>
                 )}
@@ -1741,8 +1760,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             {bulkStep === 'result' && (
               <div style={{ textAlign: 'center', padding: '24px' }}>
                 <CheckCircle2 size={44} color="var(--green)" style={{ margin: '0 auto 10px' }} />
-                <h3 style={{ margin: '0 0 6px', fontSize: '16px' }}>Rate Matrix Ingested Successfully!</h3>
-                <p style={{ fontSize: '12px', color: 'var(--mut)' }}>
+                <h3 style={{ margin: '0 0 6px', fontSize: 'var(--fr8x-font-size, 13px)' }}>Rate Matrix Ingested Successfully!</h3>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                   {bulkImportCount} scanned rate rows are now in your rate intelligence directory.
                 </p>
                 <button
@@ -1770,7 +1789,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           maxWidth="520px"
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--mut)', margin: 0 }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: 0 }}>
               Update common fields across selected rates, adjust prices, or change validity. Only rates owned by your account are selectable.
             </p>
 
@@ -1785,7 +1804,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 ['remark', 'Remarks', 'Keep unchanged'],
               ] as const).map(([key, label, placeholder]) => (
                 <label key={key} className="field" style={{ margin: 0 }}>
-                  <span style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '4px' }}>{label}</span>
+                  <span style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, marginBottom: '4px' }}>{label}</span>
                   <input
                     className="input"
                     type={key === 'd20' || key === 'h40' ? 'number' : 'text'}
@@ -1807,7 +1826,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     key={pct}
                     type="button"
                     className={`btn sm ${bulkPercentAdjustment === pct ? 'primary' : 'secondary'}`}
-                    style={{ fontSize: '11px', padding: '4px 8px' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px' }}
                     onClick={() => setBulkPercentAdjustment(pct)}
                   >
                     {pct > 0 ? `+${pct}%` : `${pct}%`}
@@ -1816,7 +1835,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <input
                   type="number"
                   className="input"
-                  style={{ width: '80px', height: '28px', fontSize: '11px' }}
+                  style={{ width: '80px', height: '28px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                   placeholder="Custom %"
                   value={bulkPercentAdjustment || ''}
                   onChange={(e) => setBulkPercentAdjustment(Number(e.target.value))}
@@ -1879,11 +1898,11 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           maxWidth="640px"
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <div style={{ fontSize: '12px', color: 'var(--ink)' }}>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
               <b>{viewingRevisionRate.carrier}</b> · {viewingRevisionRate.pol} → {viewingRevisionRate.pod}
             </div>
             {(!viewingRevisionRate.versions || viewingRevisionRate.versions.length === 0) ? (
-              <p style={{ fontSize: '12px', color: 'var(--mut)', textAlign: 'center', padding: '24px 0' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textAlign: 'center', padding: '24px 0' }}>
                 No prior revisions recorded. This rate is currently on its initial publication v1.
               </p>
             ) : (
@@ -1942,6 +1961,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           freeTime,
           validDate,
           transitTime,
+          sailing,
           routing,
           rateType,
           remarks,
@@ -1961,6 +1981,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             h40Type: data.h40Type,
             ft: data.freeTime,
             tt: data.transitTime,
+            sailing: data.sailing || '',
             valid: data.validDate,
             rateType: data.rateType,
             route: data.routing,
@@ -1985,6 +2006,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             h40Type: data.h40Type,
             ft: data.freeTime,
             tt: data.transitTime,
+            sailing: data.sailing || '',
             valid: data.validDate,
             rateType: data.rateType,
             route: data.routing,
@@ -2009,6 +2031,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             h40Type: data.h40Type,
             ft: data.freeTime,
             tt: data.transitTime,
+            sailing: data.sailing || '',
             valid: data.validDate,
             rateType: data.rateType,
             route: data.routing,
@@ -2102,7 +2125,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               <button
                 type="button"
                 className="btn primary sm"
-                style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '6px', marginLeft: '6px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 10px', borderRadius: '6px', marginLeft: '6px', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                 onClick={() => {
                   setEditingRateId(null);
                   handleClearForm(false);
@@ -2120,7 +2143,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <button
                   type="button"
                   className="btn danger sm"
-                  style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '4px', marginLeft: 'auto', background: 'rgba(239, 68, 68, 0.1)', color: '#dc2626', borderColor: '#fca5a5' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 10px', borderRadius: '4px', marginLeft: 'auto', background: 'rgba(239, 68, 68, 0.1)', color: '#dc2626', borderColor: '#fca5a5' }}
                   onClick={() => setConfirmDeleteState({ type: 'clearAll' })}
                   title="Wipe all self-posted / custom rates"
                 >
@@ -2132,7 +2155,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               {selectedRateIdsForBulk.length > 0 && (
                 <button
                   className="btn primary sm"
-                  style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '4px', marginLeft: 'auto' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 10px', borderRadius: '4px', marginLeft: 'auto' }}
                   onClick={() => {
                     setShowBulkAdjustModal(true);
                   }}
@@ -2143,7 +2166,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               <button
                 type="button"
                 className="btn secondary sm"
-                style={{ fontSize: '11px', padding: '4px 9px', borderRadius: '4px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 9px', borderRadius: '4px' }}
                 onClick={() => {
                   setIsRateSelectionMode((enabled) => !enabled);
                   if (isRateSelectionMode) setSelectedRateIdsForBulk([]);
@@ -2416,7 +2439,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     width: '100%',
                     height: '32px',
                     padding: '0 28px 0 32px',
-                    fontSize: '11.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     border: '1px solid var(--fr8x-outline, #cbd5e1)',
                     borderRadius: '6px',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -2659,7 +2682,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                               type="button"
                               onClick={clearAllRateFilters}
                               style={{
-                                fontSize: '10px',
+                                fontSize: 'var(--fr8x-font-size, 13px)',
                                 padding: '2px 6px',
                                 background: 'rgba(239, 68, 68, 0.1)',
                                 color: '#dc2626',
@@ -2693,7 +2716,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                             height: '24px',
                             padding: '0 4px',
                             width: '100%',
-                            fontFamily: col.key === 'seq' ? 'monospace' : undefined,
+                            fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)',
                             borderRadius: '3px',
                           }}
                           id={`rate-filter-${col.key}`}
@@ -2721,10 +2744,10 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                       <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'var(--surface-secondary, #F9FAFB)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px', color: 'var(--text-secondary, #64748B)' }}>
                         <FileSpreadsheet size={24} />
                       </div>
-                      <div style={{ fontWeight: 700, fontSize: '15px', color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
+                      <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
                         {allAvailableRates.length === 0 ? 'No freight rates available' : 'No rates matching current filters'}
                       </div>
-                      <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', marginBottom: '16px', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
+                      <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginBottom: '16px', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
                         {allAvailableRates.length === 0
                           ? 'Publish your ocean spot or contract freight rates using the editor above or import in bulk via CSV/Excel.'
                           : 'Try adjusting your search criteria or resetting column filters.'}
@@ -2734,7 +2757,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                           <button
                             type="button"
                             className="btn primary sm"
-                            style={{ fontSize: '12px', padding: '6px 14px', borderRadius: '5px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 14px', borderRadius: '5px' }}
                             onClick={() => {
                               setEditingRateId(null);
                               handleClearForm(false);
@@ -2747,7 +2770,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                           <button
                             type="button"
                             className="btn secondary sm"
-                            style={{ fontSize: '12px', padding: '6px 14px', borderRadius: '5px' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 14px', borderRadius: '5px' }}
                             onClick={() => setShowBulkModal(true)}
                           >
                             <Upload size={13} /> Bulk Import CSV
@@ -2757,7 +2780,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                         <button
                           type="button"
                           className="btn secondary sm"
-                          style={{ fontSize: '12px', padding: '5px 12px', borderRadius: '5px' }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 12px', borderRadius: '5px' }}
                           onClick={() => {
                             setSearchQuery('');
                             setPolSearch('');
@@ -2806,6 +2829,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                           setFreeTime(rate.ft || '');
                           setValidDate(rate.valid || '');
                           setTransitTime(rate.tt || '');
+                          setSailing(rate.sailing || '');
                           setRouting(rate.route || '');
                           setRateType(rate.rateType || 'Direct Spot');
                           setRemarks(rate.remark || '');
@@ -2831,12 +2855,12 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                             />
                           </div>
                         </td>}
-                        <td style={{ textAlign: 'center', color: 'var(--ink)', padding: '2px 4px', fontWeight: 700, fontFamily: 'monospace', whiteSpace: 'nowrap' }}>
+                        <td style={{ textAlign: 'center', color: 'var(--ink)', padding: '2px 4px', fontWeight: 700, fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)', whiteSpace: 'nowrap' }}>
                           {getRateSeq(rate, allAvailableRates.indexOf(rate))}
                         </td>
                         <td style={{ padding: '2px 5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={`${rate.sp}${rowTags.length ? ` · Tags: ${rowTags.join(', ')}` : ''}`}>
                           <span style={{ fontWeight: isOwner ? 700 : 500 }}>{rate.sp}</span>
-                          {isOwner && <span style={{ fontSize: '9px', color: 'var(--brand)', display: 'inline', fontWeight: 700, marginLeft: 4 }}>i-Rate</span>}
+                          {isOwner && <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', display: 'inline', fontWeight: 700, marginLeft: 4 }}>i-Rate</span>}
                           {rowTags.slice(0, 2).map((tag) => (
                             <span key={tag} className="rates-tag-chip">{tag}</span>
                           ))}
@@ -2879,7 +2903,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                           <span style={{ color: isExpiring ? 'var(--amber)' : 'var(--ink-secondary)', fontWeight: isExpiring ? 700 : 400 }}>{rate.valid || '—'}</span>
                         </td>
                         <td style={{ padding: '2px 5px', whiteSpace: 'nowrap' }}>
-                          <span className={`badge ${isOwner ? 'blue' : 'grey'}`} style={{ fontSize: '9.5px', padding: '1px 5px' }}>{rate.rateType || 'Spot'}</span>
+                          <span className={`badge ${isOwner ? 'blue' : 'grey'}`} style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 5px' }}>{rate.rateType || 'Spot'}</span>
                         </td>
                         <td className="numeric-cell" style={{ padding: '2px 5px', textAlign: 'right' }}>{rate.tt ?? '—'}</td>
                         <td style={{ padding: '2px 5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={rate.route || ''}>{rate.route || '—'}</td>
@@ -3029,6 +3053,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                                         setFreeTime(rate.ft || '');
                                         setValidDate(rate.valid || '');
                                         setTransitTime(rate.tt || '');
+                                        setSailing(rate.sailing || '');
                                         setRouting(rate.route || '');
                                         setRateType(rate.rateType || 'Direct Spot');
                                         setRemarks(rate.remark || '');
@@ -3068,7 +3093,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             </table>
           </div>
           {/* Dynamic Rates Pagination Footer */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 18px', borderTop: '1px solid var(--border-subtle, #E5E7EB)', flexWrap: 'wrap', gap: '12px', fontSize: '12px', color: 'var(--text-secondary, #64748B)', background: 'var(--surface-primary, #FFFFFF)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 18px', borderTop: '1px solid var(--border-subtle, #E5E7EB)', flexWrap: 'wrap', gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', background: 'var(--surface-primary, #FFFFFF)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ fontWeight: 600, color: 'var(--ink)' }}>
                 {totalFilteredRates === 0
@@ -3084,7 +3109,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <button
                   type="button"
                   className="btn secondary sm"
-                  style={{ fontSize: '11px', padding: '3px 9px', borderRadius: '4px', cursor: safeRatesPage <= 1 ? 'not-allowed' : 'pointer' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 9px', borderRadius: '4px', cursor: safeRatesPage <= 1 ? 'not-allowed' : 'pointer' }}
                   disabled={safeRatesPage <= 1}
                   onClick={() => setRatesPage((p) => Math.max(1, p - 1))}
                   title="Previous Page"
@@ -3116,7 +3141,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                         type="button"
                         className={`btn ${isActive ? 'primary' : 'secondary'} sm`}
                         style={{
-                          fontSize: '11px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           padding: '3px 8px',
                           minWidth: '28px',
                           borderRadius: '4px',
@@ -3136,7 +3161,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <button
                   type="button"
                   className="btn secondary sm"
-                  style={{ fontSize: '11px', padding: '3px 9px', borderRadius: '4px', cursor: safeRatesPage >= totalRatePages ? 'not-allowed' : 'pointer' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 9px', borderRadius: '4px', cursor: safeRatesPage >= totalRatePages ? 'not-allowed' : 'pointer' }}
                   disabled={safeRatesPage >= totalRatePages}
                   onClick={() => setRatesPage((p) => Math.min(totalRatePages, p + 1))}
                   title="Next Page"
@@ -3145,7 +3170,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </button>
 
                 <div style={{ marginLeft: '10px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--mut)' }}>Per page:</span>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>Rows per page:</span>
                   <select
                     className="select sm"
                     value={ratesPageSize}
@@ -3153,7 +3178,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                       setRatesPageSize(Number(e.target.value));
                       setRatesPage(1);
                     }}
-                    style={{ fontSize: '11px', padding: '2px 6px', height: '24px', borderRadius: '4px' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '2px 6px', height: '28px', borderRadius: '4px' }}
                   >
                     <option value={10}>10</option>
                     <option value={25}>25</option>
@@ -3163,10 +3188,28 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </div>
               </div>
             ) : totalFilteredRates > 0 ? (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span className="badge teal font-mono" style={{ fontSize: '10px', padding: '3px 10px', borderRadius: '12px' }}>
-                  1 Page · All Available Rates Shown
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', fontFamily: 'var(--fr8x-font-family, Calibri, "Segoe UI", Arial, sans-serif)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
+                <span style={{ color: 'var(--text-secondary, #666666)' }}>
+                  Showing 1–{totalFilteredRates} of {totalFilteredRates} record{totalFilteredRates === 1 ? '' : 's'}
                 </span>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <label htmlFor="rates-single-page-size" style={{ color: 'var(--text-secondary, #666666)' }}>Rows per page:</label>
+                  <select
+                    id="rates-single-page-size"
+                    className="select sm"
+                    value={ratesPageSize}
+                    onChange={(e) => {
+                      setRatesPageSize(Number(e.target.value));
+                      setRatesPage(1);
+                    }}
+                    style={{ height: '28px', padding: '0 6px', fontSize: 'var(--fr8x-font-size, 13px)' }}
+                  >
+                    <option value={10}>10</option>
+                    <option value={25}>25</option>
+                    <option value={50}>50</option>
+                    <option value={100}>100</option>
+                  </select>
+                </div>
               </div>
             ) : null}
             {hasMoreRates && (
@@ -3175,7 +3218,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 className="btn secondary sm"
                 disabled={isLoadingMoreRates}
                 onClick={() => void loadMoreRates()}
-                style={{ fontSize: '11px', padding: '5px 10px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 10px' }}
               >
                 {isLoadingMoreRates ? 'Loading directory…' : 'Load 50 more global rates'}
               </button>
@@ -3206,10 +3249,10 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
               <div style={{ width: '44px', height: '44px', borderRadius: '50%', background: 'var(--surface-secondary, #F9FAFB)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 10px', color: 'var(--text-secondary, #64748B)' }}>
                 <FileSpreadsheet size={22} />
               </div>
-              <div style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
                 {allAvailableRates.length === 0 ? 'No freight rates available' : 'No Matching Rates Found'}
               </div>
-              <p style={{ fontSize: '11.5px', color: 'var(--text-secondary, #64748B)', margin: '0 0 14px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '0 0 14px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto' }}>
                 {allAvailableRates.length === 0
                   ? 'Add your container rates using the editor or import freight tariffs.'
                   : 'Try changing search keywords, selecting another carrier, or clearing filters.'}
@@ -3218,7 +3261,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <button
                   type="button"
                   className="btn primary sm"
-                  style={{ fontSize: '11.5px', padding: '6px 14px', borderRadius: '5px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 14px', borderRadius: '5px' }}
                   onClick={() => { setEditingRateId(null); handleClearForm(false); setRatesEditorMode('create'); setShowRatesEditorModal(true); }}
                 >
                   <Plus size={13} /> Open Rates Editor
@@ -3227,7 +3270,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <button
                   type="button"
                   className="btn secondary sm"
-                  style={{ fontSize: '11.5px', padding: '5px 12px', borderRadius: '5px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '5px 12px', borderRadius: '5px' }}
                   onClick={() => {
                     setSearchQuery('');
                     setPolSearch('');
@@ -3339,7 +3382,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
           )}
 
           {/* Mobile pagination summary & controls */}
-          <div style={{ textAlign: 'center', padding: '14px 8px 6px', fontSize: '11px', color: 'var(--mut)' }}>
+          <div style={{ textAlign: 'center', padding: '14px 8px 6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
             <div>
               {totalFilteredRates === 0
                 ? 'No matching rates'
@@ -3352,7 +3395,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <button
                   type="button"
                   className="btn secondary sm"
-                  style={{ fontSize: '11px', padding: '4px 10px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 10px' }}
                   disabled={safeRatesPage <= 1}
                   onClick={() => setRatesPage((p) => Math.max(1, p - 1))}
                 >
@@ -3361,10 +3404,20 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <span style={{ fontWeight: 600, color: 'var(--ink)' }}>
                   Page {safeRatesPage} of {totalRatePages}
                 </span>
+                <label style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0, 0, 0, 0)', whiteSpace: 'nowrap', border: 0 }} htmlFor="rates-mobile-page-select">Go to page</label>
+                <select
+                  id="rates-mobile-page-select"
+                  aria-label="Go to page"
+                  value={safeRatesPage}
+                  onChange={(e) => setRatesPage(Number(e.target.value))}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px', borderRadius: '4px', padding: '0 6px' }}
+                >
+                  {Array.from({ length: totalRatePages }, (_, pageIndex) => pageIndex + 1).map((page) => <option key={page} value={page}>{page}</option>)}
+                </select>
                 <button
                   type="button"
                   className="btn secondary sm"
-                  style={{ fontSize: '11px', padding: '4px 10px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 10px' }}
                   disabled={safeRatesPage >= totalRatePages}
                   onClick={() => setRatesPage((p) => Math.min(totalRatePages, p + 1))}
                 >
@@ -3372,13 +3425,27 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 </button>
               </div>
             )}
+            <label style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginTop: '8px' }}>
+              Rows per page
+              <select
+                aria-label="Rows per page"
+                value={ratesPageSize}
+                onChange={(e) => {
+                  setRatesPageSize(Number(e.target.value));
+                  setRatesPage(1);
+                }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '32px', borderRadius: '4px', padding: '0 8px' }}
+              >
+                <option value={10}>10</option><option value={25}>25</option><option value={50}>50</option><option value={100}>100</option>
+              </select>
+            </label>
             {hasMoreRates && (
               <button
                 type="button"
                 className="btn secondary sm"
                 disabled={isLoadingMoreRates}
                 onClick={() => void loadMoreRates()}
-                style={{ marginTop: '10px', fontSize: '12px', padding: '8px 12px' }}
+                style={{ marginTop: '10px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '8px 12px' }}
               >
                 {isLoadingMoreRates ? 'Loading directory…' : 'Load 50 more global rates'}
               </button>
@@ -3408,7 +3475,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     addTagToRate(tagModalRate.id, newTagInput);
                   }
                 }}
-                style={{ flex: 1, height: '32px', padding: '0 8px', fontSize: '12px' }}
+                style={{ flex: 1, height: '32px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               />
               <button
                 type="button"
@@ -3420,7 +3487,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
               {(ratePrefs.tagsByRate[tagModalRate.id] || []).length === 0 ? (
-                <div style={{ fontSize: '12px', color: 'var(--mut)', padding: '8px 0' }}>No tags added for this rate yet.</div>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', padding: '8px 0' }}>No tags added for this rate yet.</div>
               ) : (
                 (ratePrefs.tagsByRate[tagModalRate.id] || []).map((tag, tagIdx) => (
                   <div key={`${tag}-${tagIdx}`} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '4px 6px', border: '1px solid #E8E8E8', borderRadius: '4px' }}>
@@ -3437,7 +3504,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                               updateTagOnRate(tagModalRate.id, tagIdx, editingTagValue);
                             }
                           }}
-                          style={{ flex: 1, height: '26px', padding: '0 6px', fontSize: '12px' }}
+                          style={{ flex: 1, height: '26px', padding: '0 6px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                         />
                         <button type="button" className="btn primary sm" onClick={() => updateTagOnRate(tagModalRate.id, tagIdx, editingTagValue)}>Save</button>
                         <button type="button" className="btn secondary sm" onClick={() => setEditingTagIndex(null)}>Cancel</button>
@@ -3469,7 +3536,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 ))
               )}
             </div>
-            <div style={{ fontSize: '11px', color: 'var(--mut)' }}>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
               Saved locally for your account. Supabase cross-device migration is included in the repository.
             </div>
           </div>
@@ -3554,7 +3621,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 <X size={14} />
               </button>
             </div>
-            <div className="rates-mobile-sheet-body" style={{ fontSize: '12px', gap: '6px' }}>
+            <div className="rates-mobile-sheet-body" style={{ fontSize: 'var(--fr8x-font-size, 13px)', gap: '6px' }}>
               <div><b>Provider:</b> {mobileDetailRate.sp || '—'}</div>
               <div><b>POR / FPOD:</b> {mobileDetailRate.por || '—'} / {mobileDetailRate.fpod || '—'}</div>
               <div><b>20DV USD:</b> {formatRateUsd(mobileDetailRate.d20)} ({mobileDetailRate.d20Type || 'Dry Std'})</div>
@@ -3599,7 +3666,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
         title={confirmDeleteState?.type === 'clearAll' ? 'Clear all custom i-Rates?' : 'Delete freight rate?'}
         maxWidth="440px"
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12.5px', lineHeight: 1.5 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.5 }}>
           {confirmDeleteState?.type === 'clearAll' ? (
             <p style={{ margin: 0 }}>
               Permanently remove all <strong>{myRates.length}</strong> custom i-Rates from your inventory? This action cannot be undone.

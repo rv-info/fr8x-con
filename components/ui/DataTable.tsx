@@ -182,7 +182,7 @@ export function Pagination({ page, pageSize, totalItems, onPageChange, onPageSiz
         justifyContent: 'space-between',
         gap: '12px',
         padding: '12px 16px',
-        fontSize: '12px',
+        fontSize: 'var(--fr8x-font-size, 13px)',
         color: 'var(--text-secondary, #777B82)',
       }}
     >
@@ -202,7 +202,7 @@ export function Pagination({ page, pageSize, totalItems, onPageChange, onPageSiz
               border: '1px solid var(--border-default, #E0E1E3)',
               background: 'var(--surface-primary, #FFFFFF)',
               color: 'var(--text-primary, #20242B)',
-              fontSize: '11.5px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
             }}
           >
             {[10, 20, 50].map((s) => (
@@ -246,7 +246,7 @@ export function Pagination({ page, pageSize, totalItems, onPageChange, onPageSiz
                   height: '30px',
                   padding: '0 8px',
                   borderRadius: '8px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: p === page ? 600 : 500,
                   border:
                     p === page

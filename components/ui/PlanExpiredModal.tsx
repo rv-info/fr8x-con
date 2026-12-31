@@ -161,10 +161,10 @@ export function PlanExpiredModal() {
             <ShieldAlert size={24} color="#ffffff" />
           </div>
           <div>
-            <h2 style={{ margin: 0, fontSize: '15px', fontWeight: 800, letterSpacing: '-0.01em' }}>
+            <h2 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, letterSpacing: '-0.01em' }}>
               Plan Validity Over — Recharge Required
             </h2>
-            <p style={{ margin: '2px 0 0', fontSize: '11.5px', opacity: 0.9 }}>
+            <p style={{ margin: '2px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', opacity: 0.9 }}>
               Your promotional free access / subscription has ended. Recharge now to continue trading.
             </p>
           </div>
@@ -182,7 +182,7 @@ export function PlanExpiredModal() {
               border: '1px solid rgba(239, 68, 68, 0.35)',
               borderRadius: '8px',
               padding: '10px 14px',
-              fontSize: '11.5px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
             }}
           >
             <div>
@@ -195,7 +195,7 @@ export function PlanExpiredModal() {
                 color: '#ffffff',
                 padding: '2px 8px',
                 borderRadius: '4px',
-                fontSize: '10.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 textTransform: 'uppercase',
               }}
@@ -206,7 +206,7 @@ export function PlanExpiredModal() {
 
           {/* Recharge Tier Selection */}
           <div>
-            <label style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--fr8x-text)', display: 'block', marginBottom: '8px' }}>
+            <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)', display: 'block', marginBottom: '8px' }}>
               Select Recharge Package:
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -222,10 +222,10 @@ export function PlanExpiredModal() {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <b style={{ fontSize: '13px', color: 'var(--fr8x-text)' }}>30 Days Recharge</b>
-                  <span style={{ fontSize: '11px', color: 'var(--brand)', fontWeight: 700 }}>₹1,999</span>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)' }}>30 Days Recharge</b>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', fontWeight: 700 }}>₹1,999</span>
                 </div>
-                <small style={{ color: 'var(--fr8x-muted)', fontSize: '10.5px', display: 'block', marginTop: '4px' }}>
+                <small style={{ color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginTop: '4px' }}>
                   Full access to Live Auctions, Rates &amp; Trade Chat
                 </small>
               </div>
@@ -249,7 +249,7 @@ export function PlanExpiredModal() {
                     right: '8px',
                     background: '#059669',
                     color: '#ffffff',
-                    fontSize: '9px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 800,
                     padding: '1px 6px',
                     borderRadius: '4px',
@@ -258,10 +258,10 @@ export function PlanExpiredModal() {
                   SAVE 17%
                 </span>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <b style={{ fontSize: '13px', color: 'var(--fr8x-text)' }}>1 Year Sovereign</b>
-                  <span style={{ fontSize: '11px', color: 'var(--brand)', fontWeight: 700 }}>₹19,990</span>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)' }}>1 Year Sovereign</b>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', fontWeight: 700 }}>₹19,990</span>
                 </div>
-                <small style={{ color: 'var(--fr8x-muted)', fontSize: '10.5px', display: 'block', marginTop: '4px' }}>
+                <small style={{ color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginTop: '4px' }}>
                   365 days unlimited forwarding + Gold Tick eligibility
                 </small>
               </div>
@@ -284,7 +284,7 @@ export function PlanExpiredModal() {
                   padding: '6px 12px',
                   borderRadius: '6px',
                   border: 'none',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   cursor: isRazorpayActive ? 'pointer' : 'not-allowed',
                   display: 'flex',
@@ -298,11 +298,11 @@ export function PlanExpiredModal() {
                 <CreditCard size={14} color={paymentMode === 'razorpay' ? '#38bdf8' : undefined} />
                 <span>Online / Razorpay</span>
                 {isRazorpayActive ? (
-                  <span style={{ fontSize: '9.5px', background: paymentMode === 'razorpay' ? '#0369a1' : '#e0f2fe', color: paymentMode === 'razorpay' ? '#ffffff' : '#0369a1', padding: '1px 5px', borderRadius: '4px', fontWeight: 800 }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', background: paymentMode === 'razorpay' ? '#0369a1' : '#e0f2fe', color: paymentMode === 'razorpay' ? '#ffffff' : '#0369a1', padding: '1px 5px', borderRadius: '4px', fontWeight: 800 }}>
                     ⚡ 0ms AUTO
                   </span>
                 ) : (
-                  <span style={{ fontSize: '9px', color: 'var(--red)' }}>Offline</span>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--red)' }}>Offline</span>
                 )}
               </button>
 
@@ -313,7 +313,7 @@ export function PlanExpiredModal() {
                   padding: '6px 12px',
                   borderRadius: '6px',
                   border: 'none',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   cursor: 'pointer',
                   display: 'flex',
@@ -332,7 +332,7 @@ export function PlanExpiredModal() {
                   padding: '6px 12px',
                   borderRadius: '6px',
                   border: 'none',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   cursor: 'pointer',
                   display: 'flex',
@@ -364,20 +364,20 @@ export function PlanExpiredModal() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <ShieldCheck size={22} color="#16a34a" />
                     <div>
-                      <b style={{ fontSize: '13px', color: 'var(--text-primary, #1F2937)', display: 'block' }}>
+                      <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'block' }}>
                         Razorpay Enterprise Instant Settlement
                       </b>
-                      <small style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+                      <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                         Credit/Debit Card, NetBanking, UPI, and Corporate Wallets
                       </small>
                     </div>
                   </div>
-                  <span style={{ fontSize: '10px', fontWeight: 800, background: 'rgba(21, 128, 61, 0.12)', color: '#15803d', padding: '3px 8px', borderRadius: '4px', border: '1px solid rgba(21, 128, 61, 0.35)' }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, background: 'rgba(21, 128, 61, 0.12)', color: '#15803d', padding: '3px 8px', borderRadius: '4px', border: '1px solid rgba(21, 128, 61, 0.35)' }}>
                     ⚡ 0ms INSTANT UNBLOCK
                   </span>
                 </div>
 
-                <div style={{ padding: '10px 12px', background: 'var(--surface-elevated, #F8FAFC)', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.5 }}>
+                <div style={{ padding: '10px 12px', background: 'var(--surface-elevated, #F8FAFC)', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.5 }}>
                   When paying via Razorpay, your payment reference is automatically verified by the Platform Automation Engine. Your plan is renewed immediately and workspace features unlock with zero wait time.
                 </div>
               </div>
@@ -419,7 +419,7 @@ export function PlanExpiredModal() {
                   ) : (
                     <div style={{ textAlign: 'center', padding: '10px' }}>
                       <QrCode size={64} color="#0f172a" style={{ margin: '0 auto 6px' }} />
-                      <span style={{ fontSize: '9px', color: 'var(--fr8x-muted)', display: 'block', fontWeight: 600 }}>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'block', fontWeight: 600 }}>
                         Scan to Pay
                       </span>
                     </div>
@@ -428,9 +428,9 @@ export function PlanExpiredModal() {
 
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ marginBottom: '8px' }}>
-                    <small style={{ fontSize: '10px', color: 'var(--fr8x-muted)', display: 'block' }}>OFFICIAL UPI VPA ID</small>
+                    <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'block' }}>OFFICIAL UPI VPA ID</small>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <code style={{ fontSize: '12px', fontWeight: 800, color: 'var(--brand)', background: '#e0f2fe', padding: '2px 6px', borderRadius: '4px' }}>
+                      <code style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--brand)', background: '#e0f2fe', padding: '2px 6px', borderRadius: '4px' }}>
                         {upiDetails.vpaId}
                       </code>
                       <button
@@ -445,13 +445,13 @@ export function PlanExpiredModal() {
                   </div>
 
                   <div style={{ marginBottom: '6px' }}>
-                    <small style={{ fontSize: '10px', color: 'var(--fr8x-muted)', display: 'block' }}>PAYEE NAME</small>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+                    <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'block' }}>PAYEE NAME</small>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
                       {upiDetails.payeeName}
                     </span>
                   </div>
 
-                  <small style={{ fontSize: '10px', color: 'var(--fr8x-muted)', display: 'block' }}>
+                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'block' }}>
                     Supported: Google Pay, PhonePe, Paytm, BHIM, Cred, and all UPI banking apps.
                   </small>
                 </div>
@@ -470,7 +470,7 @@ export function PlanExpiredModal() {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '6px',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -484,7 +484,7 @@ export function PlanExpiredModal() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ color: 'var(--fr8x-muted)' }}>Account Number:</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <code style={{ fontSize: '12px', fontWeight: 800, color: 'var(--brand)' }}>{bankDetails.accountNumber}</code>
+                    <code style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--brand)' }}>{bankDetails.accountNumber}</code>
                     <button
                       type="button"
                       onClick={() => handleCopy(bankDetails.accountNumber, 'acc')}
@@ -498,7 +498,7 @@ export function PlanExpiredModal() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ color: 'var(--fr8x-muted)' }}>IFSC Code:</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <code style={{ fontSize: '12px', fontWeight: 800, color: 'var(--brand)' }}>{bankDetails.ifscCode}</code>
+                    <code style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--brand)' }}>{bankDetails.ifscCode}</code>
                     <button
                       type="button"
                       onClick={() => handleCopy(bankDetails.ifscCode, 'ifsc')}
@@ -526,7 +526,7 @@ export function PlanExpiredModal() {
           {/* UTR / Transaction Proof Input (Only for manual UPI and Wire) */}
           {(paymentMode === 'upi' || paymentMode === 'bank') && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--fr8x-muted)' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-muted)' }}>
                 Transaction Reference / UPI UTR Number <span style={{ color: 'var(--red)' }}>*</span>:
               </label>
               <input
@@ -537,7 +537,7 @@ export function PlanExpiredModal() {
                 onChange={(e) => setUtrNumber(e.target.value)}
                 style={{
                   padding: '8px 10px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   borderRadius: '6px',
                   border: '1px solid var(--fr8x-outline, #cbd5e1)',
                   background: 'var(--surface-primary, #FFFFFF)',
@@ -549,8 +549,8 @@ export function PlanExpiredModal() {
 
           {/* Action Trigger */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--fr8x-outline, #cbd5e1)', paddingTop: '14px', flexWrap: 'wrap', gap: '10px' }}>
-            <span style={{ fontSize: '11px', color: 'var(--fr8x-muted)' }}>
-              Total Payable: <b style={{ color: 'var(--fr8x-text)', fontSize: '14px' }}>{selectedPlanTier === 'annual' ? '₹19,990' : '₹1,999'}</b>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)' }}>
+              Total Payable: <b style={{ color: 'var(--fr8x-text)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{selectedPlanTier === 'annual' ? '₹19,990' : '₹1,999'}</b>
             </span>
             <button
               type="button"
@@ -560,7 +560,7 @@ export function PlanExpiredModal() {
               style={{
                 height: '38px',
                 padding: '0 20px',
-                fontSize: '12.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 background: paymentMode === 'razorpay' ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)' : undefined,
                 display: 'flex',

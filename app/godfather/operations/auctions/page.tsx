@@ -146,7 +146,7 @@ export default function AuctionsAdministrationPage() {
                   style={{
                     padding: '4px 10px',
                     borderRadius: '5px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     textTransform: 'capitalize',
                     border: '1px solid',

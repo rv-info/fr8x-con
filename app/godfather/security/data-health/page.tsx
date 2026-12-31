@@ -65,9 +65,9 @@ export default function GodfatherDataHealthPage() {
     <main className="gf-page-content" style={{ padding: 20, display: 'grid', gap: 12 }}>
       <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
         <div>
-          <div style={{ color: '#64748b', fontSize: 10, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>Security &amp; data integrity</div>
-          <h1 style={{ margin: '3px 0', fontSize: 20, color: '#102a43' }}>Profile Data Health</h1>
-          <p style={{ margin: 0, color: '#64748b', fontSize: 12 }}>Checks persisted profile fields only. Authentication and document-store health are not inferred here.</p>
+          <div style={{ color: '#64748b', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>Security &amp; data integrity</div>
+          <h1 style={{ margin: '3px 0', fontSize: 'var(--fr8x-font-size, 13px)', color: '#102a43' }}>Profile Data Health</h1>
+          <p style={{ margin: 0, color: '#64748b', fontSize: 'var(--fr8x-font-size, 13px)' }}>Checks persisted profile fields only. Authentication and document-store health are not inferred here.</p>
         </div>
         <button className="gf-btn gf-btn-secondary" onClick={() => void loadRecords()} disabled={loading} style={{ minHeight: 32 }}>
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Refresh
@@ -75,19 +75,19 @@ export default function GodfatherDataHealthPage() {
       </header>
 
       <section aria-label="Profile health summary" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: 8 }}>
-        <div className="gf-card" style={{ padding: '10px 12px' }}><small style={{ color: '#64748b' }}>MATCHING PROFILES</small><div style={{ fontSize: 20, fontWeight: 700 }}>{total}</div></div>
-        <div className="gf-card" style={{ padding: '10px 12px' }}><small style={{ color: '#64748b' }}>COMPLETE · CURRENT PAGE</small><div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 20, fontWeight: 700, color: '#047857' }}><CheckCircle2 size={16} />{completeOnPage}</div></div>
-        <div className="gf-card" style={{ padding: '10px 12px' }}><small style={{ color: '#64748b' }}>NEEDS ATTENTION · CURRENT PAGE</small><div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 20, fontWeight: 700, color: needsAttentionOnPage ? '#b45309' : '#047857' }}><AlertTriangle size={16} />{needsAttentionOnPage}</div></div>
+        <div className="gf-card" style={{ padding: '10px 12px' }}><small style={{ color: '#64748b' }}>MATCHING PROFILES</small><div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>{total}</div></div>
+        <div className="gf-card" style={{ padding: '10px 12px' }}><small style={{ color: '#64748b' }}>COMPLETE · CURRENT PAGE</small><div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#047857' }}><CheckCircle2 size={16} />{completeOnPage}</div></div>
+        <div className="gf-card" style={{ padding: '10px 12px' }}><small style={{ color: '#64748b' }}>NEEDS ATTENTION · CURRENT PAGE</small><div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: needsAttentionOnPage ? '#b45309' : '#047857' }}><AlertTriangle size={16} />{needsAttentionOnPage}</div></div>
       </section>
 
       <section className="gf-card" style={{ padding: 0, overflow: 'hidden' }}>
         <form onSubmit={submitSearch} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 10, borderBottom: '1px solid #E2E5E9' }}>
           <label htmlFor="profile-health-search" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0,0,0,0)' }}>Search profiles</label>
           <Search size={14} color="#64748b" />
-          <input id="profile-health-search" value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} placeholder="Search email, name, company or profile ID" maxLength={80} style={{ minWidth: 180, flex: 1, border: 0, outline: 0, fontSize: 12 }} />
+          <input id="profile-health-search" value={searchDraft} onChange={(event) => setSearchDraft(event.target.value)} placeholder="Search email, name, company or profile ID" maxLength={80} style={{ minWidth: 180, flex: 1, border: 0, outline: 0, fontSize: 'var(--fr8x-font-size, 13px)' }} />
           <button type="submit" className="gf-btn gf-btn-primary" style={{ minHeight: 28 }}>Search</button>
         </form>
-        {error && <div role="alert" style={{ margin: 10, padding: 9, background: '#fff1f2', color: '#9f1239', border: '1px solid #fecdd3', borderRadius: 5, fontSize: 12 }}>{error}</div>}
+        {error && <div role="alert" style={{ margin: 10, padding: 9, background: '#fff1f2', color: '#9f1239', border: '1px solid #fecdd3', borderRadius: 5, fontSize: 'var(--fr8x-font-size, 13px)' }}>{error}</div>}
         <div style={{ overflowX: 'auto' }}>
           <table className="gf-table gf-excel-20" style={{ minWidth: 900 }}>
             <thead><tr><th>Profile ID</th><th>Name / Email</th><th>Company</th><th>Phone</th><th>Designation</th><th>Account</th><th>Profile health</th><th>Updated</th></tr></thead>
@@ -108,7 +108,7 @@ export default function GodfatherDataHealthPage() {
             </tbody>
           </table>
         </div>
-        <footer style={{ minHeight: 36, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, padding: '4px 10px', borderTop: '1px solid #E2E5E9', color: '#475569', fontSize: 11 }}>
+        <footer style={{ minHeight: 36, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, padding: '4px 10px', borderTop: '1px solid #E2E5E9', color: '#475569', fontSize: 'var(--fr8x-font-size, 13px)' }}>
           <span>{total ? `${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total}` : '0 profiles'}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <button className="gf-btn gf-btn-secondary" aria-label="Previous page" disabled={page <= 1 || loading} onClick={() => setPage((current) => current - 1)} style={{ minHeight: 28, padding: '0 7px' }}><ChevronLeft size={14} /></button>

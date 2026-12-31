@@ -345,12 +345,12 @@ export function DailyRecommendationsWidget({
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <b style={{ fontSize: '13.5px', color: 'var(--fr8x-text)', letterSpacing: '-0.01em' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)', letterSpacing: '-0.01em' }}>
                   Daily Recommended Connections
                 </b>
                 <span
                   style={{
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     padding: '2px 7px',
                     borderRadius: '12px',
@@ -362,7 +362,7 @@ export function DailyRecommendationsWidget({
                   {todayStr}
                 </span>
               </div>
-              <span style={{ fontSize: '11px', color: 'var(--fr8x-muted)', display: 'block', marginTop: '1px' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'block', marginTop: '1px' }}>
                 Smart affinity matches across Work, Ex-Companies, Port Hubs, Colleges &amp; Certifications
               </span>
             </div>
@@ -373,7 +373,7 @@ export function DailyRecommendationsWidget({
               className="btn secondary sm"
               onClick={onOpenSearchModal}
               style={{
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 padding: '5px 12px',
                 display: 'inline-flex',
@@ -417,17 +417,17 @@ export function DailyRecommendationsWidget({
           }}
         >
           <Users size={32} style={{ color: 'var(--text-secondary, #64748B)', margin: '0 auto 8px', display: 'block' }} />
-          <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '4px' }}>
             No new connection recommendations available today
           </div>
-          <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', maxWidth: '440px', margin: '0 auto 14px', lineHeight: 1.5 }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', maxWidth: '440px', margin: '0 auto 14px', lineHeight: 1.5 }}>
             Smart recommendations appear here based on verified freight peers matching your trade lanes, active corridors, and company profiles.
           </p>
           <button
             type="button"
             className="btn primary sm"
             onClick={onOpenSearchModal}
-            style={{ fontSize: '11.5px', fontWeight: 600, padding: '6px 14px' }}
+            style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, padding: '6px 14px' }}
           >
             <Search size={13} style={{ marginRight: '6px' }} /> Discover Platform Members
           </button>
@@ -479,12 +479,12 @@ export function DailyRecommendationsWidget({
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <b style={{ fontSize: '13.5px', color: 'var(--fr8x-text)', letterSpacing: '-0.01em' }}>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)', letterSpacing: '-0.01em' }}>
                 Daily Recommended Connections
               </b>
               <span
                 style={{
-                  fontSize: '10px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   padding: '2px 7px',
                   borderRadius: '12px',
@@ -496,7 +496,7 @@ export function DailyRecommendationsWidget({
                 {todayStr}
               </span>
             </div>
-            <span style={{ fontSize: '11px', color: 'var(--fr8x-muted)', display: 'block', marginTop: '1px' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'block', marginTop: '1px' }}>
               Smart affinity matches across Work, Ex-Companies, Port Hubs, Colleges &amp; Certifications
             </span>
           </div>
@@ -508,7 +508,7 @@ export function DailyRecommendationsWidget({
             className="btn secondary sm"
             onClick={onOpenSearchModal}
             style={{
-              fontSize: '11px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 600,
               padding: '5px 12px',
               background: 'var(--surface-primary, #FFFFFF)',
@@ -600,7 +600,7 @@ export function DailyRecommendationsWidget({
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span
                   style={{
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 800,
                     padding: '2px 8px',
                     borderRadius: '12px',
@@ -636,7 +636,7 @@ export function DailyRecommendationsWidget({
                   <div
                     onClick={() => onViewProfile(u.uid, uName)}
                     style={{
-                      fontSize: '12.5px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 700,
                       color: 'var(--fr8x-text)',
                       display: 'flex',
@@ -654,7 +654,7 @@ export function DailyRecommendationsWidget({
                   <span
                     style={{
                       display: 'block',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       color: 'var(--fr8x-muted)',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
@@ -666,7 +666,7 @@ export function DailyRecommendationsWidget({
                   <span
                     style={{
                       display: 'block',
-                      fontSize: '10.5px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 600,
                       color: 'var(--text-primary, #1F2937)',
                       overflow: 'hidden',
@@ -682,7 +682,7 @@ export function DailyRecommendationsWidget({
                         display: 'flex',
                         alignItems: 'center',
                         gap: '3px',
-                        fontSize: '10px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         color: 'var(--text-secondary, #64748B)',
                         marginTop: '2px',
                         overflow: 'hidden',
@@ -703,7 +703,7 @@ export function DailyRecommendationsWidget({
                   <div
                     key={idx}
                     style={{
-                      fontSize: '10px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       padding: '2px 6px',
                       borderRadius: '4px',
                       background: 'var(--surface-secondary, #F9FAFB)',
@@ -737,7 +737,7 @@ export function DailyRecommendationsWidget({
                   onClick={() => onViewProfile(u.uid, uName)}
                   style={{
                     flex: 1,
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: '4px 6px',
                     justifyContent: 'center',
                   }}
@@ -752,7 +752,7 @@ export function DailyRecommendationsWidget({
                     onClick={() => onOpenChat && onOpenChat(u.uid, uName)}
                     style={{
                       flex: 1.3,
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       padding: '4px 8px',
                       justifyContent: 'center',
                       background: '#099889',
@@ -764,7 +764,7 @@ export function DailyRecommendationsWidget({
                   <span
                     style={{
                       flex: 1.3,
-                      fontSize: '10px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 700,
                       padding: '4px 8px',
                       borderRadius: '4px',
@@ -794,7 +794,7 @@ export function DailyRecommendationsWidget({
                     }}
                     style={{
                       flex: 1.3,
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       padding: '4px 8px',
                       justifyContent: 'center',
                     }}
@@ -809,7 +809,7 @@ export function DailyRecommendationsWidget({
                     onClick={() => handleConnect(rec)}
                     style={{
                       flex: 1.3,
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       padding: '4px 8px',
                       justifyContent: 'center',
                     }}

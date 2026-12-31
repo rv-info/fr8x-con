@@ -402,13 +402,13 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
     const htmlBody = `
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 640px; margin: 0 auto; color: #1e293b; background: #ffffff; border: 1px solid var(--border-subtle, #E5E7EB); border-radius: 8px; overflow: hidden; box-shadow: none;">
   <div style="background: #991b1b; padding: 20px 24px; color: #ffffff;">
-    <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px;">
+    <span style="font-size: var(--fr8x-font-size, 13px); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px;">
       Moderation Alert
     </span>
-    <h2 style="margin: 0; font-size: 20px; font-weight: 800; color: #ffffff; line-height: 1.3;">
+    <h2 style="margin: 0; font-size: var(--fr8x-font-size, 13px); font-weight: 800; color: #ffffff; line-height: 1.3;">
       Nexus Community Discussion Flagged
     </h2>
-    <p style="margin: 6px 0 0; font-size: 12.5px; color: #fecaca;">
+    <p style="margin: 6px 0 0; font-size: var(--fr8x-font-size, 13px); color: #fecaca;">
       Report ID: <b style="font-family: monospace;">${reportRefId}</b> · Recipient: <b style="color: #ffffff;">support@fr8x.in</b>
     </p>
   </div>
@@ -416,23 +416,23 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
   <div style="padding: 24px; display: flex; flex-direction: column; gap: 20px;">
     <!-- Alert banner -->
     <div style="background: #fef2f2; border: 1px solid #fee2e2; border-left: 4px solid #dc2626; border-radius: 6px; padding: 14px 16px;">
-      <div style="font-size: 11px; text-transform: uppercase; color: #991b1b; font-weight: 800; letter-spacing: 0.5px;">
+      <div style="font-size: var(--fr8x-font-size, 13px); text-transform: uppercase; color: #991b1b; font-weight: 800; letter-spacing: 0.5px;">
         Reason for Report
       </div>
-      <div style="font-size: 15px; font-weight: 700; color: #991b1b; margin-top: 2px;">
+      <div style="font-size: var(--fr8x-font-size, 13px); font-weight: 700; color: #991b1b; margin-top: 2px;">
         ${categoryLabel}
       </div>
-      <div style="font-size: 13px; color: #475569; margin-top: 6px; white-space: pre-wrap; line-height: 1.5;">
+      <div style="font-size: var(--fr8x-font-size, 13px); color: #475569; margin-top: 6px; white-space: pre-wrap; line-height: 1.5;">
         <b>Audit Notes:</b> ${reportDescription.trim() || 'No additional commentary provided.'}
       </div>
     </div>
 
     <!-- Reported Topic Summary -->
     <div style="background: #f8fafc; border: 1px solid var(--border-subtle, #E5E7EB); border-radius: 6px; padding: 16px;">
-      <h3 style="margin: 0 0 10px; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; border-bottom: 1px solid var(--border-subtle, #E5E7EB); padding-bottom: 6px;">
+      <h3 style="margin: 0 0 10px; font-size: var(--fr8x-font-size, 13px); text-transform: uppercase; letter-spacing: 0.5px; color: #475569; border-bottom: 1px solid var(--border-subtle, #E5E7EB); padding-bottom: 6px;">
         Reported Topic Information
       </h3>
-      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: var(--fr8x-font-size, 13px);">
         <tr>
           <td style="padding: 4px 0; color: #64748b; width: 130px;"><b>Topic ID:</b></td>
           <td style="padding: 4px 0; font-family: monospace; color: #0f172a;">${targetId}</td>
@@ -456,8 +456,8 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
       </table>
 
       <div style="margin-top: 12px; padding: 12px; background: #ffffff; border: 1px solid var(--border-default, #D9DEE5); border-radius: 6px;">
-        <b style="display: block; font-size: 11px; text-transform: uppercase; color: #64748b; margin-bottom: 4px;">Topic Body Content:</b>
-        <div style="font-size: 13px; color: #1e293b; line-height: 1.5; white-space: pre-wrap;">
+        <b style="display: block; font-size: var(--fr8x-font-size, 13px); text-transform: uppercase; color: #64748b; margin-bottom: 4px;">Topic Body Content:</b>
+        <div style="font-size: var(--fr8x-font-size, 13px); color: #1e293b; line-height: 1.5; white-space: pre-wrap;">
           ${targetTopic?.text || '(No text body content)'}
         </div>
       </div>
@@ -465,10 +465,10 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
 
     <!-- Reporter Profile -->
     <div style="background: #f8fafc; border: 1px solid var(--border-subtle, #E5E7EB); border-radius: 6px; padding: 16px;">
-      <h3 style="margin: 0 0 10px; font-size: 13.5px; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; border-bottom: 1px solid var(--border-subtle, #E5E7EB); padding-bottom: 6px;">
+      <h3 style="margin: 0 0 10px; font-size: var(--fr8x-font-size, 13px); text-transform: uppercase; letter-spacing: 0.5px; color: #475569; border-bottom: 1px solid var(--border-subtle, #E5E7EB); padding-bottom: 6px;">
         Reporter Audit Profile
       </h3>
-      <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+      <table style="width: 100%; border-collapse: collapse; font-size: var(--fr8x-font-size, 13px);">
         <tr>
           <td style="padding: 4px 0; color: #64748b; width: 130px;"><b>Reporter Name:</b></td>
           <td style="padding: 4px 0; font-weight: 700; color: #0f172a;">${user?.displayName || 'Anonymous Member'}</td>
@@ -493,7 +493,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
     </div>
 
     <!-- Footer Notice -->
-    <div style="text-align: center; padding-top: 8px; border-top: 1px solid var(--border-subtle, #E5E7EB); font-size: 11.5px; color: #94a3b8;">
+    <div style="text-align: center; padding-top: 8px; border-top: 1px solid var(--border-subtle, #E5E7EB); font-size: var(--fr8x-font-size, 13px); color: #94a3b8;">
       FR8X Freight Exchange Moderation Engine · Dispatched directly to support@fr8x.in
     </div>
   </div>
@@ -626,46 +626,46 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
             {/* Header Alert */}
             <div style={{ padding: '14px 16px', background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <span className="badge red" style={{ fontSize: '10.5px', fontWeight: 800 }}>
+                <span className="badge red" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800 }}>
                   <ShieldAlert size={12} style={{ verticalAlign: '-2px', marginRight: '4px' }} />
                   {selectedCaseDossier.severity.toUpperCase()} RISK REGISTRATION
                 </span>
-                <b style={{ display: 'block', fontSize: '16px', color: '#991b1b', marginTop: '4px' }}>
+                <b style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: '#991b1b', marginTop: '4px' }}>
                   {selectedCaseDossier.companyName}
                 </b>
-                <small style={{ color: 'var(--mut)', fontSize: '12px' }}>
+                <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   Operating Hub: <b>{selectedCaseDossier.location}</b> · Reported: {selectedCaseDossier.reportedDate}
                 </small>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <span style={{ fontSize: '11px', color: 'var(--mut)', display: 'block' }}>Case Docket ID</span>
-                <b style={{ fontFamily: 'var(--font-mono)', fontSize: '14px', color: '#991b1b' }}>{selectedCaseDossier.id}</b>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block' }}>Case Docket ID</span>
+                <b style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--fr8x-font-size, 13px)', color: '#991b1b' }}>{selectedCaseDossier.id}</b>
               </div>
             </div>
 
             {/* Infraction & Exposure Details */}
             <div className="grid g2" style={{ gap: '12px' }}>
               <div style={{ padding: '12px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--line)' }}>
-                <small style={{ color: 'var(--mut)', fontSize: '10.5px', textTransform: 'uppercase', fontWeight: 700 }}>
+                <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', fontWeight: 700 }}>
                   Infraction Category
                 </small>
-                <b style={{ display: 'block', fontSize: '14px', color: 'var(--ink)', marginTop: '2px' }}>
+                <b style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', marginTop: '2px' }}>
                   {selectedCaseDossier.reason}
                 </b>
-                <p style={{ margin: '6px 0 0', fontSize: '12px', color: 'var(--ink-secondary)', lineHeight: 1.5 }}>
+                <p style={{ margin: '6px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', lineHeight: 1.5 }}>
                   {selectedCaseDossier.description}
                 </p>
               </div>
 
               <div style={{ padding: '12px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--line)' }}>
-                <small style={{ color: 'var(--mut)', fontSize: '10.5px', textTransform: 'uppercase', fontWeight: 700 }}>
+                <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', fontWeight: 700 }}>
                   Due Process & Compliance Status
                 </small>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px' }}>
                   <CheckCircle2 size={15} color="var(--green)" />
-                  <b style={{ fontSize: '13px', color: 'var(--green)' }}>Moderator Verified & Validated</b>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--green)' }}>Moderator Verified & Validated</b>
                 </div>
-                <small style={{ display: 'block', color: 'var(--mut)', fontSize: '11px', marginTop: '4px' }}>
+                <small style={{ display: 'block', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '4px' }}>
                   14-day formal cure notice expired without bank settlement or container return proof.
                 </small>
               </div>
@@ -673,21 +673,21 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
 
             {/* Evidentiary Audit Trail */}
             <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line)', borderRadius: '8px', padding: '14px' }}>
-              <b style={{ fontSize: '13px', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
                 <FileCheck size={15} color="var(--brand)" /> Auditable Evidentiary Dossier
               </b>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: '12px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <span>📄 Primary Verified Reference: <b>{selectedCaseDossier.evidenceRef}</b></span>
-                  <span className="badge green" style={{ fontSize: '9px' }}>AUTHENTICATED</span>
+                  <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>AUTHENTICATED</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: '12px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <span>📜 Bill of Lading & Commercial Shipping Invoices (OBL-9024)</span>
-                  <span className="badge green" style={{ fontSize: '9px' }}>FILED</span>
+                  <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>FILED</span>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: '12px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <span>⚖️ Advocate Demand Notice & Postal Speedpost AD Proof</span>
-                  <span className="badge green" style={{ fontSize: '9px' }}>SERVED</span>
+                  <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>SERVED</span>
                 </div>
               </div>
             </div>
@@ -695,8 +695,8 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
             {/* Global Consensus in Dossier (Requirement 9) */}
             <div style={{ padding: '12px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--line)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
-                <b style={{ fontSize: '12px', color: 'var(--ink)' }}>Global Consensus Status</b>
-                <small style={{ display: 'block', color: 'var(--mut)', fontSize: '11px' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>Global Consensus Status</b>
+                <small style={{ display: 'block', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   {selectedCaseDossier.agreedCount || 0} Confirmed Defaults · {selectedCaseDossier.disputeCount || 0} Disputed Claims
                 </small>
               </div>
@@ -761,7 +761,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           maxWidth="640px"
         >
           <form onSubmit={handleConfirmDispute} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div style={{ padding: '10px 12px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '8px', fontSize: '11.5px', color: '#dc2626' }}>
+            <div style={{ padding: '10px 12px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#dc2626' }}>
               <b>Case Reference: {disputeModalTarget.id} · {disputeModalTarget.reason}</b>
               <p style={{ margin: '4px 0 0', color: 'var(--ink)' }}>
                 You are submitting formal counter-evidence to dispute this trade default entry on behalf of <b>{user.company}</b>.
@@ -820,7 +820,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                 className="btn secondary sm"
                 onClick={() => setIsTopicFullScreen(!isTopicFullScreen)}
                 title={isTopicFullScreen ? 'Exit Full Screen' : 'Expand to Full Screen'}
-                style={{ height: '28px', padding: '0 8px', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                style={{ height: '28px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '4px' }}
               >
                 {isTopicFullScreen ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
                 {isTopicFullScreen ? 'Exit Full Screen' : 'Full Screen'}
@@ -837,7 +837,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                     setEditTopicBody(selectedTopic.text);
                   }}
                   title="Edit Topic Content (Owner Only)"
-                  style={{ height: '28px', padding: '0 8px', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                  style={{ height: '28px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '4px' }}
                 >
                   <Edit3 size={12} /> Edit
                 </button>
@@ -849,7 +849,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                   className="btn secondary sm"
                   onClick={() => handleDeleteTopic(selectedTopic.id)}
                   title="Delete Topic (Owner Only)"
-                  style={{ height: '28px', padding: '0 8px', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px', color: '#dc2626' }}
+                  style={{ height: '28px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '4px', color: '#dc2626' }}
                 >
                   <Trash2 size={12} /> Delete
                 </button>
@@ -860,19 +860,19 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           {/* Meta row */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid var(--line)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span className="badge blue" style={{ fontSize: '11px', fontWeight: 700 }}>{selectedTopic.category}</span>
-              <span style={{ fontSize: '12px', color: 'var(--mut)' }}>{selectedTopic.createdAt}</span>
+              <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>{selectedTopic.category}</span>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>{selectedTopic.createdAt}</span>
               {selectedTopic.isEdited && (
-                <span className="badge grey" style={{ fontSize: '10.5px' }}>
+                <span className="badge grey" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   Edited {selectedTopic.updatedAt || ''}
                 </span>
               )}
-              <span className="badge grey" style={{ fontSize: '10.5px' }}>
+              <span className="badge grey" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <MessageCircle size={11} style={{ verticalAlign: '-1px', marginRight: '3px' }} />
                 {selectedTopic.replies.length} Replies
               </span>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12.5px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
               <span style={{ color: 'var(--mut)' }}>Topic Creator:</span>
               <b
                 style={{ color: 'var(--brand)', cursor: 'pointer' }}
@@ -882,7 +882,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
               </b>
               {selectedTopic.hasGoldenTick && <GoldenTick />}
               {selectedTopic.authorCompany && (
-                <span style={{ color: 'var(--mut)', fontSize: '11.5px' }}>({selectedTopic.authorCompany})</span>
+                <span style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>({selectedTopic.authorCompany})</span>
               )}
             </div>
           </div>
@@ -909,29 +909,29 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Edit3 size={15} color="var(--brand)" />
-                    <b style={{ fontSize: '12.5px', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--brand)' }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', letterSpacing: '0.5px', color: 'var(--brand)' }}>
                       Edit Topic Content (Update CRUD)
                     </b>
                   </div>
 
                   <div className="field">
-                    <label style={{ fontSize: '11.5px', fontWeight: 700 }}>Topic Subject / Title</label>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Topic Subject / Title</label>
                     <input
                       className="input"
                       value={editTopicTitle}
                       onChange={(e) => setEditTopicTitle(e.target.value)}
                       required
-                      style={{ fontSize: '13px' }}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
                     />
                   </div>
 
                   <div className="field">
-                    <label style={{ fontSize: '11.5px', fontWeight: 700 }}>Category</label>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Category</label>
                     <select
                       className="input"
                       value={editTopicCategory}
                       onChange={(e) => setEditTopicCategory(e.target.value)}
-                      style={{ fontSize: '13px' }}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
                     >
                       <option value="Routing Strategy">Routing Strategy &amp; Transshipment</option>
                       <option value="Commercial Terms">Commercial Terms &amp; INCOTERMS</option>
@@ -943,7 +943,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                   </div>
 
                   <div className="field" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-                    <label style={{ fontSize: '11.5px', fontWeight: 700 }}>Discussion Body &amp; Trade Details</label>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Discussion Body &amp; Trade Details</label>
                     <NexusRichTextEditor
                       value={editTopicBody}
                       onChange={setEditTopicBody}
@@ -972,7 +972,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                     borderRadius: '8px',
                     border: '1px solid var(--line)',
                     padding: '24px',
-                    fontSize: '14.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     lineHeight: 1.75,
                     color: 'var(--ink)',
                     flex: 1,
@@ -984,7 +984,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <MessagesSquare size={16} color="var(--brand)" />
-                      <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--brand)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--brand)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                         Topic Docket #{selectedTopic.id}
                       </span>
                     </div>
@@ -993,11 +993,11 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                     )}
                   </div>
 
-                  <h3 style={{ margin: '0 0 14px', fontSize: '18px', fontWeight: 800, color: 'var(--ink)', lineHeight: 1.4 }}>
+                  <h3 style={{ margin: '0 0 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--ink)', lineHeight: 1.4 }}>
                     {selectedTopic.title}
                   </h3>
 
-                  <div style={{ flex: 1, color: 'var(--ink-secondary)', fontSize: '14px' }}>
+                  <div style={{ flex: 1, color: 'var(--ink-secondary)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                     <SafeHtmlContent html={selectedTopic.text} />
                   </div>
 
@@ -1010,7 +1010,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                           reactTopic(selectedTopic.id, 'like');
                           setSelectedTopic((prev) => prev ? { ...prev, liked: !prev.liked, likes: prev.likes + (prev.liked ? -1 : 1) } : null);
                         }}
-                        style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '5px', color: selectedTopic.liked ? 'var(--brand)' : 'inherit' }}
+                        style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '5px', color: selectedTopic.liked ? 'var(--brand)' : 'inherit' }}
                       >
                         <ThumbsUp size={13} /> {selectedTopic.likes || 0}
                       </button>
@@ -1020,7 +1020,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                           reactTopic(selectedTopic.id, 'dis');
                           setSelectedTopic((prev) => prev ? { ...prev, disliked: !prev.disliked, dis: prev.dis + (prev.disliked ? -1 : 1) } : null);
                         }}
-                        style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '5px', color: selectedTopic.disliked ? 'var(--red)' : 'inherit' }}
+                        style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '5px', color: selectedTopic.disliked ? 'var(--red)' : 'inherit' }}
                       >
                         <ThumbsDown size={13} /> {selectedTopic.dis || 0}
                       </button>
@@ -1028,7 +1028,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                     <button
                       className="btn secondary sm"
                       onClick={() => setReportModalTarget({ id: selectedTopic.id, type: 'post', title: selectedTopic.title, topic: selectedTopic })}
-                      style={{ color: 'var(--mut)', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                      style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '4px' }}
                     >
                       <Flag size={12} /> Report Topic
                     </button>
@@ -1051,11 +1051,11 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--line)', paddingBottom: '10px' }}>
-                <b style={{ fontSize: '13.5px', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Send size={14} color="var(--teal)" />
                   Community Responses ({selectedTopic.replies.length})
                 </b>
-                <span style={{ fontSize: '11.5px', color: 'var(--mut)' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                   Verified Members Only
                 </span>
               </div>
@@ -1063,7 +1063,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
               {/* Scrollable list of replies */}
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '10px', overflowY: 'auto', paddingRight: '4px', minHeight: '260px' }}>
                 {selectedTopic.replies.length === 0 ? (
-                  <div style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--mut)', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px dashed var(--line)', fontSize: '13px', margin: 'auto 0' }}>
+                  <div style={{ padding: '48px 24px', textAlign: 'center', color: 'var(--mut)', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px dashed var(--line)', fontSize: 'var(--fr8x-font-size, 13px)', margin: 'auto 0' }}>
                     <MessagesSquare size={32} style={{ margin: '0 auto 10px', display: 'block', opacity: 0.35 }} />
                     No responses yet. Post your professional insight below to participate.
                   </div>
@@ -1071,12 +1071,12 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                   selectedTopic.replies.map((reply, i) => (
                     <div key={reply.id || i} style={{ padding: '12px 14px', background: 'var(--surface-elevated, #F8FAFC)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', position: 'relative' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                        <span style={{ fontWeight: 700, fontSize: '12px', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <span style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                           {reply.author}
                           {reply.hasGoldenTick && <GoldenTick />}
                         </span>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <small style={{ color: 'var(--faint)', fontSize: '10.5px' }}>{reply.time}</small>
+                          <small style={{ color: 'var(--faint)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{reply.time}</small>
                           {(reply.author === user.displayName || reply.authorUid === user.uid) && reply.id && (
                             <button
                               type="button"
@@ -1089,7 +1089,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                           )}
                         </div>
                       </div>
-                      <p style={{ fontSize: '13px', margin: '0 0 8px', color: 'var(--ink-secondary)', lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>
+                      <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: '0 0 8px', color: 'var(--ink-secondary)', lineHeight: 1.55, whiteSpace: 'pre-wrap' }}>
                         {reply.text}
                       </p>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--line-light)', paddingTop: '6px' }}>
@@ -1099,7 +1099,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                               if (reply.id) reactTopicReply(selectedTopic.id, reply.id, 'like');
                               toast('Reply marked helpful.');
                             }}
-                            style={{ fontSize: '11px', color: 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer', background: 'transparent', border: 'none' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer', background: 'transparent', border: 'none' }}
                           >
                             <ThumbsUp size={11} /> {reply.likes || 0}
                           </button>
@@ -1107,14 +1107,14 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                             onClick={() => {
                               if (reply.id) reactTopicReply(selectedTopic.id, reply.id, 'dis');
                             }}
-                            style={{ fontSize: '11px', color: 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer', background: 'transparent', border: 'none' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer', background: 'transparent', border: 'none' }}
                           >
                             <ThumbsDown size={11} /> {reply.dis || 0}
                           </button>
                         </div>
                         <button
                           onClick={() => setReportModalTarget({ id: reply.id || `r-${i}`, type: 'comment', title: `Reply by ${reply.author}` })}
-                          style={{ fontSize: '10.5px', color: 'var(--mut)', cursor: 'pointer', background: 'transparent', border: 'none', display: 'flex', alignItems: 'center', gap: '3px' }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', cursor: 'pointer', background: 'transparent', border: 'none', display: 'flex', alignItems: 'center', gap: '3px' }}
                         >
                           <Flag size={10} /> Report
                         </button>
@@ -1132,7 +1132,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                   value={topicReplyText}
                   onChange={(e) => setTopicReplyText(e.target.value)}
                   rows={3}
-                  style={{ resize: 'vertical', fontSize: '12.5px', lineHeight: 1.5 }}
+                  style={{ resize: 'vertical', fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.5 }}
                 />
                 <button
                   className="btn primary"
@@ -1161,7 +1161,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
               className="btn secondary sm"
               onClick={() => setIsNewTopicFullScreen(!isNewTopicFullScreen)}
               title={isNewTopicFullScreen ? 'Exit Full Screen' : 'Full Screen'}
-              style={{ height: '28px', padding: '0 8px', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px' }}
+              style={{ height: '28px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '4px' }}
             >
               {isNewTopicFullScreen ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
               {isNewTopicFullScreen ? 'Exit Full Screen' : 'Full Screen'}
@@ -1181,23 +1181,23 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           >
             <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '16px' }}>
               <div className="field">
-                <label style={{ fontWeight: 700, fontSize: '12px' }}>Topic Title / Subject <span className="req">*</span></label>
+                <label style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}>Topic Title / Subject <span className="req">*</span></label>
                 <input
                   className="input"
                   placeholder="e.g. Best demurrage negotiation strategies for Rotterdam ECT..."
                   value={newTopicSubject}
                   onChange={(e) => setNewTopicSubject(e.target.value)}
                   required
-                  style={{ fontSize: '13.5px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
                 />
               </div>
               <div className="field">
-                <label style={{ fontWeight: 700, fontSize: '12px' }}>Category</label>
+                <label style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}>Category</label>
                 <select
                   className="input"
                   value={newTopicCategory}
                   onChange={(e) => setNewTopicCategory(e.target.value)}
-                  style={{ fontSize: '13.5px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
                 >
                   <option value="Routing Strategy">Routing Strategy &amp; Transshipment</option>
                   <option value="Commercial Terms">Commercial Terms &amp; INCOTERMS</option>
@@ -1210,15 +1210,15 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
             </div>
 
             <div className="field" style={{ maxWidth: 320 }}>
-              <label style={{ fontWeight: 700, fontSize: '12px' }}>Audience</label>
-              <select className="input" value={newTopicVisibility} onChange={(e) => setNewTopicVisibility(e.target.value as 'public' | 'private')} style={{ fontSize: '13px' }}>
+              <label style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}>Audience</label>
+              <select className="input" value={newTopicVisibility} onChange={(e) => setNewTopicVisibility(e.target.value as 'public' | 'private')} style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <option value="public">All authenticated members</option>
                 <option value="private">Only me</option>
               </select>
             </div>
 
             <div className="field" style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-              <label style={{ fontWeight: 700, fontSize: '12px' }}>
+              <label style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 Discussion Context, Port Logistics &amp; Inquiries <span className="req">*</span>
               </label>
               <NexusRichTextEditor
@@ -1230,7 +1230,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: '12px', borderTop: '1px solid var(--line)' }}>
-              <span style={{ fontSize: '11.5px', color: 'var(--mut)' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                 Posting as <b>{user.displayName}</b> ({user.company})
               </span>
               <div style={{ display: 'flex', gap: '8px' }}>
@@ -1374,12 +1374,12 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                       marginTop: '4px',
                     }}
                   >
-                    <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--line)', fontSize: '10.5px', fontWeight: 700, color: 'var(--mut)', textTransform: 'uppercase' }}>
+                    <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--line)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--mut)', textTransform: 'uppercase' }}>
                       Disputed &amp; Verified Company Records
                     </div>
                     {filteredKnownCompanies.length === 0 ? (
                       <div
-                        style={{ padding: '10px 12px', fontSize: '12px', color: 'var(--brand)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
+                        style={{ padding: '10px 12px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}
                         onClick={() => setCompanySearchOpen(false)}
                       >
                         <Plus size={12} /> Add <b>&quot;{caseCompany}&quot;</b> as New Entity
@@ -1401,20 +1401,20 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                               display: 'flex',
                               justifyContent: 'space-between',
                               alignItems: 'center',
-                              fontSize: '12.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                             }}
                             onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--surface-elevated, #F8FAFC)')}
                             onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--surface-primary, #FFFFFF)')}
                           >
                             <div>
                               <b style={{ color: 'var(--ink)', display: 'block' }}>{comp.name}</b>
-                              <small style={{ color: 'var(--mut)', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+                              <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '3px' }}>
                                 <MapPin size={10} /> {comp.location}
                               </small>
                             </div>
                             <span
                               className={`badge ${comp.source === 'Disputed Record' ? 'red' : 'blue'}`}
-                              style={{ fontSize: '9px', padding: '1px 5px' }}
+                              style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 5px' }}
                             >
                               {comp.source}
                             </span>
@@ -1428,7 +1428,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                               cursor: 'pointer',
                               background: 'rgba(139, 92, 246, 0.08)',
                               color: 'var(--brand)',
-                              fontSize: '11.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 600,
                               display: 'flex',
                               alignItems: 'center',
@@ -1607,8 +1607,8 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           {filteredTopics.length === 0 ? (
             <div className="card" style={{ padding: '56px 24px', textAlign: 'center', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '12px', border: '1px dashed var(--line)' }}>
               <MessagesSquare size={40} style={{ color: 'var(--mut)', margin: '0 auto 12px' }} />
-              <h3 style={{ margin: '0 0 6px', fontSize: '16px', color: 'var(--ink)' }}>No discussions yet</h3>
-              <p style={{ margin: '0 0 18px', fontSize: '13px', color: 'var(--mut)', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
+              <h3 style={{ margin: '0 0 6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>No discussions yet</h3>
+              <p style={{ margin: '0 0 18px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
                 Start the first community conversation on trade lanes, routing strategies, demurrage negotiations, or customs compliance.
               </p>
               <button className="btn primary" onClick={() => setShowNewTopicModal(true)}>
@@ -1635,17 +1635,17 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                   onClick={() => setSelectedTopic(topic)}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span className="badge blue" style={{ fontSize: '10.5px', fontWeight: 700 }}>{topic.category}</span>
-                    <small style={{ color: 'var(--mut)', fontSize: '11px' }}>{topic.createdAt}</small>
+                    <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>{topic.category}</span>
+                    <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{topic.createdAt}</small>
                   </div>
 
-                  <b style={{ fontSize: '15px', color: 'var(--ink)', lineHeight: 1.4 }}>{topic.title}</b>
-                  <p style={{ fontSize: '13px', color: 'var(--ink-secondary)', margin: '2px 0 6px', lineHeight: 1.6 }}>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', lineHeight: 1.4 }}>{topic.title}</b>
+                  <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', margin: '2px 0 6px', lineHeight: 1.6 }}>
                     {topic.text ? topic.text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : ''}
                   </p>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid var(--line-light)', paddingTop: '12px', marginTop: 'auto' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--mut)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                       <span>By <b>{topic.author}</b></span>
                       {topic.hasGoldenTick && <GoldenTick />}
                       {topic.authorTimezone && <LocalTimeBadge timezone={topic.authorTimezone} />}
@@ -1657,7 +1657,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                           e.stopPropagation();
                           reactTopic(topic.id, 'like');
                         }}
-                        style={{ fontSize: '11.5px', color: topic.liked ? 'var(--brand)' : 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer' }}
+                        style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: topic.liked ? 'var(--brand)' : 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer' }}
                         title="Like topic"
                       >
                         <ThumbsUp size={12} /> {topic.likes || 0}
@@ -1667,7 +1667,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                           e.stopPropagation();
                           reactTopic(topic.id, 'dis');
                         }}
-                        style={{ fontSize: '11.5px', color: topic.disliked ? 'var(--red)' : 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer' }}
+                        style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: topic.disliked ? 'var(--red)' : 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer' }}
                         title="Dislike topic"
                       >
                         <ThumbsDown size={12} /> {topic.dis || 0}
@@ -1677,12 +1677,12 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                           e.stopPropagation();
                           setReportModalTarget({ id: topic.id, type: 'post', title: topic.title, topic });
                         }}
-                        style={{ fontSize: '11.5px', color: 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer' }}
+                        style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer' }}
                         title="Report topic"
                       >
                         <Flag size={11} />
                       </button>
-                      <span className="badge grey" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 600 }}>
+                      <span className="badge grey" style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>
                         <MessageCircle size={12} /> {topic.replies.length}
                       </span>
                     </div>
@@ -1700,8 +1700,8 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           {filteredReviews.length === 0 ? (
             <div className="card" style={{ padding: '56px 24px', textAlign: 'center', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '12px', border: '1px dashed var(--line)' }}>
               <Star size={40} style={{ color: 'var(--mut)', margin: '0 auto 12px' }} />
-              <h3 style={{ margin: '0 0 6px', fontSize: '16px', color: 'var(--ink)' }}>No company reviews yet</h3>
-              <p style={{ margin: '0 0 18px', fontSize: '13px', color: 'var(--mut)', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
+              <h3 style={{ margin: '0 0 6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>No company reviews yet</h3>
+              <p style={{ margin: '0 0 18px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
                 Be the first verified logistics professional to submit an authentic performance evaluation for a freight forwarder or carrier.
               </p>
               <button className="btn primary" onClick={() => setShowAddReviewModal(true)}>
@@ -1728,18 +1728,18 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div>
-                        <b style={{ fontSize: '15px', color: 'var(--ink)', display: 'block' }}>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'block' }}>
                           {review.companyName}
                         </b>
-                        <small style={{ color: 'var(--mut)', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
+                        <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
                           <MapPin size={11} /> {review.location}
                         </small>
                       </div>
                       <div style={{ textAlign: 'right' }}>
-                        <span style={{ fontSize: '18px', fontWeight: 800, color: '#e8a020' }}>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#e8a020' }}>
                           ★ {review.ratingAverage.toFixed(1)}
                         </span>
-                        <small style={{ display: 'block', fontSize: '10.5px', color: 'var(--mut)' }}>
+                        <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                           {review.totalReviews} verified reviews
                         </small>
                       </div>
@@ -1749,11 +1749,11 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                     <div className="starbars" style={{ margin: '2px 0', padding: '10px 12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--line-light)' }}>
                       {[5, 4, 3, 2, 1].map((stars, idx) => (
                         <div key={stars} className="sr">
-                          <label style={{ fontSize: '11px' }}>{stars}★</label>
+                          <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{stars}★</label>
                           <span>
                             <i style={{ width: `${(review.starDistribution[idx] / (review.totalReviews || 1)) * 100}%` }} />
                           </span>
-                          <em style={{ fontSize: '11px' }}>{review.starDistribution[idx]}</em>
+                          <em style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{review.starDistribution[idx]}</em>
                         </div>
                       ))}
                     </div>
@@ -1761,12 +1761,12 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                     {/* Review Remarks List with Like / Helpful Reactions (Requirement 10) */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '4px' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <small style={{ fontSize: '11px', fontWeight: 700, color: 'var(--mut)', textTransform: 'uppercase' }}>
+                        <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--mut)', textTransform: 'uppercase' }}>
                           Verified Peer Remarks &amp; Feedback
                         </small>
                         <button
                           className="btn secondary sm"
-                          style={{ fontSize: '11px', padding: '2px 8px' }}
+                          style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '2px 8px' }}
                           onClick={() => setQuickReviewTargetId(isAddingQuickRemark ? null : review.id)}
                         >
                           <Plus size={11} /> {isAddingQuickRemark ? 'Cancel' : 'Add Remark & Rating'}
@@ -1777,7 +1777,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                       {isAddingQuickRemark && (
                         <div style={{ padding: '10px 12px', background: 'var(--surface-secondary, #F9FAFB)', border: '1.5px solid #bae6fd', borderRadius: '8px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--accent-primary, #006B68)' }}>
+                            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--accent-primary, #006B68)' }}>
                               Rate {review.companyName}:
                             </span>
                             <div style={{ display: 'flex', gap: '4px' }}>
@@ -1790,7 +1790,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                                     background: 'transparent',
                                     border: 'none',
                                     cursor: 'pointer',
-                                    fontSize: '14px',
+                                    fontSize: 'var(--fr8x-font-size, 13px)',
                                     color: star <= quickRemarkRating ? '#e8a020' : '#cbd5e1',
                                   }}
                                 >
@@ -1805,7 +1805,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                             placeholder="Write your experience regarding documentation, payment, or container release..."
                             value={quickRemarkText}
                             onChange={(e) => setQuickRemarkText(e.target.value)}
-                            style={{ fontSize: '11.5px', background: 'var(--surface-primary, #FFFFFF)' }}
+                            style={{ fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-primary, #FFFFFF)' }}
                           />
                           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '6px' }}>
                             <button className="btn secondary sm" onClick={() => setQuickReviewTargetId(null)}>
@@ -1844,7 +1844,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                               }}
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <span style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--brand)' }}>
+                                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--brand)' }}>
                                   Edit Your Verified Remark
                                 </span>
                                 <div style={{ display: 'flex', gap: '4px' }}>
@@ -1857,7 +1857,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                                         background: 'transparent',
                                         border: 'none',
                                         cursor: 'pointer',
-                                        fontSize: '15px',
+                                        fontSize: 'var(--fr8x-font-size, 13px)',
                                         color: star <= (editingRemark?.rating || 5) ? '#e8a020' : '#cbd5e1',
                                         padding: '0 1px',
                                       }}
@@ -1872,7 +1872,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                                 rows={3}
                                 value={editingRemark.text}
                                 onChange={(e) => setEditingRemark((prev) => (prev ? { ...prev, text: e.target.value } : null))}
-                                style={{ fontSize: '12px', background: 'var(--surface-primary, #FFFFFF)', lineHeight: 1.5 }}
+                                style={{ fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-primary, #FFFFFF)', lineHeight: 1.5 }}
                                 placeholder="Update your authentic trade experience..."
                               />
                               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '6px' }}>
@@ -1910,7 +1910,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                               borderLeft: '3px solid var(--brand)',
                               background: 'var(--surface-secondary, #F9FAFB)',
                               borderRadius: '4px',
-                              fontSize: '12px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               display: 'flex',
                               flexDirection: 'column',
                               gap: '4px',
@@ -1920,7 +1920,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                                 <b>{r.author}</b>
                                 {r.verified && (
-                                  <span className="badge green" style={{ fontSize: '8.5px', padding: '1px 4px' }}>
+                                  <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 4px' }}>
                                     VERIFIED
                                   </span>
                                 )}
@@ -1928,18 +1928,18 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                                   {'★'.repeat(r.rating || 5)}
                                 </span>
                                 {r.isEdited && (
-                                  <small style={{ color: 'var(--mut)', fontSize: '9.5px', fontStyle: 'italic' }}>
+                                  <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', fontStyle: 'italic' }}>
                                     (Edited)
                                   </small>
                                 )}
                               </div>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                <small style={{ color: 'var(--mut)', fontSize: '10.5px' }}>{r.date}</small>
+                                <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{r.date}</small>
                                 {isRemarkAuthor && (
                                   <button
                                     type="button"
                                     className="btn secondary sm"
-                                    style={{ fontSize: '10.5px', padding: '1px 6px', display: 'flex', alignItems: 'center', gap: '3px' }}
+                                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 6px', display: 'flex', alignItems: 'center', gap: '3px' }}
                                     onClick={() => setEditingRemark({ companyId: review.id, remarkId: r.id, rating: r.rating || 5, text: r.text })}
                                     title="Edit your remark"
                                   >
@@ -1957,7 +1957,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                               {r.tags && r.tags.length > 0 ? (
                                 <div style={{ display: 'flex', gap: '4px' }}>
                                   {r.tags.map((tag) => (
-                                    <span key={tag} className="badge blue" style={{ fontSize: '9px', padding: '1px 5px' }}>
+                                    <span key={tag} className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 5px' }}>
                                       {tag}
                                     </span>
                                   ))}
@@ -1972,7 +1972,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                                   type="button"
                                   className="btn secondary sm"
                                   style={{
-                                    fontSize: '10.5px',
+                                    fontSize: 'var(--fr8x-font-size, 13px)',
                                     padding: '2px 6px',
                                     background: r.liked ? 'rgba(0, 107, 104, 0.1)' : 'var(--surface-primary, #FFFFFF)',
                                     borderColor: r.liked ? 'var(--accent-primary, #006B68)' : 'var(--border-interactive, #D1D5DB)',
@@ -1987,7 +1987,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                                   type="button"
                                   className="btn secondary sm"
                                   style={{
-                                    fontSize: '10.5px',
+                                    fontSize: 'var(--fr8x-font-size, 13px)',
                                     padding: '2px 6px',
                                     background: r.disliked ? '#fef2f2' : '#ffffff',
                                     color: r.disliked ? 'var(--red)' : 'var(--mut)',
@@ -2017,8 +2017,8 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           {filteredCases.length === 0 ? (
             <div className="card" style={{ padding: '56px 24px', textAlign: 'center', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '12px', border: '1px dashed var(--line)' }}>
               <ShieldCheck size={40} style={{ color: '#16a34a', margin: '0 auto 12px' }} />
-              <h3 style={{ margin: '0 0 6px', fontSize: '16px', color: 'var(--ink)' }}>No active blacklist cases</h3>
-              <p style={{ margin: '0 0 18px', fontSize: '13px', color: 'var(--mut)', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
+              <h3 style={{ margin: '0 0 6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>No active blacklist cases</h3>
+              <p style={{ margin: '0 0 18px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', maxWidth: '420px', marginLeft: 'auto', marginRight: 'auto' }}>
                 All enterprise logistics partners in your monitored network are currently verified and in good standing.
               </p>
               <button className="btn danger" onClick={() => setShowNewCaseModal(true)}>
@@ -2043,31 +2043,31 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <div>
-                      <b style={{ fontSize: '15px', color: '#991b1b', display: 'block' }}>
+                      <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#991b1b', display: 'block' }}>
                         {c.companyName}
                       </b>
-                      <small style={{ color: 'var(--mut)', fontSize: '12px', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
+                      <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
                         <MapPin size={11} /> {c.location} · Case ID: <b>{c.id}</b>
                       </small>
                     </div>
                     <span
                       className={`badge ${c.severity === 'critical' ? 'red' : 'amber'}`}
-                      style={{ fontSize: '10px', fontWeight: 800, padding: '3px 8px' }}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, padding: '3px 8px' }}
                     >
                       {c.severity.toUpperCase()} RISK
                     </span>
                   </div>
 
                   <div style={{ padding: '10px 12px', background: '#fff0f0', borderRadius: '8px', border: '1px solid #fee2e2' }}>
-                    <b style={{ fontSize: '12px', color: '#991b1b', display: 'block' }}>Infraction: {c.reason}</b>
-                    <p style={{ margin: '6px 0 0', fontSize: '12.5px', color: 'var(--ink)', lineHeight: 1.5 }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#991b1b', display: 'block' }}>Infraction: {c.reason}</b>
+                    <p style={{ margin: '6px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', lineHeight: 1.5 }}>
                       {c.description}
                     </p>
                   </div>
 
                   {/* Global Consensus Panel (Requirement 9) */}
                   <div style={{ padding: '10px 12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--line)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       <span style={{ fontWeight: 700, color: 'var(--ink)' }}>Global Trade Consensus:</span>
                       <div style={{ display: 'flex', gap: '8px' }}>
                         <span style={{ color: '#15803d', fontWeight: 700 }}>
@@ -2099,7 +2099,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
 
                     {/* Active Dispute Counter-Claims */}
                     {c.disputes && c.disputes.length > 0 && (
-                      <div style={{ marginTop: '4px', padding: '6px 8px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '11px', color: 'var(--accent-primary, #006B68)' }}>
+                      <div style={{ marginTop: '4px', padding: '6px 8px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>
                         <b>Counter-Claim under review:</b> &quot;{c.disputes[0].text}&quot; — <i>{c.disputes[0].authorCompany || c.disputes[0].author}</i>
                       </div>
                     )}
@@ -2111,7 +2111,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                       <button
                         type="button"
                         className={`btn sm ${c.userAgreed ? 'primary' : 'secondary'}`}
-                        style={{ fontSize: '11px', padding: '3px 8px' }}
+                        style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
                         onClick={() => agreeCase(c.id)}
                         title="Confirm you agree this company defaulted"
                       >
@@ -2120,7 +2120,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                       <button
                         type="button"
                         className="btn secondary sm"
-                        style={{ fontSize: '11px', padding: '3px 8px' }}
+                        style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
                         onClick={() => setDisputeModalTarget(c)}
                         title="File dispute counter-evidence"
                       >
@@ -2130,7 +2130,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
 
                     <button
                       className="btn secondary sm"
-                      style={{ borderColor: '#fca5a5', color: '#991b1b', background: 'rgba(239, 68, 68, 0.08)', fontWeight: 700, fontSize: '11px' }}
+                      style={{ borderColor: '#fca5a5', color: '#991b1b', background: 'rgba(239, 68, 68, 0.08)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}
                       onClick={() => setSelectedCaseDossier(c)}
                     >
                       <ShieldAlert size={12} /> Inspect Dossier
@@ -2159,25 +2159,25 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
           <form onSubmit={handleConfirmReport} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             {/* Target Summary Banner */}
             <div style={{ padding: '12px 14px', background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '8px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#991b1b', fontSize: '11.5px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#991b1b', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 <Flag size={12} /> Flagging Topic For Review
               </div>
-              <b style={{ display: 'block', fontSize: '14px', color: '#7f1d1d', marginTop: '4px', lineHeight: 1.4 }}>
+              <b style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: '#7f1d1d', marginTop: '4px', lineHeight: 1.4 }}>
                 &quot;{reportModalTarget.title}&quot;
               </b>
-              <small style={{ display: 'block', color: 'var(--mut)', fontSize: '11px', marginTop: '2px' }}>
+              <small style={{ display: 'block', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '2px' }}>
                 Topic ID: <code style={{ fontFamily: 'var(--font-mono)' }}>{reportModalTarget.id}</code> · Report will be dispatched directly to <strong style={{ color: 'var(--accent-primary, #006B68)' }}>support@fr8x.in</strong>
               </small>
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '12px', fontWeight: 700 }}>Reason for Flagging / Violation Category</label>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Reason for Flagging / Violation Category</label>
               <select
                 className="input"
                 value={reportCategory}
                 onChange={(e) => setReportCategory(e.target.value as any)}
                 disabled={isSubmittingReport}
-                style={{ fontSize: '13px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
               >
                 <option value="spam">Commercial Spam / Solicitation</option>
                 <option value="misleading">Misleading Freight Quote / Rates</option>
@@ -2189,7 +2189,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
             </div>
 
             <div className="field">
-              <label style={{ fontSize: '12px', fontWeight: 700 }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
                 Provide Context &amp; Audit Notes <span style={{ color: 'var(--red)' }}>*</span>
               </label>
               <textarea
@@ -2200,9 +2200,9 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                 onChange={(e) => setReportDescription(e.target.value)}
                 disabled={isSubmittingReport}
                 required
-                style={{ fontSize: '13px', lineHeight: 1.5, resize: 'vertical' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.5, resize: 'vertical' }}
               />
-              <small style={{ color: 'var(--mut)', fontSize: '11px', marginTop: '4px', display: 'block' }}>
+              <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '4px', display: 'block' }}>
                 Your report audit log includes your verified member identity ({user?.displayName || user?.email || 'Member'}) and will be dispatched directly to support@fr8x.in.
               </small>
             </div>
@@ -2247,7 +2247,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
         title={confirmNexusDelete?.type === 'topic' ? 'Delete community topic?' : 'Delete reply?'}
         maxWidth="420px"
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '12.5px', lineHeight: 1.5 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.5 }}>
           <p style={{ margin: 0 }}>
             {confirmNexusDelete?.type === 'topic'
               ? 'Are you sure you want to permanently delete this community topic?'

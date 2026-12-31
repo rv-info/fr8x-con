@@ -43,12 +43,12 @@ export function ErrorRecovery({
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
         <AlertCircle size={18} style={{ color: 'var(--accent-danger, #B42318)', flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <b style={{ fontSize: '13px', display: 'block', color: 'var(--accent-danger, #B42318)' }}>{title}</b>
-          <p style={{ margin: '3px 0 0', fontSize: '12px', color: 'var(--text-primary, #111827)', lineHeight: 1.4 }}>
+          <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', color: 'var(--accent-danger, #B42318)' }}>{title}</b>
+          <p style={{ margin: '3px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #111827)', lineHeight: 1.4 }}>
             {message}
           </p>
           {preserveWorkNotice && (
-            <div style={{ marginTop: '6px', fontSize: '11px', color: 'var(--text-primary, #111827)', background: 'rgba(180, 35, 24, 0.08)', border: '1px solid rgba(180, 35, 24, 0.2)', padding: '3px 8px', borderRadius: 'var(--radius-sm, 6px)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <div style={{ marginTop: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #111827)', background: 'rgba(180, 35, 24, 0.08)', border: '1px solid rgba(180, 35, 24, 0.2)', padding: '3px 8px', borderRadius: 'var(--radius-sm, 6px)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
               <span>✓</span>
               <span>Work Preserved: Your form inputs and session drafts remain intact.</span>
             </div>
@@ -72,7 +72,7 @@ export function ErrorRecovery({
                 alignItems: 'center',
                 gap: '5px',
                 padding: '0 12px',
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 cursor: 'pointer',
               }}

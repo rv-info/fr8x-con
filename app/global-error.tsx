@@ -71,20 +71,20 @@ export default function GlobalError({
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 16px',
-              fontSize: '24px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 'bold',
             }}
           >
             !
           </div>
-          <h2 style={{ fontSize: '20px', fontWeight: 600, margin: '0 0 8px', color: '#f8fafc' }}>
+          <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, margin: '0 0 8px', color: '#f8fafc' }}>
             System Core Exception
           </h2>
-          <p style={{ fontSize: '14px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: '0 0 24px' }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.5, margin: '0 0 24px' }}>
             The application encountered a critical root exception. Our resiliency shield has prevented data corruption.
           </p>
           {error?.digest && (
-            <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', fontFamily: 'monospace', margin: '0 0 16px' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontFamily: 'monospace', margin: '0 0 16px' }}>
               Ref: {error.digest}
             </p>
           )}
@@ -96,7 +96,7 @@ export default function GlobalError({
               backgroundColor: '#0284c7',
               color: '#ffffff',
               border: 'none',
-              fontSize: '14px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 500,
               cursor: 'pointer',
             }}

@@ -564,14 +564,14 @@ function NetworkPageContent() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
             <span
               style={{
-                fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-primary, #1F2937)',
+                fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--text-primary, #1F2937)',
               }}
             >
               Enterprise Logistics Directory
             </span>
             <span
               style={{
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 padding: '2px 8px',
                 borderRadius: '4px',
@@ -586,7 +586,7 @@ function NetworkPageContent() {
           </div>
           <h1
             style={{
-              fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.02em', lineHeight: 1.25, margin: 0,
+              fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.02em', lineHeight: 1.25, margin: 0,
             }}
           >
             Network
@@ -604,7 +604,7 @@ function NetworkPageContent() {
               borderRadius: '6px',
               background: 'var(--surface-primary, #FFFFFF)',
               border: '1px solid var(--border-subtle, #E5E7EB)',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 600,
               color: 'var(--text-primary, #1F2937)',
               whiteSpace: 'nowrap',
@@ -628,7 +628,7 @@ function NetworkPageContent() {
                 padding: '6px 12px',
                 borderRadius: '6px',
                 background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)',
-                fontSize: '12px', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
+                fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
               }}
             >
               <span>{incomingCount} Pending Requests</span>
@@ -661,7 +661,7 @@ function NetworkPageContent() {
               padding: '6px 14px',
               borderRadius: '6px',
               background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)',
-              fontSize: '11.5px', fontWeight: 600, lineHeight: 1, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
+              fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, lineHeight: 1, cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0,
             }}
           >
             <Plus size={14} />
@@ -704,7 +704,7 @@ function NetworkPageContent() {
           <span>My Connections</span>
           <span
             style={{
-              fontSize: '11px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               padding: '1px 6px',
               borderRadius: '10px',
               background: activeTab === 'connections' ? 'rgba(255,255,255,0.22)' : 'var(--surface-secondary, #F9FAFB)',
@@ -724,7 +724,7 @@ function NetworkPageContent() {
           {incomingCount > 0 && (
             <span
               style={{
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 padding: '1px 6px',
                 borderRadius: '10px',
                 background: activeTab === 'requests' ? 'rgba(255,255,255,0.22)' : 'var(--accent-primary, #006B68)',
@@ -744,7 +744,7 @@ function NetworkPageContent() {
           <span>Contacts &amp; CRM</span>
           <span
             style={{
-              fontSize: '11px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               padding: '1px 6px',
               borderRadius: '10px',
               background: activeTab === 'crm' ? 'rgba(255,255,255,0.22)' : 'var(--surface-secondary, #F9FAFB)',
@@ -777,13 +777,13 @@ function NetworkPageContent() {
                 border: '1px solid var(--border-subtle, #E5E7EB)',
               }}
             >
-              <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Total Verified Connections
               </div>
-              <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                 {connections.length}
               </div>
-              <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Direct peer freight partners</div>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Direct peer freight partners</div>
             </div>
 
             <div
@@ -794,13 +794,13 @@ function NetworkPageContent() {
                 border: '1px solid var(--border-subtle, #E5E7EB)',
               }}
             >
-              <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Pending Incoming Requests
               </div>
-              <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                 {incomingCount}
               </div>
-              <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Awaiting your confirmation</div>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Awaiting your confirmation</div>
             </div>
 
             <div
@@ -811,13 +811,13 @@ function NetworkPageContent() {
                 border: '1px solid var(--border-subtle, #E5E7EB)',
               }}
             >
-              <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Active CRM Records
               </div>
-              <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                 {crmContacts.length}
               </div>
-              <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Classified enterprise entities</div>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Classified enterprise entities</div>
             </div>
 
             <div
@@ -828,13 +828,13 @@ function NetworkPageContent() {
                 border: '1px solid var(--border-subtle, #E5E7EB)',
               }}
             >
-              <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 Outgoing Pending Invitations
               </div>
-              <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                 {outgoingCount}
               </div>
-              <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Sent to industry partners</div>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>Sent to industry partners</div>
             </div>
           </div>
 
@@ -849,17 +849,17 @@ function NetworkPageContent() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
               <div>
-                <h3 style={{ fontSize: '12px', fontWeight: 600, margin: 0, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>
+                <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, margin: 0, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>
                   Trade Affinity Recommendations
                 </h3>
-                <p style={{ margin: '3px 0 0', fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                <p style={{ margin: '3px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                   Logistics professionals operating on your primary trade corridors and port corridors.
                 </p>
               </div>
               <button
                 onClick={() => switchTab('discover')}
                 style={{
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   color: 'var(--text-primary, #1F2937)',
                   background: 'none',
@@ -888,7 +888,7 @@ function NetworkPageContent() {
               border: '1px solid var(--border-subtle, #E5E7EB)',
             }}
           >
-            <h3 style={{ fontSize: '12px', fontWeight: 600, margin: '0 0 14px', color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>
+            <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, margin: '0 0 14px', color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.01em', lineHeight: 1.35 }}>
               Recent Network Activity &amp; Notifications
             </h3>
             {notifications && notifications.length > 0 ? (
@@ -911,16 +911,16 @@ function NetworkPageContent() {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <Clock size={14} style={{ color: 'var(--text-primary, #1F2937)' }} />
-                        <span style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', fontWeight: 500 }}>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', fontWeight: 500 }}>
                           {notif.title || notif.desc}
                         </span>
                       </div>
-                      <span style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>{notif.time || notif.createdAt}</span>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>{notif.time || notif.createdAt}</span>
                     </div>
                   ))}
               </div>
             ) : (
-              <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-primary, #1F2937)', fontSize: '12px' }}>
+              <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-primary, #1F2937)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 No recent network notifications.
               </div>
             )}
@@ -959,7 +959,7 @@ function NetworkPageContent() {
                   onChange={(e) => setDiscoverFilters((prev) => ({ ...prev, q: e.target.value }))}
                   style={{
                     width: '100%',
-                    height: '38px', paddingLeft: '34px', paddingRight: '12px', fontSize: '12px', fontWeight: 400, lineHeight: 1.4,
+                    height: '38px', paddingLeft: '34px', paddingRight: '12px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 400, lineHeight: 1.4,
                     border: '1px solid var(--border-subtle, #E5E7EB)',
                     borderRadius: '6px',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -976,7 +976,7 @@ function NetworkPageContent() {
                 style={{
                   height: '36px',
                   padding: '0 10px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   border: '1px solid var(--border-subtle, #E5E7EB)',
                   borderRadius: '6px',
                   background: 'var(--surface-primary, #FFFFFF)',
@@ -992,7 +992,7 @@ function NetworkPageContent() {
                 <option value="Transporter">Transporter / Fleet</option>
               </select>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--text-primary, #1F2937)', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={discoverFilters.hasGoldenTick}
@@ -1001,7 +1001,7 @@ function NetworkPageContent() {
                 <span>Golden Tick Only</span>
               </label>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--text-primary, #1F2937)', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={hideConnectedInDiscover}
@@ -1012,7 +1012,7 @@ function NetworkPageContent() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 {discoverTotal !== null ? `${discoverTotal} verified members` : 'Searching…'}
               </span>
               <div style={{ display: 'flex', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', overflow: 'hidden' }}>
@@ -1074,14 +1074,14 @@ function NetworkPageContent() {
           ) : viewMode === 'table' ? (
             /* High-Density Minimalist Table */
             <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', overflow: 'hidden', background: 'var(--surface-primary, #FFFFFF)' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: 'var(--surface-primary, #FFFFFF)', borderBottom: '1px solid var(--border-default, #D9DEE5)' }}>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Member</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Company &amp; Role</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Location</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Corridors &amp; Specialization</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Member</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Company &amp; Role</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Location</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Corridors &amp; Specialization</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1109,7 +1109,7 @@ function NetworkPageContent() {
                                 </Link>
                                 {person.has_golden_tick && <GoldenTick />}
                               </div>
-                              <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                                 {person.is_verified ? 'Verified Entity' : 'Member'}
                               </div>
                             </div>
@@ -1120,7 +1120,7 @@ function NetworkPageContent() {
                           <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
                             {person.company_name || person.company || 'Company not provided'}
                           </div>
-                          <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                             {person.designation || person.position || 'Logistics Specialist'}
                           </div>
                         </td>
@@ -1135,7 +1135,7 @@ function NetworkPageContent() {
                               <span
                                 key={idx}
                                 style={{
-                                  fontSize: '10.5px',
+                                  fontSize: 'var(--fr8x-font-size, 13px)',
                                   padding: '2px 6px',
                                   borderRadius: '4px',
                                   background: 'var(--surface-secondary, #F8FAFC)',
@@ -1155,7 +1155,7 @@ function NetworkPageContent() {
                               const rel = getMemberRelationship(person.id);
                               if (rel.status === 'connected') {
                                 return (
-                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.35)', fontSize: '11px', fontWeight: 700 }}>
+                                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.35)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
                                     <CheckCircle2 size={12} /> Connected
                                   </span>
                                 );
@@ -1163,14 +1163,14 @@ function NetworkPageContent() {
                               if (rel.status === 'pending_sent') {
                                 return (
                                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '4px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '11px', fontWeight: 600 }}>
+                                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 8px', borderRadius: '4px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>
                                       <Clock size={12} /> Request Sent
                                     </span>
                                     {rel.requestId && (
                                       <button
                                         type="button"
                                         onClick={() => handleConnectionAction('withdraw', rel.requestId)}
-                                        style={{ background: 'none', border: 'none', color: '#B91C1C', cursor: 'pointer', fontSize: '11px', fontWeight: 600, textDecoration: 'underline' }}
+                                        style={{ background: 'none', border: 'none', color: '#B91C1C', cursor: 'pointer', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, textDecoration: 'underline' }}
                                         title="Cancel connection invitation"
                                       >
                                         Withdraw
@@ -1185,14 +1185,14 @@ function NetworkPageContent() {
                                     <button
                                       type="button"
                                       onClick={() => handleConnectionAction('accept', rel.requestId)}
-                                      style={{ padding: '5px 10px', borderRadius: '4px', background: 'var(--accent-primary, #006B68)', color: '#FFFFFF', border: '1px solid var(--accent-primary, #006B68)', fontSize: '11px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                                      style={{ padding: '5px 10px', borderRadius: '4px', background: 'var(--accent-primary, #006B68)', color: '#FFFFFF', border: '1px solid var(--accent-primary, #006B68)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
                                     >
                                       <Check size={12} /> Accept
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => handleConnectionAction('decline', rel.requestId)}
-                                      style={{ padding: '5px 8px', borderRadius: '4px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '11px', fontWeight: 600, cursor: 'pointer' }}
+                                      style={{ padding: '5px 8px', borderRadius: '4px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, cursor: 'pointer' }}
                                     >
                                       Decline
                                     </button>
@@ -1211,7 +1211,7 @@ function NetworkPageContent() {
                                     borderRadius: '4px',
                                     background: 'var(--accent-primary, #006B68)', color: '#FFFFFF',
                                     border: '1px solid var(--accent-primary, #006B68)',
-                                    fontSize: '11.5px',
+                                    fontSize: 'var(--fr8x-font-size, 13px)',
                                     fontWeight: 700,
                                     cursor: 'pointer',
                                     display: 'inline-flex',
@@ -1232,7 +1232,7 @@ function NetworkPageContent() {
                                 background: 'var(--surface-primary, #FFFFFF)',
                                 color: 'var(--text-primary, #1F2937)',
                                 border: '1px solid var(--border-subtle, #E5E7EB)',
-                                fontSize: '11.5px',
+                                fontSize: 'var(--fr8x-font-size, 13px)',
                                 fontWeight: 600,
                                 textDecoration: 'none',
                               }}
@@ -1285,12 +1285,12 @@ function NetworkPageContent() {
                           </Link>
                           {person.has_golden_tick && <GoldenTick />}
                         </div>
-                        <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                        <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                           {person.company_name || person.company || 'Company not provided'}
                         </div>
                       </div>
                     </div>
-                    <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', marginBottom: '8px' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', marginBottom: '8px' }}>
                       {person.designation || 'Logistics Member'} · {[person.city, person.country].filter(Boolean).join(', ')}
                     </div>
                   </div>
@@ -1300,7 +1300,7 @@ function NetworkPageContent() {
                       const rel = getMemberRelationship(person.id);
                       if (rel.status === 'connected') {
                         return (
-                          <span style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px', padding: '6px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.35)', fontSize: '11px', fontWeight: 700 }}>
+                          <span style={{ flex: 1, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '4px', padding: '6px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.12)', color: '#059669', border: '1px solid rgba(16, 185, 129, 0.35)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
                             <CheckCircle2 size={12} /> Connected
                           </span>
                         );
@@ -1308,14 +1308,14 @@ function NetworkPageContent() {
                       if (rel.status === 'pending_sent') {
                         return (
                           <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 6px', borderRadius: '4px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '10.5px', fontWeight: 600 }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '4px 6px', borderRadius: '4px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>
                               <Clock size={11} /> Request Sent
                             </span>
                             {rel.requestId && (
                               <button
                                 type="button"
                                 onClick={() => handleConnectionAction('withdraw', rel.requestId)}
-                                style={{ background: 'none', border: 'none', color: '#B91C1C', cursor: 'pointer', fontSize: '10.5px', fontWeight: 600, textDecoration: 'underline' }}
+                                style={{ background: 'none', border: 'none', color: '#B91C1C', cursor: 'pointer', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, textDecoration: 'underline' }}
                               >
                                 Withdraw
                               </button>
@@ -1329,14 +1329,14 @@ function NetworkPageContent() {
                             <button
                               type="button"
                               onClick={() => handleConnectionAction('accept', rel.requestId)}
-                              style={{ flex: 1, padding: '5px', borderRadius: '4px', background: 'var(--accent-primary, #006B68)', color: '#FFFFFF', border: '1px solid var(--accent-primary, #006B68)', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
+                              style={{ flex: 1, padding: '5px', borderRadius: '4px', background: 'var(--accent-primary, #006B68)', color: '#FFFFFF', border: '1px solid var(--accent-primary, #006B68)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, cursor: 'pointer' }}
                             >
                               Accept
                             </button>
                             <button
                               type="button"
                               onClick={() => handleConnectionAction('decline', rel.requestId)}
-                              style={{ padding: '5px 8px', borderRadius: '4px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '11px', cursor: 'pointer' }}
+                              style={{ padding: '5px 8px', borderRadius: '4px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-secondary, #64748B)', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer' }}
                             >
                               Decline
                             </button>
@@ -1356,7 +1356,7 @@ function NetworkPageContent() {
                             borderRadius: '4px',
                             background: 'var(--accent-primary, #006B68)', color: '#FFFFFF',
                             border: '1px solid var(--accent-primary, #006B68)',
-                            fontSize: '11.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 700,
                             cursor: 'pointer',
                             display: 'inline-flex',
@@ -1377,7 +1377,7 @@ function NetworkPageContent() {
                         background: 'var(--surface-primary, #FFFFFF)',
                         color: 'var(--text-primary, #1F2937)',
                         border: '1px solid var(--border-subtle, #E5E7EB)',
-                        fontSize: '11.5px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: 600,
                         textDecoration: 'none',
                         textAlign: 'center',
@@ -1403,7 +1403,7 @@ function NetworkPageContent() {
                   background: 'var(--surface-primary, #FFFFFF)',
                   color: 'var(--text-primary, #1F2937)',
                   border: '1px solid var(--border-subtle, #E5E7EB)',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   cursor: 'pointer',
                 }}
@@ -1444,7 +1444,7 @@ function NetworkPageContent() {
                 onChange={(e) => setConnectionSearch(e.target.value)}
                 style={{
                   width: '100%',
-                  height: '38px', paddingLeft: '34px', paddingRight: '12px', fontSize: '12px', fontWeight: 400, lineHeight: 1.4,
+                  height: '38px', paddingLeft: '34px', paddingRight: '12px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 400, lineHeight: 1.4,
                   border: '1px solid var(--border-subtle, #E5E7EB)',
                   borderRadius: '6px',
                   background: 'var(--surface-primary, #FFFFFF)',
@@ -1455,7 +1455,7 @@ function NetworkPageContent() {
               />
             </div>
 
-            <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
               {filteredConnections.length} accepted connections
             </div>
           </div>
@@ -1471,13 +1471,13 @@ function NetworkPageContent() {
             />
           ) : (
             <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', overflow: 'hidden', background: 'var(--surface-primary, #FFFFFF)' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: 'var(--surface-primary, #FFFFFF)', borderBottom: '1px solid var(--border-default, #D9DEE5)' }}>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Partner</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Company &amp; Designation</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Location</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Partner</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Company &amp; Designation</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Location</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1502,7 +1502,7 @@ function NetworkPageContent() {
                                 </Link>
                                 {prof.has_golden_tick && <GoldenTick />}
                               </div>
-                              <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent-primary, #006B68)' }} />
                                 Connected
                               </div>
@@ -1514,7 +1514,7 @@ function NetworkPageContent() {
                           <div style={{ fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
                             {prof.company_name || prof.company || 'Company not provided'}
                           </div>
-                          <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                             {prof.designation || 'Freight Procurement'}
                           </div>
                         </td>
@@ -1549,7 +1549,7 @@ function NetworkPageContent() {
                                 background: 'var(--surface-secondary, #F8FAFC)',
                                 color: 'var(--text-primary, #1F2937)',
                                 border: '1px solid var(--border-subtle, #E5E7EB)',
-                                fontSize: '11.5px',
+                                fontSize: 'var(--fr8x-font-size, 13px)',
                                 fontWeight: 600,
                                 cursor: 'pointer',
                                 display: 'inline-flex',
@@ -1571,7 +1571,7 @@ function NetworkPageContent() {
                                 background: 'var(--surface-primary, #FFFFFF)',
                                 color: 'var(--text-primary, #1F2937)',
                                 border: '1px solid var(--border-subtle, #E5E7EB)',
-                                fontSize: '11.5px',
+                                fontSize: 'var(--fr8x-font-size, 13px)',
                                 fontWeight: 600,
                                 textDecoration: 'none',
                               }}
@@ -1591,7 +1591,7 @@ function NetworkPageContent() {
                                 background: 'none',
                                 color: 'var(--text-primary, #1F2937)',
                                 border: '1px solid var(--border-subtle, #E5E7EB)',
-                                fontSize: '11.5px',
+                                fontSize: 'var(--fr8x-font-size, 13px)',
                                 cursor: 'pointer',
                               }}
                               title="Remove connection"
@@ -1633,7 +1633,7 @@ function NetworkPageContent() {
                 gap: '6px',
                 padding: '6px 14px',
                 borderRadius: '6px',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: requestFilter === 'incoming' ? 700 : 500,
                 background: requestFilter === 'incoming' ? 'var(--accent-primary, #006B68)' : 'var(--surface-primary, #FFFFFF)',
                 color: requestFilter === 'incoming' ? '#FFFFFF' : 'var(--text-primary, #1F2937)',
@@ -1644,7 +1644,7 @@ function NetworkPageContent() {
               <span>Received Requests</span>
               <span
                 style={{
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   padding: '1px 5px',
                   borderRadius: '10px',
                   background: requestFilter === 'incoming' ? 'var(--accent-primary, #006B68)' : 'var(--surface-secondary, #F8FAFC)',
@@ -1663,7 +1663,7 @@ function NetworkPageContent() {
                 gap: '6px',
                 padding: '6px 14px',
                 borderRadius: '6px',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: requestFilter === 'outgoing' ? 700 : 500,
                 background: requestFilter === 'outgoing' ? 'var(--accent-primary, #006B68)' : 'var(--surface-primary, #FFFFFF)',
                 color: requestFilter === 'outgoing' ? '#FFFFFF' : 'var(--text-primary, #1F2937)',
@@ -1674,7 +1674,7 @@ function NetworkPageContent() {
               <span>Sent Invitations</span>
               <span
                 style={{
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   padding: '1px 5px',
                   borderRadius: '10px',
                   background: requestFilter === 'outgoing' ? 'var(--accent-primary, #006B68)' : 'var(--surface-secondary, #F8FAFC)',
@@ -1693,7 +1693,7 @@ function NetworkPageContent() {
                 gap: '6px',
                 padding: '6px 14px',
                 borderRadius: '6px',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: requestFilter === 'held' ? 700 : 500,
                 background: requestFilter === 'held' ? 'var(--accent-primary, #006B68)' : 'var(--surface-primary, #FFFFFF)',
                 color: requestFilter === 'held' ? '#FFFFFF' : 'var(--text-primary, #1F2937)',
@@ -1704,7 +1704,7 @@ function NetworkPageContent() {
               <span>Held for Review</span>
               <span
                 style={{
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   padding: '1px 5px',
                   borderRadius: '10px',
                   background: requestFilter === 'held' ? 'var(--accent-primary, #006B68)' : 'var(--surface-secondary, #F8FAFC)',
@@ -1762,11 +1762,11 @@ function NetworkPageContent() {
                               </Link>
                               {prof.has_golden_tick && <GoldenTick />}
                             </div>
-                            <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                               {prof.company_name || prof.company} · {prof.designation || 'Logistics Member'}
                             </div>
                             {req.message && (
-                              <div style={{ marginTop: '4px', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
+                              <div style={{ marginTop: '4px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
                                 &ldquo;{req.message}&rdquo;
                               </div>
                             )}
@@ -1781,7 +1781,7 @@ function NetworkPageContent() {
                               padding: '6px 14px',
                               borderRadius: '6px',
                               background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '12px', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
+                              fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
                             }}
                           >
                             Accept
@@ -1795,7 +1795,7 @@ function NetworkPageContent() {
                               background: 'var(--surface-primary, #FFFFFF)',
                               color: 'var(--text-primary, #1F2937)',
                               border: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '12px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 600,
                               cursor: 'pointer',
                             }}
@@ -1811,7 +1811,7 @@ function NetworkPageContent() {
                               background: 'var(--surface-primary, #FFFFFF)',
                               color: 'var(--text-primary, #1F2937)',
                               border: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '12px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 600,
                               cursor: 'pointer',
                             }}
@@ -1872,10 +1872,10 @@ function NetworkPageContent() {
                               </Link>
                               {prof.has_golden_tick && <GoldenTick />}
                             </div>
-                            <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                               {prof.company_name || prof.company} · {prof.designation || 'Logistics Member'}
                             </div>
-                            <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
+                            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', marginTop: '2px' }}>
                               Sent invitation · Awaiting response
                             </div>
                           </div>
@@ -1891,7 +1891,7 @@ function NetworkPageContent() {
                               background: 'var(--surface-primary, #FFFFFF)',
                               color: 'var(--text-primary, #1F2937)',
                               border: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '12px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 600,
                               cursor: 'pointer',
                             }}
@@ -1945,7 +1945,7 @@ function NetworkPageContent() {
                           />
                           <div>
                             <div style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{name}</div>
-                            <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>{prof.company_name || prof.company}</div>
+                            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>{prof.company_name || prof.company}</div>
                           </div>
                         </div>
 
@@ -1957,7 +1957,7 @@ function NetworkPageContent() {
                               padding: '6px 14px',
                               borderRadius: '6px',
                               background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '12px', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
+                              fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
                             }}
                           >
                             Accept
@@ -1971,7 +1971,7 @@ function NetworkPageContent() {
                               background: 'var(--surface-primary, #FFFFFF)',
                               color: 'var(--text-primary, #1F2937)',
                               border: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '12px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 600,
                               cursor: 'pointer',
                             }}
@@ -2020,7 +2020,7 @@ function NetworkPageContent() {
                   onChange={(e) => setCrmSearch(e.target.value)}
                   style={{
                     width: '100%',
-                    height: '38px', paddingLeft: '34px', paddingRight: '12px', fontSize: '12px', fontWeight: 400, lineHeight: 1.4,
+                    height: '38px', paddingLeft: '34px', paddingRight: '12px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 400, lineHeight: 1.4,
                     border: '1px solid var(--border-subtle, #E5E7EB)',
                     borderRadius: '6px',
                     background: 'var(--surface-primary, #FFFFFF)',
@@ -2037,7 +2037,7 @@ function NetworkPageContent() {
                 style={{
                   height: '36px',
                   padding: '0 10px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   border: '1px solid var(--border-subtle, #E5E7EB)',
                   borderRadius: '6px',
                   background: 'var(--surface-primary, #FFFFFF)',
@@ -2058,7 +2058,7 @@ function NetworkPageContent() {
                 style={{
                   height: '36px',
                   padding: '0 10px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   border: '1px solid var(--border-subtle, #E5E7EB)',
                   borderRadius: '6px',
                   background: 'var(--surface-primary, #FFFFFF)',
@@ -2099,7 +2099,7 @@ function NetworkPageContent() {
                   padding: '7px 14px',
                   borderRadius: '6px',
                   background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)',
-                  fontSize: '12px', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
+                  fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px',
@@ -2123,14 +2123,14 @@ function NetworkPageContent() {
             />
           ) : (
             <div style={{ border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', overflow: 'hidden', background: 'var(--surface-primary, #FFFFFF)' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fr8x-font-size, 13px)', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: 'var(--surface-primary, #FFFFFF)', borderBottom: '1px solid var(--border-default, #D9DEE5)' }}>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Contact</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Category</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Pipeline Stage</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Location &amp; Notes</th>
-                    <th style={{ padding: '10px 14px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Contact</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Category</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Pipeline Stage</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase' }}>Location &amp; Notes</th>
+                    <th style={{ padding: '10px 14px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -2150,7 +2150,7 @@ function NetworkPageContent() {
                               <span style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{contact.name}</span>
                               {contact.is_favorite && <Star size={12} style={{ fill: 'var(--accent-primary, #006B68)', color: 'var(--text-primary, #1F2937)' }} />}
                             </div>
-                            <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)' }}>
+                            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                               {contact.company} · {contact.designation || 'Specialist'}
                             </div>
                           </div>
@@ -2160,7 +2160,7 @@ function NetworkPageContent() {
                       <td style={{ padding: '10px 14px' }}>
                         <span
                           style={{
-                            fontSize: '12px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 600,
                             padding: '2px 8px',
                             borderRadius: '4px',
@@ -2176,7 +2176,7 @@ function NetworkPageContent() {
                       <td style={{ padding: '10px 14px' }}>
                         <span
                           style={{
-                            fontSize: '12px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 700,
                             padding: '2px 8px',
                             borderRadius: '4px',
@@ -2202,7 +2202,7 @@ function NetworkPageContent() {
                               background: 'var(--surface-secondary, #F8FAFC)',
                               color: 'var(--text-primary, #1F2937)',
                               border: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '11.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               cursor: 'pointer',
                             }}
                             title="Direct Message"
@@ -2236,7 +2236,7 @@ function NetworkPageContent() {
                               background: 'var(--surface-primary, #FFFFFF)',
                               color: 'var(--text-primary, #1F2937)',
                               border: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '11.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               cursor: 'pointer',
                             }}
                             title="Edit CRM Contact"
@@ -2255,7 +2255,7 @@ function NetworkPageContent() {
                               background: 'var(--surface-primary, #FFFFFF)',
                               color: 'var(--text-primary, #1F2937)',
                               border: '1px solid var(--border-subtle, #E5E7EB)',
-                              fontSize: '11.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               cursor: 'pointer',
                             }}
                             title="Delete Contact"
@@ -2298,14 +2298,14 @@ function NetworkPageContent() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)' }}>
+              <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)' }}>
                 Connect with {resolveMemberName(sendConnectTarget)}
               </h3>
               <button onClick={() => setSendConnectTarget(null)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
                 <X size={16} />
               </button>
             </div>
-            <p style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', margin: '0 0 12px' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', margin: '0 0 12px' }}>
               Add a personalized note to introduce your company or specify trade lane opportunities (optional).
             </p>
             <textarea
@@ -2316,7 +2316,7 @@ function NetworkPageContent() {
               style={{
                 width: '100%',
                 padding: '10px',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 borderRadius: '6px',
                 border: '1px solid var(--border-subtle, #E5E7EB)',
                 outline: 'none',
@@ -2332,7 +2332,7 @@ function NetworkPageContent() {
                   background: 'var(--surface-primary, #FFFFFF)',
                   color: 'var(--text-primary, #1F2937)',
                   border: '1px solid var(--border-subtle, #E5E7EB)',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   cursor: 'pointer',
                 }}
@@ -2346,7 +2346,7 @@ function NetworkPageContent() {
                   padding: '7px 16px',
                   borderRadius: '6px',
                   background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)',
-                  fontSize: '12px', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
+                  fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, lineHeight: 1, cursor: 'pointer',
                 }}
               >
                 {sendingConnect ? 'Sending…' : 'Send Invitation'}
@@ -2381,7 +2381,7 @@ function NetworkPageContent() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)' }}>Add CRM Contact</h3>
+              <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)' }}>Add CRM Contact</h3>
               <button onClick={() => setShowAddContactModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
                 <X size={16} />
               </button>
@@ -2389,48 +2389,48 @@ function NetworkPageContent() {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div>
-                <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Full Name *</label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Full Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Ramesh Patel"
                   value={crmFormData.name}
                   onChange={(e) => setCrmFormData((prev) => ({ ...prev, name: e.target.value }))}
-                  style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: '12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
+                  style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: 'var(--fr8x-font-size, 13px)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
                 />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <div>
-                  <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Company *</label>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Company *</label>
                   <input
                     type="text"
                     required
                     placeholder="e.g. Apex Global Logistics"
                     value={crmFormData.company}
                     onChange={(e) => setCrmFormData((prev) => ({ ...prev, company: e.target.value }))}
-                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: '12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
+                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: 'var(--fr8x-font-size, 13px)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Designation</label>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Designation</label>
                   <input
                     type="text"
                     placeholder="e.g. Managing Director"
                     value={crmFormData.designation}
                     onChange={(e) => setCrmFormData((prev) => ({ ...prev, designation: e.target.value }))}
-                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: '12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
+                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: 'var(--fr8x-font-size, 13px)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
                   />
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <div>
-                  <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Category</label>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Category</label>
                   <select
                     value={crmFormData.category}
                     onChange={(e) => setCrmFormData((prev) => ({ ...prev, category: e.target.value as any }))}
-                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: '12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
+                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: 'var(--fr8x-font-size, 13px)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
                   >
                     <option value="Freight Forwarder">Freight Forwarder</option>
                     <option value="Shipping Line / Carrier">Shipping Line / Carrier</option>
@@ -2440,11 +2440,11 @@ function NetworkPageContent() {
                   </select>
                 </div>
                 <div>
-                  <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Pipeline Stage</label>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Pipeline Stage</label>
                   <select
                     value={crmFormData.stage}
                     onChange={(e) => setCrmFormData((prev) => ({ ...prev, stage: e.target.value as any }))}
-                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: '12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
+                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: 'var(--fr8x-font-size, 13px)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
                   >
                     <option value="Active Partner">Active Partner</option>
                     <option value="Rate Quoted">Rate Quoted</option>
@@ -2455,13 +2455,13 @@ function NetworkPageContent() {
               </div>
 
               <div>
-                <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Internal Notes</label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Internal Notes</label>
                 <textarea
                   rows={2}
                   placeholder="Notes, key trade lanes, rates discussion…"
                   value={crmFormData.notes}
                   onChange={(e) => setCrmFormData((prev) => ({ ...prev, notes: e.target.value }))}
-                  style={{ width: '100%', padding: '8px 10px', fontSize: '12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
+                  style={{ width: '100%', padding: '8px 10px', fontSize: 'var(--fr8x-font-size, 13px)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
                 />
               </div>
             </div>
@@ -2469,7 +2469,7 @@ function NetworkPageContent() {
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '16px' }}>
               <button
                 onClick={() => setShowAddContactModal(false)}
-                style={{ padding: '7px 14px', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: '12px', cursor: 'pointer' }}
+                style={{ padding: '7px 14px', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer' }}
               >
                 Cancel
               </button>
@@ -2498,7 +2498,7 @@ function NetworkPageContent() {
                     toast(err.message);
                   }
                 }}
-                style={{ padding: '7px 16px', borderRadius: '6px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: '12px', fontWeight: 600, lineHeight: 1, cursor: 'pointer' }}
+                style={{ padding: '7px 16px', borderRadius: '6px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, lineHeight: 1, cursor: 'pointer' }}
               >
                 Save Contact
               </button>
@@ -2532,7 +2532,7 @@ function NetworkPageContent() {
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-              <h3 style={{ fontSize: '16px', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)' }}>Edit {selectedContact.name}</h3>
+              <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)' }}>Edit {selectedContact.name}</h3>
               <button onClick={() => setShowEditContactModal(false)} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
                 <X size={16} />
               </button>
@@ -2541,11 +2541,11 @@ function NetworkPageContent() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <div>
-                  <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Category</label>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Category</label>
                   <select
                     value={crmFormData.category}
                     onChange={(e) => setCrmFormData((prev) => ({ ...prev, category: e.target.value as any }))}
-                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: '12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
+                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: 'var(--fr8x-font-size, 13px)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
                   >
                     <option value="Freight Forwarder">Freight Forwarder</option>
                     <option value="Shipping Line / Carrier">Shipping Line / Carrier</option>
@@ -2555,11 +2555,11 @@ function NetworkPageContent() {
                   </select>
                 </div>
                 <div>
-                  <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Pipeline Stage</label>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Pipeline Stage</label>
                   <select
                     value={crmFormData.stage}
                     onChange={(e) => setCrmFormData((prev) => ({ ...prev, stage: e.target.value as any }))}
-                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: '12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
+                    style={{ width: '100%', height: '36px', padding: '0 10px', fontSize: 'var(--fr8x-font-size, 13px)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
                   >
                     <option value="Active Partner">Active Partner</option>
                     <option value="Rate Quoted">Rate Quoted</option>
@@ -2570,16 +2570,16 @@ function NetworkPageContent() {
               </div>
 
               <div>
-                <label style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Notes</label>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '4px' }}>Notes</label>
                 <textarea
                   rows={3}
                   value={crmFormData.notes}
                   onChange={(e) => setCrmFormData((prev) => ({ ...prev, notes: e.target.value }))}
-                  style={{ width: '100%', padding: '8px 10px', fontSize: '12px', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
+                  style={{ width: '100%', padding: '8px 10px', fontSize: 'var(--fr8x-font-size, 13px)', borderRadius: '6px', border: '1px solid var(--border-subtle, #E5E7EB)', outline: 'none' }}
                 />
               </div>
 
-              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={crmFormData.is_favorite}
@@ -2592,7 +2592,7 @@ function NetworkPageContent() {
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '16px' }}>
               <button
                 onClick={() => setShowEditContactModal(false)}
-                style={{ padding: '7px 14px', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: '12px', cursor: 'pointer' }}
+                style={{ padding: '7px 14px', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer' }}
               >
                 Cancel
               </button>
@@ -2617,7 +2617,7 @@ function NetworkPageContent() {
                     toast(err.message);
                   }
                 }}
-                style={{ padding: '7px 16px', borderRadius: '6px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: '12px', fontWeight: 600, lineHeight: 1, cursor: 'pointer' }}
+                style={{ padding: '7px 16px', borderRadius: '6px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, lineHeight: 1, cursor: 'pointer' }}
               >
                 Update Contact
               </button>
@@ -2650,13 +2650,13 @@ function NetworkPageContent() {
               padding: '20px',
             }}
           >
-            <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 10px', color: 'var(--text-primary, #1F2937)' }}>Delete Contact</h3>
-            <p style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', margin: '0 0 14px' }}>
+            <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '0 0 10px', color: 'var(--text-primary, #1F2937)' }}>Delete Contact</h3>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', margin: '0 0 14px' }}>
               Are you sure you want to remove <strong>{selectedContact.name}</strong> from your CRM?
             </p>
 
             {selectedContact.contact_profile_id && (
-              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--text-primary, #1F2937)', marginBottom: '16px', cursor: 'pointer' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', marginBottom: '16px', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={deleteAlsoConnection}
@@ -2669,7 +2669,7 @@ function NetworkPageContent() {
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
               <button
                 onClick={() => setShowDeleteContactModal(false)}
-                style={{ padding: '7px 14px', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: '12px', cursor: 'pointer' }}
+                style={{ padding: '7px 14px', borderRadius: '6px', background: 'var(--surface-primary, #FFFFFF)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer' }}
               >
                 Cancel
               </button>
@@ -2696,7 +2696,7 @@ function NetworkPageContent() {
                     toast(err.message);
                   }
                 }}
-                style={{ padding: '7px 16px', borderRadius: '6px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: '12px', fontWeight: 600, lineHeight: 1, cursor: 'pointer' }}
+                style={{ padding: '7px 16px', borderRadius: '6px', background: 'var(--surface-secondary, #F8FAFC)', color: 'var(--text-primary, #1F2937)', border: '1px solid var(--border-subtle, #E5E7EB)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, lineHeight: 1, cursor: 'pointer' }}
               >
                 Confirm Delete
               </button>

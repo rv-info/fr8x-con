@@ -151,7 +151,7 @@ export function OrbLoader({
           padding: variant === 'inline' || variant === 'refresh' ? '10px 14px' : undefined,
         }}
       >
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#B91C1C', fontWeight: 700, fontSize: '13.5px' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#B91C1C', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}>
           <AlertCircle size={17} />
           <span>{error}</span>
         </div>
@@ -169,7 +169,7 @@ export function OrbLoader({
               border: 'none',
               background: '#26313A',
               color: '#FFFFFF',
-              fontSize: '13px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 600,
               cursor: 'pointer',
             }}

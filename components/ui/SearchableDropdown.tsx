@@ -289,7 +289,7 @@ export default function SearchableDropdown({
           boxSizing: 'border-box',
           transition: 'border-color 0.15s ease',
           fontFamily: 'var(--font-family-primary)',
-          fontSize: '12px',
+          fontSize: 'var(--fr8x-font-size, 13px)',
           ...triggerStyle,
         }}
       >
@@ -298,10 +298,10 @@ export default function SearchableDropdown({
             renderTriggerValue(selectedOption, value)
           ) : (
             <>
-              {selectedOption?.flag && <span style={{ fontSize: '12px', lineHeight: 1, flexShrink: 0 }}>{selectedOption.flag}</span>}
+              {selectedOption?.flag && <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1, flexShrink: 0 }}>{selectedOption.flag}</span>}
               <span
                 style={{
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontFamily: 'var(--font-family-primary)',
                   color: selectedOption ? 'var(--text-primary, #1F2937)' : 'var(--text-secondary, #64748B)',
                   fontWeight: selectedOption ? 500 : 400,
@@ -313,7 +313,7 @@ export default function SearchableDropdown({
                 {selectedOption ? selectedOption.label : value || placeholder}
               </span>
               {showSubLabelInTrigger && selectedOption?.subLabel && (
-                <span style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', marginLeft: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginLeft: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   ({selectedOption.subLabel})
                 </span>
               )}
@@ -426,7 +426,7 @@ export default function SearchableDropdown({
                   height: '34px',
                   paddingLeft: '32px',
                   paddingRight: '10px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   color: 'var(--text-primary, #1F2937)',
                   background: 'var(--surface-primary, #FFFFFF)',
@@ -472,7 +472,7 @@ export default function SearchableDropdown({
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         padding: '8px 12px',
-                        fontSize: '12px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontFamily: 'var(--font-family-primary)',
                         color: 'var(--text-primary, #1F2937)',
                         fontWeight: isSelected ? 600 : 400,
@@ -485,10 +485,10 @@ export default function SearchableDropdown({
                       onMouseEnter={() => setHighlightedIndex(idx)}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        {opt.flag && <span style={{ fontSize: '12px', lineHeight: 1 }}>{opt.flag}</span>}
-                        <span style={{ fontSize: '12px' }}>{opt.label}</span>
+                        {opt.flag && <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1 }}>{opt.flag}</span>}
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{opt.label}</span>
                         {opt.subLabel && (
-                          <span style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
+                          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                             {opt.subLabel}
                           </span>
                         )}
@@ -503,7 +503,7 @@ export default function SearchableDropdown({
                   <div
                     style={{
                       padding: '6px 12px',
-                      fontSize: '12px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       color: 'var(--text-secondary, #64748B)',
                       background: 'var(--surface-elevated, #F8FAFC)',
                       borderTop: '1px solid var(--border-subtle, #E5E7EB)',
@@ -520,7 +520,7 @@ export default function SearchableDropdown({
                 style={{
                   padding: '16px 12px',
                   textAlign: 'center',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: 'var(--text-secondary, #64748B)',
                 }}
               >
@@ -536,7 +536,7 @@ export default function SearchableDropdown({
                       color: '#ffffff',
                       border: '1px solid var(--accent-primary, #006B68)',
                       borderRadius: '6px',
-                      fontSize: '12px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 600,
                       cursor: 'pointer',
                     }}

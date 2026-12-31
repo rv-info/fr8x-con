@@ -90,13 +90,13 @@ export default function CompanyReferencePage() {
               alignItems: 'center',
               justifyContent: 'center',
               fontWeight: 900,
-              fontSize: '15px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               color: '#ffffff',
             }}
           >
             F
           </div>
-          <span style={{ fontSize: '15px', fontWeight: 800, letterSpacing: '0.5px' }}>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, letterSpacing: '0.5px' }}>
             FR8X <span style={{ color: '#38bdf8' }}>VERIFIED</span>
           </span>
         </div>
@@ -108,7 +108,7 @@ export default function CompanyReferencePage() {
             alignItems: 'center',
             gap: '6px',
             color: '#38bdf8',
-            fontSize: '12.5px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 600,
             textDecoration: 'none',
             background: 'rgba(56, 189, 248, 0.1)',
@@ -148,7 +148,7 @@ export default function CompanyReferencePage() {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={18} color="#38bdf8" />
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#38bdf8', letterSpacing: '0.4px', textTransform: 'uppercase' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#38bdf8', letterSpacing: '0.4px', textTransform: 'uppercase' }}>
               Official Enterprise KYC Verified Member
             </span>
           </div>
@@ -157,7 +157,7 @@ export default function CompanyReferencePage() {
             <span
               style={{
                 fontFamily: 'monospace',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 color: '#f8fafc',
                 background: 'rgba(255, 255, 255, 0.08)',
@@ -177,7 +177,7 @@ export default function CompanyReferencePage() {
                 color: '#ffffff',
                 padding: '4px 10px',
                 borderRadius: '6px',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 cursor: 'pointer',
                 display: 'flex',
@@ -205,7 +205,7 @@ export default function CompanyReferencePage() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontWeight: 800,
-                fontSize: '24px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: '#ffffff',
                 flexShrink: 0,
                 border: '1px solid rgba(255, 255, 255, 0.2)',
@@ -216,7 +216,7 @@ export default function CompanyReferencePage() {
 
             <div style={{ flex: 1, minWidth: '240px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <h1 style={{ fontSize: '22px', fontWeight: 800, margin: 0, color: '#f8fafc' }}>
+                <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: 0, color: '#f8fafc' }}>
                   {matched.name}
                 </h1>
                 <span
@@ -224,7 +224,7 @@ export default function CompanyReferencePage() {
                     background: 'rgba(16, 185, 129, 0.2)',
                     border: '1px solid rgba(16, 185, 129, 0.4)',
                     color: '#34d399',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     padding: '2px 8px',
                     borderRadius: '999px',
@@ -240,7 +240,7 @@ export default function CompanyReferencePage() {
                     background: 'rgba(245, 158, 11, 0.2)',
                     border: '1px solid rgba(245, 158, 11, 0.4)',
                     color: '#fbbf24',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     padding: '2px 8px',
                     borderRadius: '999px',
@@ -253,7 +253,7 @@ export default function CompanyReferencePage() {
                 </span>
               </div>
 
-              <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: '13.5px', margin: '8px 0 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', margin: '8px 0 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <MapPin size={13} color="#38bdf8" />
                 {matched.city}, {matched.country} · Operational Scale: <b>{matched.teu}</b>
               </p>
@@ -277,13 +277,13 @@ export default function CompanyReferencePage() {
                 borderRadius: '10px',
               }}
             >
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
                 Compliance Level
               </span>
-              <p style={{ fontSize: '14px', fontWeight: 700, margin: '4px 0 0', color: '#f8fafc' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '4px 0 0', color: '#f8fafc' }}>
                 Tier 3 Registered Entity
               </p>
-              <small style={{ color: '#34d399', fontSize: '11px' }}>MTO &amp; GSTN Validated</small>
+              <small style={{ color: '#34d399', fontSize: 'var(--fr8x-font-size, 13px)' }}>MTO &amp; GSTN Validated</small>
             </div>
 
             <div
@@ -294,13 +294,13 @@ export default function CompanyReferencePage() {
                 borderRadius: '10px',
               }}
             >
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
                 Reverse Auction Authorization
               </span>
-              <p style={{ fontSize: '14px', fontWeight: 700, margin: '4px 0 0', color: '#f8fafc' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '4px 0 0', color: '#f8fafc' }}>
                 Full Bidding Clearance
               </p>
-              <small style={{ color: '#38bdf8', fontSize: '11px' }}>Verified Escrow / Terms</small>
+              <small style={{ color: '#38bdf8', fontSize: 'var(--fr8x-font-size, 13px)' }}>Verified Escrow / Terms</small>
             </div>
 
             <div
@@ -311,13 +311,13 @@ export default function CompanyReferencePage() {
                 borderRadius: '10px',
               }}
             >
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
                 Community Standing
               </span>
-              <p style={{ fontSize: '14px', fontWeight: 700, margin: '4px 0 0', color: '#f8fafc' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '4px 0 0', color: '#f8fafc' }}>
                 Zero Defaults
               </p>
-              <small style={{ color: '#34d399', fontSize: '11px' }}>Clean Nexus Record</small>
+              <small style={{ color: '#34d399', fontSize: 'var(--fr8x-font-size, 13px)' }}>Clean Nexus Record</small>
             </div>
           </div>
 
@@ -336,7 +336,7 @@ export default function CompanyReferencePage() {
               gap: '12px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-secondary, #64748B)', fontSize: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
               <Lock size={13} color="#10b981" />
               Cryptographically verified by FR8X Network
             </div>
@@ -350,7 +350,7 @@ export default function CompanyReferencePage() {
                   color: '#f8fafc',
                   padding: '9px 18px',
                   borderRadius: '8px',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   textDecoration: 'none',
                   display: 'inline-flex',
@@ -368,7 +368,7 @@ export default function CompanyReferencePage() {
                   color: '#ffffff',
                   padding: '9px 20px',
                   borderRadius: '8px',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   textDecoration: 'none',
                   display: 'inline-flex',

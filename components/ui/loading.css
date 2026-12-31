@@ -162,7 +162,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--fr8x-font-size, 13px);
   font-weight: 600;
   color: #666666;
 }
@@ -176,14 +176,14 @@
   background: #FFFFFF;
   border: 1px solid #E8E8E8;
   
-  font-size: 12px;
+  font-size: var(--fr8x-font-size, 13px);
   font-weight: 600;
   color: #333333;
 }
 
 .fr8x-loader-message {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--fr8x-font-size, 13px);
   font-weight: 600;
   color: #333333;
   line-height: 1.4;
@@ -191,7 +191,7 @@
 
 .fr8x-loader-stage {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fr8x-font-size, 13px);
   font-weight: 500;
   color: #666666;
   line-height: 1.35;
@@ -229,7 +229,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 10px;
-  font-size: 13px;
+  font-size: var(--fr8x-font-size, 13px);
   font-weight: 600;
   color: #333333;
 }

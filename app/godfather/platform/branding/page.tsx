@@ -97,13 +97,13 @@ export default function BrandingManagementPage() {
         backgroundColor: 'var(--app-bg, #FFFFFF)',
         minHeight: '100vh',
         fontFamily: 'var(--font-family-primary)',
-        fontSize: '12px',
+        fontSize: 'var(--fr8x-font-size, 13px)',
         color: 'var(--text-primary, #1F2937)',
       }}
     >
       {/* Breadcrumb / Top Bar */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
           <Link href="/godfather" style={{ color: 'var(--text-primary, #1F2937)', textDecoration: 'none', fontWeight: 600 }}>
             Godfather Platform
           </Link>
@@ -121,7 +121,7 @@ export default function BrandingManagementPage() {
               borderRadius: '6px',
               textDecoration: 'none',
               fontWeight: 600,
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
             }}
           >
             Public Sitemap
@@ -136,7 +136,7 @@ export default function BrandingManagementPage() {
               borderRadius: '6px',
               cursor: 'pointer',
               fontWeight: 600,
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
             }}
           >
             Print Asset Spec
@@ -157,10 +157,10 @@ export default function BrandingManagementPage() {
       >
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '16px' }}>
           <div>
-            <h1 style={{ margin: '0 0 6px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <h1 style={{ margin: '0 0 6px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Centralized Icons, Logos &amp; Visual Brand Registry
             </h1>
-            <p style={{ margin: 0, color: 'var(--text-secondary, #64748B)', fontSize: '12px', maxWidth: '850px', lineHeight: 1.5 }}>
+            <p style={{ margin: 0, color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', maxWidth: '850px', lineHeight: 1.5 }}>
               Manage, preview, and update all icons and graphics utilized throughout the FR8X web application. Every component
               consumes stable asset IDs; updating an asset here automatically updates all views across Dashboard, Feeds, Nexus,
               Auctions, Rates, Network, Jobs, and Print templates without requiring code changes.
@@ -176,8 +176,8 @@ export default function BrandingManagementPage() {
               minWidth: '140px',
             }}
           >
-            <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{ASSET_REGISTRY.length} ASSETS</div>
-            <div style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>In Central Registry</div>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{ASSET_REGISTRY.length} ASSETS</div>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>In Central Registry</div>
           </div>
         </div>
       </div>
@@ -209,7 +209,7 @@ export default function BrandingManagementPage() {
                 borderColor: selectedCategory === cat.id ? 'var(--accent-primary, #006B68)' : 'var(--border-interactive, #D1D5DB)',
                 backgroundColor: selectedCategory === cat.id ? 'var(--accent-primary, #006B68)' : 'var(--surface-primary, #FFFFFF)',
                 color: selectedCategory === cat.id ? '#FFFFFF' : 'var(--text-primary, #1F2937)',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: selectedCategory === cat.id ? 700 : 500,
                 cursor: 'pointer',
                 fontFamily: 'var(--font-family-primary)',
@@ -231,7 +231,7 @@ export default function BrandingManagementPage() {
               backgroundColor: 'var(--surface-primary, #FFFFFF)',
               border: '1px solid var(--border-default, #D9DEE5)',
               borderRadius: '6px',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               color: 'var(--text-primary, #1F2937)',
               outline: 'none',
               fontFamily: 'var(--font-family-primary)',
@@ -276,14 +276,14 @@ export default function BrandingManagementPage() {
                       backgroundColor: 'var(--surface-secondary, #F8FAFC)',
                       color: 'var(--text-primary, #1F2937)',
                       borderRadius: '4px',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 700,
                       border: '1px solid var(--border-default, #D9DEE5)',
                     }}
                   >
                     {asset.category}
                   </span>
-                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11px' }}>{asset.module}</span>
+                  <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{asset.module}</span>
                 </div>
 
                 {/* Preview Box & Meta */}
@@ -318,13 +318,13 @@ export default function BrandingManagementPage() {
                   </div>
 
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '2px' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', marginBottom: '2px' }}>
                       {asset.name}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontFamily: 'Consolas, monospace', marginBottom: '4px' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontFamily: 'Consolas, monospace', marginBottom: '4px' }}>
                       ID: {asset.id}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                       Rec. Size: <b>{asset.recommendedDimensions}</b> ({asset.supportedFormats.join(', ').toUpperCase()})
                     </div>
                   </div>
@@ -332,20 +332,20 @@ export default function BrandingManagementPage() {
 
                 {/* Purpose & Location */}
                 <div style={{ marginBottom: '10px' }}>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>PURPOSE / CONTEXT</div>
-                  <div style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>{asset.purpose}</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>PURPOSE / CONTEXT</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', lineHeight: 1.4 }}>{asset.purpose}</div>
                 </div>
 
                 <div style={{ marginBottom: '10px' }}>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>CURRENT ASSET PATH</div>
-                  <code style={{ fontSize: '11px', color: 'var(--text-primary, #1F2937)', backgroundColor: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '2px 5px', borderRadius: '4px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>CURRENT ASSET PATH</div>
+                  <code style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', backgroundColor: 'var(--surface-secondary, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '2px 5px', borderRadius: '4px' }}>
                     {asset.defaultPath}
                   </code>
                 </div>
 
                 <div style={{ marginBottom: '14px' }}>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>INSTRUCTIONS</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontStyle: 'italic' }}>{asset.replacementInstructions}</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>INSTRUCTIONS</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontStyle: 'italic' }}>{asset.replacementInstructions}</div>
                 </div>
               </div>
 
@@ -356,7 +356,7 @@ export default function BrandingManagementPage() {
                     marginBottom: '10px',
                     padding: '6px 10px',
                     borderRadius: '4px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     backgroundColor: status.success ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)',
                     color: status.success ? '#059669' : '#dc2626',
                     border: `1px solid ${status.success ? 'rgba(16, 185, 129, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
@@ -378,7 +378,7 @@ export default function BrandingManagementPage() {
                     color: 'var(--text-primary, #1F2937)',
                     borderRadius: '6px',
                     fontWeight: 600,
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     cursor: isUploading ? 'not-allowed' : 'pointer',
                   }}
                 >
@@ -411,7 +411,7 @@ export default function BrandingManagementPage() {
                     border: '1px solid var(--border-interactive, #D1D5DB)',
                     color: 'var(--text-secondary, #64748B)',
                     borderRadius: '6px',
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     cursor: 'pointer',
                     fontWeight: 500,
                   }}

@@ -116,12 +116,12 @@ export default function DashboardPage() {
       <div className="dashboard-welcome">
         <div className="dashboard-welcome-left">
           <div>
-            <h1 style={{ fontSize: '18px', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
               Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'},{' '}
               {user.firstName}
               {user.hasGoldenTick && <GoldenTick />}
             </h1>
-            <p style={{ margin: '3px 0 0', color: 'var(--mut)', fontSize: '12px' }}>
+            <p style={{ margin: '3px 0 0', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
               {user.designation} · {user.company}
             </p>
             <div style={{ marginTop: '6px', display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -151,10 +151,10 @@ export default function DashboardPage() {
         <div style={{ marginBottom: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div role="region" aria-label="Operational Activity & Financial Performance">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em' }} title="Operational Activity & Financial Performance">
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em' }} title="Operational Activity & Financial Performance">
                 Operational Activity &amp; Financial Performance
               </span>
-              <span className="badge green font-mono" style={{ fontSize: '10px' }} title="Trust & Compliance">
+              <span className="badge green font-mono" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }} title="Trust & Compliance">
                 Trust &amp; Compliance Active
               </span>
             </div>
@@ -209,9 +209,9 @@ export default function DashboardPage() {
                         <span style={{ color: dl.urgency === 'high' ? 'var(--red)' : 'var(--amber)' }} aria-hidden="true">
                           {dl.icon}
                         </span>
-                        <b style={{ fontSize: '12px', color: 'var(--ink)' }}>{dl.title}</b>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{dl.title}</b>
                       </div>
-                      <small style={{ fontSize: '10.5px', color: 'var(--mut)', display: 'block', marginTop: '2px' }}>
+                      <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block', marginTop: '2px' }}>
                         {dl.detail}
                       </small>
                     </div>
@@ -229,7 +229,7 @@ export default function DashboardPage() {
                 <Activity size={14} style={{ color: 'var(--brand)' }} aria-hidden="true" />
                 <b>Recent Activity</b>
               </div>
-              <Link href="/feeds" style={{ fontSize: '11px', color: 'var(--brand)' }}>View all</Link>
+              <Link href="/feeds" style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)' }}>View all</Link>
             </div>
             {!isHydrated ? (
               <div style={{ padding: '12px' }}>
@@ -249,12 +249,12 @@ export default function DashboardPage() {
                   <div key={n.id} className="activity-item">
                     <div className={`activity-dot ${n.read ? 'grey' : 'blue'}`} aria-hidden="true" />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <b style={{ fontSize: '11.5px', color: 'var(--ink)' }}>{n.title}</b>
-                      <small style={{ display: 'block', fontSize: '10.5px', color: 'var(--mut)', marginTop: '1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{n.title}</b>
+                      <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {n.desc}
                       </small>
                     </div>
-                    <small style={{ fontSize: '9.5px', color: 'var(--faint)', flexShrink: 0 }}>{n.time}</small>
+                    <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--faint)', flexShrink: 0 }}>{n.time}</small>
                   </div>
                 ))}
               </div>
@@ -294,21 +294,21 @@ export default function DashboardPage() {
                   <div key={a.id} className="dashboard-auction-row">
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <b style={{ fontSize: '11.5px', color: 'var(--ink)' }}>{a.title}</b>
-                        <span className={`badge ${a.status === 'Live' ? 'green' : a.status === 'Draft' ? 'grey' : a.status === 'Awarded' ? 'blue' : a.status === 'Expired' ? 'amber' : 'red'}`} style={{ fontSize: '9px' }}>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{a.title}</b>
+                        <span className={`badge ${a.status === 'Live' ? 'green' : a.status === 'Draft' ? 'grey' : a.status === 'Awarded' ? 'blue' : a.status === 'Expired' ? 'amber' : 'red'}`} style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                           {a.status}
                         </span>
                       </div>
-                      <small style={{ display: 'block', fontSize: '10px', color: 'var(--mut)', marginTop: '2px' }}>
+                      <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px' }}>
                         {a.shipment.pol} → {a.shipment.pod} · {a.bidsSubmittedCount} bid{a.bidsSubmittedCount !== 1 ? 's' : ''}
                       </small>
                     </div>
-                    <Link href="/auctions" style={{ fontSize: '10px', color: 'var(--brand)', flexShrink: 0, padding: '4px' }}>View</Link>
+                    <Link href="/auctions" style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', flexShrink: 0, padding: '4px' }}>View</Link>
                   </div>
                 ))}
                 {myPostedAuctions.length > 4 && (
                   <div style={{ padding: '8px 14px', textAlign: 'center' }}>
-                    <Link href="/auctions" style={{ fontSize: '11px', color: 'var(--brand)' }}>
+                    <Link href="/auctions" style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)' }}>
                       View all {myPostedAuctions.length} auctions →
                     </Link>
                   </div>
@@ -324,7 +324,7 @@ export default function DashboardPage() {
                 <TrendingUp size={14} style={{ color: 'var(--teal)' }} aria-hidden="true" />
                 <b>My Bids</b>
               </div>
-              <span className="badge green" style={{ fontSize: '9px' }}>{bidsWon} Won</span>
+              <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{bidsWon} Won</span>
             </div>
             {!isHydrated ? (
               <div style={{ padding: '12px' }}>
@@ -345,14 +345,14 @@ export default function DashboardPage() {
                   return (
                     <div key={b.id} className="dashboard-auction-row">
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <b style={{ fontSize: '11.5px', color: 'var(--ink)' }}>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
                           {auction?.title || b.auctionId}
                         </b>
-                        <small style={{ display: 'block', fontSize: '10px', color: 'var(--mut)', marginTop: '2px' }}>
+                        <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px' }}>
                           USD ${b.grandTotalUSD.toFixed(0)} · Rank #{b.rank}
                         </small>
                       </div>
-                      <span className={`badge ${b.status === 'winning' ? 'green' : b.status === 'outbid' ? 'amber' : 'grey'}`} style={{ fontSize: '9px' }}>
+                      <span className={`badge ${b.status === 'winning' ? 'green' : b.status === 'outbid' ? 'amber' : 'grey'}`} style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                         {b.status === 'winning' ? 'WON' : b.status.toUpperCase()}
                       </span>
                     </div>
@@ -369,7 +369,7 @@ export default function DashboardPage() {
                 <Briefcase size={14} style={{ color: '#0891b2' }} aria-hidden="true" />
                 <b>Latest Jobs</b>
               </div>
-              <Link href="/jobs" style={{ fontSize: '11px', color: 'var(--brand)' }}>View all</Link>
+              <Link href="/jobs" style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)' }}>View all</Link>
             </div>
             {!isHydrated ? (
               <div style={{ padding: '12px' }}>
@@ -388,12 +388,12 @@ export default function DashboardPage() {
                 {jobs.slice(0, 3).map((job) => (
                   <div key={job.id} className="dashboard-auction-row">
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <b style={{ fontSize: '11.5px', color: 'var(--ink)', display: 'block' }}>{job.title}</b>
-                      <small style={{ fontSize: '10px', color: 'var(--mut)' }}>
+                      <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'block' }}>{job.title}</b>
+                      <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                         {job.company} · {job.location}
                       </small>
                     </div>
-                    <span style={{ fontSize: '9.5px', color: 'var(--faint)', flexShrink: 0 }}>{job.postedDate}</span>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--faint)', flexShrink: 0 }}>{job.postedDate}</span>
                   </div>
                 ))}
               </div>

@@ -162,7 +162,7 @@ export function PostDetailModal({
             borderRadius: '4px',
             cursor: 'pointer',
             border: '1px solid var(--border-default, #D9DEE5)',
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             marginRight: '3px',
           }}
           title={`View ${personName}'s Freight Profile`}
@@ -214,7 +214,7 @@ export function PostDetailModal({
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <b
-                  style={{ fontSize: '16px', color: 'var(--ink)', cursor: 'pointer' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', cursor: 'pointer' }}
                   onClick={() => onOpenProfile(post.author)}
                 >
                   {post.author}
@@ -226,7 +226,7 @@ export function PostDetailModal({
                     color: typeConfig.color,
                     padding: '3px 10px',
                     borderRadius: '5px',
-                    fontSize: '10.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     display: 'flex',
                     alignItems: 'center',
@@ -236,15 +236,15 @@ export function PostDetailModal({
                   <TypeIcon size={12} /> {typeConfig.label}
                 </span>
               </div>
-              <div style={{ fontSize: '12.5px', color: 'var(--ink-secondary)', marginTop: '3px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', marginTop: '3px' }}>
                 <b>{post.authorRole}</b> at <span style={{ color: 'var(--brand)', fontWeight: 700 }}>{post.authorCompany || 'Freight Logistics Inc.'}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '4px' }}>
-                <span style={{ fontSize: '11.5px', color: 'var(--mut)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <Clock size={12} /> {post.time}
                 </span>
                 {post.authorTimezone && <LocalTimeBadge timezone={post.authorTimezone} />}
-                <span className="badge green" style={{ fontSize: '9px' }}>
+                <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <ShieldCheck size={10} /> Verified Member
                 </span>
               </div>
@@ -290,7 +290,7 @@ export function PostDetailModal({
             background: 'var(--card)',
             borderRadius: '12px',
             border: '1px solid var(--line)',
-            fontSize: '14.5px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             lineHeight: 1.7,
             color: 'var(--ink)',
             boxShadow: 'none',
@@ -318,13 +318,13 @@ export function PostDetailModal({
               }}
             >
               <div>
-                <span style={{ fontSize: '10.5px', fontWeight: 800, color: 'var(--brand)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--brand)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <Gavel size={14} /> Linked Reverse Auction Event
                 </span>
-                <b style={{ fontSize: '14px', display: 'block', margin: '4px 0 2px', color: 'var(--ink)' }}>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', margin: '4px 0 2px', color: 'var(--ink)' }}>
                   Reverse Auction Reference: {post.auctionRefId}
                 </b>
-                <span style={{ fontSize: '11.5px', color: 'var(--mut)' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                   Verified enterprise bidding event open for certified ocean carriers and NVOCCs.
                 </span>
               </div>
@@ -351,12 +351,12 @@ export function PostDetailModal({
               gap: '10px',
             }}
           >
-            <div style={{ display: 'flex', gap: '14px', fontSize: '12px', color: 'var(--mut)' }}>
+            <div style={{ display: 'flex', gap: '14px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
               <span><b>{totalComments}</b> Responses Logged</span>
               <span>•</span>
               <span><b>Enterprise B2B</b> Trade Discussion</span>
             </div>
-            <div style={{ fontSize: '11px', color: 'var(--faint)', fontFamily: 'var(--font-mono)' }}>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--faint)', fontFamily: 'var(--font-mono)' }}>
               POST-REF-{post.id}
             </div>
           </div>
@@ -372,11 +372,11 @@ export function PostDetailModal({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-            <b style={{ fontSize: '14px', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <MessageCircle size={16} color="var(--brand)" />
               Verified Trade Discussion & Counter-Quotes ({post.comments.length})
             </b>
-            <span style={{ fontSize: '11px', color: 'var(--mut)' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
               Governed by B2B Code of Conduct
             </span>
           </div>
@@ -386,7 +386,7 @@ export function PostDetailModal({
             <input
               type="text"
               className="input"
-              style={{ flex: 1, height: '40px', fontSize: '13px' }}
+              style={{ flex: 1, height: '40px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               placeholder="Contribute constructive rate intel, trade feedback, or clarification…"
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
@@ -399,7 +399,7 @@ export function PostDetailModal({
           {/* Comments List */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {post.comments.length === 0 ? (
-              <div style={{ padding: '32px', textAlign: 'center', color: 'var(--mut)', fontSize: '13px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '8px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
+              <div style={{ padding: '32px', textAlign: 'center', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '8px', border: '1px solid var(--border-subtle, #E5E7EB)' }}>
                 No replies posted yet. Be the first verified member to contribute!
               </div>
             ) : (
@@ -424,18 +424,18 @@ export function PostDetailModal({
                         size={22}
                       />
                       <b
-                        style={{ fontSize: '13px', color: 'var(--ink)', cursor: 'pointer' }}
+                        style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', cursor: 'pointer' }}
                         onClick={() => onOpenProfile(comment.author)}
                       >
                         {comment.author}
                       </b>
                       {comment.hasGoldenTick && <GoldenTick />}
-                      <span style={{ fontSize: '11px', color: 'var(--mut)' }}>· {comment.time}</span>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>· {comment.time}</span>
                       {comment.authorTimezone && <LocalTimeBadge timezone={comment.authorTimezone} />}
                     </div>
                   </div>
 
-                  <p style={{ margin: '8px 0 10px', fontSize: '13px', color: 'var(--ink-secondary)', lineHeight: 1.55 }}>
+                  <p style={{ margin: '8px 0 10px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', lineHeight: 1.55 }}>
                     {renderCommentWithMentions(comment.text)}
                   </p>
 
@@ -443,7 +443,7 @@ export function PostDetailModal({
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <button
                       className="btn secondary sm"
-                      style={{ padding: '3px 10px', fontSize: '11px' }}
+                      style={{ padding: '3px 10px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                       onClick={() => {
                         setActiveReplyKey(activeReplyKey === comment.id ? null : comment.id);
                         setReplyInputText(`(#{${comment.author}}) `);
@@ -459,7 +459,7 @@ export function PostDetailModal({
                       <input
                         type="text"
                         className="input"
-                        style={{ height: '32px', fontSize: '12px', flex: 1 }}
+                        style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)', flex: 1 }}
                         placeholder={`Reply directly to ${comment.author}…`}
                         value={replyInputText}
                         onChange={(e) => setReplyInputText(e.target.value)}
@@ -503,21 +503,21 @@ export function PostDetailModal({
                               size={20}
                             />
                             <b
-                              style={{ fontSize: '12px', color: 'var(--ink)', cursor: 'pointer' }}
+                              style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', cursor: 'pointer' }}
                               onClick={() => onOpenProfile(reply.author)}
                             >
                               {reply.author}
                             </b>
                             {reply.hasGoldenTick && <GoldenTick />}
-                            <span style={{ fontSize: '10.5px', color: 'var(--mut)' }}>· {reply.time}</span>
+                            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>· {reply.time}</span>
                           </div>
-                          <p style={{ margin: '5px 0 8px', fontSize: '12px', color: 'var(--ink-secondary)' }}>
+                          <p style={{ margin: '5px 0 8px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)' }}>
                             {renderCommentWithMentions(reply.text)}
                           </p>
                           <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                             <button
                               className="btn secondary sm"
-                              style={{ padding: '2px 8px', fontSize: '10.5px' }}
+                              style={{ padding: '2px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                               onClick={() => {
                                 setActiveReplyKey(activeReplyKey === reply.id ? null : reply.id);
                                 setReplyInputText(`(#{${reply.author}}) `);
@@ -533,7 +533,7 @@ export function PostDetailModal({
                               <input
                                 type="text"
                                 className="input"
-                                style={{ height: '30px', fontSize: '11.5px', flex: 1 }}
+                                style={{ height: '30px', fontSize: 'var(--fr8x-font-size, 13px)', flex: 1 }}
                                 placeholder={`Reply to ${reply.author}…`}
                                 value={replyInputText}
                                 onChange={(e) => setReplyInputText(e.target.value)}
@@ -569,14 +569,14 @@ export function PostDetailModal({
                                       size={18}
                                     />
                                     <b
-                                      style={{ fontSize: '11.5px', color: 'var(--ink)', cursor: 'pointer' }}
+                                      style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', cursor: 'pointer' }}
                                       onClick={() => onOpenProfile(nested.author)}
                                     >
                                       {nested.author}
                                     </b>
-                                    <span style={{ fontSize: '10px', color: 'var(--mut)' }}>· {nested.time}</span>
+                                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>· {nested.time}</span>
                                   </div>
-                                  <p style={{ margin: '3px 0 0', fontSize: '11.5px', color: 'var(--ink-secondary)' }}>
+                                  <p style={{ margin: '3px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)' }}>
                                     {renderCommentWithMentions(nested.text)}
                                   </p>
                                 </div>

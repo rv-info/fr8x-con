@@ -334,12 +334,12 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
         >
           <div>
             {title && (
-              <h2 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: '#0F172A' }}>
+              <h2 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#0F172A' }}>
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p style={{ margin: '2px 0 0', fontSize: '11.5px', color: '#64748B' }}>{subtitle}</p>
+              <p style={{ margin: '2px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B' }}>{subtitle}</p>
             )}
           </div>
           {toolbarRight}
@@ -379,7 +379,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               onChange={(e) => setSearch(e.target.value)}
               placeholder={searchPlaceholder}
               className="gf-input"
-              style={{ width: '100%', paddingLeft: '30px', height: '32px', fontSize: '12px' }}
+              style={{ width: '100%', paddingLeft: '30px', height: '32px', fontSize: 'var(--fr8x-font-size, 13px)' }}
             />
           </div>
 
@@ -388,7 +388,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               value={activeFilter}
               onChange={(e) => setActiveFilter(e.target.value)}
               className="gf-select"
-              style={{ height: '32px', padding: '0 10px', fontSize: '12px', minWidth: '140px' }}
+              style={{ height: '32px', padding: '0 10px', fontSize: 'var(--fr8x-font-size, 13px)', minWidth: '140px' }}
               aria-label="Filter records"
             >
               <option value="ALL">All Records ({rowCount})</option>
@@ -411,7 +411,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                 className="gf-btn"
                 style={{
                   height: '30px',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   background:
                     action.variant === 'danger'
                       ? '#DC2626'
@@ -448,7 +448,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                 onClick={() => handleDensityChange(d)}
                 style={{
                   padding: '4px 8px',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: density === d ? 700 : 500,
                   background: density === d ? '#0F4C81' : 'transparent',
                   color: density === d ? '#FFFFFF' : '#475569',
@@ -468,7 +468,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               type="button"
               onClick={() => setIsColsMenuOpen((o) => !o)}
               className="gf-btn gf-btn-secondary"
-              style={{ height: '30px', fontSize: '11.5px' }}
+              style={{ height: '30px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               title="Show / hide table columns"
             >
               <Columns style={{ width: '13px', height: '13px' }} />
@@ -501,7 +501,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                       display: 'flex',
                       alignItems: 'center',
                       gap: '7px',
-                      fontSize: '11.5px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       color: '#1E293B',
                       cursor: 'pointer',
                     }}
@@ -524,7 +524,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               type="button"
               onClick={handleExportCsv}
               className="gf-btn gf-btn-secondary"
-              style={{ height: '30px', fontSize: '11.5px' }}
+              style={{ height: '30px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               title="Export visible records to CSV"
             >
               <Download style={{ width: '13px', height: '13px' }} />
@@ -543,7 +543,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               textAlign: 'center',
               color: '#991B1B',
               background: '#FEF2F2',
-              fontSize: '12.5px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -554,7 +554,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
             <span>{error}</span>
           </div>
         ) : loading ? (
-          <div style={{ padding: '36px 20px', textAlign: 'center', color: '#64748B', fontSize: '12.5px' }}>
+          <div style={{ padding: '36px 20px', textAlign: 'center', color: '#64748B', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             Loading authoritative Supabase records…
           </div>
         ) : paged.length === 0 ? (
@@ -563,7 +563,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               padding: '40px 20px',
               textAlign: 'center',
               color: '#64748B',
-              fontSize: '12.5px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
@@ -578,7 +578,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
             <thead>
               <tr style={{ height: '20px' }}>
                 {selectable && (
-                  <th style={{ width: '28px', height: '20px', textAlign: 'center', padding: '1px 4px', borderRight: '1px solid #E2E5E9', borderBottom: '1px solid #E2E5E9', fontSize: '10.5px', background: '#F4F6F8' }}>
+                  <th style={{ width: '28px', height: '20px', textAlign: 'center', padding: '1px 4px', borderRight: '1px solid #E2E5E9', borderBottom: '1px solid #E2E5E9', fontSize: 'var(--fr8x-font-size, 13px)', background: '#F4F6F8' }}>
                     <input
                       type="checkbox"
                       aria-label="Select all rows on page"
@@ -603,7 +603,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                       width: col.width,
                       height: '20px',
                       padding: '1px 6px',
-                      fontSize: '10.5px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 700,
                       whiteSpace: 'nowrap',
                       background: '#F4F6F8',
@@ -631,7 +631,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                   </th>
                 ))}
                 {renderRowActions && (
-                  <th style={{ textAlign: 'right', height: '20px', padding: '1px 6px', fontSize: '10.5px', fontWeight: 700, whiteSpace: 'nowrap', background: '#F4F6F8', color: '#1E293B', borderBottom: '1px solid #E2E5E9' }}>
+                  <th style={{ textAlign: 'right', height: '20px', padding: '1px 6px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, whiteSpace: 'nowrap', background: '#F4F6F8', color: '#1E293B', borderBottom: '1px solid #E2E5E9' }}>
                     ACTIONS
                   </th>
                 )}
@@ -694,7 +694,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                             textAlign: col.align || 'left',
                             padding: cellPad,
                             height: rowHeight,
-                            fontSize: '11px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             lineHeight: '16px',
                             verticalAlign: 'middle',
                             borderRight: '1px solid #E2E5E9',
@@ -711,7 +711,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
                             textAlign: 'right',
                             padding: cellPad,
                             height: rowHeight,
-                            fontSize: '11px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             whiteSpace: 'nowrap',
                             verticalAlign: 'middle',
                             borderBottom: '1px solid #E2E5E9',
@@ -761,7 +761,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: '8px',
-          fontSize: '11.5px',
+          fontSize: 'var(--fr8x-font-size, 13px)',
           color: '#475569',
         }}
       >
@@ -780,7 +780,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               value={pageSize}
               onChange={(e) => handlePageSizeChange(Number(e.target.value))}
               className="gf-select"
-              style={{ height: '26px', padding: '0 6px', fontSize: '11.5px' }}
+              style={{ height: '26px', padding: '0 6px', fontSize: 'var(--fr8x-font-size, 13px)' }}
             >
               {[10, 25, 50, 100].map((size) => (
                 <option key={size} value={size}>
@@ -799,7 +799,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               if (serverMode) onServerPageChange?.(next);
             }}
             className="gf-btn gf-btn-secondary"
-            style={{ height: '26px', padding: '0 8px', fontSize: '11.5px' }}
+            style={{ height: '26px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
           >
             <ChevronLeft style={{ width: '13px', height: '13px' }} />
           </button>
@@ -815,7 +815,7 @@ export function EnterpriseDataTable<T extends Record<string, any>>({
               if (serverMode) onServerPageChange?.(next);
             }}
             className="gf-btn gf-btn-secondary"
-            style={{ height: '26px', padding: '0 8px', fontSize: '11.5px' }}
+            style={{ height: '26px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
           >
             <ChevronRight style={{ width: '13px', height: '13px' }} />
           </button>

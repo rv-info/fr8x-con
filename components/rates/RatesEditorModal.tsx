@@ -38,6 +38,7 @@ export interface RateFormData {
   freeTime: string;
   validDate: string;
   transitTime: string;
+  sailing?: string;
   routing: string;
   rateType: string;
   remarks: string;
@@ -116,6 +117,7 @@ export function RatesEditorModal({
   const [freeTime, setFreeTime] = useState(initialData?.freeTime || '');
   const [validDate, setValidDate] = useState(initialData?.validDate || '');
   const [transitTime, setTransitTime] = useState(initialData?.transitTime || '');
+  const [sailing, setSailing] = useState(initialData?.sailing || '');
   const [routing, setRouting] = useState(initialData?.routing || '');
   const [rateType, setRateType] = useState(initialData?.rateType || 'Direct Spot');
   const [remarks, setRemarks] = useState(initialData?.remarks || '');
@@ -142,6 +144,7 @@ export function RatesEditorModal({
     if (r.freeTime) setFreeTime(r.freeTime);
     if (r.validDate) setValidDate(r.validDate);
     if (r.transitTime) setTransitTime(r.transitTime);
+    if (r.sailing !== undefined) setSailing(r.sailing);
     if (r.routing) setRouting(r.routing);
     if (r.rateType) setRateType(r.rateType);
     if (r.remarks) setRemarks(r.remarks);
@@ -212,6 +215,7 @@ export function RatesEditorModal({
         setFreeTime(initialData.freeTime || '');
         setValidDate(initialData.validDate || '');
         setTransitTime(initialData.transitTime || '');
+        setSailing(initialData.sailing || '');
         setRouting(initialData.routing || '');
         setRateType(initialData.rateType || 'Direct Spot');
         setRemarks(initialData.remarks || '');
@@ -264,6 +268,7 @@ export function RatesEditorModal({
     setFreeTime('');
     setValidDate('');
     setTransitTime('');
+    setSailing('');
     setRouting('');
     setRateType('Direct Spot');
     setRemarks('');
@@ -297,6 +302,7 @@ export function RatesEditorModal({
       h40Type: h40Type || '40HC',
       freeTime: freeTime.trim(),
       transitTime: transitTime.trim(),
+      sailing: sailing.trim(),
       validDate: validDate.trim(),
       routing: routing.trim(),
       rateType: rateType || 'Direct Spot',
@@ -426,7 +432,7 @@ export function RatesEditorModal({
           flexDirection: 'column',
           overflow: 'hidden',
           fontFamily: 'var(--font-family-primary)',
-          fontSize: '13px',
+          fontSize: 'var(--fr8x-font-size, 13px)',
         }}
         role="dialog"
         aria-modal="true"
@@ -464,7 +470,7 @@ export function RatesEditorModal({
                 <h2
                   id="rates-editor-title"
                   style={{
-                    fontSize: '15px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     color: 'var(--text-primary, #1F2937)',
                     margin: 0,
@@ -475,7 +481,7 @@ export function RatesEditorModal({
                 </h2>
                 <span
                   style={{
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     padding: '2px 8px',
                     borderRadius: '4px',
@@ -487,7 +493,7 @@ export function RatesEditorModal({
                   {editingRateId ? `Editing Rate #${editingRateId}` : mode === 'overview' ? 'Overview Mode' : 'New Rate Creation'}
                 </span>
               </div>
-              <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                 {editingRateId
                   ? 'Update existing freight rate parameters or duplicate as a new distinct rate.'
                   : mode === 'overview'
@@ -549,12 +555,12 @@ export function RatesEditorModal({
                 >
                   <Sparkles size={14} />
                 </span>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', letterSpacing: '0.03em', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', letterSpacing: '0.03em', textTransform: 'uppercase' }}>
                   AI Natural-Language Rate Entry
                 </span>
                 <span
                   style={{
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     padding: '2px 6px',
                     borderRadius: '4px',
@@ -583,7 +589,7 @@ export function RatesEditorModal({
                   border: '1px solid var(--border-default, #D9DEE5)',
                   backgroundColor: 'var(--surface-primary, #FFFFFF)',
                   color: 'var(--text-primary, #1F2937)',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontFamily: 'var(--font-family-primary)',
                   lineHeight: '1.4',
                   boxSizing: 'border-box',
@@ -602,7 +608,7 @@ export function RatesEditorModal({
             {/* Quick Sample Prompts & Actions */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>Quick Samples:</span>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>Quick Samples:</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -611,7 +617,7 @@ export function RatesEditorModal({
                     handleAutoExtract(sample);
                   }}
                   style={{
-                    fontSize: '10.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: '2px 7px',
                     borderRadius: '4px',
                     backgroundColor: 'var(--surface-elevated, #F8FAFC)',
@@ -631,7 +637,7 @@ export function RatesEditorModal({
                     handleAutoExtract(sample);
                   }}
                   style={{
-                    fontSize: '10.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: '2px 7px',
                     borderRadius: '4px',
                     backgroundColor: 'var(--surface-elevated, #F8FAFC)',
@@ -651,7 +657,7 @@ export function RatesEditorModal({
                     handleAutoExtract(sample);
                   }}
                   style={{
-                    fontSize: '10.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: '2px 7px',
                     borderRadius: '4px',
                     backgroundColor: 'var(--surface-elevated, #F8FAFC)',
@@ -673,7 +679,7 @@ export function RatesEditorModal({
                     style={{
                       height: '28px',
                       padding: '0 8px',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       borderRadius: '5px',
                       border: '1px solid var(--border-default, #D9DEE5)',
                       backgroundColor: 'var(--surface-primary, #FFFFFF)',
@@ -695,7 +701,7 @@ export function RatesEditorModal({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '5px',
-                    fontSize: '11.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     borderRadius: '5px',
                     border: '1px solid var(--accent-primary, #006B68)',
@@ -725,7 +731,7 @@ export function RatesEditorModal({
                   flexWrap: 'wrap',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', fontWeight: 700, color: 'var(--accent-primary, #006B68)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--accent-primary, #006B68)' }}>
                   <Layers size={13} />
                   <span>{parsedResults.records.length} Rates Detected:</span>
                 </div>
@@ -740,7 +746,7 @@ export function RatesEditorModal({
                       style={{
                         padding: '4px 8px',
                         borderRadius: '4px',
-                        fontSize: '11px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: isSelected ? 700 : 500,
                         backgroundColor: isSelected ? 'var(--accent-primary, #006B68)' : 'var(--surface-primary, #FFFFFF)',
                         color: isSelected ? '#FFFFFF' : 'var(--text-primary, #1F2937)',
@@ -764,7 +770,7 @@ export function RatesEditorModal({
                   borderRadius: '5px',
                   backgroundColor: parsedResults.missingFields.length > 0 ? 'rgba(217, 119, 6, 0.1)' : 'rgba(22, 163, 74, 0.1)',
                   border: `1px solid ${parsedResults.missingFields.length > 0 ? 'rgba(217, 119, 6, 0.35)' : 'rgba(22, 163, 74, 0.35)'}`,
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -784,7 +790,7 @@ export function RatesEditorModal({
                       : `Successfully mapped all rate fields with ${parsedResults.confidence}% confidence! Review populated fields below and click SAVE RATE.`}
                   </span>
                 </div>
-                <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: '10.5px' }}>
+                <span style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   Latency: {parsedResults.modelInfo.latencyMs}ms
                 </span>
               </div>
@@ -812,13 +818,13 @@ export function RatesEditorModal({
                 gap: '10px',
               }}
             >
-              <div style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '6px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '6px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '6px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '6px' }}>
                 <Compass size={13} color="var(--accent-primary, #006B68)" /> Routing &amp; Port Geography
               </div>
 
               {/* Carrier */}
               <div style={{ display: 'grid', gridTemplateColumns: '82px 1fr', gap: '6px', alignItems: 'center' }}>
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 8px', borderRadius: '4px', textAlign: 'center' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 8px', borderRadius: '4px', textAlign: 'center' }}>
                   CARRIER *
                 </label>
                 <CarrierSearch value={carrier} onChange={setCarrier} placeholder="Search shipping line…" />
@@ -827,13 +833,13 @@ export function RatesEditorModal({
               {/* POR + POL */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '50px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
                     POR
                   </label>
                   <PortSearch value={por} onChange={setPor} placeholder="POR" />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '50px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
                     POL *
                   </label>
                   <PortSearch value={pol} onChange={setPol} placeholder="POL" />
@@ -843,13 +849,13 @@ export function RatesEditorModal({
               {/* POD + FPOD */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '50px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
                     POD *
                   </label>
                   <PortSearch value={pod} onChange={setPod} placeholder="POD" />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '50px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
                     FPOD
                   </label>
                   <PortSearch value={fpod} onChange={setFpod} placeholder="FPOD" />
@@ -859,24 +865,24 @@ export function RatesEditorModal({
               {/* Transit & Routing */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '62px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
                     TRANSIT
                   </label>
                   <input
                     className="input"
-                    style={{ fontSize: '12px', height: '34px', padding: '0 8px', borderRadius: '4px', width: '100%' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '34px', padding: '0 8px', borderRadius: '4px', width: '100%' }}
                     placeholder="e.g. 29 days"
                     value={transitTime}
                     onChange={(e) => setTransitTime(e.target.value)}
                   />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '62px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-elevated, #F8FAFC)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
                     ROUTING
                   </label>
                   <input
                     className="input"
-                    style={{ fontSize: '12px', height: '34px', padding: '0 8px', borderRadius: '4px', width: '100%' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '34px', padding: '0 8px', borderRadius: '4px', width: '100%' }}
                     placeholder="Direct / TS"
                     value={routing}
                     onChange={(e) => setRouting(e.target.value)}
@@ -897,14 +903,14 @@ export function RatesEditorModal({
                 gap: '10px',
               }}
             >
-              <div style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '6px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '6px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'flex', alignItems: 'center', gap: '6px', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '6px' }}>
                 <DollarSign size={13} color="var(--accent-primary, #006B68)" /> Equipment &amp; Rate Quotation
               </div>
 
               {/* 20' Equipment & Rate */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', alignItems: 'center' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '58px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
                     20 TYPE
                   </label>
                   <SearchableDropdown
@@ -912,16 +918,16 @@ export function RatesEditorModal({
                     value={d20Type}
                     onChange={setD20Type}
                     searchPlaceholder="20' size…"
-                    style={{ fontSize: '12px' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
                   />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '72px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
                     {d20Type || '20DV'} ($) *
                   </label>
                   <input
                     className="input"
-                    style={{ fontSize: '12px', height: '34px', padding: '0 8px', borderRadius: '4px', fontWeight: 700, width: '100%' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '34px', padding: '0 8px', borderRadius: '4px', fontWeight: 700, width: '100%' }}
                     type="number"
                     placeholder="e.g. 1480"
                     value={d20}
@@ -933,7 +939,7 @@ export function RatesEditorModal({
               {/* 40' Equipment & Rate */}
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', alignItems: 'center' }}>
                 <div style={{ display: 'grid', gridTemplateColumns: '58px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
                     40 TYPE
                   </label>
                   <SearchableDropdown
@@ -941,16 +947,16 @@ export function RatesEditorModal({
                     value={h40Type}
                     onChange={setH40Type}
                     searchPlaceholder="40' size…"
-                    style={{ fontSize: '12px' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
                   />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '72px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
                     {h40Type || '40HC'} ($) *
                   </label>
                   <input
                     className="input"
-                    style={{ fontSize: '12px', height: '34px', padding: '0 8px', borderRadius: '4px', fontWeight: 700, width: '100%' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '34px', padding: '0 8px', borderRadius: '4px', fontWeight: 700, width: '100%' }}
                     type="number"
                     placeholder="e.g. 2320"
                     value={h40}
@@ -960,26 +966,28 @@ export function RatesEditorModal({
               </div>
 
               {/* Free Time & Validity */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', alignItems: 'center' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '65px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', alignItems: 'center' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '82px 1fr', gap: '6px', alignItems: 'center' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #202020)', background: 'var(--bg-surface, #FFFFFF)', border: '1px solid var(--border-default, #E5E5E5)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
                     FREE TIME
                   </label>
                   <input
                     className="input"
-                    style={{ fontSize: '12px', height: '34px', padding: '0 8px', borderRadius: '4px', width: '100%' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '34px', padding: '0 8px', borderRadius: '4px', width: '100%' }}
                     placeholder="e.g. 14 days"
                     value={freeTime}
                     onChange={(e) => setFreeTime(e.target.value)}
                   />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '65px 1fr', gap: '4px', alignItems: 'center' }}>
-                  <label style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 2px', borderRadius: '4px', textAlign: 'center' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '104px 1fr', gap: '6px', alignItems: 'center' }}>
+                  <label htmlFor="rate-editor-validity" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #202020)', background: 'var(--bg-surface, #FFFFFF)', border: '1px solid var(--border-default, #E5E5E5)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center', whiteSpace: 'nowrap' }}>
                     VALIDITY *
                   </label>
                   <input
+                    id="rate-editor-validity"
                     className="input"
-                    style={{ fontSize: '12px', height: '34px', padding: '0 6px', borderRadius: '4px', width: '100%' }}
+                    required
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '34px', padding: '0 8px', borderRadius: '4px', width: '100%' }}
                     type="date"
                     value={validDate}
                     onChange={(e) => setValidDate(e.target.value)}
@@ -987,9 +995,22 @@ export function RatesEditorModal({
                 </div>
               </div>
 
+              <div style={{ display: 'grid', gridTemplateColumns: '82px minmax(0, 1fr)', gap: '6px', alignItems: 'center' }}>
+                <label htmlFor="rate-editor-sailing" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #202020)', whiteSpace: 'nowrap' }}>SAILING</label>
+                <input
+                  id="rate-editor-sailing"
+                  className="input"
+                  type="text"
+                  value={sailing}
+                  onChange={(e) => setSailing(e.target.value)}
+                  placeholder="Optional carrier sailing date or schedule"
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '34px', padding: '0 8px', borderRadius: '4px', width: '100%' }}
+                />
+              </div>
+
               {/* Rate Type */}
               <div style={{ display: 'grid', gridTemplateColumns: '82px 1fr', gap: '6px', alignItems: 'center' }}>
-                <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-subtle, #E5E7EB)', padding: '6px 4px', borderRadius: '4px', textAlign: 'center' }}>
                   RATE TYPE
                 </label>
                 <SearchableDropdown
@@ -997,7 +1018,7 @@ export function RatesEditorModal({
                   value={rateType}
                   onChange={setRateType}
                   searchPlaceholder="Search rate type…"
-                  style={{ fontSize: '12px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
                 />
               </div>
             </div>
@@ -1015,14 +1036,14 @@ export function RatesEditorModal({
               gap: '6px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
               <FileText size={13} color="var(--accent-primary, #006B68)" /> REMARKS &amp; SURCHARGES
             </div>
             <textarea
               className="input"
               rows={2}
               style={{
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 padding: '8px 10px',
                 borderRadius: '4px',
                 width: '100%',
@@ -1034,18 +1055,45 @@ export function RatesEditorModal({
               onChange={(e) => setRemarks(e.target.value)}
             />
           </div>
-        </div>
-
-        <div className="field" style={{ maxWidth: 360, marginTop: 10 }}>
-          <label style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Audience</label>
-          <select className="input" value={visibility} onChange={(e) => setVisibility(e.target.value as 'public' | 'private' | 'restricted')} style={{ height: 34, fontSize: 12 }}>
-            <option value="public">Shared with all authenticated members</option>
-            <option value="private">Private · only visible to my account</option>
-            <option value="restricted">Selected member accounts</option>
-          </select>
-          {visibility === 'restricted' && (
-            <input className="input" value={visibleToText} onChange={(e) => setVisibleToText(e.target.value)} placeholder="Allowed account UUIDs, comma separated" style={{ height: 34, marginTop: 6, fontSize: 11 }} />
-          )}
+          {/* Audience (Aligned inside main modal form grid) */}
+          <div
+            style={{
+              backgroundColor: 'var(--bg-surface-2, #FAFAFA)',
+              border: '1px solid var(--border-default, #E5E5E5)',
+              borderRadius: '6px',
+              padding: '10px 14px',
+              display: 'grid',
+              gridTemplateColumns: '82px minmax(0, 320px)',
+              gap: '8px',
+              alignItems: 'center',
+            }}
+          >
+            <label htmlFor="rate-editor-audience" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #202020)' }}>
+              Audience
+            </label>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+              <select
+                id="rate-editor-audience"
+                className="input"
+                value={visibility}
+                onChange={(e) => setVisibility(e.target.value as 'public' | 'private' | 'restricted')}
+                style={{ height: '34px', fontSize: 'var(--fr8x-font-size, 13px)', width: '100%' }}
+              >
+                <option value="public">Shared with all authenticated members</option>
+                <option value="private">Private · only visible to my account</option>
+                <option value="restricted">Selected member accounts</option>
+              </select>
+              {visibility === 'restricted' && (
+                <input
+                  className="input"
+                  value={visibleToText}
+                  onChange={(e) => setVisibleToText(e.target.value)}
+                  placeholder="Allowed account UUIDs, comma separated"
+                  style={{ height: '34px', fontSize: 'var(--fr8x-font-size, 13px)', width: '100%' }}
+                />
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Modal Action Bar (Fixed at bottom) */}
@@ -1068,7 +1116,7 @@ export function RatesEditorModal({
               className="btn secondary"
               onClick={() => handleClearForm(true)}
               style={{
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 padding: '7px 14px',
                 fontWeight: 600,
                 borderRadius: '6px',
@@ -1091,7 +1139,7 @@ export function RatesEditorModal({
                 onClick={handleDuplicate}
                 disabled={isSubmitting}
                 style={{
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   padding: '7px 14px',
                   fontWeight: 600,
                   borderRadius: '6px',
@@ -1118,7 +1166,7 @@ export function RatesEditorModal({
                   onClick={handleSave}
                   disabled={isSubmitting}
                   style={{
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: '7px 16px',
                     fontWeight: 700,
                     borderRadius: '6px',
@@ -1136,7 +1184,7 @@ export function RatesEditorModal({
                   onClick={handleUpdate}
                   disabled={isSubmitting}
                   style={{
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     padding: '7px 20px',
                     fontWeight: 700,
                     borderRadius: '6px',
@@ -1159,7 +1207,7 @@ export function RatesEditorModal({
                 onClick={handleSave}
                 disabled={isSubmitting}
                 style={{
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   padding: '8px 24px',
                   fontWeight: 700,
                   borderRadius: '6px',

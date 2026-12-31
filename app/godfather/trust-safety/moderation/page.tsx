@@ -94,7 +94,7 @@ export default function ContentModerationPage() {
       key: 'id',
       label: 'POST ID',
       sortable: true,
-      render: (p) => <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>{String(p.id).slice(0, 12)}</span>,
+      render: (p) => <span style={{ fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)' }}>{String(p.id).slice(0, 12)}</span>,
     },
     {
       key: 'author',
@@ -103,7 +103,7 @@ export default function ContentModerationPage() {
       render: (p) => (
         <div>
           <div style={{ fontWeight: 700 }}>{p.author || p.authorName || 'Member'}</div>
-          <div style={{ fontSize: '11px', color: '#64748B' }}>{p.authorCompany || '—'}</div>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748B' }}>{p.authorCompany || '—'}</div>
         </div>
       ),
     },
@@ -171,7 +171,7 @@ export default function ContentModerationPage() {
         error={error}
         emptyMessage="No feed posts or flagged content items in moderation queue."
         renderExpandedRow={(p) => (
-          <div style={{ fontSize: '12px', color: '#1E293B', whiteSpace: 'pre-wrap' }}>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#1E293B', whiteSpace: 'pre-wrap' }}>
             {p.content || JSON.stringify(p, null, 2)}
           </div>
         )}
@@ -182,7 +182,7 @@ export default function ContentModerationPage() {
                 type="button"
                 onClick={() => handleAction(p, 'hide_content')}
                 className="gf-btn gf-btn-secondary"
-                style={{ fontSize: '11px', padding: '3px 8px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
               >
                 <EyeOff size={12} /> Hide
               </button>
@@ -191,7 +191,7 @@ export default function ContentModerationPage() {
                 type="button"
                 onClick={() => handleAction(p, 'restore')}
                 className="gf-btn gf-btn-primary"
-                style={{ fontSize: '11px', padding: '3px 8px' }}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px' }}
               >
                 <Eye size={12} /> Restore
               </button>
@@ -200,7 +200,7 @@ export default function ContentModerationPage() {
               type="button"
               onClick={() => handleDeletePost(p)}
               className="gf-btn"
-              style={{ fontSize: '11px', padding: '3px 7px', background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA' }}
+              style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 7px', background: '#FEF2F2', color: '#DC2626', border: '1px solid #FECACA' }}
               title="Permanently Delete Post"
             >
               <Trash2 size={12} />

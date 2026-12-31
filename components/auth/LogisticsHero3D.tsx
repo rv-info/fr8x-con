@@ -71,7 +71,7 @@ export default function LogisticsHero3D() {
           />
           <span
             style={{
-              fontSize: '10px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 700,
               letterSpacing: '0.07em',
               textTransform: 'uppercase',
@@ -84,7 +84,7 @@ export default function LogisticsHero3D() {
 
         <h2
           style={{
-            fontSize: '20px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 800,
             color: 'var(--text-primary, #0F172A)',
             lineHeight: 1.25,
@@ -96,7 +96,7 @@ export default function LogisticsHero3D() {
         </h2>
         <p
           style={{
-            fontSize: '12px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: 'var(--text-secondary, #64748B)',
             lineHeight: 1.5,
             margin: 0,
@@ -153,7 +153,7 @@ export default function LogisticsHero3D() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-secondary, #64748B)', fontWeight: 500 }}>
@@ -171,7 +171,7 @@ export default function LogisticsHero3D() {
           <span
             style={{
               fontFamily: 'monospace',
-              fontSize: '11px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 700,
               color: '#1769AA',
               background: '#EAF3FB',
@@ -189,7 +189,7 @@ export default function LogisticsHero3D() {
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            fontSize: '10.5px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: 'var(--text-secondary, #64748B)',
           }}
         >

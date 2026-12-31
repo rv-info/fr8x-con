@@ -42,14 +42,14 @@ export default function RootPage() {
     >
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
         <Fr8xMarkLoader state={loaderPhase === 'exiting' ? 'complete' : 'loading'} label="Loading FR8X Workspace" />
-        <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--fr8x-muted, #475569)', letterSpacing: '0.02em', marginTop: '4px' }}>
+        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--fr8x-muted, #475569)', letterSpacing: '0.02em', marginTop: '4px' }}>
           Loading <span style={{ fontWeight: 'bold', color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase' }}>FR8X</span> Workspace…
         </span>
         <a
           href="/login"
           style={{
             marginTop: '6px',
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: 'var(--accent-primary, #006B68)',
             textDecoration: 'none',
             fontWeight: 600,

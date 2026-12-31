@@ -330,11 +330,11 @@ export function GodfatherEmailBroadcastTab() {
               >
                 <Send size={16} color="#ffffff" />
               </div>
-              <h2 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
+              <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
                 Godfather Email Broadcast Desk
               </h2>
             </div>
-            <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '4px 0 0' }}>
               Dispatch standardized, responsive branded HTML emails for Promotions, Newsletters, Platform Updates, and Maintenance notices to all registered members or selected clients.
             </p>
           </div>
@@ -342,12 +342,12 @@ export function GodfatherEmailBroadcastTab() {
           {/* Quick Metrics */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '8px 14px', textAlign: 'center' }}>
-              <div style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, textTransform: 'uppercase' }}>Registered Users</div>
-              <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-primary, #1F2937)' }}>{registeredUsers.length}</div>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 700, textTransform: 'uppercase' }}>Registered Users</div>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)' }}>{registeredUsers.length}</div>
             </div>
             <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '8px 14px', textAlign: 'center' }}>
-              <div style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, textTransform: 'uppercase' }}>Sent Broadcasts</div>
-              <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--accent-primary, #006B68)' }}>{broadcastHistory.length}</div>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 700, textTransform: 'uppercase' }}>Sent Broadcasts</div>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--accent-primary, #006B68)' }}>{broadcastHistory.length}</div>
             </div>
             <button
               type="button"
@@ -362,7 +362,7 @@ export function GodfatherEmailBroadcastTab() {
                 alignItems: 'center',
                 gap: '6px',
                 color: 'var(--text-primary, #1F2937)',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
               }}
               title="Refresh registered users and history"
@@ -374,7 +374,7 @@ export function GodfatherEmailBroadcastTab() {
 
         {/* Category Presets Quick Bar */}
         <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid var(--border-subtle, #E5E7EB)', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             Load Quick Preset:
           </span>
           {[
@@ -400,7 +400,7 @@ export function GodfatherEmailBroadcastTab() {
                   background: isSelected ? '#ffffff' : '#f8fafc',
                   color: isSelected ? p.color : '#475569',
                   fontWeight: isSelected ? 700 : 500,
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   cursor: 'pointer',
                   boxShadow: 'none',
                   transition: 'all 0.15s ease',
@@ -420,7 +420,7 @@ export function GodfatherEmailBroadcastTab() {
           style={{
             padding: '12px 18px',
             borderRadius: '8px',
-            fontSize: '13px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 600,
             display: 'flex',
             alignItems: 'center',
@@ -451,17 +451,17 @@ export function GodfatherEmailBroadcastTab() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '12px' }}>
-            <h3 style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
               <Layers size={16} color="#0284c7" /> Email Announcement Parameters
             </h3>
-            <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
               Sender: <strong style={{ color: 'var(--text-primary, #1F2937)' }}>{category === 'MAINTENANCE' || category === 'UPDATE' ? 'tech@fr8x.in' : 'support@fr8x.in'}</strong>
             </span>
           </div>
 
           {/* Target Audience Selector */}
           <div>
-            <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '8px' }}>
+            <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '8px' }}>
               Recipient Audience:
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -483,8 +483,8 @@ export function GodfatherEmailBroadcastTab() {
               >
                 <Users size={20} color={targetType === 'all' ? '#0284c7' : '#94a3b8'} />
                 <div>
-                  <div style={{ fontSize: '13px', fontWeight: 700 }}>All Registered Users</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>All Registered Users</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                     Broadcast to all {registeredUsers.length} verified accounts
                   </div>
                 </div>
@@ -508,8 +508,8 @@ export function GodfatherEmailBroadcastTab() {
               >
                 <User size={20} color={targetType === 'specific' ? '#0284c7' : '#94a3b8'} />
                 <div>
-                  <div style={{ fontSize: '13px', fontWeight: 700 }}>Particular Person(s)</div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>Target specific corporate email(s)</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Particular Person(s)</div>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>Target specific corporate email(s)</div>
                 </div>
               </button>
             </div>
@@ -517,7 +517,7 @@ export function GodfatherEmailBroadcastTab() {
             {/* If Specific: show user selector and email input */}
             {targetType === 'specific' && (
               <div style={{ marginTop: '12px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '8px', padding: '14px' }}>
-                <label style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
+                <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
                   Enter Recipient Email Address(es) (comma-separated):
                 </label>
                 <input
@@ -531,7 +531,7 @@ export function GodfatherEmailBroadcastTab() {
                     padding: '0 12px',
                     borderRadius: '6px',
                     border: '1px solid var(--border-default, #D9DEE5)',
-                    fontSize: '13px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     color: 'var(--text-primary, #1F2937)',
                     background: 'var(--surface-primary, #FFFFFF)',
                   }}
@@ -540,7 +540,7 @@ export function GodfatherEmailBroadcastTab() {
                 {/* Quick Add from Registered List */}
                 <div style={{ marginTop: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-secondary, #64748B)' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)' }}>
                       Or Click to Pick from Registered Directory:
                     </span>
                     <input
@@ -550,7 +550,7 @@ export function GodfatherEmailBroadcastTab() {
                       onChange={(e) => setUserSearchTerm(e.target.value)}
                       style={{
                         padding: '2px 8px',
-                        fontSize: '11px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         border: '1px solid var(--border-default, #D9DEE5)',
                         borderRadius: '4px',
                         width: '140px',
@@ -565,7 +565,7 @@ export function GodfatherEmailBroadcastTab() {
                         type="button"
                         onClick={() => handleSelectUserEmail(u.email)}
                         style={{
-                          fontSize: '11px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           background: 'var(--surface-primary, #FFFFFF)',
                           border: '1px solid var(--border-default, #D9DEE5)',
                           borderRadius: '4px',
@@ -579,7 +579,7 @@ export function GodfatherEmailBroadcastTab() {
                       </button>
                     ))}
                     {filteredUsers.length === 0 && (
-                      <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>No matching registered users.</span>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>No matching registered users.</span>
                     )}
                   </div>
                 </div>
@@ -589,7 +589,7 @@ export function GodfatherEmailBroadcastTab() {
 
           {/* Subject Line */}
           <div>
-            <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
+            <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
               Email Subject Line <span style={{ color: '#dc2626' }}>*</span>:
             </label>
             <input
@@ -603,7 +603,7 @@ export function GodfatherEmailBroadcastTab() {
                 padding: '0 12px',
                 borderRadius: '6px',
                 border: '1px solid var(--border-default, #D9DEE5)',
-                fontSize: '13px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: 'var(--text-primary, #1F2937)',
                 fontWeight: 600,
               }}
@@ -613,7 +613,7 @@ export function GodfatherEmailBroadcastTab() {
           {/* Heading & Badge */}
           <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '12px' }}>
             <div>
-              <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
                 Main Email Heading <span style={{ color: '#dc2626' }}>*</span>:
               </label>
               <input
@@ -627,13 +627,13 @@ export function GodfatherEmailBroadcastTab() {
                   padding: '0 12px',
                   borderRadius: '6px',
                   border: '1px solid var(--border-default, #D9DEE5)',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: 'var(--text-primary, #1F2937)',
                 }}
               />
             </div>
             <div>
-              <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
                 Badge Ribbon Tag:
               </label>
               <input
@@ -647,7 +647,7 @@ export function GodfatherEmailBroadcastTab() {
                   padding: '0 12px',
                   borderRadius: '6px',
                   border: '1px solid var(--border-default, #D9DEE5)',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: 'var(--text-primary, #1F2937)',
                 }}
               />
@@ -656,7 +656,7 @@ export function GodfatherEmailBroadcastTab() {
 
           {/* Highlight Notice Box */}
           <div>
-            <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
+            <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
               Highlight Notice Banner (Optional):
             </label>
             <input
@@ -670,7 +670,7 @@ export function GodfatherEmailBroadcastTab() {
                 padding: '0 12px',
                 borderRadius: '6px',
                 border: '1px solid var(--border-default, #D9DEE5)',
-                fontSize: '13px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: 'var(--text-primary, #1F2937)',
               }}
             />
@@ -679,10 +679,10 @@ export function GodfatherEmailBroadcastTab() {
           {/* Body Content */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-              <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
                 Email Message Content <span style={{ color: '#dc2626' }}>*</span>:
               </label>
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>Paragraphs separated by blank lines</span>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>Paragraphs separated by blank lines</span>
             </div>
             <textarea
               rows={8}
@@ -694,7 +694,7 @@ export function GodfatherEmailBroadcastTab() {
                 padding: '12px',
                 borderRadius: '6px',
                 border: '1px solid var(--border-default, #D9DEE5)',
-                fontSize: '13px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: 'var(--text-primary, #1F2937)',
                 lineHeight: 1.6,
                 fontFamily: 'inherit',
@@ -706,7 +706,7 @@ export function GodfatherEmailBroadcastTab() {
           {/* Action CTA Button */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
             <div>
-              <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
                 CTA Button Text:
               </label>
               <input
@@ -720,13 +720,13 @@ export function GodfatherEmailBroadcastTab() {
                   padding: '0 12px',
                   borderRadius: '6px',
                   border: '1px solid var(--border-default, #D9DEE5)',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: 'var(--text-primary, #1F2937)',
                 }}
               />
             </div>
             <div>
-              <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '6px' }}>
                 CTA Destination URL:
               </label>
               <input
@@ -740,7 +740,7 @@ export function GodfatherEmailBroadcastTab() {
                   padding: '0 12px',
                   borderRadius: '6px',
                   border: '1px solid var(--border-default, #D9DEE5)',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: 'var(--text-primary, #1F2937)',
                 }}
               />
@@ -759,7 +759,7 @@ export function GodfatherEmailBroadcastTab() {
                 borderRadius: '8px',
                 padding: '10px 16px',
                 cursor: 'pointer',
-                fontSize: '12.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 color: 'var(--text-primary, #1F2937)',
                 display: 'flex',
@@ -781,7 +781,7 @@ export function GodfatherEmailBroadcastTab() {
                 borderRadius: '8px',
                 padding: '10px 24px',
                 cursor: isSending ? 'not-allowed' : 'pointer',
-                fontSize: '13.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 display: 'flex',
                 alignItems: 'center',
@@ -815,7 +815,7 @@ export function GodfatherEmailBroadcastTab() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Eye size={16} color="#0284c7" />
-              <h3 style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
+              <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
                 Live HTML Email Preview
               </h3>
             </div>
@@ -831,7 +831,7 @@ export function GodfatherEmailBroadcastTab() {
                   borderRadius: '4px',
                   padding: '4px 8px',
                   cursor: 'pointer',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
@@ -850,7 +850,7 @@ export function GodfatherEmailBroadcastTab() {
                   borderRadius: '4px',
                   padding: '4px 8px',
                   cursor: 'pointer',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
@@ -863,7 +863,7 @@ export function GodfatherEmailBroadcastTab() {
           </div>
 
           {/* Email Subject Header Bar */}
-          <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', padding: '8px 12px', fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
+          <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', padding: '8px 12px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
             <span style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>Subject:</span> {subject || '(No subject provided)'}
           </div>
 
@@ -902,10 +902,10 @@ export function GodfatherEmailBroadcastTab() {
                   justifyContent: 'space-between',
                 }}
               >
-                <div style={{ fontSize: '20px', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.03em' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.03em' }}>
                   fr<span style={{ color: '#0ea5e9' }}>8</span>x
                 </div>
-                <div style={{ fontSize: '10px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                   Official Platform Notice
                 </div>
               </div>
@@ -919,7 +919,7 @@ export function GodfatherEmailBroadcastTab() {
                     background: categoryBadgeColor[category].bg,
                     border: `1px solid ${categoryBadgeColor[category].border}`,
                     color: categoryBadgeColor[category].text,
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 800,
                     textTransform: 'uppercase',
                     letterSpacing: '0.08em',
@@ -932,11 +932,11 @@ export function GodfatherEmailBroadcastTab() {
                 </div>
 
                 {/* Email Title */}
-                <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: '0 0 14px 0', lineHeight: 1.35 }}>
+                <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#0f172a', margin: '0 0 14px 0', lineHeight: 1.35 }}>
                   {title || 'Announcement Title'}
                 </h2>
 
-                <p style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px 0' }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#64748b', margin: '0 0 16px 0' }}>
                   Dear <strong>Freight Partner</strong>,
                 </p>
 
@@ -950,7 +950,7 @@ export function GodfatherEmailBroadcastTab() {
                       borderRadius: '6px',
                       padding: '12px 14px',
                       margin: '16px 0',
-                      fontSize: '12.5px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       color: categoryBadgeColor[category].text,
                       lineHeight: 1.6,
                     }}
@@ -960,7 +960,7 @@ export function GodfatherEmailBroadcastTab() {
                 )}
 
                 {/* Email Body Content */}
-                <div style={{ fontSize: '13px', color: '#334155', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#334155', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
                   {bodyContent || 'Email announcement body content will display here.'}
                 </div>
 
@@ -976,7 +976,7 @@ export function GodfatherEmailBroadcastTab() {
                         color: '#ffffff',
                         padding: '11px 26px',
                         borderRadius: '6px',
-                        fontSize: '13px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: 700,
                         textDecoration: 'none',
                         letterSpacing: '0.02em',
@@ -996,7 +996,7 @@ export function GodfatherEmailBroadcastTab() {
                     borderRadius: '6px',
                     padding: '12px 14px',
                     marginTop: '20px',
-                    fontSize: '11.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     color: '#64748b',
                     lineHeight: 1.6,
                   }}
@@ -1008,12 +1008,12 @@ export function GodfatherEmailBroadcastTab() {
                 </div>
 
                 {/* Signature */}
-                <div style={{ marginTop: '20px', fontSize: '12px', color: '#475569', lineHeight: 1.5 }}>
+                <div style={{ marginTop: '20px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#475569', lineHeight: 1.5 }}>
                   Sincerely,
                   <br />
-                  <strong style={{ color: '#0f172a', fontSize: '13px' }}>FR8X Global Freight Operations</strong>
+                  <strong style={{ color: '#0f172a', fontSize: 'var(--fr8x-font-size, 13px)' }}>FR8X Global Freight Operations</strong>
                   <br />
-                  <span style={{ color: '#94a3b8', fontSize: '11px' }}>FR8X Technology Private Limited</span>
+                  <span style={{ color: '#94a3b8', fontSize: 'var(--fr8x-font-size, 13px)' }}>FR8X Technology Private Limited</span>
                 </div>
               </div>
 
@@ -1023,7 +1023,7 @@ export function GodfatherEmailBroadcastTab() {
                   background: '#f8fafc',
                   borderTop: '1px solid #e2e8f0',
                   padding: '14px 20px',
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: '#94a3b8',
                   lineHeight: 1.5,
                   textAlign: 'center',
@@ -1050,10 +1050,10 @@ export function GodfatherEmailBroadcastTab() {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
           <div>
-            <h3 style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
+            <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
               Broadcast Dispatch Register & Audit History
             </h3>
-            <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: '3px 0 0' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: '3px 0 0' }}>
               Chronological log of all system emails, promotional blasts, and maintenance announcements dispatched from this desk.
             </p>
           </div>
@@ -1066,7 +1066,7 @@ export function GodfatherEmailBroadcastTab() {
                 type="button"
                 onClick={() => setHistoryFilter(cat)}
                 style={{
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: historyFilter === cat ? 700 : 500,
                   padding: '4px 10px',
                   borderRadius: '6px',
@@ -1084,16 +1084,16 @@ export function GodfatherEmailBroadcastTab() {
 
         {/* History Table */}
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12.5px' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             <thead>
               <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1.5px solid #e2e8f0', textAlign: 'left' }}>
-                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>Type</th>
-                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>Subject & Headline</th>
-                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>Target Audience</th>
-                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>Recipients</th>
-                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>Status</th>
-                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>Sent At</th>
-                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
+                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>Type</th>
+                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>Subject & Headline</th>
+                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>Target Audience</th>
+                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>Recipients</th>
+                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>Status</th>
+                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>Sent At</th>
+                <th style={{ padding: '10px 14px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase', textAlign: 'right' }}>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -1110,7 +1110,7 @@ export function GodfatherEmailBroadcastTab() {
                             background: bColor.bg,
                             border: `1px solid ${bColor.border}`,
                             color: bColor.text,
-                            fontSize: '10px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 800,
                             padding: '2px 6px',
                             borderRadius: '4px',
@@ -1122,12 +1122,12 @@ export function GodfatherEmailBroadcastTab() {
                       </td>
                       <td style={{ padding: '12px 14px' }}>
                         <div style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{record.subject}</div>
-                        <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)' }}>{record.title}</div>
+                        <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>{record.title}</div>
                       </td>
                       <td style={{ padding: '12px 14px' }}>
                         <span
                           style={{
-                            fontSize: '11px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 600,
                             color: record.targetType === 'all' ? '#0284c7' : '#475569',
                           }}
@@ -1135,10 +1135,10 @@ export function GodfatherEmailBroadcastTab() {
                           {record.targetType === 'all' ? 'All Registered Users' : 'Specific Recipient(s)'}
                         </span>
                       </td>
-                      <td style={{ padding: '12px 14px', fontFamily: 'monospace', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
+                      <td style={{ padding: '12px 14px', fontFamily: 'monospace', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>
                         {record.successCount} sent
                         {record.failureCount > 0 && (
-                          <span style={{ color: '#dc2626', fontSize: '11px', marginLeft: '4px' }}>({record.failureCount} failed)</span>
+                          <span style={{ color: '#dc2626', fontSize: 'var(--fr8x-font-size, 13px)', marginLeft: '4px' }}>({record.failureCount} failed)</span>
                         )}
                       </td>
                       <td style={{ padding: '12px 14px' }}>
@@ -1147,7 +1147,7 @@ export function GodfatherEmailBroadcastTab() {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '4px',
-                            fontSize: '10.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 700,
                             color: record.status === 'DELIVERED' ? '#16a34a' : record.status === 'PARTIAL' ? '#d97706' : '#dc2626',
                           }}
@@ -1156,7 +1156,7 @@ export function GodfatherEmailBroadcastTab() {
                           {record.status}
                         </span>
                       </td>
-                      <td style={{ padding: '12px 14px', fontSize: '11.5px', color: 'var(--text-secondary, #64748B)' }}>
+                      <td style={{ padding: '12px 14px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                         {new Date(record.sentAt).toLocaleString('en-IN', {
                           month: 'short',
                           day: 'numeric',
@@ -1183,7 +1183,7 @@ export function GodfatherEmailBroadcastTab() {
                             border: '1px solid var(--border-default, #D9DEE5)',
                             borderRadius: '4px',
                             padding: '3px 8px',
-                            fontSize: '11px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 600,
                             color: 'var(--accent-primary, #006B68)',
                             cursor: 'pointer',

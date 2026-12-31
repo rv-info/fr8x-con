@@ -307,7 +307,7 @@ export function MobileNav() {
                 <NavigationIcon name="resize" filled={true} size={15} style={{ color: 'var(--text-primary, #243447)' }} />
                 <span
                   style={{
-                    fontSize: '14.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontFamily: 'var(--font-family-primary)',
                     fontWeight: 800,
                     color: 'var(--text-primary, #243447)',
@@ -334,7 +334,7 @@ export function MobileNav() {
                   cursor: 'pointer',
                   color: 'var(--text-secondary, #68778A)',
                   fontWeight: 'bold',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   transition: 'background-color 0.15s ease',
                 }}
               >
@@ -387,7 +387,7 @@ export function MobileNav() {
                           />
                           <span
                             style={{
-                              fontSize: '13px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 700,
                               overflow: 'hidden',
                               textOverflow: 'ellipsis',
@@ -400,7 +400,7 @@ export function MobileNav() {
                       </div>
                       <span
                         style={{
-                          fontSize: '11.5px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           color: item.isDestructive ? '#DC2626' : 'var(--text-secondary, #68778A)',
                           overflow: 'hidden',
                           textOverflow: 'ellipsis',
@@ -444,7 +444,7 @@ export function MobileNav() {
                         />
                         <span
                           style={{
-                            fontSize: '11.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: isSelected ? 800 : 700,
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
@@ -459,7 +459,7 @@ export function MobileNav() {
                           style={{
                             backgroundColor: '#EF4444',
                             color: '#FFF',
-                            fontSize: '9px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 800,
                             padding: '1px 5px',
                             borderRadius: '10px',
@@ -472,7 +472,7 @@ export function MobileNav() {
                     </div>
                     <span
                       style={{
-                        fontSize: '9.5px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         color: isSelected ? 'var(--text-primary, #243447)' : 'var(--text-secondary, #68778A)',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -561,7 +561,7 @@ export function MobileNav() {
                 </div>
                 <span
                   style={{
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontFamily: 'var(--font-family-primary)',
                     fontWeight: active ? 600 : 400,
                     marginTop: '2px',
@@ -612,7 +612,7 @@ export function MobileNav() {
             </div>
             <span
               style={{
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontFamily: 'var(--font-family-primary)',
                 fontWeight: isMoreTabActive ? 700 : 500,
                 marginTop: '2px',

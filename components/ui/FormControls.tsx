@@ -91,7 +91,7 @@ export function KpiCard({
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
         <span
           style={{
-            fontSize: '10.5px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 500,
             letterSpacing: '0.05em',
             textTransform: 'uppercase',
@@ -105,7 +105,7 @@ export function KpiCard({
       <div
         className="ui-tabular"
         style={{
-          fontSize: '23px',
+          fontSize: 'var(--fr8x-font-size, 13px)',
           fontWeight: 600,
           lineHeight: 1.15,
           color: 'var(--text-primary, #20242B)',
@@ -116,7 +116,7 @@ export function KpiCard({
       {delta && (
         <div
           style={{
-            fontSize: '11.5px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 500,
             color:
               deltaPositive === undefined
@@ -151,7 +151,7 @@ export function Checkbox({
         alignItems: 'center',
         gap: '8px',
         cursor: disabled ? 'not-allowed' : 'pointer',
-        fontSize: '12.5px',
+        fontSize: 'var(--fr8x-font-size, 13px)',
         color: disabled ? 'var(--text-disabled, #A8ABB0)' : 'var(--text-content, #26292F)',
         userSelect: 'none',
       }}
@@ -203,7 +203,7 @@ export function Switch({
         alignItems: 'center',
         gap: '10px',
         cursor: disabled ? 'not-allowed' : 'pointer',
-        fontSize: '12.5px',
+        fontSize: 'var(--fr8x-font-size, 13px)',
         color: disabled ? 'var(--text-disabled, #A8ABB0)' : 'var(--text-content, #26292F)',
         userSelect: 'none',
       }}
@@ -269,7 +269,7 @@ export function Tooltip({ text, children }: { text: string; children: ReactNode 
             borderRadius: '10px',
             boxShadow: 'none',
             padding: '6px 10px',
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 500,
             whiteSpace: 'nowrap',
             pointerEvents: 'none',
@@ -351,7 +351,7 @@ export function ActionDropdown({
                 borderRadius: '8px',
                 border: 'none',
                 background: 'transparent',
-                fontSize: '12.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 500,
                 color: item.danger ? 'var(--accent-primary, #C95038)' : 'var(--text-primary, #20242B)',
               }}

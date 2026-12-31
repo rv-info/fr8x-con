@@ -80,10 +80,10 @@ export default function NotificationCenterPage() {
               <Bell size={20} />
             </div>
             <div>
-              <h1 style={{ fontSize: '20px', fontWeight: 800, margin: 0, color: 'var(--ink)' }}>
+              <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: 0, color: 'var(--ink)' }}>
                 Notification Center
               </h1>
-              <p style={{ fontSize: '13px', color: 'var(--mut)', margin: '2px 0 0' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: '2px 0 0' }}>
                 Manage your real-time alerts, connection requests, and system updates
               </p>
             </div>
@@ -101,7 +101,7 @@ export default function NotificationCenterPage() {
                 gap: '6px',
                 padding: '8px 14px',
                 borderRadius: '8px',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 background: 'var(--bg-card)',
                 border: '1px solid var(--border)',
@@ -122,7 +122,7 @@ export default function NotificationCenterPage() {
                 gap: '6px',
                 padding: '8px 14px',
                 borderRadius: '8px',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 background: 'rgba(239, 68, 68, 0.08)',
                 border: '1px solid rgba(239, 68, 68, 0.2)',
@@ -147,7 +147,7 @@ export default function NotificationCenterPage() {
           alignItems: 'center',
           gap: '12px',
           marginBottom: '20px',
-          fontSize: '12px',
+          fontSize: 'var(--fr8x-font-size, 13px)',
           color: 'var(--mut)',
         }}
       >
@@ -181,10 +181,10 @@ export default function NotificationCenterPage() {
               border: '1px solid var(--border)',
             }}
           >
-            <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 8px', color: 'var(--ink)' }}>
+            <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '0 0 8px', color: 'var(--ink)' }}>
               Clear All Notifications?
             </h3>
-            <p style={{ fontSize: '13px', color: 'var(--mut)', margin: '0 0 20px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: '0 0 20px', lineHeight: 1.5 }}>
               This will remove all alerts from your notification center. All underlying connection requests, bids, and security history will remain completely safe in the database.
             </p>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
@@ -194,7 +194,7 @@ export default function NotificationCenterPage() {
                 style={{
                   padding: '8px 16px',
                   borderRadius: '6px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   background: 'var(--bg-faint)',
                   border: '1px solid var(--border)',
@@ -213,7 +213,7 @@ export default function NotificationCenterPage() {
                 style={{
                   padding: '8px 16px',
                   borderRadius: '6px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   background: '#ef4444',
                   color: '#ffffff',
@@ -231,9 +231,9 @@ export default function NotificationCenterPage() {
       <section style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, flexWrap: 'wrap', padding: '14px 16px', marginBottom: 18, border: '1px solid var(--border, #dbe3ec)', borderRadius: 12, background: 'var(--bg-card, #fff)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
           <span style={{ width: 34, height: 34, borderRadius: 9, display: 'grid', placeItems: 'center', color: '#1769aa', background: '#eaf4fc' }}><MessageSquare size={17}/></span>
-          <div><strong style={{ display: 'block', fontSize: 13, color: 'var(--ink, #17324d)' }}>My Complaints &amp; Suggestions</strong><span style={{ fontSize: 11, color: 'var(--mut, #64748b)' }}>Private ticket conversations, status updates and resolutions</span></div>
+          <div><strong style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink, #17324d)' }}>My Complaints &amp; Suggestions</strong><span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut, #64748b)' }}>Private ticket conversations, status updates and resolutions</span></div>
         </div>
-        <button onClick={() => setShowSupportCentre(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, border: '1px solid #1769aa', borderRadius: 8, padding: '8px 11px', background: '#1769aa', color: '#fff', fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>Open support inbox</button>
+        <button onClick={() => setShowSupportCentre(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, border: '1px solid #1769aa', borderRadius: 8, padding: '8px 11px', background: '#1769aa', color: '#fff', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, cursor: 'pointer' }}>Open support inbox</button>
       </section>
 
       {/* Filter Tabs & Toggle */}
@@ -266,7 +266,7 @@ export default function NotificationCenterPage() {
                   gap: '6px',
                   padding: '6px 12px',
                   borderRadius: '20px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: isActive ? 700 : 500,
                   background: isActive ? 'var(--brand)' : 'var(--bg-faint)',
                   color: isActive ? '#ffffff' : 'var(--ink)',
@@ -281,7 +281,7 @@ export default function NotificationCenterPage() {
                 {count > 0 && (
                   <span
                     style={{
-                      fontSize: '10px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       padding: '1px 6px',
                       borderRadius: '10px',
                       background: isActive ? 'rgba(255,255,255,0.25)' : 'var(--border)',
@@ -369,11 +369,11 @@ export default function NotificationCenterPage() {
                 {/* Content */}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <b style={{ fontSize: '13px', color: 'var(--ink)' }}>{n.title}</b>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{n.title}</b>
                     {!n.read && (
                       <span
                         style={{
-                          fontSize: '9px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           fontWeight: 700,
                           padding: '2px 6px',
                           borderRadius: '4px',
@@ -386,17 +386,17 @@ export default function NotificationCenterPage() {
                       </span>
                     )}
                   </div>
-                  <p style={{ fontSize: '12px', color: 'var(--mut)', margin: '4px 0 8px', lineHeight: 1.5 }}>
+                  <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: '4px 0 8px', lineHeight: 1.5 }}>
                     {n.desc}
                   </p>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
-                    <small style={{ fontSize: '10px', color: 'var(--faint)' }}>{n.time}</small>
+                    <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--faint)' }}>{n.time}</small>
                     {n.targetUrl && (
                       <Link
                         href={n.targetUrl}
                         style={{
-                          fontSize: '11px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           fontWeight: 600,
                           color: 'var(--brand)',
                           display: 'inline-flex',

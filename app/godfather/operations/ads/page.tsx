@@ -219,25 +219,25 @@ export default function GodfatherAdsManagerPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
+            <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', margin: 0 }}>
               Advertisement Central Governance &amp; Moderation
             </h1>
-            <span className="badge green" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', padding: '3px 8px', background: 'rgba(16, 185, 129, 0.12)', color: '#137333', border: '1px solid #CEEAD6', borderRadius: '4px' }}>
+            <span className="badge green" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px', background: 'rgba(16, 185, 129, 0.12)', color: '#137333', border: '1px solid #CEEAD6', borderRadius: '4px' }}>
               <ShieldCheck size={12} /> Godfather Clearance Tier 1
             </span>
           </div>
-          <p style={{ fontSize: '12.5px', color: 'var(--text-secondary, #64748B)', marginTop: '4px', margin: 0 }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '4px', margin: 0 }}>
             Authoritative lifecycle control: inspect creatives, verify actionable CTA buttons, enforce geographic boundaries, and adjudicate Worldwide distribution requests.
           </p>
         </div>
 
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          <button type="button" className="btn primary sm" onClick={() => setShowCreateModal(true)} style={{ height: '32px', fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Plus size={13} /> Create official ad</button>
+          <button type="button" className="btn primary sm" onClick={() => setShowCreateModal(true)} style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)', display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Plus size={13} /> Create official ad</button>
           <button
             type="button"
             className="btn secondary sm"
             onClick={() => setShowAuditModal(true)}
-            style={{ height: '32px', fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px' }}
+            style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)', display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px' }}
           >
             <History size={13} color="#075B5B" /> Audit Trail ({auditLogs.length})
           </button>
@@ -247,56 +247,56 @@ export default function GodfatherAdsManagerPage() {
             onClick={() => {
               void loadCampaigns();
             }}
-            style={{ height: '32px', fontSize: '11.5px', display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px' }}
+            style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)', display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px' }}
           >
             <RefreshCw size={13} /> Refresh
           </button>
         </div>
       </div>
 
-      {loadError && <div role="alert" style={{ padding: '8px 10px', border: '1px solid #fecaca', background: '#fef2f2', color: '#991b1b', borderRadius: 6, fontSize: 12 }}>{loadError}</div>}
+      {loadError && <div role="alert" style={{ padding: '8px 10px', border: '1px solid #fecaca', background: '#fef2f2', color: '#991b1b', borderRadius: 6, fontSize: 'var(--fr8x-font-size, 13px)' }}>{loadError}</div>}
 
       {/* PHASE 6.1: 10 KEY PERFORMANCE INDICATORS */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Total Ads</span>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', marginTop: '4px' }}>{totalAds}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Total Ads</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', marginTop: '4px' }}>{totalAds}</div>
         </div>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#B45309', textTransform: 'uppercase' }}>Pending Review</span>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: '#B45309', marginTop: '4px' }}>{pendingApproval}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#B45309', textTransform: 'uppercase' }}>Pending Review</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#B45309', marginTop: '4px' }}>{pendingApproval}</div>
         </div>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>Worldwide Req</span>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: '#DC2626', marginTop: '4px' }}>{pendingWorldwide}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>Worldwide Req</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#DC2626', marginTop: '4px' }}>{pendingWorldwide}</div>
         </div>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#137333', textTransform: 'uppercase' }}>Active</span>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: '#137333', marginTop: '4px' }}>{activeCampaigns}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#137333', textTransform: 'uppercase' }}>Active</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#137333', marginTop: '4px' }}>{activeCampaigns}</div>
         </div>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase' }}>Approved</span>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--accent-primary, #006B68)', marginTop: '4px' }}>{approvedAds}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase' }}>Approved</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--accent-primary, #006B68)', marginTop: '4px' }}>{approvedAds}</div>
         </div>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Scheduled</span>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', marginTop: '4px' }}>{scheduledCampaigns}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Scheduled</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', marginTop: '4px' }}>{scheduledCampaigns}</div>
         </div>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Paused</span>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-secondary, #64748B)', marginTop: '4px' }}>{pausedCampaigns}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Paused</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-secondary, #64748B)', marginTop: '4px' }}>{pausedCampaigns}</div>
         </div>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>Rejected</span>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: '#DC2626', marginTop: '4px' }}>{rejectedAds}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#DC2626', textTransform: 'uppercase' }}>Rejected</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#DC2626', marginTop: '4px' }}>{rejectedAds}</div>
         </div>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Expired</span>
-          <div style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-secondary, #64748B)', marginTop: '4px' }}>{expiredCampaigns}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>Expired</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-secondary, #64748B)', marginTop: '4px' }}>{expiredCampaigns}</div>
         </div>
         <div style={{ padding: '12px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', boxShadow: 'none' }}>
-          <span style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase' }}>Settled Revenue</span>
-          <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--accent-primary, #006B68)', marginTop: '4px' }}>₹{totalRevenueINR.toLocaleString('en-IN')}</div>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase' }}>Settled Revenue</span>
+          <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--accent-primary, #006B68)', marginTop: '4px' }}>₹{totalRevenueINR.toLocaleString('en-IN')}</div>
         </div>
       </div>
 
@@ -320,7 +320,7 @@ export default function GodfatherAdsManagerPage() {
                 style={{
                   height: '28px',
                   padding: '0 10px',
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: active ? 700 : 500,
                   background: active ? '#075B5B' : '#FFFFFF',
                   color: active ? '#FFFFFF' : '#526174',
@@ -342,16 +342,16 @@ export default function GodfatherAdsManagerPage() {
             placeholder="Search by ID, title, advertiser..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ width: '100%', height: '28px', fontSize: '11.5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', padding: '0 8px' }}
+            style={{ width: '100%', height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', padding: '0 8px' }}
           />
         </div>
       </div>
 
       {/* PHASE 6.2: CAMPAIGNS MANAGEMENT TABLE */}
       <div style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', overflow: 'hidden', boxShadow: 'none' }}>
-        <div style={{ overflowX: 'auto' }}><table className="gf-table gf-excel-20" style={{ width: '100%', minWidth: '900px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '11px' }}>
+        <div style={{ overflowX: 'auto' }}><table className="gf-table gf-excel-20" style={{ width: '100%', minWidth: '900px', borderCollapse: 'collapse', textAlign: 'left', fontSize: 'var(--fr8x-font-size, 13px)' }}>
           <thead>
-            <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, fontSize: '11px', textTransform: 'uppercase' }}>
+            <tr style={{ background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>
               <th style={{ padding: '10px 12px' }}>Campaign &amp; Creative</th>
               <th style={{ padding: '10px 12px' }}>Advertiser / Contact</th>
               <th style={{ padding: '10px 12px' }}>Geographic Scope</th>
@@ -395,10 +395,10 @@ export default function GodfatherAdsManagerPage() {
                         )}
                       </div>
                       <div style={{ minWidth: 0 }}>
-                        <strong style={{ fontSize: '12px', color: 'var(--text-primary, #1F2937)', display: 'block', lineHeight: 1.3 }}>
+                        <strong style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'block', lineHeight: 1.3 }}>
                           {ad.headline}
                         </strong>
-                        <span style={{ fontSize: '10.5px', color: 'var(--text-secondary, #64748B)', fontFamily: 'monospace' }}>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontFamily: 'monospace' }}>
                           {ad.id} · {ad.category}
                         </span>
                       </div>
@@ -407,13 +407,13 @@ export default function GodfatherAdsManagerPage() {
 
                   {/* Advertiser */}
                   <td style={{ padding: '10px 12px', verticalAlign: 'top' }}>
-                    <strong style={{ fontSize: '11.5px', color: 'var(--text-primary, #1F2937)', display: 'block' }}>
+                    <strong style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'block' }}>
                       {ad.businessName}
                     </strong>
-                    <span style={{ fontSize: '10.5px', color: 'var(--text-secondary, #64748B)', display: 'block' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', display: 'block' }}>
                       {ad.contactPerson}
                     </span>
-                    <a href={`mailto:${ad.contactEmail}`} style={{ fontSize: '10.5px', color: 'var(--accent-primary, #006B68)', textDecoration: 'none' }}>
+                    <a href={`mailto:${ad.contactEmail}`} style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)', textDecoration: 'none' }}>
                       {ad.contactEmail}
                     </a>
                   </td>
@@ -422,19 +422,19 @@ export default function GodfatherAdsManagerPage() {
                   <td style={{ padding: '10px 12px', verticalAlign: 'top' }}>
                     {ad.isWorldwideRequested ? (
                       <div>
-                        <span className="badge amber" style={{ fontSize: '9px', fontWeight: 700, padding: '1px 5px', background: 'rgba(217, 119, 6, 0.1)', color: '#d97706', border: '1px solid #F59E0B', borderRadius: '3px' }}>
+                        <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, padding: '1px 5px', background: 'rgba(217, 119, 6, 0.1)', color: '#d97706', border: '1px solid #F59E0B', borderRadius: '3px' }}>
                           WORLDWIDE REQUESTED
                         </span>
-                        <small style={{ display: 'block', fontSize: '9.5px', color: ad.worldwideApprovalStatus === 'approved' ? '#137333' : '#B45309', marginTop: '2px', fontWeight: 600 }}>
+                        <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: ad.worldwideApprovalStatus === 'approved' ? '#137333' : '#B45309', marginTop: '2px', fontWeight: 600 }}>
                           Status: {ad.worldwideApprovalStatus ? ad.worldwideApprovalStatus.toUpperCase() : 'PENDING'}
                         </small>
                       </div>
                     ) : (
                       <div>
-                        <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)' }}>
                           {ad.targetContinents.join(', ')}
                         </span>
-                        <small style={{ display: 'block', fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>
+                        <small style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                           {ad.targetCountries.slice(0, 2).join(', ')}{ad.targetCountries.length > 2 ? ` +${ad.targetCountries.length - 2}` : ''}
                         </small>
                       </div>
@@ -443,13 +443,13 @@ export default function GodfatherAdsManagerPage() {
 
                   {/* Duration & Tariff */}
                   <td style={{ padding: '10px 12px', verticalAlign: 'top' }}>
-                    <strong style={{ fontSize: '11.5px', color: 'var(--accent-primary, #006B68)' }}>
+                    <strong style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>
                       ₹{ad.costINR.toLocaleString('en-IN')}
                     </strong>
-                    <span style={{ display: 'block', fontSize: '10.5px', color: 'var(--text-secondary, #64748B)' }}>
+                    <span style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                       {ad.durationDays} Days ({ad.duration})
                     </span>
-                    <span style={{ fontSize: '9px', color: ad.paymentStatus === 'paid' ? '#137333' : '#B45309', fontWeight: 600 }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: ad.paymentStatus === 'paid' ? '#137333' : '#B45309', fontWeight: 600 }}>
                       Payment: {ad.paymentStatus.toUpperCase()}
                     </span>
                   </td>
@@ -458,7 +458,7 @@ export default function GodfatherAdsManagerPage() {
                   <td style={{ padding: '10px 12px', verticalAlign: 'top' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                       {ad.ctaButtons.map((btn) => (
-                        <span key={btn.id} style={{ fontSize: '10px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 5px', borderRadius: '3px', color: 'var(--text-primary, #1F2937)' }}>
+                        <span key={btn.id} style={{ fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', padding: '1px 5px', borderRadius: '3px', color: 'var(--text-primary, #1F2937)' }}>
                           {btn.label} ({btn.type})
                         </span>
                       ))}
@@ -469,7 +469,7 @@ export default function GodfatherAdsManagerPage() {
                   <td style={{ padding: '10px 12px', verticalAlign: 'top' }}>
                     <span
                       style={{
-                        fontSize: '10px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: 700,
                         padding: '2px 6px',
                         borderRadius: '4px',
@@ -492,11 +492,11 @@ export default function GodfatherAdsManagerPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedAdForInspect(ad)}
-                        style={{ height: '26px', padding: '0 8px', fontSize: '10.5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--accent-primary, #006B68)', borderRadius: '4px', cursor: 'pointer', fontWeight: 600 }}
+                        style={{ height: '26px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--accent-primary, #006B68)', borderRadius: '4px', cursor: 'pointer', fontWeight: 600 }}
                       >
                         Inspect &amp; Preview
                       </button>
-                      <button type="button" disabled={busyId === ad.id} onClick={() => void removeCampaign(ad)} style={{ height: '26px', padding: '0 8px', fontSize: '10.5px', background: '#fff', border: '1px solid #fecaca', color: '#b91c1c', borderRadius: '4px', cursor: 'pointer' }}>
+                      <button type="button" disabled={busyId === ad.id} onClick={() => void removeCampaign(ad)} style={{ height: '26px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', background: '#fff', border: '1px solid #fecaca', color: '#b91c1c', borderRadius: '4px', cursor: 'pointer' }}>
                         Delete
                       </button>
 
@@ -506,7 +506,7 @@ export default function GodfatherAdsManagerPage() {
                             <button
                               type="button"
                               onClick={() => handleApproveWorldwide(ad)}
-                              style={{ height: '26px', padding: '0 8px', fontSize: '10.5px', background: '#075B5B', border: '1px solid var(--accent-primary, #006B68)', color: '#FFFFFF', borderRadius: '4px', cursor: 'pointer', fontWeight: 600 }}
+                              style={{ height: '26px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', background: '#075B5B', border: '1px solid var(--accent-primary, #006B68)', color: '#FFFFFF', borderRadius: '4px', cursor: 'pointer', fontWeight: 600 }}
                               title="Approve Worldwide Targeting"
                             >
                               Approve Worldwide
@@ -515,7 +515,7 @@ export default function GodfatherAdsManagerPage() {
                             <button
                               type="button"
                               onClick={() => handleApprove(ad)}
-                              style={{ height: '26px', padding: '0 8px', fontSize: '10.5px', background: '#137333', border: '1px solid #137333', color: '#FFFFFF', borderRadius: '4px', cursor: 'pointer', fontWeight: 600 }}
+                              style={{ height: '26px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', background: '#137333', border: '1px solid #137333', color: '#FFFFFF', borderRadius: '4px', cursor: 'pointer', fontWeight: 600 }}
                             >
                               Approve
                             </button>
@@ -523,7 +523,7 @@ export default function GodfatherAdsManagerPage() {
                           <button
                             type="button"
                             onClick={() => setRejectingAd(ad)}
-                            style={{ height: '26px', padding: '0 8px', fontSize: '10.5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid #DC2626', color: '#DC2626', borderRadius: '4px', cursor: 'pointer', fontWeight: 600 }}
+                            style={{ height: '26px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid #DC2626', color: '#DC2626', borderRadius: '4px', cursor: 'pointer', fontWeight: 600 }}
                           >
                             Reject
                           </button>
@@ -532,7 +532,7 @@ export default function GodfatherAdsManagerPage() {
                         <button
                           type="button"
                           onClick={() => handleTogglePause(ad)}
-                          style={{ height: '26px', padding: '0 8px', fontSize: '10.5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px', cursor: 'pointer' }}
+                          style={{ height: '26px', padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', color: 'var(--text-primary, #1F2937)', borderRadius: '4px', cursor: 'pointer' }}
                         >
                           {ad.status === 'active' ? 'Pause' : 'Resume'}
                         </button>
@@ -552,8 +552,8 @@ export default function GodfatherAdsManagerPage() {
           {([
             ['Business name', 'businessName'], ['Contact person', 'contactPerson'], ['Contact email', 'contactEmail'],
             ['Contact phone', 'contactPhone'], ['Headline', 'headline'], ['Category', 'category'], ['Destination URL', 'destUrl'],
-          ] as const).map(([label, key]) => <React.Fragment key={key}><label htmlFor={`official-ad-${key}`} style={{ fontSize: 11, fontWeight: 600 }}>{label} *</label><input id={`official-ad-${key}`} required type={key === 'contactEmail' ? 'email' : key === 'destUrl' ? 'url' : 'text'} value={officialAd[key]} onChange={(event) => setOfficialAd((value) => ({ ...value, [key]: event.target.value }))} className="gf-input" /></React.Fragment>)}
-          <label htmlFor="official-ad-description" style={{ fontSize: 11, fontWeight: 600 }}>Description</label><textarea id="official-ad-description" rows={3} value={officialAd.description} onChange={(event) => setOfficialAd((value) => ({ ...value, description: event.target.value }))} className="gf-textarea" />
+          ] as const).map(([label, key]) => <React.Fragment key={key}><label htmlFor={`official-ad-${key}`} style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>{label} *</label><input id={`official-ad-${key}`} required type={key === 'contactEmail' ? 'email' : key === 'destUrl' ? 'url' : 'text'} value={officialAd[key]} onChange={(event) => setOfficialAd((value) => ({ ...value, [key]: event.target.value }))} className="gf-input" /></React.Fragment>)}
+          <label htmlFor="official-ad-description" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>Description</label><textarea id="official-ad-description" rows={3} value={officialAd.description} onChange={(event) => setOfficialAd((value) => ({ ...value, description: event.target.value }))} className="gf-textarea" />
           <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 8 }}><button type="button" className="gf-btn gf-btn-secondary" onClick={() => setShowCreateModal(false)}>Cancel</button><button type="submit" className="gf-btn gf-btn-primary" disabled={isCreating}>{isCreating ? 'Saving…' : 'Publish to Feeds'}</button></div>
         </form>
       </Modal>
@@ -569,7 +569,7 @@ export default function GodfatherAdsManagerPage() {
           <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '16px', background: 'var(--surface-primary, #FFFFFF)' }}>
             {/* Left: Administrative Metadata & Controls */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', padding: '10px', fontSize: '11.5px' }}>
+              <div style={{ background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '6px', padding: '10px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <b style={{ color: 'var(--accent-primary, #006B68)', display: 'block', marginBottom: '4px' }}>Advertiser Dossier</b>
                 <div><strong>Business:</strong> {selectedAdForInspect.businessName}</div>
                 <div><strong>Lead Contact:</strong> {selectedAdForInspect.contactPerson} ({selectedAdForInspect.contactEmail})</div>
@@ -582,7 +582,7 @@ export default function GodfatherAdsManagerPage() {
 
               {/* Worldwide Clearance Decision */}
               {selectedAdForInspect.isWorldwideRequested && (
-                <div style={{ background: 'rgba(217, 119, 6, 0.1)', border: '1px solid #F59E0B', borderRadius: '6px', padding: '10px', fontSize: '11.5px', color: '#d97706' }}>
+                <div style={{ background: 'rgba(217, 119, 6, 0.1)', border: '1px solid #F59E0B', borderRadius: '6px', padding: '10px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#d97706' }}>
                   <b style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '2px' }}>
                     <AlertTriangle size={13} /> Worldwide Clearance Pending
                   </b>
@@ -596,7 +596,7 @@ export default function GodfatherAdsManagerPage() {
                   <button
                     type="button"
                     onClick={() => handleApproveWorldwide(selectedAdForInspect)}
-                    style={{ height: '30px', padding: '0 12px', background: '#075B5B', color: '#FFFFFF', border: 'none', borderRadius: '4px', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
+                    style={{ height: '30px', padding: '0 12px', background: '#075B5B', color: '#FFFFFF', border: 'none', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, cursor: 'pointer' }}
                   >
                     Grant Worldwide Scope &amp; Activate
                   </button>
@@ -605,7 +605,7 @@ export default function GodfatherAdsManagerPage() {
                   <button
                     type="button"
                     onClick={() => handleApprove(selectedAdForInspect)}
-                    style={{ height: '30px', padding: '0 12px', background: '#137333', color: '#FFFFFF', border: 'none', borderRadius: '4px', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}
+                    style={{ height: '30px', padding: '0 12px', background: '#137333', color: '#FFFFFF', border: 'none', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, cursor: 'pointer' }}
                   >
                     Approve Campaign
                   </button>
@@ -613,7 +613,7 @@ export default function GodfatherAdsManagerPage() {
                 <button
                   type="button"
                   onClick={() => setRejectingAd(selectedAdForInspect)}
-                  style={{ height: '30px', padding: '0 12px', background: 'var(--surface-primary, #FFFFFF)', color: '#DC2626', border: '1px solid #DC2626', borderRadius: '4px', fontSize: '11px', fontWeight: 600, cursor: 'pointer' }}
+                  style={{ height: '30px', padding: '0 12px', background: 'var(--surface-primary, #FFFFFF)', color: '#DC2626', border: '1px solid #DC2626', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, cursor: 'pointer' }}
                 >
                   Reject with Reason
                 </button>
@@ -622,7 +622,7 @@ export default function GodfatherAdsManagerPage() {
 
             {/* Right: Live Card Preview */}
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', borderLeft: '1px solid var(--border-default, #D9DEE5)', paddingLeft: '14px' }}>
-              <span style={{ fontSize: '10.5px', color: 'var(--text-secondary, #64748B)', fontWeight: 600, marginBottom: '6px' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600, marginBottom: '6px' }}>
                 Live Feed Banner Preview (237 × 299 px)
               </span>
               <div
@@ -641,8 +641,8 @@ export default function GodfatherAdsManagerPage() {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <span style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary, #64748B)' }}>SPONSORED</span>
-                    <span style={{ fontSize: '9px', color: 'var(--accent-primary, #006B68)', fontWeight: 600 }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #64748B)' }}>SPONSORED</span>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)', fontWeight: 600 }}>
                       {selectedAdForInspect.isWorldwideRequested ? 'WORLDWIDE' : 'REGIONAL'}
                     </span>
                   </div>
@@ -665,10 +665,10 @@ export default function GodfatherAdsManagerPage() {
                       <Globe size={24} color="#075B5B" />
                     )}
                   </div>
-                  <h4 style={{ margin: '8px 0 4px', fontSize: '12px', fontWeight: 700, color: 'var(--text-primary, #1F2937)', lineHeight: 1.3 }}>
+                  <h4 style={{ margin: '8px 0 4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', lineHeight: 1.3 }}>
                     {selectedAdForInspect.headline}
                   </h4>
-                  <p style={{ margin: 0, fontSize: '10.5px', color: 'var(--text-secondary, #64748B)', lineHeight: 1.4 }}>
+                  <p style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', lineHeight: 1.4 }}>
                     {selectedAdForInspect.description}
                   </p>
                 </div>
@@ -681,7 +681,7 @@ export default function GodfatherAdsManagerPage() {
                         width: '100%',
                         height: '24px',
                         borderRadius: '4px',
-                        fontSize: '10px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: 600,
                         display: 'flex',
                         alignItems: 'center',
@@ -711,11 +711,11 @@ export default function GodfatherAdsManagerPage() {
           maxWidth="480px"
         >
           <form onSubmit={handleRejectConfirm} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
               Specify the compliance or editorial violation reason. This will be transmitted to the advertiser and recorded in the immutable Godfather audit log.
             </p>
             <div>
-              <label style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '3px' }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', display: 'block', marginBottom: '3px' }}>
                 Rejection Reason <span style={{ color: '#DC2626' }}>*</span>
               </label>
               <textarea
@@ -724,7 +724,7 @@ export default function GodfatherAdsManagerPage() {
                 placeholder="e.g. Unverified shipping rates or misleading demurrage guarantee; please update destination URL to certified tariff schedule..."
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
-                style={{ width: '100%', fontSize: '11.5px', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', padding: '6px 8px' }}
+                style={{ width: '100%', fontSize: 'var(--fr8x-font-size, 13px)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', padding: '6px 8px' }}
                 required
               />
             </div>
@@ -738,7 +738,7 @@ export default function GodfatherAdsManagerPage() {
               </button>
               <button
                 type="submit"
-                style={{ height: '30px', padding: '0 14px', background: '#DC2626', color: '#FFFFFF', border: 'none', borderRadius: '4px', fontSize: '11.5px', fontWeight: 600, cursor: 'pointer' }}
+                style={{ height: '30px', padding: '0 14px', background: '#DC2626', color: '#FFFFFF', border: 'none', borderRadius: '4px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, cursor: 'pointer' }}
               >
                 Confirm Rejection
               </button>
@@ -757,7 +757,7 @@ export default function GodfatherAdsManagerPage() {
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxHeight: '60vh', overflowY: 'auto' }}>
             {auditLogs.length === 0 ? (
-              <p style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', textAlign: 'center', padding: '20px' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textAlign: 'center', padding: '20px' }}>
                 No audit entries recorded yet.
               </p>
             ) : (
@@ -769,27 +769,27 @@ export default function GodfatherAdsManagerPage() {
                     border: '1px solid var(--border-default, #D9DEE5)',
                     borderRadius: '6px',
                     padding: '10px 12px',
-                    fontSize: '11.5px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <strong style={{ color: 'var(--accent-primary, #006B68)' }}>
                       {log.action.toUpperCase()} · Campaign {log.campaignId}
                     </strong>
-                    <span style={{ fontSize: '10px', color: 'var(--text-secondary, #64748B)' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                       {new Date(log.timestamp).toLocaleString()}
                     </span>
                   </div>
-                  <div style={{ fontSize: '11px', color: 'var(--text-primary, #1F2937)', marginTop: '3px' }}>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', marginTop: '3px' }}>
                     <strong>Admin:</strong> {log.adminEmail} ({log.adminId})
                   </div>
                   {log.previousStatus && (
-                    <div style={{ fontSize: '10.5px', color: 'var(--text-secondary, #64748B)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
                       Status transition: <code>{log.previousStatus}</code> → <code>{log.newStatus}</code>
                     </div>
                   )}
                   {log.reason && (
-                    <div style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', marginTop: '4px', background: 'var(--surface-primary, #FFFFFF)', padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--border-default, #D9DEE5)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', marginTop: '4px', background: 'var(--surface-primary, #FFFFFF)', padding: '4px 8px', borderRadius: '4px', border: '1px solid var(--border-default, #D9DEE5)' }}>
                       <strong>Note:</strong> {log.reason}
                     </div>
                   )}

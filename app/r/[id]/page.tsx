@@ -117,13 +117,13 @@ export default function SmartRatePublicPage() {
               alignItems: 'center',
               justifyContent: 'center',
               fontWeight: 900,
-              fontSize: '15px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               color: '#ffffff',
             }}
           >
             F
           </div>
-          <span style={{ fontSize: '15px', fontWeight: 800, letterSpacing: '0.4px' }}>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, letterSpacing: '0.4px' }}>
             FR8X <span style={{ color: '#38bdf8' }}>SMART i-RATE</span>
           </span>
         </div>
@@ -137,7 +137,7 @@ export default function SmartRatePublicPage() {
               color: '#ffffff',
               padding: '6px 12px',
               borderRadius: '6px',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 600,
               cursor: 'pointer',
               display: 'inline-flex',
@@ -155,7 +155,7 @@ export default function SmartRatePublicPage() {
               background: 'rgba(255, 255, 255, 0.08)',
               border: '1px solid rgba(255, 255, 255, 0.15)',
               color: '#f8fafc',
-              fontSize: '12px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 600,
               textDecoration: 'none',
               padding: '6px 14px',
@@ -196,7 +196,7 @@ export default function SmartRatePublicPage() {
             <span
               style={{
                 fontFamily: 'monospace',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 800,
                 color: '#38bdf8',
                 background: 'rgba(56, 189, 248, 0.15)',
@@ -207,7 +207,7 @@ export default function SmartRatePublicPage() {
             >
               {matchedRate.id}
             </span>
-            <span style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)' }}>
               Carrier Contract: <b style={{ color: '#f8fafc' }}>{matchedRate.carrier}</b>
             </span>
           </div>
@@ -218,7 +218,7 @@ export default function SmartRatePublicPage() {
                 background: isExpired ? 'rgba(239, 68, 68, 0.2)' : 'rgba(16, 185, 129, 0.2)',
                 border: '1px solid ' + (isExpired ? 'rgba(239, 68, 68, 0.4)' : 'rgba(16, 185, 129, 0.4)'),
                 color: isExpired ? '#f87171' : '#34d399',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 padding: '2px 8px',
                 borderRadius: '999px',
@@ -234,7 +234,7 @@ export default function SmartRatePublicPage() {
                 background: 'rgba(56, 189, 248, 0.1)',
                 border: '1px solid rgba(56, 189, 248, 0.25)',
                 color: '#38bdf8',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 700,
                 padding: '2px 8px',
                 borderRadius: '999px',
@@ -258,18 +258,18 @@ export default function SmartRatePublicPage() {
           >
             {/* Origin Port */}
             <div style={{ minWidth: '180px' }}>
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
                 Port of Loading (POL)
               </span>
-              <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '2px 0 0', color: '#f8fafc' }}>
+              <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: '2px 0 0', color: '#f8fafc' }}>
                 {matchedRate.pol}
               </h2>
-              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px' }}>Receipt: {matchedRate.por || matchedRate.pol}</small>
+              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>Receipt: {matchedRate.por || matchedRate.pol}</small>
             </div>
 
             {/* Route Arrow with Transit Time */}
             <div style={{ textAlign: 'center', flex: 1, minWidth: '160px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#38bdf8', marginBottom: '2px' }}>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#38bdf8', marginBottom: '2px' }}>
                 {matchedRate.tt || '26 Days Port to Port'}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
@@ -277,25 +277,25 @@ export default function SmartRatePublicPage() {
                 <Ship size={18} color="#38bdf8" />
                 <div style={{ height: '2px', background: 'linear-gradient(90deg, #38bdf8, #0284c7)', flex: 1 }}></div>
               </div>
-              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11px' }}>{matchedRate.route || 'Direct Ocean Corridor'}</small>
+              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>{matchedRate.route || 'Direct Ocean Corridor'}</small>
             </div>
 
             {/* Destination Port */}
             <div style={{ minWidth: '180px', textAlign: 'right' }}>
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.4px', fontWeight: 600 }}>
                 Port of Discharge (POD)
               </span>
-              <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '2px 0 0', color: '#f8fafc' }}>
+              <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: '2px 0 0', color: '#f8fafc' }}>
                 {matchedRate.pod}
               </h2>
-              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px' }}>Delivery: {matchedRate.fpod || matchedRate.pod}</small>
+              <small style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>Delivery: {matchedRate.fpod || matchedRate.pod}</small>
             </div>
           </div>
         </div>
 
         {/* Ocean Freight Charges Grid */}
         <div style={{ padding: '24px' }}>
-          <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700, display: 'block', marginBottom: '12px' }}>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700, display: 'block', marginBottom: '12px' }}>
             Ocean Container Rates (All-In Base Freight)
           </span>
 
@@ -318,16 +318,16 @@ export default function SmartRatePublicPage() {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
-                  <span style={{ fontSize: '12px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>{matchedRate.d20Type || '20DV'}</span>
-                  <div style={{ fontSize: '28px', fontWeight: 900, color: '#f8fafc', marginTop: '4px' }}>
-                    ${matchedRate.d20.toLocaleString()} <span style={{ fontSize: '13px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>USD</span>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>{matchedRate.d20Type || '20DV'}</span>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: '#f8fafc', marginTop: '4px' }}>
+                    ${matchedRate.d20.toLocaleString()} <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>USD</span>
                   </div>
                 </div>
                 <span
                   style={{
                     background: 'rgba(56, 189, 248, 0.15)',
                     color: '#38bdf8',
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     padding: '3px 8px',
                     borderRadius: '4px',
@@ -336,7 +336,7 @@ export default function SmartRatePublicPage() {
                   PER CONTAINER
                 </span>
               </div>
-              <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px', margin: '10px 0 0' }}>
+              <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', margin: '10px 0 0' }}>
                 Max Payload: 28,000 KG · Heavy Duty Dry Cargo
               </p>
             </div>
@@ -353,16 +353,16 @@ export default function SmartRatePublicPage() {
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
-                  <span style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>{matchedRate.h40Type || '40HC'}</span>
-                  <div style={{ fontSize: '28px', fontWeight: 900, color: '#38bdf8', marginTop: '4px' }}>
-                    ${matchedRate.h40.toLocaleString()} <span style={{ fontSize: '13px', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>USD</span>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#38bdf8', fontWeight: 700 }}>{matchedRate.h40Type || '40HC'}</span>
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: '#38bdf8', marginTop: '4px' }}>
+                    ${matchedRate.h40.toLocaleString()} <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 600 }}>USD</span>
                   </div>
                 </div>
                 <span
                   style={{
                     background: '#0284c7',
                     color: '#ffffff',
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 800,
                     padding: '3px 8px',
                     borderRadius: '4px',
@@ -371,7 +371,7 @@ export default function SmartRatePublicPage() {
                   BEST VALUE
                 </span>
               </div>
-              <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: '11.5px', margin: '10px 0 0' }}>
+              <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', margin: '10px 0 0' }}>
                 Volume: 76.4 CBM · High Volume General Cargo
               </p>
             </div>
@@ -387,29 +387,29 @@ export default function SmartRatePublicPage() {
             }}
           >
             <div style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '8px', padding: '12px' }}>
-              <small style={{ color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', fontSize: '10px', fontWeight: 700 }}>Free Time Allowance</small>
-              <p style={{ fontSize: '13px', fontWeight: 700, margin: '2px 0 0', color: '#f8fafc' }}>
+              <small style={{ color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Free Time Allowance</small>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '2px 0 0', color: '#f8fafc' }}>
                 {matchedRate.ft || '14 Days Combined Free Time'}
               </p>
             </div>
 
             <div style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '8px', padding: '12px' }}>
-              <small style={{ color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', fontSize: '10px', fontWeight: 700 }}>Liner Inclusions</small>
-              <p style={{ fontSize: '13px', fontWeight: 700, margin: '2px 0 0', color: '#f8fafc' }}>
+              <small style={{ color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Liner Inclusions</small>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '2px 0 0', color: '#f8fafc' }}>
                 BAS + BAF + LSS + ISPS
               </p>
             </div>
 
             <div style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.06)', borderRadius: '8px', padding: '12px' }}>
-              <small style={{ color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', fontSize: '10px', fontWeight: 700 }}>Service Provider Desk</small>
-              <p style={{ fontSize: '13px', fontWeight: 700, margin: '2px 0 0', color: '#f8fafc' }}>
+              <small style={{ color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Service Provider Desk</small>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: '2px 0 0', color: '#f8fafc' }}>
                 {matchedRate.sp}
               </p>
             </div>
           </div>
 
           {/* Operational Notes */}
-          <div style={{ marginTop: '16px', background: 'rgba(56, 189, 248, 0.06)', border: '1px solid rgba(56, 189, 248, 0.15)', borderRadius: '8px', padding: '12px 14px', fontSize: '12px' }}>
+          <div style={{ marginTop: '16px', background: 'rgba(56, 189, 248, 0.06)', border: '1px solid rgba(56, 189, 248, 0.15)', borderRadius: '8px', padding: '12px 14px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             <span style={{ fontWeight: 700, color: '#38bdf8' }}>Operational Remarks: </span>
             <span style={{ color: '#cbd5e1' }}>{matchedRate.remark || 'Subject to standard vessel space allocation and cargo acceptance.'}</span>
           </div>
@@ -427,7 +427,7 @@ export default function SmartRatePublicPage() {
               gap: '12px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary, #64748B)', fontSize: '12px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
               <ShieldCheck size={16} color="#10b981" />
               Verified &amp; Sealed by FR8X Maritime Network
             </div>
@@ -442,7 +442,7 @@ export default function SmartRatePublicPage() {
                   color: '#f8fafc',
                   padding: '10px 16px',
                   borderRadius: '8px',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -463,7 +463,7 @@ export default function SmartRatePublicPage() {
                   border: 'none',
                   padding: '10px 22px',
                   borderRadius: '8px',
-                  fontSize: '13px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   cursor: isExpired ? 'not-allowed' : 'pointer',
                   display: 'inline-flex',
@@ -508,10 +508,10 @@ export default function SmartRatePublicPage() {
             {bookingSubmitted ? (
               <div style={{ textAlign: 'center', padding: '16px 0' }}>
                 <CheckCircle2 size={48} color="#10b981" style={{ margin: '0 auto 14px' }} />
-                <h3 style={{ fontSize: '20px', fontWeight: 800, margin: '0 0 8px', color: '#f8fafc' }}>
+                <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: '0 0 8px', color: '#f8fafc' }}>
                   Rate Lock Request Received!
                 </h3>
-                <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: '13px', lineHeight: 1.6, margin: '0 0 20px' }}>
+                <p style={{ color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: 1.6, margin: '0 0 20px' }}>
                   Your cargo booking request under <b>{matchedRate.id}</b> has been transmitted directly to{' '}
                   <b>{matchedRate.sp}</b>. The commercial desk will respond to <b>{bookingShipperEmail}</b> with
                   vessel booking confirmation and container gate-in instructions.
@@ -528,7 +528,7 @@ export default function SmartRatePublicPage() {
                     border: 'none',
                     padding: '10px 24px',
                     borderRadius: '8px',
-                    fontSize: '13px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 700,
                     cursor: 'pointer',
                   }}
@@ -539,24 +539,24 @@ export default function SmartRatePublicPage() {
             ) : (
               <form onSubmit={handleSubmitBooking} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: '#f8fafc' }}>
+                  <h3 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#f8fafc' }}>
                     Lock Rate &amp; Reserve Container Space
                   </h3>
                   <button
                     type="button"
                     onClick={() => setShowBookingModal(false)}
-                    style={{ background: 'none', border: 'none', color: 'var(--text-secondary, #64748B)', fontSize: '18px', cursor: 'pointer' }}
+                    style={{ background: 'none', border: 'none', color: 'var(--text-secondary, #64748B)', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer' }}
                   >
                     ✕
                   </button>
                 </div>
 
-                <div style={{ background: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.2)', padding: '10px 12px', borderRadius: '8px', fontSize: '12px', color: '#cbd5e1' }}>
+                <div style={{ background: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.2)', padding: '10px 12px', borderRadius: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#cbd5e1' }}>
                   Rate Reference: <b>{matchedRate.id}</b> · <b>{matchedRate.carrier}</b> ({matchedRate.pol} → {matchedRate.pod})
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
                     Company / Shipper Name <span style={{ color: '#f87171' }}>*</span>
                   </label>
                   <input
@@ -568,7 +568,7 @@ export default function SmartRatePublicPage() {
                       border: '1px solid rgba(255, 255, 255, 0.15)',
                       borderRadius: '6px',
                       color: '#f8fafc',
-                      fontSize: '13px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       boxSizing: 'border-box',
                     }}
                     placeholder="e.g. Acme Global Logistics Pvt Ltd"
@@ -578,7 +578,7 @@ export default function SmartRatePublicPage() {
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
                     Corporate Email Address <span style={{ color: '#f87171' }}>*</span>
                   </label>
                   <input
@@ -591,7 +591,7 @@ export default function SmartRatePublicPage() {
                       border: '1px solid rgba(255, 255, 255, 0.15)',
                       borderRadius: '6px',
                       color: '#f8fafc',
-                      fontSize: '13px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       boxSizing: 'border-box',
                     }}
                     placeholder="commercial@apex.com"
@@ -602,7 +602,7 @@ export default function SmartRatePublicPage() {
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                   <div>
-                    <label style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
                       Contact Phone / WhatsApp
                     </label>
                     <input
@@ -613,7 +613,7 @@ export default function SmartRatePublicPage() {
                         border: '1px solid rgba(255, 255, 255, 0.15)',
                         borderRadius: '6px',
                         color: '#f8fafc',
-                        fontSize: '13px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         boxSizing: 'border-box',
                       }}
                       placeholder="+91 98200 12345"
@@ -622,7 +622,7 @@ export default function SmartRatePublicPage() {
                     />
                   </div>
                   <div>
-                    <label style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
                       Required Equipment / Qty
                     </label>
                     <input
@@ -633,7 +633,7 @@ export default function SmartRatePublicPage() {
                         border: '1px solid rgba(255, 255, 255, 0.15)',
                         borderRadius: '6px',
                         color: '#f8fafc',
-                        fontSize: '13px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         boxSizing: 'border-box',
                       }}
                       placeholder="e.g. 2x 40HC"
@@ -653,7 +653,7 @@ export default function SmartRatePublicPage() {
                       color: '#f8fafc',
                       padding: '8px 16px',
                       borderRadius: '6px',
-                      fontSize: '12px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 600,
                       cursor: 'pointer',
                     }}
@@ -668,7 +668,7 @@ export default function SmartRatePublicPage() {
                       border: 'none',
                       padding: '8px 20px',
                       borderRadius: '6px',
-                      fontSize: '12px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 700,
                       cursor: 'pointer',
                     }}

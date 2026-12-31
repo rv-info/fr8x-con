@@ -345,7 +345,7 @@ export default function UsersGovernancePage() {
             background: '#FEF2F2',
             border: '1px solid #FECACA',
             color: '#991B1B',
-            fontSize: '12px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             fontWeight: 600,
           }}
         >
@@ -461,7 +461,7 @@ export default function UsersGovernancePage() {
         exportFilename="FR8X_Users_Directory"
         storageKey="gf_users_directory"
         renderExpandedRow={(u) => (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', fontSize: '11.5px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             <div><strong>UID:</strong> <span style={{ fontFamily: 'monospace' }}>{u.uid}</span></div>
             <div><strong>Email:</strong> {u.email}</div>
             <div><strong>Mobile:</strong> {u.mobile || u.phone || '—'}</div>
@@ -551,7 +551,7 @@ export default function UsersGovernancePage() {
               }}
               className="gf-btn"
               style={{
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 padding: '3px 7px',
                 height: '26px',
                 background: 'rgba(16, 185, 129, 0.1)',
@@ -567,7 +567,7 @@ export default function UsersGovernancePage() {
               type="button"
               onClick={() => handleOpenEdit(u)}
               className="gf-btn gf-btn-secondary"
-              style={{ fontSize: '11px', padding: '3px 7px', height: '26px' }}
+              style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 7px', height: '26px' }}
               title="Edit Profile"
             >
               <Edit style={{ width: '13px', height: '13px' }} />
@@ -576,7 +576,7 @@ export default function UsersGovernancePage() {
               type="button"
               onClick={() => handleToggleVerification(u)}
               className={`gf-btn ${u.isVerified ? 'gf-btn-secondary' : 'gf-btn-primary'}`}
-              style={{ fontSize: '11px', padding: '3px 8px', height: '26px' }}
+              style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px', height: '26px' }}
               title={u.isVerified ? 'Revoke Verification' : 'Verify Member'}
             >
               {u.isVerified ? 'Unverify' : 'Verify'}
@@ -585,7 +585,7 @@ export default function UsersGovernancePage() {
               type="button"
               onClick={() => handleToggleGoldTick(u)}
               className="gf-btn gf-btn-secondary"
-              style={{ fontSize: '11px', padding: '3px 7px', height: '26px', color: u.hasGoldenTick ? '#B45309' : '#64748B' }}
+              style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 7px', height: '26px', color: u.hasGoldenTick ? '#B45309' : '#64748B' }}
               title="Toggle Premium Gold Tick"
             >
               ★
@@ -594,7 +594,7 @@ export default function UsersGovernancePage() {
               type="button"
               onClick={() => handleOpenBlockModal(u)}
               className="gf-btn gf-btn-secondary"
-              style={{ fontSize: '11px', padding: '3px 7px', height: '26px', color: '#DC2626' }}
+              style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 7px', height: '26px', color: '#DC2626' }}
               title="Apply Feature / Login Block"
             >
               <Lock style={{ width: '13px', height: '13px' }} />
@@ -603,7 +603,7 @@ export default function UsersGovernancePage() {
               type="button"
               onClick={() => handleForceLogout(u)}
               className="gf-btn gf-btn-secondary"
-              style={{ fontSize: '11px', padding: '3px 7px', height: '26px' }}
+              style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 7px', height: '26px' }}
               title="Force Session Revocation"
             >
               <LogOut style={{ width: '13px', height: '13px' }} />
@@ -614,7 +614,7 @@ export default function UsersGovernancePage() {
                 onClick={() => handleDeleteUser(u)}
                 className="gf-btn"
                 style={{
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   padding: '3px 7px',
                   height: '26px',
                   background: '#FEF2F2',
@@ -847,12 +847,12 @@ export default function UsersGovernancePage() {
               className="gf-modal-body"
               style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '12px' }}
             >
-              <div style={{ padding: '10px 12px', borderRadius: '6px', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontSize: '12px', lineHeight: '1.5' }}>
+              <div style={{ padding: '10px 12px', borderRadius: '6px', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#059669', fontSize: 'var(--fr8x-font-size, 13px)', lineHeight: '1.5' }}>
                 <strong style={{ display: 'block', fontWeight: 800, marginBottom: '2px', color: '#064e3b' }}>
                   Internal Sovereign Exemption & Privilege Details:
                 </strong>
                 Authorizing this promotional grant immediately unlocks <strong>Premium Enterprise Privileges</strong> with <strong>₹0 Platform & Auction Bidding Fees</strong> for the selected promotional duration. Grants the <strong>Gold Verification Tick</strong> and logs an immutable audit event in the cryptographic ledger.
-                <div style={{ marginTop: '4px', fontSize: '11px', color: '#047857', fontWeight: 700 }}>
+                <div style={{ marginTop: '4px', fontSize: 'var(--fr8x-font-size, 13px)', color: '#047857', fontWeight: 700 }}>
                   ℹ️ Note: The user-facing app displays this as an active Premium Enterprise Plan (no &ldquo;free&rdquo; label is exposed to the public user).
                 </div>
               </div>

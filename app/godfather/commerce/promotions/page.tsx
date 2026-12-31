@@ -153,7 +153,7 @@ export default function GodfatherPromotionsPage() {
                 color: '#fff',
                 padding: '3px 8px',
                 borderRadius: '4px',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 800,
                 letterSpacing: '0.04em',
                 fontFamily: 'var(--font-mono)',
@@ -161,14 +161,14 @@ export default function GodfatherPromotionsPage() {
             >
               SOVEREIGN COMMERCE
             </span>
-            <span style={{ fontSize: '12px', color: 'var(--fr8x-muted)', fontWeight: 600 }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', fontWeight: 600 }}>
               Live Platform Commercial Governance
             </span>
           </div>
-          <h1 style={{ fontSize: '20px', fontWeight: 800, margin: '6px 0 2px', color: 'var(--fr8x-text)' }}>
+          <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: '6px 0 2px', color: 'var(--fr8x-text)' }}>
             Promotional &amp; Commercial Settings
           </h1>
-          <p style={{ fontSize: '11.5px', color: 'var(--fr8x-muted)', margin: 0 }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', margin: 0 }}>
             Configure real-time commercial states (FREE / CHARGEABLE), rule precedence, selected-user overrides, and promotional periods.
           </p>
         </div>
@@ -200,10 +200,10 @@ export default function GodfatherPromotionsPage() {
             <ShieldCheck size={18} />
           </div>
           <div>
-            <div style={{ fontSize: '10px', color: 'var(--fr8x-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
               Operating Persona
             </div>
-            <div style={{ fontSize: '12px', fontWeight: 800, color: 'var(--fr8x-text)' }}>
+            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--fr8x-text)' }}>
               {operator.displayName}
             </div>
           </div>
@@ -227,14 +227,14 @@ export default function GodfatherPromotionsPage() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Lock size={15} style={{ color: 'var(--fr8x-outline)' }} />
-          <span style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
             Deterministic Evaluation Order:
           </span>
-          <span style={{ fontSize: '11px', color: 'var(--fr8x-muted)' }}>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)' }}>
             1. User-Level Campaign Override &rarr; 2. Global Sovereign Rule &rarr; 3. System Defaults
           </span>
         </div>
-        <div style={{ fontSize: '10.5px', color: 'var(--fr8x-text)', fontWeight: 700 }}>
+        <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)', fontWeight: 700 }}>
           All modifications write to immutable cryptographic audit log
         </div>
       </div>
@@ -270,13 +270,13 @@ export default function GodfatherPromotionsPage() {
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Sparkles size={14} style={{ color: 'var(--fr8x-outline)' }} />
-                  <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--fr8x-text)' }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--fr8x-text)' }}>
                     {feature.label}
                   </span>
                 </div>
                 <span
                   style={{
-                    fontSize: '10px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 800,
                     padding: '2px 8px',
                     borderRadius: '4px',
@@ -291,7 +291,7 @@ export default function GodfatherPromotionsPage() {
 
               {/* Feature Body */}
               <div style={{ padding: '14px', flex: 1, display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <p style={{ fontSize: '11px', color: 'var(--fr8x-muted)', margin: 0, minHeight: '32px' }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', margin: 0, minHeight: '32px' }}>
                   {feature.description}
                 </p>
 
@@ -308,10 +308,10 @@ export default function GodfatherPromotionsPage() {
                   }}
                 >
                   <div>
-                    <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
                       Global Platform State
                     </div>
-                    <div style={{ fontSize: '10px', color: 'var(--fr8x-muted)' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)' }}>
                       {isFree ? '100% Platform Fee Waiver Active' : `Standard Mode (₹${feature.priceAmount})`}
                     </div>
                   </div>
@@ -324,7 +324,7 @@ export default function GodfatherPromotionsPage() {
                       background: isFree ? 'var(--fr8x-outline)' : 'var(--fr8x-background)',
                       color: isFree ? '#ffffff' : 'var(--fr8x-text)',
                       border: '1px solid var(--fr8x-outline)',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 700,
                       padding: '4px 10px',
                       height: '28px',
@@ -337,7 +337,7 @@ export default function GodfatherPromotionsPage() {
                 {/* Pricing Details Form */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                   <div className="field">
-                    <label style={{ fontSize: '10px' }}>Pricing Mode</label>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Pricing Mode</label>
                     <select
                       className="input"
                       value={feature.pricingMode}
@@ -348,7 +348,7 @@ export default function GodfatherPromotionsPage() {
                           { id: operator.email, name: operator.displayName }
                         )
                       }
-                      style={{ fontSize: '11px', height: '28px' }}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '28px' }}
                     >
                       <option value="free">Free Promotional (₹0)</option>
                       <option value="fixed">Fixed Price Amount</option>
@@ -357,7 +357,7 @@ export default function GodfatherPromotionsPage() {
                   </div>
 
                   <div className="field">
-                    <label style={{ fontSize: '10px' }}>Base Price (₹)</label>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Base Price (₹)</label>
                     <input
                       type="number"
                       className="input"
@@ -370,7 +370,7 @@ export default function GodfatherPromotionsPage() {
                           { id: operator.email, name: operator.displayName }
                         )
                       }
-                      style={{ fontSize: '11px', height: '28px' }}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)', height: '28px' }}
                     />
                   </div>
                 </div>
@@ -378,7 +378,7 @@ export default function GodfatherPromotionsPage() {
                 {/* User Overrides Section */}
                 <div style={{ marginTop: '4px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--fr8x-text)' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--fr8x-text)' }}>
                       Individual User Overrides ({activeOverrides.length})
                     </span>
                     <button
@@ -388,7 +388,7 @@ export default function GodfatherPromotionsPage() {
                         background: 'transparent',
                         border: 'none',
                         color: 'var(--fr8x-outline)',
-                        fontSize: '10.5px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         fontWeight: 700,
                         cursor: 'pointer',
                         display: 'flex',
@@ -408,7 +408,7 @@ export default function GodfatherPromotionsPage() {
                         borderRadius: '4px',
                         padding: '8px',
                         textAlign: 'center',
-                        fontSize: '10px',
+                        fontSize: 'var(--fr8x-font-size, 13px)',
                         color: 'var(--fr8x-muted)',
                       }}
                     >
@@ -427,17 +427,17 @@ export default function GodfatherPromotionsPage() {
                             display: 'flex',
                             justifyContent: 'space-between',
                             alignItems: 'center',
-                            fontSize: '10.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                           }}
                         >
                           <div>
                             <span style={{ fontWeight: 700, color: 'var(--fr8x-text)' }}>
                               {override.userName}
                             </span>{' '}
-                            <span style={{ color: 'var(--fr8x-muted)', fontSize: '9.5px' }}>
+                            <span style={{ color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                               ({override.userId})
                             </span>
-                            <div style={{ fontSize: '9px', color: 'var(--fr8x-muted)' }}>
+                            <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)' }}>
                               Status: <b>{override.status.toUpperCase()}</b> · {override.reason || 'Override'}
                             </div>
                           </div>
@@ -477,14 +477,14 @@ export default function GodfatherPromotionsPage() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <ShieldAlert size={16} style={{ color: 'var(--brand, #1985a1)' }} />
-              <h2 style={{ fontSize: '13px', fontWeight: 800, margin: 0, color: 'var(--fr8x-text)' }}>
+              <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: 0, color: 'var(--fr8x-text)' }}>
                 Promotional Free Login &amp; Validity Enforcement
               </h2>
-              <span style={{ fontSize: '10px', fontWeight: 800, background: 'rgba(239, 68, 68, 0.1)', color: '#dc2626', border: '1px solid rgba(239, 68, 68, 0.35)', padding: '1px 6px', borderRadius: '4px' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, background: 'rgba(239, 68, 68, 0.1)', color: '#dc2626', border: '1px solid rgba(239, 68, 68, 0.35)', padding: '1px 6px', borderRadius: '4px' }}>
                 Auto-Block on Expiration Active
               </span>
             </div>
-            <p style={{ fontSize: '11px', color: 'var(--fr8x-muted)', margin: '4px 0 0' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', margin: '4px 0 0' }}>
               Grant promotional free access with custom validity durations. When access expires, the member is blocked by the recharge paywall until paid via UPI QR or Bank Wire.
             </p>
           </div>
@@ -497,7 +497,7 @@ export default function GodfatherPromotionsPage() {
               value={promoUserSearch}
               onChange={(e) => setPromoUserSearch(e.target.value)}
               className="input"
-              style={{ height: '28px', paddingLeft: '26px', fontSize: '11px', width: '100%' }}
+              style={{ height: '28px', paddingLeft: '26px', fontSize: 'var(--fr8x-font-size, 13px)', width: '100%' }}
             />
           </div>
         </div>
@@ -505,18 +505,18 @@ export default function GodfatherPromotionsPage() {
         {/* Quick KPI stats */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px', marginBottom: '14px' }}>
           <div style={{ background: 'var(--fr8x-input)', border: '1px solid var(--fr8x-outline)', borderRadius: '5px', padding: '8px 12px' }}>
-            <span style={{ fontSize: '10px', color: 'var(--fr8x-muted)', display: 'block' }}>TOTAL REGISTERED USERS</span>
-            <b style={{ fontSize: '15px', color: 'var(--fr8x-text)' }}>{users.length}</b>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'block' }}>TOTAL REGISTERED USERS</span>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)' }}>{users.length}</b>
           </div>
           <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: '5px', padding: '8px 12px' }}>
-            <span style={{ fontSize: '10px', color: '#166534', display: 'block' }}>ACTIVE PROMOTIONAL ACCESS</span>
-            <b style={{ fontSize: '15px', color: '#15803d' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#166534', display: 'block' }}>ACTIVE PROMOTIONAL ACCESS</span>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#15803d' }}>
               {users.filter((u) => u.plan === 'trial' && !u.isPlanExpired).length}
             </b>
           </div>
           <div style={{ background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '5px', padding: '8px 12px' }}>
-            <span style={{ fontSize: '10px', color: '#991b1b', display: 'block' }}>EXPIRED / ACCESS BLOCKED</span>
-            <b style={{ fontSize: '15px', color: '#b91c1c' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#991b1b', display: 'block' }}>EXPIRED / ACCESS BLOCKED</span>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#b91c1c' }}>
               {
                 users.filter(
                   (u) =>
@@ -565,20 +565,20 @@ export default function GodfatherPromotionsPage() {
                   return (
                     <tr key={u.uid}>
                       <td>
-                        <b style={{ color: 'var(--fr8x-text)', fontSize: '11.5px', display: 'block' }}>
+                        <b style={{ color: 'var(--fr8x-text)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block' }}>
                           {u.displayName}
                         </b>
-                        <small style={{ color: 'var(--fr8x-muted)', fontSize: '10px' }}>
+                        <small style={{ color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                           {u.company} · {u.email}
                         </small>
                       </td>
-                      <td style={{ fontSize: '11px', textTransform: 'capitalize' }}>
+                      <td style={{ fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'capitalize' }}>
                         {u.role || 'Forwarder'}
                       </td>
                       <td>
                         <span
                           style={{
-                            fontSize: '9.5px',
+                            fontSize: 'var(--fr8x-font-size, 13px)',
                             fontWeight: 700,
                             padding: '2px 6px',
                             borderRadius: '3px',
@@ -591,7 +591,7 @@ export default function GodfatherPromotionsPage() {
                           {u.plan || 'Free'}
                         </span>
                       </td>
-                      <td style={{ fontSize: '11px', fontFamily: 'var(--font-mono)' }}>
+                      <td style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontFamily: 'var(--font-mono)' }}>
                         {u.planExpiresAt ? (
                           <span>{u.planExpiresAt.split('T')[0]}</span>
                         ) : (
@@ -606,7 +606,7 @@ export default function GodfatherPromotionsPage() {
                               color: '#ffffff',
                               padding: '2px 6px',
                               borderRadius: '4px',
-                              fontSize: '9.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 800,
                             }}
                           >
@@ -619,7 +619,7 @@ export default function GodfatherPromotionsPage() {
                               color: '#ffffff',
                               padding: '2px 6px',
                               borderRadius: '4px',
-                              fontSize: '9.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 800,
                             }}
                           >
@@ -632,7 +632,7 @@ export default function GodfatherPromotionsPage() {
                               color: '#ffffff',
                               padding: '2px 6px',
                               borderRadius: '4px',
-                              fontSize: '9.5px',
+                              fontSize: 'var(--fr8x-font-size, 13px)',
                               fontWeight: 800,
                             }}
                           >
@@ -651,7 +651,7 @@ export default function GodfatherPromotionsPage() {
                               setIsPromoModalOpen(true);
                             }}
                             className="btn secondary"
-                            style={{ height: '24px', fontSize: '10px', padding: '0 6px' }}
+                            style={{ height: '24px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 6px' }}
                             title="Grant custom promotional free login"
                           >
                             Grant Promo
@@ -660,7 +660,7 @@ export default function GodfatherPromotionsPage() {
                             type="button"
                             onClick={() => grantFreeTrial(u.uid, 30, 'Extended validity +30 days')}
                             className="btn secondary"
-                            style={{ height: '24px', fontSize: '10px', padding: '0 6px' }}
+                            style={{ height: '24px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 6px' }}
                             title="Quick extend validity +30 days"
                           >
                             +30D
@@ -670,7 +670,7 @@ export default function GodfatherPromotionsPage() {
                               type="button"
                               onClick={() => expireUserPlanNow(u.uid, 'Administrative expiration to test paywall')}
                               className="btn secondary"
-                              style={{ height: '24px', fontSize: '10px', padding: '0 6px', color: '#dc2626' }}
+                              style={{ height: '24px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 6px', color: '#dc2626' }}
                               title="Instantly expire plan and block workspace access"
                             >
                               Expire &amp; Block
@@ -680,7 +680,7 @@ export default function GodfatherPromotionsPage() {
                               type="button"
                               onClick={() => rechargeUserPlan(u.uid, 30, 'Manual admin recharge and unlock')}
                               className="btn primary"
-                              style={{ height: '24px', fontSize: '10px', padding: '0 6px' }}
+                              style={{ height: '24px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 6px' }}
                               title="Recharge plan and restore workspace access"
                             >
                               Recharge &amp; Unlock
@@ -701,7 +701,7 @@ export default function GodfatherPromotionsPage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <History size={16} style={{ color: 'var(--fr8x-outline)' }} />
-            <h2 style={{ fontSize: '13px', fontWeight: 800, margin: 0, color: 'var(--fr8x-text)' }}>
+            <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: 0, color: 'var(--fr8x-text)' }}>
               Promotional Audit Trail &amp; Sovereign Modifications
             </h2>
           </div>
@@ -713,7 +713,7 @@ export default function GodfatherPromotionsPage() {
                 type="button"
                 className={selectedFeatureTab === 'ALL' ? 'on' : ''}
                 onClick={() => setSelectedFeatureTab('ALL')}
-                style={{ padding: '3px 8px', fontSize: '10.5px' }}
+                style={{ padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               >
                 All
               </button>
@@ -721,7 +721,7 @@ export default function GodfatherPromotionsPage() {
                 type="button"
                 className={selectedFeatureTab === 'LOGIN' ? 'on' : ''}
                 onClick={() => setSelectedFeatureTab('LOGIN')}
-                style={{ padding: '3px 8px', fontSize: '10.5px' }}
+                style={{ padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               >
                 Login
               </button>
@@ -729,7 +729,7 @@ export default function GodfatherPromotionsPage() {
                 type="button"
                 className={selectedFeatureTab === 'JOB_POSTING' ? 'on' : ''}
                 onClick={() => setSelectedFeatureTab('JOB_POSTING')}
-                style={{ padding: '3px 8px', fontSize: '10.5px' }}
+                style={{ padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               >
                 Jobs
               </button>
@@ -737,7 +737,7 @@ export default function GodfatherPromotionsPage() {
                 type="button"
                 className={selectedFeatureTab === 'AD_POSTING' ? 'on' : ''}
                 onClick={() => setSelectedFeatureTab('AD_POSTING')}
-                style={{ padding: '3px 8px', fontSize: '10.5px' }}
+                style={{ padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               >
                 Ads
               </button>
@@ -745,7 +745,7 @@ export default function GodfatherPromotionsPage() {
                 type="button"
                 className={selectedFeatureTab === 'REVERSE_AUCTION' ? 'on' : ''}
                 onClick={() => setSelectedFeatureTab('REVERSE_AUCTION')}
-                style={{ padding: '3px 8px', fontSize: '10.5px' }}
+                style={{ padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               >
                 Auctions
               </button>
@@ -760,7 +760,7 @@ export default function GodfatherPromotionsPage() {
                 value={auditFilter}
                 onChange={(e) => setAuditFilter(e.target.value)}
                 className="input"
-                style={{ height: '28px', paddingLeft: '26px', fontSize: '11px' }}
+                style={{ height: '28px', paddingLeft: '26px', fontSize: 'var(--fr8x-font-size, 13px)' }}
               />
             </div>
           </div>
@@ -791,15 +791,15 @@ export default function GodfatherPromotionsPage() {
               ) : (
                 auditLogs.map((log) => (
                   <tr key={log.id}>
-                    <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: '10.5px' }}>
+                    <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       {log.id}
                     </td>
-                    <td style={{ fontSize: '10.5px', color: 'var(--fr8x-muted)' }}>
+                    <td style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)' }}>
                       {new Date(log.timestamp).toLocaleString()}
                     </td>
                     <td style={{ fontWeight: 600 }}>
                       {log.operatorName}
-                      <small style={{ display: 'block', color: 'var(--fr8x-muted)', fontSize: '9px' }}>
+                      <small style={{ display: 'block', color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                         {log.operatorId}
                       </small>
                     </td>
@@ -809,7 +809,7 @@ export default function GodfatherPromotionsPage() {
                     <td>
                       <span
                         style={{
-                          fontSize: '9.5px',
+                          fontSize: 'var(--fr8x-font-size, 13px)',
                           fontWeight: 700,
                           padding: '1px 6px',
                           borderRadius: '3px',
@@ -821,13 +821,13 @@ export default function GodfatherPromotionsPage() {
                         {log.scope}
                       </span>
                     </td>
-                    <td style={{ color: 'var(--fr8x-muted)', fontSize: '10.5px' }}>
+                    <td style={{ color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       {log.previousState}
                     </td>
-                    <td style={{ fontWeight: 700, color: 'var(--fr8x-text)', fontSize: '10.5px' }}>
+                    <td style={{ fontWeight: 700, color: 'var(--fr8x-text)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                       {log.newState}
                     </td>
-                    <td style={{ fontSize: '10.5px', color: 'var(--fr8x-text)' }}>
+                    <td style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)' }}>
                       {log.pricingInfo}
                     </td>
                   </tr>
@@ -867,12 +867,12 @@ export default function GodfatherPromotionsPage() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
               <AlertTriangle size={20} style={{ color: 'var(--fr8x-outline)' }} />
-              <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 800, color: 'var(--fr8x-text)' }}>
+              <h3 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--fr8x-text)' }}>
                 Confirm Global Commercial State Flip
               </h3>
             </div>
 
-            <p style={{ fontSize: '12px', color: 'var(--fr8x-text)', lineHeight: 1.5, margin: '0 0 14px' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)', lineHeight: 1.5, margin: '0 0 14px' }}>
               You are about to switch <b>{pendingGlobalChange.featureLabel}</b> from its current state to{' '}
               <b style={{ textTransform: 'uppercase' }}>{pendingGlobalChange.nextStatus}</b> across the entire global platform.
             </p>
@@ -883,7 +883,7 @@ export default function GodfatherPromotionsPage() {
                 border: '1px solid var(--fr8x-outline)',
                 borderRadius: '6px',
                 padding: '10px 12px',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: 'var(--fr8x-text)',
                 marginBottom: '16px',
               }}
@@ -941,7 +941,7 @@ export default function GodfatherPromotionsPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Users size={16} style={{ color: 'var(--fr8x-outline)' }} />
-                <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 800, color: 'var(--fr8x-text)' }}>
+                <h3 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--fr8x-text)' }}>
                   Add Dedicated User Override
                 </h3>
               </div>
@@ -1082,7 +1082,7 @@ export default function GodfatherPromotionsPage() {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <Sparkles size={16} style={{ color: 'var(--brand, #1985a1)' }} />
-                <h3 style={{ fontSize: '13px', fontWeight: 800, margin: 0, color: 'var(--fr8x-text)' }}>
+                <h3 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: 0, color: 'var(--fr8x-text)' }}>
                   Grant Promotional Free Login
                 </h3>
               </div>
@@ -1109,11 +1109,11 @@ export default function GodfatherPromotionsPage() {
               style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: '12px' }}
             >
               <div style={{ background: 'var(--surface-secondary, #F9FAFB)', padding: '10px 12px', borderRadius: '6px', border: '1px solid var(--fr8x-outline)' }}>
-                <span style={{ fontSize: '10px', color: 'var(--fr8x-muted)', display: 'block' }}>TARGET MEMBER</span>
-                <b style={{ fontSize: '13px', color: 'var(--fr8x-text)', display: 'block' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)', display: 'block' }}>TARGET MEMBER</span>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-text)', display: 'block' }}>
                   {selectedUserForPromo.displayName}
                 </b>
-                <small style={{ fontSize: '10.5px', color: 'var(--fr8x-muted)' }}>
+                <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--fr8x-muted)' }}>
                   {selectedUserForPromo.company} · {selectedUserForPromo.email}
                 </small>
               </div>

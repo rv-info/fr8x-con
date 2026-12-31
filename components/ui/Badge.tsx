@@ -51,7 +51,7 @@ export function StatusBadge({ tone = 'inactive', children, dot = false, classNam
         gap: '5px',
         padding: '3px 10px',
         borderRadius: '9999px',
-        fontSize: '9.5px',
+        fontSize: 'var(--fr8x-font-size, 13px)',
         fontWeight: 600,
         letterSpacing: '0.04em',
         textTransform: 'uppercase',

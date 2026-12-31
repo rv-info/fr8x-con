@@ -277,12 +277,12 @@ export default function WorkspaceSubscriptionsPage() {
   const statusBadge = (status: string) => {
     const s = String(status || '').toLowerCase();
     if (s === 'paid' || s === 'captured' || s === 'waived_promotional') {
-      return <span className="badge green" style={{ fontSize: '10.5px' }}>{s === 'waived_promotional' ? 'Waived / Active' : 'Paid & Verified'}</span>;
+      return <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{s === 'waived_promotional' ? 'Waived / Active' : 'Paid & Verified'}</span>;
     }
     if (s === 'pending_verification' || s === 'pending_payment' || s === 'created' || s === 'processing') {
-      return <span className="badge amber" style={{ fontSize: '10.5px' }}>{s.replaceAll('_', ' ')}</span>;
+      return <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{s.replaceAll('_', ' ')}</span>;
     }
-    return <span className="badge red" style={{ fontSize: '10.5px' }}>{s || 'failed'}</span>;
+    return <span className="badge red" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{s || 'failed'}</span>;
   };
 
   return (
@@ -292,11 +292,11 @@ export default function WorkspaceSubscriptionsPage() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
             <CreditCard size={18} style={{ color: '#1769AA' }} />
-            <h1 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--text-primary, #172B4D)' }}>
+            <h1 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #172B4D)' }}>
               Workspace Subscriptions &amp; Billing
             </h1>
           </div>
-          <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-secondary, #526579)' }}>
+          <p style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #526579)' }}>
             Select a plan, review taxes &amp; order summary, and activate entitlements only upon server-verified payment.
           </p>
         </div>
@@ -367,21 +367,21 @@ export default function WorkspaceSubscriptionsPage() {
             >
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                  <strong style={{ fontSize: '14px', color: 'var(--text-primary, #172B4D)' }}>{plan.title}</strong>
-                  {isCurrent && <span className="badge blue" style={{ fontSize: '10px' }}>CURRENT</span>}
+                  <strong style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #172B4D)' }}>{plan.title}</strong>
+                  {isCurrent && <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>CURRENT</span>}
                 </div>
-                <div style={{ margin: '10px 0 6px', fontSize: '24px', fontWeight: 800, color: '#1769AA' }}>
+                <div style={{ margin: '10px 0 6px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: '#1769AA' }}>
                   ₹{displayPrice.toLocaleString('en-IN')}
-                  <span style={{ fontSize: '11px', fontWeight: 500, color: 'var(--text-secondary, #526579)' }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 500, color: 'var(--text-secondary, #526579)' }}>
                     {' '}/ {billingCycle === 'annual' ? 'year' : `${plan.durationDays} days`}
                   </span>
                 </div>
-                <p style={{ margin: '0 0 12px', fontSize: '11.5px', color: 'var(--text-secondary, #526579)', lineHeight: 1.45 }}>
+                <p style={{ margin: '0 0 12px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #526579)', lineHeight: 1.45 }}>
                   {plan.description}
                 </p>
                 <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   {features.map((feat) => (
-                    <li key={feat} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '11.5px', color: 'var(--text-primary, #243447)' }}>
+                    <li key={feat} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)' }}>
                       <CheckCircle2 size={13} style={{ color: '#16A34A', flexShrink: 0, marginTop: '2px' }} />
                       <span>{feat}</span>
                     </li>
@@ -398,7 +398,7 @@ export default function WorkspaceSubscriptionsPage() {
                   width: '100%',
                   justifyContent: 'center',
                   minHeight: '38px',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                 }}
               >
@@ -419,7 +419,7 @@ export default function WorkspaceSubscriptionsPage() {
       </div>
 
       {/* Security & Verification Notice */}
-      <div className="card" style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: '11.5px', color: 'var(--text-secondary, #344563)' }}>
+      <div className="card" style={{ padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '10px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #344563)' }}>
         <Lock size={15} style={{ color: '#1769AA', flexShrink: 0 }} />
         <span>
           <strong>Strict Payment Verification Policy:</strong> Initiating checkout records a <em>Pending Payment</em> order. Plan entitlements activate only after independent server-side cryptographic signature or webhook confirmation.
@@ -433,7 +433,7 @@ export default function WorkspaceSubscriptionsPage() {
           onClose={() => setCheckoutState(null)}
           title="Complete Subscription Payment"
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: '12.5px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             <div style={{ padding: '12px', borderRadius: '8px', background: 'var(--surface-recessed, #F8FAFC)', border: '1px solid var(--border-default, #E2E8F0)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
                 <span>Order Reference:</span>
@@ -443,7 +443,7 @@ export default function WorkspaceSubscriptionsPage() {
                 <span>Plan:</span>
                 <strong>{checkoutState.quote?.itemTitle}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px', color: '#1769AA', fontWeight: 800, borderTop: '1px solid #E2E8F0', paddingTop: '8px', marginTop: '6px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fr8x-font-size, 13px)', color: '#1769AA', fontWeight: 800, borderTop: '1px solid #E2E8F0', paddingTop: '8px', marginTop: '6px' }}>
                 <span>Total Payable:</span>
                 <span>{checkoutState.currency} {checkoutState.displayAmount.toLocaleString('en-IN')}</span>
               </div>
@@ -462,7 +462,7 @@ export default function WorkspaceSubscriptionsPage() {
             )}
 
             <form onSubmit={handleSubmitUtr} style={{ display: 'flex', flexDirection: 'column', gap: '8px', borderTop: '1px solid var(--border-default, #E2E8F0)', paddingTop: '12px' }}>
-              <label style={{ fontSize: '11.5px', fontWeight: 600 }}>
+              <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>
                 Bank Transfer / UPI UTR Reference (Pending Admin Verification)
               </label>
               <input

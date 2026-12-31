@@ -87,16 +87,16 @@ function LiveClockPanel() {
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'center', gap: '4px' }}>
           <span
             className="ui-tabular"
-            style={{ fontSize: '42px', fontWeight: 700, color: 'var(--text-primary, #26313A)', fontFamily: 'monospace', letterSpacing: '-0.02em', lineHeight: 1 }}
+            style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #26313A)', fontFamily: 'monospace', letterSpacing: '-0.02em', lineHeight: 1 }}
           >
             {mounted ? `${String(h12).padStart(2, '0')}:${mm}` : '--:--'}
           </span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-            <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--accent-primary, #26313A)', fontFamily: 'monospace' }}>{mounted ? ampm : '--'}</span>
-            <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-secondary, #646E78)', fontFamily: 'monospace' }}>{mounted ? `${ss}s` : '--'}</span>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--accent-primary, #26313A)', fontFamily: 'monospace' }}>{mounted ? ampm : '--'}</span>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-secondary, #646E78)', fontFamily: 'monospace' }}>{mounted ? `${ss}s` : '--'}</span>
           </div>
         </div>
-        <div style={{ fontSize: '11px', color: 'var(--text-secondary, #646E78)', marginTop: '6px' }}>
+        <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #646E78)', marginTop: '6px' }}>
           {mounted && now ? `${days[now.getDay()]} · ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}` : 'Saturday · October 17, 2026'}
         </div>
       </div>
@@ -112,13 +112,13 @@ function LiveClockPanel() {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginBottom: '10px' }}>
           <Calendar size={13} color="var(--accent-primary, #26313A)" />
-          <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-primary, #26313A)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+          <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #26313A)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
             {mounted && now ? `${months[now.getMonth()]} ${now.getFullYear()}` : 'October 2026'}
           </span>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '2px', textAlign: 'center' }}>
           {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
-            <div key={i} style={{ fontSize: '9px', fontWeight: 700, color: 'var(--text-secondary, #646E78)', padding: '2px 0' }}>
+            <div key={i} style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-secondary, #646E78)', padding: '2px 0' }}>
               {d}
             </div>
           ))}
@@ -128,7 +128,7 @@ function LiveClockPanel() {
             <div
               key={i}
               style={{
-                fontSize: '10px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: d === todayNum ? 700 : 500,
                 color: d === todayNum ? '#F8FAFC' : d ? 'var(--text-primary, #26313A)' : 'transparent',
                 background: d === todayNum ? 'var(--accent-primary, #26313A)' : 'transparent',
@@ -794,7 +794,7 @@ export default function LoginPage() {
                     ? '1px solid rgba(195, 154, 72, 0.45)'
                     : '1px solid rgba(23, 105, 170, 0.30)',
                 color: sessionNoticeTone === 'warning' ? '#78350F' : '#172B4D',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 marginBottom: '14px',
                 display: 'flex',
                 alignItems: 'flex-start',
@@ -823,7 +823,7 @@ export default function LoginPage() {
                 background: '#FEF2F2',
                 border: '1px solid rgba(185, 28, 28, 0.28)',
                 color: '#B91C1C',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 marginBottom: '16px',
                 display: 'flex',
                 alignItems: 'flex-start',
@@ -851,7 +851,7 @@ export default function LoginPage() {
                 background: 'var(--accent-info-pale, #EAF0F4)',
                 border: '1px solid rgba(127, 166, 194, 0.38)',
                 color: 'var(--text-primary, #26313A)',
-                fontSize: '12px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 marginBottom: '16px',
                 display: 'flex',
                 flexWrap: 'wrap',
@@ -871,7 +871,7 @@ export default function LoginPage() {
                   color: 'var(--accent-primary, #26313A)',
                   textDecoration: 'underline',
                   whiteSpace: 'nowrap',
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                 }}
               >
                 Resend Verification Link →
@@ -882,7 +882,7 @@ export default function LoginPage() {
           <form onSubmit={handleLogin}>
             {/* User ID / Email */}
             <div className="field" style={{ marginBottom: '14px' }}>
-              <label htmlFor="login-identifier" style={{ fontSize: '11px', fontWeight: 600, color: '#243B53', display: 'block', marginBottom: '5px' }}>
+              <label htmlFor="login-identifier" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: '#243B53', display: 'block', marginBottom: '5px' }}>
                 User ID or Corporate Email
               </label>
               <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
@@ -1014,7 +1014,7 @@ export default function LoginPage() {
                   aria-live="polite"
                   style={{
                     marginTop: '6px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: 600,
                     color: '#B45309',
                     display: 'flex',
@@ -1030,7 +1030,7 @@ export default function LoginPage() {
 
             {/* Remember Me + Verified Gateway Connectivity */}
             <div className="login-remember-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '18px' }}>
-              <label htmlFor="remember-device" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: '11px', fontWeight: 500, color: '#243B53', cursor: 'pointer', margin: 0, userSelect: 'none' }}>
+              <label htmlFor="remember-device" style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 500, color: '#243B53', cursor: 'pointer', margin: 0, userSelect: 'none' }}>
                 <input
                   id="remember-device"
                   type="checkbox"
@@ -1048,7 +1048,7 @@ export default function LoginPage() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '5px',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 600,
                   color:
                     gatewayStatus === 'online'
@@ -1129,7 +1129,7 @@ export default function LoginPage() {
               )}
             </button>
 
-            <div className="login-terms-notice" style={{ marginTop: '14px', textAlign: 'center', fontSize: '11px', color: '#526579', lineHeight: 1.5 }}>
+            <div className="login-terms-notice" style={{ marginTop: '14px', textAlign: 'center', fontSize: 'var(--fr8x-font-size, 13px)', color: '#526579', lineHeight: 1.5 }}>
               By signing in, you confirm compliance with the{' '}
               <Link href="/terms" target="_blank" style={{ color: '#1769AA', fontWeight: 600, textDecoration: 'underline' }}>
                 Master Terms of Service
@@ -1151,7 +1151,7 @@ export default function LoginPage() {
             background: 'transparent',
             borderTop: '1px solid rgba(23, 43, 77, 0.10)',
             textAlign: 'center',
-            fontSize: '11px',
+            fontSize: 'var(--fr8x-font-size, 13px)',
             color: '#344563',
             fontWeight: 500,
           }}
@@ -1164,7 +1164,7 @@ export default function LoginPage() {
           <div
             style={{
               marginTop: '8px',
-              fontSize: '11px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               color: '#526579',
               display: 'flex',
               alignItems: 'center',
@@ -1207,7 +1207,7 @@ export default function LoginPage() {
 
             {resetStep === 'request' ? (
               <form onSubmit={handleRequestResetOtp} style={{ padding: '16px' }} className="space-y-3">
-                <p style={{ fontSize: '12px', color: 'var(--mut)', margin: 0, lineHeight: 1.4 }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: 0, lineHeight: 1.4 }}>
                   Enter your registered corporate email. A secure 6-digit password reset OTP will be dispatched from the server.
                 </p>
 
@@ -1219,7 +1219,7 @@ export default function LoginPage() {
                       background: 'rgba(239, 68, 68, 0.08)',
                       border: '1px solid #f0c8ce',
                       color: 'var(--red)',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                     }}
                   >
                     {resetError}
@@ -1227,7 +1227,7 @@ export default function LoginPage() {
                 )}
 
                 <div className="field">
-                  <label style={{ fontSize: '11px', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
                     Verified Corporate Email
                   </label>
                   <input
@@ -1237,7 +1237,7 @@ export default function LoginPage() {
                     value={resetEmail}
                     onChange={(e) => setResetEmail(e.target.value)}
                     className="input"
-                    style={{ width: '100%', height: '34px', fontSize: '12px' }}
+                    style={{ width: '100%', height: '34px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                   />
                 </div>
 
@@ -1269,7 +1269,7 @@ export default function LoginPage() {
                     background: 'var(--surface-secondary, #F9FAFB)',
                     border: '1px solid var(--border-default, #D9DEE5)',
                     borderRadius: '6px',
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     color: 'var(--accent-primary, #006B68)',
                     display: 'flex',
                     alignItems: 'center',
@@ -1291,7 +1291,7 @@ export default function LoginPage() {
                       background: 'rgba(239, 68, 68, 0.08)',
                       border: '1px solid #f0c8ce',
                       color: 'var(--red)',
-                      fontSize: '11px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                     }}
                   >
                     {resetError}
@@ -1299,7 +1299,7 @@ export default function LoginPage() {
                 )}
 
                 <div className="field">
-                  <label style={{ fontSize: '11px', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
                     6-Digit Verification OTP Code <span className="req">*</span>
                   </label>
                   <input
@@ -1313,7 +1313,7 @@ export default function LoginPage() {
                     style={{
                       width: '100%',
                       height: '36px',
-                      fontSize: '14px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 700,
                       letterSpacing: '3px',
                       textAlign: 'center',
@@ -1323,7 +1323,7 @@ export default function LoginPage() {
                 </div>
 
                 <div className="field">
-                  <label style={{ fontSize: '11px', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
                     New Password <span className="req">*</span>
                   </label>
                   <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
@@ -1334,7 +1334,7 @@ export default function LoginPage() {
                       value={resetNewPassword}
                       onChange={(e) => setResetNewPassword(e.target.value)}
                       className="input"
-                      style={{ width: '100%', height: '34px', fontSize: '12px', paddingRight: '36px' }}
+                      style={{ width: '100%', height: '34px', fontSize: 'var(--fr8x-font-size, 13px)', paddingRight: '36px' }}
                     />
                     <button
                       type="button"
@@ -1364,7 +1364,7 @@ export default function LoginPage() {
                           borderRadius: '2px', transition: 'width 0.3s, background 0.3s',
                         }} />
                       </div>
-                      <span style={{ fontSize: '10px', fontWeight: 700, color: calcPasswordStrength(resetNewPassword).color }}>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: calcPasswordStrength(resetNewPassword).color }}>
                         {calcPasswordStrength(resetNewPassword).label}
                       </span>
                     </div>
@@ -1372,7 +1372,7 @@ export default function LoginPage() {
                 </div>
 
                 <div className="field">
-                  <label style={{ fontSize: '11px', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
+                  <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, display: 'block', marginBottom: '4px' }}>
                     Confirm New Password <span className="req">*</span>
                   </label>
                   <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
@@ -1383,7 +1383,7 @@ export default function LoginPage() {
                       value={resetConfirmPassword}
                       onChange={(e) => setResetConfirmPassword(e.target.value)}
                       className="input"
-                      style={{ width: '100%', height: '34px', fontSize: '12px', paddingRight: '36px' }}
+                      style={{ width: '100%', height: '34px', fontSize: 'var(--fr8x-font-size, 13px)', paddingRight: '36px' }}
                     />
                     <button
                       type="button"
@@ -1412,7 +1412,7 @@ export default function LoginPage() {
                         setResetStep('request');
                         setResetError('');
                       }}
-                      style={{ background: 'none', border: 'none', color: 'var(--brand)', fontSize: '11px', cursor: 'pointer', padding: 0 }}
+                      style={{ background: 'none', border: 'none', color: 'var(--brand)', fontSize: 'var(--fr8x-font-size, 13px)', cursor: 'pointer', padding: 0 }}
                     >
                       Change Email
                     </button>
@@ -1421,7 +1421,7 @@ export default function LoginPage() {
                       onClick={handleResendResetOtp}
                       disabled={resetResendCooldown > 0 || isResetSubmitting}
                       className="btn secondary sm"
-                      style={{ fontSize: '11px', padding: '3px 8px', height: '26px' }}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '3px 8px', height: '26px' }}
                     >
                       {resetResendCooldown > 0 ? `Resend in ${resetResendCooldown}s` : 'Resend Code'}
                     </button>
@@ -1483,11 +1483,11 @@ export default function LoginPage() {
 
             <form onSubmit={handleVerifyFirstLogin} style={{ padding: '20px' }}>
               <div style={{ marginBottom: '16px' }}>
-                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   To secure your enterprise workspace account, a 6-digit verification code has been dispatched to{' '}
                   <strong style={{ color: 'var(--text-primary)' }}>{firstLoginMaskedEmail}</strong>.
                 </p>
-                <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '4px' }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-muted)', marginTop: '4px' }}>
                   Please enter the code below to complete first-time account authorization.
                 </p>
               </div>
@@ -1499,7 +1499,7 @@ export default function LoginPage() {
                     borderRadius: '6px',
                     backgroundColor: 'rgba(239, 68, 68, 0.1)',
                     color: '#ef4444',
-                    fontSize: '12px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     marginBottom: '14px',
                     display: 'flex',
                     alignItems: 'center',
@@ -1512,7 +1512,7 @@ export default function LoginPage() {
               )}
 
               <div style={{ marginBottom: '20px' }}>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, marginBottom: '6px' }}>
                   6-Digit Verification Code
                 </label>
                 <input
@@ -1528,7 +1528,7 @@ export default function LoginPage() {
                     border: '1px solid var(--border)',
                     backgroundColor: 'var(--bg-secondary)',
                     color: 'var(--text-primary)',
-                    fontSize: '18px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     letterSpacing: '4px',
                     textAlign: 'center',
                     fontWeight: 600,
@@ -1543,7 +1543,7 @@ export default function LoginPage() {
                   onClick={handleResendFirstLoginOtp}
                   disabled={firstLoginCooldown > 0 || firstLoginLoading}
                   className="btn secondary sm"
-                  style={{ fontSize: '11px', padding: '4px 10px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 10px' }}
                 >
                   {firstLoginCooldown > 0 ? `Resend in ${firstLoginCooldown}s` : 'Resend Code'}
                 </button>

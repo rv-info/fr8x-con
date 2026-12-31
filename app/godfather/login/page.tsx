@@ -529,7 +529,7 @@ export default function DedicatedGodfatherLoginPage() {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                <span style={{ fontSize: '12px', fontWeight: '600' }}>
+                <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: '600' }}>
                   Active session: Authenticated as {activeSession.displayName || activeSession.email}
                 </span>
               </div>
@@ -540,7 +540,7 @@ export default function DedicatedGodfatherLoginPage() {
                     window.location.href = targetNextUrl || '/godfather';
                   }}
                   className="gfl-clean-btn gfl-clean-btn-primary"
-                  style={{ height: '32px', fontSize: '12px', padding: '0 12px', width: 'auto' }}
+                  style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 12px', width: 'auto' }}
                 >
                   <span>Continue to Console</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -553,7 +553,7 @@ export default function DedicatedGodfatherLoginPage() {
                     setActiveSession(null);
                   }}
                   className="gfl-clean-btn gfl-clean-btn-outline"
-                  style={{ height: '32px', fontSize: '12px', padding: '0 12px', width: 'auto' }}
+                  style={{ height: '32px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 12px', width: 'auto' }}
                 >
                   Sign Out
                 </button>
@@ -761,7 +761,7 @@ export default function DedicatedGodfatherLoginPage() {
                 </div>
                 <h2
                   style={{
-                    fontSize: '16px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: '700',
                     color: 'var(--text-primary, #1F2937)',
                     margin: '0 0 4px 0',
@@ -769,7 +769,7 @@ export default function DedicatedGodfatherLoginPage() {
                 >
                   Enter the verification code
                 </h2>
-                <p style={{ fontSize: '13px', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
+                <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', margin: 0 }}>
                   A verification code has been dispatched to your registered address.
                 </p>
               </div>
@@ -793,7 +793,7 @@ export default function DedicatedGodfatherLoginPage() {
                     style={{
                       letterSpacing: '4px',
                       fontFamily: 'monospace',
-                      fontSize: '18px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       textAlign: 'center',
                     }}
                   />
@@ -815,7 +815,7 @@ export default function DedicatedGodfatherLoginPage() {
               >
                 <span
                   style={{
-                    fontSize: '13px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     fontWeight: '700',
                     fontFamily: 'monospace',
                     color: firstLoginCountdown > 0 ? '#0284c7' : '#dc2626',
@@ -825,7 +825,7 @@ export default function DedicatedGodfatherLoginPage() {
                   {String(firstLoginCountdown % 60).padStart(2, '0')}
                 </span>
                 {firstLoginCountdown <= 0 && (
-                  <span style={{ fontSize: '12px', fontWeight: '600', color: '#dc2626' }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: '600', color: '#dc2626' }}>
                     Code expired.
                   </span>
                 )}
@@ -1239,7 +1239,7 @@ export default function DedicatedGodfatherLoginPage() {
           display: flex;
           align-items: center;
           gap: 10px;
-          font-size: 11px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
           letter-spacing: 0.04em;
           color: #1e293b;
@@ -1253,7 +1253,7 @@ export default function DedicatedGodfatherLoginPage() {
           background: #eef6ff;
           border: 1px solid #bfdbfe;
           color: #1769aa;
-          font-size: 11px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
         }
         .gfl-status-indicator {
@@ -1273,7 +1273,7 @@ export default function DedicatedGodfatherLoginPage() {
           display: flex;
           align-items: center;
           gap: 14px;
-          font-size: 11px;
+          font-size: var(--fr8x-font-size, 13px);
           color: #475569;
         }
         .gfl-clock-live {
@@ -1285,7 +1285,7 @@ export default function DedicatedGodfatherLoginPage() {
           display: flex;
           align-items: center;
           gap: 10px;
-          font-size: 11px;
+          font-size: var(--fr8x-font-size, 13px);
           color: #475569;
         }
         .gfl-runtime-health i {
@@ -1337,14 +1337,14 @@ export default function DedicatedGodfatherLoginPage() {
         }
         .gfl-clean-title {
           margin: 0;
-          font-size: 20px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 800;
           letter-spacing: 0.06em;
           color: #0f172a;
         }
         .gfl-clean-subtitle {
           margin: 4px 0 0;
-          font-size: 11px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
           letter-spacing: 0.08em;
           color: #526579;
@@ -1356,7 +1356,7 @@ export default function DedicatedGodfatherLoginPage() {
           background: #fef2f2;
           border: 1px solid #fecaca;
           color: #991b1b;
-          font-size: 12px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 500;
           display: flex;
           align-items: flex-start;
@@ -1381,7 +1381,7 @@ export default function DedicatedGodfatherLoginPage() {
           gap: 8px;
         }
         .gfl-clean-label {
-          font-size: 11.5px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 600;
           color: #243b53;
         }
@@ -1389,7 +1389,7 @@ export default function DedicatedGodfatherLoginPage() {
           background: none;
           border: none;
           padding: 0;
-          font-size: 11.5px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 600;
           color: #1769aa;
           text-decoration: underline;
@@ -1454,7 +1454,7 @@ export default function DedicatedGodfatherLoginPage() {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          font-size: 12px;
+          font-size: var(--fr8x-font-size, 13px);
           color: #344563;
           cursor: pointer;
         }
@@ -1468,7 +1468,7 @@ export default function DedicatedGodfatherLoginPage() {
           width: 100%;
           height: 44px;
           border-radius: 10px;
-          font-size: 13px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
           display: inline-flex;
           align-items: center;
@@ -1506,7 +1506,7 @@ export default function DedicatedGodfatherLoginPage() {
           align-items: center;
           gap: 10px;
           color: #64748b;
-          font-size: 11px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.04em;
@@ -1531,7 +1531,7 @@ export default function DedicatedGodfatherLoginPage() {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          font-size: 12px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 600;
           color: #1769aa;
           cursor: pointer;
@@ -1539,7 +1539,7 @@ export default function DedicatedGodfatherLoginPage() {
         .gfl-clean-page-footer {
           padding: 14px 24px;
           text-align: center;
-          font-size: 11px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 600;
           letter-spacing: 0.06em;
           color: #64748b;
@@ -1581,13 +1581,13 @@ export default function DedicatedGodfatherLoginPage() {
         }
         .gfl-modal-title {
           margin: 0;
-          font-size: 15px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
           color: #0f172a;
         }
         .gfl-modal-sub {
           margin: 3px 0 0;
-          font-size: 11.5px;
+          font-size: var(--fr8x-font-size, 13px);
           color: #64748b;
         }
         .gfl-modal-close {
@@ -1618,7 +1618,7 @@ export default function DedicatedGodfatherLoginPage() {
           padding: 10px 12px;
           border-radius: 10px;
           border: 1px solid #cbd5e1;
-          font-size: 12.5px;
+          font-size: var(--fr8x-font-size, 13px);
           box-sizing: border-box;
         }
         .gfl-clean-success-pane {
@@ -1631,13 +1631,13 @@ export default function DedicatedGodfatherLoginPage() {
         }
         .gfl-clean-success-title {
           margin: 0;
-          font-size: 18px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 800;
           color: #0f172a;
         }
         .gfl-clean-success-sub {
           margin: 6px 0 16px;
-          font-size: 12.5px;
+          font-size: var(--fr8x-font-size, 13px);
           color: #475569;
         }
         .gfl-clean-progress-bar {
@@ -1660,13 +1660,13 @@ export default function DedicatedGodfatherLoginPage() {
         }
         .gfl-recovery-title {
           margin: 0;
-          font-size: 14px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
           color: #0f172a;
         }
         .gfl-recovery-desc {
           margin: 0;
-          font-size: 12px;
+          font-size: var(--fr8x-font-size, 13px);
           line-height: 1.45;
           color: #475569;
         }
@@ -1679,7 +1679,7 @@ export default function DedicatedGodfatherLoginPage() {
           background: #eff6ff;
           border: 1px solid #bfdbfe;
           color: #1e40af;
-          font-size: 12px;
+          font-size: var(--fr8x-font-size, 13px);
           line-height: 1.45;
         }
         .gfl-clean-info-banner svg {
@@ -1701,7 +1701,7 @@ export default function DedicatedGodfatherLoginPage() {
           background: transparent;
           border: none;
           padding: 4px 0;
-          font-size: 12px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 600;
           color: #1d4ed8;
           cursor: pointer;
@@ -1814,13 +1814,13 @@ export default function DedicatedGodfatherLoginPage() {
         }
         .gfl-brand-lockup div { display: grid; gap: 2px; }
         .gfl-brand-lockup strong {
-          font-size: 14px;
+          font-size: var(--fr8x-font-size, 13px);
           line-height: 1;
           letter-spacing: 0.14em;
         }
         .gfl-brand-lockup span {
           color: #9db6ce;
-          font-size: 9px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
           letter-spacing: 0.16em;
         }
@@ -1833,7 +1833,7 @@ export default function DedicatedGodfatherLoginPage() {
           align-items: center;
           gap: 9px;
           color: #b8cbe0;
-          font-size: 10px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
           letter-spacing: 0.16em;
         }
@@ -1856,7 +1856,7 @@ export default function DedicatedGodfatherLoginPage() {
           max-width: 440px;
           margin: 0;
           color: #c0d0df;
-          font-size: 15px;
+          font-size: var(--fr8x-font-size, 13px);
           line-height: 1.7;
         }
         .gfl-brand-capabilities {
@@ -1878,7 +1878,7 @@ export default function DedicatedGodfatherLoginPage() {
         }
         .gfl-brand-capabilities strong {
           color: #e6eef6;
-          font-size: 12px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 550;
           letter-spacing: 0.01em;
         }
@@ -1887,7 +1887,7 @@ export default function DedicatedGodfatherLoginPage() {
           align-items: center;
           gap: 9px;
           color: #9db2c8;
-          font-size: 9px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
           letter-spacing: 0.11em;
         }
@@ -1920,7 +1920,7 @@ export default function DedicatedGodfatherLoginPage() {
         .gfl-auth-eyebrow {
           margin: 0 0 10px;
           color: #53718e;
-          font-size: 10px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 700;
           letter-spacing: 0.14em;
         }
@@ -1934,7 +1934,7 @@ export default function DedicatedGodfatherLoginPage() {
         .gfl-clean-subtitle {
           margin-top: 8px;
           color: #64788d;
-          font-size: 13px;
+          font-size: var(--fr8x-font-size, 13px);
           font-weight: 400;
           letter-spacing: 0;
           line-height: 1.55;
@@ -1945,8 +1945,8 @@ export default function DedicatedGodfatherLoginPage() {
           padding: 24px 0 0;
         }
         .gfl-clean-field { gap: 7px; }
-        .gfl-clean-label { color: #263d54; font-size: 12px; font-weight: 650; }
-        .gfl-clean-text-link { color: #1769aa; font-size: 12px; }
+        .gfl-clean-label { color: #263d54; font-size: var(--fr8x-font-size, 13px); font-weight: 650; }
+        .gfl-clean-text-link { color: #1769aa; font-size: var(--fr8x-font-size, 13px); }
         .gfl-clean-input-box { min-height: 48px; }
         .gfl-clean-input {
           height: 48px !important;
@@ -1965,7 +1965,7 @@ export default function DedicatedGodfatherLoginPage() {
         .gfl-clean-btn {
           min-height: 48px;
           border-radius: 9px;
-          font-size: 13px;
+          font-size: var(--fr8x-font-size, 13px);
           transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
         }
         .gfl-clean-btn:active { transform: translateY(1px); }
@@ -1985,9 +1985,9 @@ export default function DedicatedGodfatherLoginPage() {
           border-color: #9fb4c7;
           background: #f7f9fb;
         }
-        .gfl-clean-divider { margin: 1px 0; color: #8797a7; font-size: 10px; letter-spacing: 0.08em; }
+        .gfl-clean-divider { margin: 1px 0; color: #8797a7; font-size: var(--fr8x-font-size, 13px); letter-spacing: 0.08em; }
         .gfl-clean-divider::before, .gfl-clean-divider::after { background: #e4e9ee; }
-        .gfl-clean-checkbox-label { color: #53677b; font-size: 12px; }
+        .gfl-clean-checkbox-label { color: #53677b; font-size: var(--fr8x-font-size, 13px); }
         .gfl-clean-checkbox { width: 15px; height: 15px; accent-color: #1769aa; }
         .gfl-clean-card-footer {
           justify-content: flex-start;
@@ -1996,12 +1996,12 @@ export default function DedicatedGodfatherLoginPage() {
           border-top: 1px solid #e6ebf0;
           background: transparent;
         }
-        .gfl-clean-footer-action { color: #526b82; font-size: 11px; }
+        .gfl-clean-footer-action { color: #526b82; font-size: var(--fr8x-font-size, 13px); }
         .gfl-clean-footer-action:hover { color: #1769aa; }
         .gfl-clean-success-pane { padding: 32px 0 12px; }
         .gfl-clean-success-title { color: #10243b; }
         .gfl-clean-success-sub { color: #64788d; }
-        .gfl-recovery-title { color: #10243b; font-size: 15px; }
+        .gfl-recovery-title { color: #10243b; font-size: var(--fr8x-font-size, 13px); }
         .gfl-recovery-desc { color: #61768b; }
         .gfl-clean-info-banner { border-color: #d4e4f1; background: #f3f8fc; color: #315b7c; }
         .gfl-clean-input:focus-visible, .gfl-clean-btn:focus-visible, .gfl-clean-text-link:focus-visible,
@@ -2012,8 +2012,8 @@ export default function DedicatedGodfatherLoginPage() {
         @media (max-width: 920px) and (min-width: 761px) {
           .gfl-clean-wrapper { grid-template-columns: minmax(0, 0.78fr) minmax(390px, 1fr); }
           .gfl-brand-panel { padding: 30px; }
-          .gfl-brand-message h2 { font-size: 38px; }
-          .gfl-brand-message > p { font-size: 13px; }
+          .gfl-brand-message h2 { font-size: var(--fr8x-font-size, 13px); }
+          .gfl-brand-message > p { font-size: var(--fr8x-font-size, 13px); }
           .gfl-brand-capabilities { margin-top: 28px; }
         }
         @media (max-width: 760px) {
@@ -2038,13 +2038,13 @@ export default function DedicatedGodfatherLoginPage() {
           }
           .gfl-brand-lockup { gap: 9px; }
           .gfl-brand-lockup img { width: 29px; height: 29px; }
-          .gfl-brand-lockup strong { font-size: 12px; }
-          .gfl-brand-lockup span { font-size: 8px; }
+          .gfl-brand-lockup strong { font-size: var(--fr8x-font-size, 13px); }
+          .gfl-brand-lockup span { font-size: var(--fr8x-font-size, 13px); }
           .gfl-brand-message { margin: 22px 0 0; }
-          .gfl-brand-eyebrow { font-size: 9px; }
-          .gfl-brand-message h2 { margin: 11px 0 7px; font-size: 25px; line-height: 1.08; }
+          .gfl-brand-eyebrow { font-size: var(--fr8x-font-size, 13px); }
+          .gfl-brand-message h2 { margin: 11px 0 7px; font-size: var(--fr8x-font-size, 13px); line-height: 1.08; }
           .gfl-brand-message h2 br { display: none; }
-          .gfl-brand-message > p { max-width: 520px; font-size: 12px; line-height: 1.5; }
+          .gfl-brand-message > p { max-width: 520px; font-size: var(--fr8x-font-size, 13px); line-height: 1.5; }
           .gfl-brand-capabilities, .gfl-brand-footnote { display: none; }
           .gfl-auth-panel {
             min-height: 0;
@@ -2056,7 +2056,7 @@ export default function DedicatedGodfatherLoginPage() {
             box-shadow: none;
           }
           .gfl-clean-card { max-width: 480px; margin: 0 auto; }
-          .gfl-clean-title { font-size: 25px; }
+          .gfl-clean-title { font-size: var(--fr8x-font-size, 13px); }
           .gfl-clean-form { gap: 15px; padding-top: 20px; }
           .gfl-clean-input { height: 48px !important; font-size: 16px !important; }
           .gfl-clean-alert { margin-top: 16px; }
@@ -2065,7 +2065,7 @@ export default function DedicatedGodfatherLoginPage() {
         @media (max-width: 380px) {
           .gfl-brand-panel { padding-right: 17px; padding-left: 17px; }
           .gfl-auth-panel { padding-right: 17px; padding-left: 17px; }
-          .gfl-brand-message h2 { font-size: 23px; }
+          .gfl-brand-message h2 { font-size: var(--fr8x-font-size, 13px); }
         }
         @media (max-height: 680px) and (min-width: 761px) {
           .gfl-clean-wrapper { padding: 10px; gap: 10px; }

@@ -134,11 +134,11 @@ export function GodfatherSidebar({
             </div>
             {!collapsed && (
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <span>GODFATHER</span>
                   <span
                     style={{
-                      fontSize: '9px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       fontWeight: 800,
                       fontFamily: 'Consolas, monospace',
                       background: '#fef9c3',
@@ -151,7 +151,7 @@ export function GodfatherSidebar({
                     SOVEREIGN
                   </span>
                 </div>
-                <div style={{ fontSize: '9.5px', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--accent-primary, #006B68)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   FR8X SUPER ADMIN
                 </div>
               </div>
@@ -198,7 +198,7 @@ export function GodfatherSidebar({
         >
           <span
             style={{
-              fontSize: '10px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               fontWeight: 800,
               fontFamily: 'Consolas, monospace',
               color: environment.toLowerCase() === 'production' ? '#15803d' : '#475569',
@@ -247,7 +247,7 @@ export function GodfatherSidebar({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '4px 8px',
-                  fontSize: '10px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 800,
                   textTransform: 'uppercase',
                   letterSpacing: '0.05em',
@@ -326,17 +326,17 @@ export function GodfatherSidebar({
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  fontSize: '11px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   flexShrink: 0,
                 }}
               >
                 {operator.displayName.charAt(0)}
               </div>
               <div style={{ minWidth: 0, overflow: 'hidden' }}>
-                <div style={{ fontSize: '11.5px', fontWeight: 800, color: 'var(--text-primary, #1F2937)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--text-primary, #1F2937)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {operator.displayName}
                 </div>
-                <div style={{ fontSize: '9.5px', color: 'var(--accent-primary, #006B68)', fontFamily: 'Consolas, monospace', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)', fontFamily: 'Consolas, monospace', fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {operator.roleTitle}
                 </div>
               </div>
@@ -359,10 +359,10 @@ export function GodfatherSidebar({
                 zIndex: 50,
                 maxHeight: '220px',
                 overflowY: 'auto',
-                fontSize: '11px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
               }}
             >
-              <div style={{ padding: '4px 6px', fontSize: '9.5px', fontFamily: 'Consolas, monospace', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>
+              <div style={{ padding: '4px 6px', fontSize: 'var(--fr8x-font-size, 13px)', fontFamily: 'Consolas, monospace', fontWeight: 800, color: 'var(--text-secondary, #64748B)', textTransform: 'uppercase' }}>
                 Switch Authorized Persona
               </div>
               {operatorsList.map((op) => (
@@ -378,7 +378,7 @@ export function GodfatherSidebar({
                     textAlign: 'left',
                     padding: '6px 8px',
                     borderRadius: '5px',
-                    fontSize: '11px',
+                    fontSize: 'var(--fr8x-font-size, 13px)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -391,7 +391,7 @@ export function GodfatherSidebar({
                 >
                   <div style={{ overflow: 'hidden' }}>
                     <div style={{ textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>{op.displayName}</div>
-                    <div style={{ fontSize: '9.5px', color: 'var(--text-secondary, #64748B)', fontFamily: 'Consolas, monospace' }}>{op.roleTitle}</div>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', fontFamily: 'Consolas, monospace' }}>{op.roleTitle}</div>
                   </div>
                   {op.uid === operator.uid && (
                     <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#0284c7', flexShrink: 0 }} />

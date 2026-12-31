@@ -652,7 +652,7 @@ export default function CreateReverseAuctionPage() {
         maxWidth="820px"
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <p style={{ fontSize: '13px', color: 'var(--mut)', margin: 0 }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: 0 }}>
             To publish your reverse auction and notify verified forwarders, please select a listing plan. Payment is required at posting.
           </p>
           <div className="plans-grid">
@@ -669,18 +669,18 @@ export default function CreateReverseAuctionPage() {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                  <b style={{ fontSize: '14px', color: 'var(--ink)' }}>{plan.label}</b>
+                  <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{plan.label}</b>
                   {selectedPlan === plan.id && <span className="badge green">✓ Selected</span>}
                 </div>
-                <div style={{ fontSize: '26px', fontWeight: 900, color: 'var(--brand)', marginBottom: '2px' }}>₹{plan.price.toLocaleString()}</div>
-                <div style={{ fontSize: '11px', color: 'var(--mut)', marginBottom: '12px' }}>for {plan.duration}</div>
-                <ul style={{ margin: 0, padding: '0 0 0 14px', fontSize: '11.5px', color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 900, color: 'var(--brand)', marginBottom: '2px' }}>₹{plan.price.toLocaleString()}</div>
+                <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginBottom: '12px' }}>for {plan.duration}</div>
+                <ul style={{ margin: 0, padding: '0 0 0 14px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', lineHeight: 1.6 }}>
                   {plan.features.map((f, i) => <li key={i}>{f}</li>)}
                 </ul>
               </div>
             ))}
           </div>
-          <div style={{ background: 'rgba(21, 128, 61, 0.08)', border: '1px solid rgba(21, 128, 61, 0.3)', borderRadius: '8px', padding: '12px 16px', fontSize: '12px' }}>
+          <div style={{ background: 'rgba(21, 128, 61, 0.08)', border: '1px solid rgba(21, 128, 61, 0.3)', borderRadius: '8px', padding: '12px 16px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
             <b style={{ color: 'var(--glass-accent-green, #15803D)' }}>💳 Secure Payment via Razorpay / UPI / Net Banking</b>
             <p style={{ margin: '4px 0 0', color: 'var(--text-secondary, #64748B)' }}>Your listing goes live immediately after payment confirmation. All assigned bidders are notified instantly.</p>
           </div>
@@ -688,7 +688,7 @@ export default function CreateReverseAuctionPage() {
             <button className="btn secondary" onClick={() => setShowPaymentModal(false)}>Cancel</button>
             <button
               className="btn primary"
-              style={{ minWidth: '220px', fontWeight: 700, fontSize: '13.5px' }}
+              style={{ minWidth: '220px', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)' }}
               onClick={() => {
                 const config = getStoredPlatformConfig();
                 const isFree = isFeatureFreeForUser(config, 'REVERSE_AUCTION', user.uid);
@@ -1040,7 +1040,7 @@ export default function CreateReverseAuctionPage() {
             {/* Dynamic Container Rows Table */}
             <div style={{ marginTop: '14px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <b style={{ fontSize: '12px', color: 'var(--ink)' }}>Dynamic Container & Equipment Specification</b>
+                <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>Dynamic Container & Equipment Specification</b>
                 <button type="button" className="btn secondary sm" onClick={addContainerRow}>
                   <Plus size={13} /> Add Container Row
                 </button>
@@ -1163,16 +1163,16 @@ export default function CreateReverseAuctionPage() {
                   <div key={row.id} className="auctions-create-card">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '8px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: 800, background: 'var(--surface-elevated, #F8FAFC)', color: 'var(--accent-primary, #006B68)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', padding: '2px 6px' }}>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, background: 'var(--surface-elevated, #F8FAFC)', color: 'var(--accent-primary, #006B68)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '4px', padding: '2px 6px' }}>
                           #{idx + 1}
                         </span>
-                        <b style={{ fontSize: '12px', color: 'var(--ink)' }}>{row.equipmentType.split(' (')[0]}</b>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{row.equipmentType.split(' (')[0]}</b>
                       </div>
                       {containers.length > 1 && (
                         <button
                           type="button"
                           className="btn danger sm"
-                          style={{ padding: '3px 8px', fontSize: '11px' }}
+                          style={{ padding: '3px 8px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                           onClick={() => removeContainerRow(row.id)}
                         >
                           <Trash2 size={12} /> Remove
@@ -1279,7 +1279,7 @@ export default function CreateReverseAuctionPage() {
                 <button
                   type="button"
                   className="btn secondary"
-                  style={{ width: '100%', padding: '10px', fontWeight: 700, fontSize: '12px', justifyContent: 'center' }}
+                  style={{ width: '100%', padding: '10px', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', justifyContent: 'center' }}
                   onClick={addContainerRow}
                 >
                   <Plus size={14} /> Add Another Container Row
@@ -1377,13 +1377,13 @@ export default function CreateReverseAuctionPage() {
                     <div className="subbox" style={{ marginTop: '12px', background: 'var(--surface-secondary, #F9FAFB)', border: '1px solid var(--border-default, #D9DEE5)', borderRadius: '8px', padding: '12px 14px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                         <ShieldCheck size={14} color="#0284c7" />
-                        <b style={{ fontSize: '11.5px', color: 'var(--accent-primary, #006B68)' }}>FOB Operational Freight Forwarder Scope of Work</b>
+                        <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>FOB Operational Freight Forwarder Scope of Work</b>
                       </div>
-                      <p style={{ fontSize: '11px', color: '#0c4a6e', margin: '0 0 8px' }}>
+                      <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#0c4a6e', margin: '0 0 8px' }}>
                         Explicit forwarder responsibilities required at origin port before ocean vessel departure:
                       </p>
                       <div className="grid g2" style={{ gap: '6px' }}>
-                        <label className="check" style={{ fontSize: '11px', margin: 0 }}>
+                        <label className="check" style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: 0 }}>
                           <input
                             type="checkbox"
                             checked={fobOriginHaulage}
@@ -1391,7 +1391,7 @@ export default function CreateReverseAuctionPage() {
                           />
                           Origin Haulage & Drayage
                         </label>
-                        <label className="check" style={{ fontSize: '11px', margin: 0 }}>
+                        <label className="check" style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: 0 }}>
                           <input
                             type="checkbox"
                             checked={fobExportCHA}
@@ -1399,7 +1399,7 @@ export default function CreateReverseAuctionPage() {
                           />
                           Export Customs Clearance (CHA)
                         </label>
-                        <label className="check" style={{ fontSize: '11px', margin: 0 }}>
+                        <label className="check" style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: 0 }}>
                           <input
                             type="checkbox"
                             checked={fobBlIssuance}
@@ -1407,7 +1407,7 @@ export default function CreateReverseAuctionPage() {
                           />
                           Bill of Lading / Sea Waybill
                         </label>
-                        <label className="check" style={{ fontSize: '11px', margin: 0 }}>
+                        <label className="check" style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: 0 }}>
                           <input
                             type="checkbox"
                             checked={fobTerminalHandling}
@@ -1415,7 +1415,7 @@ export default function CreateReverseAuctionPage() {
                           />
                           Terminal Handling & Gate-in (OTHC)
                         </label>
-                        <label className="check" style={{ fontSize: '11px', margin: 0 }}>
+                        <label className="check" style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: 0 }}>
                           <input
                             type="checkbox"
                             checked={fobVgmSubmission}
@@ -1423,7 +1423,7 @@ export default function CreateReverseAuctionPage() {
                           />
                           VGM Electronic Filing
                         </label>
-                        <label className="check" style={{ fontSize: '11px', margin: 0 }}>
+                        <label className="check" style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: 0 }}>
                           <input
                             type="checkbox"
                             checked={fobCfsCarting}
@@ -1557,7 +1557,7 @@ export default function CreateReverseAuctionPage() {
                     type="button"
                     className="btn secondary sm"
                     onClick={() => setShowAddCarrierModal(true)}
-                    style={{ fontSize: '10.5px', padding: '2px 8px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '2px 8px', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                     title="Add carrier not found in Masters"
                   >
                     <Plus size={12} /> Add Carrier
@@ -1568,7 +1568,7 @@ export default function CreateReverseAuctionPage() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <label>Preferred Shipping Line</label>
                       {customCarriers.some((c) => c.name === preferredShippingLine) && (
-                        <span style={{ fontSize: '9.5px', color: '#800000', background: '#fee2e2', border: '1px solid #800000', padding: '1px 5px', borderRadius: '3px', fontWeight: 700 }}>
+                        <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#800000', background: '#fee2e2', border: '1px solid #800000', padding: '1px 5px', borderRadius: '3px', fontWeight: 700 }}>
                           Maroon: Pending Godfather Approval
                         </span>
                       )}
@@ -1649,7 +1649,7 @@ export default function CreateReverseAuctionPage() {
                   </div>
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                      <label style={{ fontSize: '11px', fontWeight: 600 }}>Special Free Time Entries</label>
+                      <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600 }}>Special Free Time Entries</label>
                       <button type="button" className="btn secondary sm" onClick={() => setSpecialFreeTime((prev) => [...prev, { label: '', days: '' }])}>
                         <Plus size={11} /> Add Row
                       </button>
@@ -1666,7 +1666,7 @@ export default function CreateReverseAuctionPage() {
                       </div>
                     ))}
                     {specialFreeTime.length === 0 && (
-                      <p style={{ fontSize: '11px', color: 'var(--mut)', textAlign: 'center', padding: '12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px' }}>
+                      <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textAlign: 'center', padding: '12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px' }}>
                         No special free time entries. Click + Add Row.
                       </p>
                     )}
@@ -1696,10 +1696,10 @@ export default function CreateReverseAuctionPage() {
                   {/* Saved Bidder Groups */}
                   {savedBidderGroups.length > 0 && (
                     <div style={{ marginBottom: '8px' }}>
-                      <label style={{ fontSize: '10.5px', fontWeight: 600, color: 'var(--mut)', display: 'block', marginBottom: '2px' }}>Load Saved Bidder Group:</label>
+                      <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--mut)', display: 'block', marginBottom: '2px' }}>Load Saved Bidder Group:</label>
                       <select
                         className="input"
-                        style={{ height: '28px', fontSize: '11px', padding: '0 6px' }}
+                        style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 6px' }}
                         onChange={(e) => {
                           const grp = savedBidderGroups.find(g => g.id === e.target.value);
                           if (grp) {
@@ -1727,7 +1727,7 @@ export default function CreateReverseAuctionPage() {
                     <Search size={12} style={{ position: 'absolute', left: '8px', top: '50%', transform: 'translateY(-50%)', color: 'var(--mut)', pointerEvents: 'none', zIndex: 2 }} />
                     <input
                       className="input search-input-field has-leading-icon"
-                      style={{ height: '28px', fontSize: '11px', paddingLeft: '28px', paddingRight: '8px', width: '100%', boxSizing: 'border-box' }}
+                      style={{ height: '28px', fontSize: 'var(--fr8x-font-size, 13px)', paddingLeft: '28px', paddingRight: '8px', width: '100%', boxSizing: 'border-box' }}
                       placeholder="Search company, carrier or city..."
                       value={bidderSearchQuery}
                       onChange={(e) => setBidderSearchQuery(e.target.value)}
@@ -1768,21 +1768,21 @@ export default function CreateReverseAuctionPage() {
                                 backgroundColor: 'rgba(239, 68, 68, 0.1)',
                                 border: '1px solid rgba(239, 68, 68, 0.35)',
                                 color: '#dc2626',
-                                fontSize: '11px',
+                                fontSize: 'var(--fr8x-font-size, 13px)',
                                 lineHeight: '1.4',
                               }}
                             >
                               <div style={{ fontWeight: 800, marginBottom: '2px' }}>
                                 ⚠️ Auction owner cannot participate in its own auction.
                               </div>
-                              <span style={{ fontSize: '10.5px' }}>
+                              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                                 You and your organisation ({user?.company || 'owning company'}) are excluded from the bidder list under reverse auction anti-collusion rules.
                               </span>
                             </div>
                           )}
 
                           {eligibleBidders.length === 0 && !isOwnerSearch && (
-                            <div style={{ padding: '16px', textAlign: 'center', fontSize: '11px', color: 'var(--mut)' }}>
+                            <div style={{ padding: '16px', textAlign: 'center', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
                               No eligible freight forwarders found matching current query.
                             </div>
                           )}
@@ -1801,12 +1801,12 @@ export default function CreateReverseAuctionPage() {
                                   <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                                     <ProfileLink name={b.name} company={b.company} hasGoldenTick={b.hasGoldenTick} />
                                   </div>
-                                  <small style={{ fontSize: '10px', color: 'var(--mut)', display: 'block' }}>
+                                  <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', display: 'block' }}>
                                     {b.role} · {b.company}
                                   </small>
                                 </div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                  <label className="check" style={{ fontSize: '11px', margin: 0 }}>
+                                  <label className="check" style={{ fontSize: 'var(--fr8x-font-size, 13px)', margin: 0 }}>
                                     <input
                                       type="checkbox"
                                       checked={isAssigned}
@@ -1818,7 +1818,7 @@ export default function CreateReverseAuctionPage() {
                                   <button
                                     type="button"
                                     className={`btn sm ${isBlocked ? 'secondary' : 'danger'}`}
-                                    style={{ padding: '1px 6px', fontSize: '10px' }}
+                                    style={{ padding: '1px 6px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                                     onClick={() => toggleBlockBidder(b.id)}
                                     title={isBlocked ? 'Unblock bidder' : 'Block bidder from this auction'}
                                   >
@@ -1839,14 +1839,14 @@ export default function CreateReverseAuctionPage() {
                       <input
                         className="input"
                         placeholder="Group name (e.g. EU Core)"
-                        style={{ height: '26px', fontSize: '10.5px' }}
+                        style={{ height: '26px', fontSize: 'var(--fr8x-font-size, 13px)' }}
                         value={newGroupName}
                         onChange={(e) => setNewGroupName(e.target.value)}
                       />
                       <button
                         type="button"
                         className="btn secondary sm"
-                        style={{ padding: '0 8px', fontSize: '10px', whiteSpace: 'nowrap' }}
+                        style={{ padding: '0 8px', fontSize: 'var(--fr8x-font-size, 13px)', whiteSpace: 'nowrap' }}
                         onClick={async () => {
                           if (!newGroupName.trim() || !user) return;
                           const selectedBiddersList = availableBidders.filter((b) => assignedBidders.has(b.id));
@@ -1886,7 +1886,7 @@ export default function CreateReverseAuctionPage() {
                   </div>
                   {autoExtension && (
                     <div className="field" style={{ marginTop: '6px', marginBottom: '6px', paddingLeft: '8px' }}>
-                      <label style={{ fontSize: '11px' }}>Extension (Minutes)</label>
+                      <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Extension (Minutes)</label>
                       <input type="number" className="input" style={{ height: '28px' }} value={autoExtensionMinutes} min={1} max={30}
                         onChange={(e) => setAutoExtensionMinutes(Number(e.target.value))} />
                     </div>
@@ -1921,7 +1921,7 @@ export default function CreateReverseAuctionPage() {
                   <div className="switchrow">
                     <div>
                       <span style={{ fontWeight: 600 }}>Competition Ceiling (Reverse Auction)</span>
-                      <small style={{ display: 'block', color: 'var(--mut)', fontSize: '10px' }}>
+                      <small style={{ display: 'block', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                         Shows target budget ceiling to create transparent, fair competition among forwarders.
                       </small>
                     </div>
@@ -1935,7 +1935,7 @@ export default function CreateReverseAuctionPage() {
 
                   {showCompetitionCeiling && (
                     <div className="field" style={{ marginTop: '4px', marginBottom: '8px' }}>
-                      <label style={{ fontSize: '10.5px', fontWeight: 700 }}>Competition Ceiling Amount (USD $)</label>
+                      <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>Competition Ceiling Amount (USD $)</label>
                       <input
                         type="number"
                         className="input"
@@ -1950,7 +1950,7 @@ export default function CreateReverseAuctionPage() {
                   <div className="switchrow">
                     <div>
                       <span style={{ fontWeight: 600 }}>Require Container No. in Bidding Matrix</span>
-                      <small style={{ display: 'block', color: 'var(--mut)', fontSize: '10px' }}>
+                      <small style={{ display: 'block', color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                         Only asks bidders for specific container numbers if explicitly requested in this post.
                       </small>
                     </div>
@@ -1981,7 +1981,7 @@ export default function CreateReverseAuctionPage() {
                     />
                   </div>
                   <div className="field" style={{ marginTop: '8px' }}>
-                    <label style={{ fontSize: '11px' }}>Auction Withdrawal</label>
+                    <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Auction Withdrawal</label>
                     <select className="input" style={{ height: '30px' }} value={auctionWithdrawal}
                       onChange={(e) => setAuctionWithdrawal(e.target.value as 'Allowed' | 'Not Allowed')}>
                       <option value="Allowed">Allowed</option>
@@ -2129,7 +2129,7 @@ export default function CreateReverseAuctionPage() {
         }
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <div style={{ padding: '10px 12px', background: 'var(--surface-elevated, #F8FAFC)', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>
+          <div style={{ padding: '10px 12px', background: 'var(--surface-elevated, #F8FAFC)', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
             <FileCheck size={14} style={{ display: 'inline', marginRight: '6px' }} />
             Provide compliant IMDG Dangerous Goods details for carrier stowage declaration.
           </div>
@@ -2233,7 +2233,7 @@ export default function CreateReverseAuctionPage() {
 
           {/* Confirm Text Box */}
           <div style={{ padding: '12px', background: 'var(--surface-secondary, #F9FAFB)', border: '1.5px solid #0284c7', borderRadius: '6px' }}>
-            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>
+            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
               <input
                 type="checkbox"
                 checked={msdsData.isConfirmed}
@@ -2282,7 +2282,7 @@ export default function CreateReverseAuctionPage() {
         }
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <div style={{ padding: '10px 12px', background: 'var(--surface-elevated, #F8FAFC)', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>
+          <div style={{ padding: '10px 12px', background: 'var(--surface-elevated, #F8FAFC)', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
             <Layers size={14} style={{ display: 'inline', marginRight: '6px' }} />
             Configure individual package dimensions and unit weights to compute total container volume (CBM) and payload.
           </div>
@@ -2379,14 +2379,14 @@ export default function CreateReverseAuctionPage() {
           {/* Auto-Calculated Volume & Weight Summary Box */}
           <div style={{ padding: '10px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', border: '1px solid var(--border-default, #D9DEE5)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', display: 'block' }}>Calculated Total Volume:</span>
-              <b style={{ fontSize: '15px', color: 'var(--accent-primary, #006B68)' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', display: 'block' }}>Calculated Total Volume:</span>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--accent-primary, #006B68)' }}>
                 {((packingDimsData.quantity * packingDimsData.lengthCm * packingDimsData.widthCm * packingDimsData.heightCm) / 1000000).toFixed(2)} CBM (m³)
               </b>
             </div>
             <div>
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary, #64748B)', display: 'block' }}>Calculated Total Gross Weight:</span>
-              <b style={{ fontSize: '15px', color: 'var(--text-primary, #1F2937)' }}>
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #64748B)', display: 'block' }}>Calculated Total Gross Weight:</span>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                 {(packingDimsData.quantity * packingDimsData.weightKg).toLocaleString()} kg
               </b>
             </div>
@@ -2394,7 +2394,7 @@ export default function CreateReverseAuctionPage() {
 
           {/* Confirm Text Box */}
           <div style={{ padding: '12px', background: 'var(--surface-secondary, #F9FAFB)', border: '1.5px solid #0284c7', borderRadius: '6px' }}>
-            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontSize: '11.5px', color: 'var(--text-primary, #1F2937)' }}>
+            <label style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', cursor: 'pointer', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
               <input
                 type="checkbox"
                 checked={packingDimsData.isConfirmed}
@@ -2454,7 +2454,7 @@ export default function CreateReverseAuctionPage() {
         }
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <div style={{ padding: '10px 12px', background: '#fee2e2', borderRadius: '6px', border: '1px solid #800000', fontSize: '11.5px', color: '#800000' }}>
+          <div style={{ padding: '10px 12px', background: '#fee2e2', borderRadius: '6px', border: '1px solid #800000', fontSize: 'var(--fr8x-font-size, 13px)', color: '#800000' }}>
             <AlertCircle size={14} style={{ display: 'inline', marginRight: '6px' }} />
             <b>Godfather Governance Notice:</b> Unlisted carriers not yet in master records will be highlighted in <b>Maroon</b> and marked as <i>Pending Godfather Approval</i>. Dummy staging is allowed for immediate bidding.
           </div>
@@ -2504,20 +2504,20 @@ export default function CreateReverseAuctionPage() {
             <div style={{ padding: '14px 16px', background: 'var(--surface-elevated, #F8FAFC)', borderRadius: '10px', border: '1px solid var(--border-default, #D9DEE5)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <small style={{ color: 'var(--brand)', fontSize: '10.5px', fontWeight: 800, textTransform: 'uppercase' }}>
+                  <small style={{ color: 'var(--brand)', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, textTransform: 'uppercase' }}>
                     RFQ Auction Creation Fee
                   </small>
-                  <b style={{ display: 'block', fontSize: '16px', color: 'var(--ink)', marginTop: '2px' }}>
+                  <b style={{ display: 'block', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', marginTop: '2px' }}>
                     {title || `${pol || 'POL'} → ${pod || 'POD'} Reverse Auction`}
                   </b>
-                  <small style={{ color: 'var(--mut)', fontSize: '11px' }}>RFQ ID: {rfqId} · Duration: {durationMinutes} mins</small>
+                  <small style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)' }}>RFQ ID: {rfqId} · Duration: {durationMinutes} mins</small>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <span style={{ fontSize: '18px', fontWeight: 800, color: 'var(--brand)' }}>
+                  <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--brand)' }}>
                     {user.hasGoldenTick ? '₹180 INR' : '₹300 INR'}
                   </span>
                   {user.hasGoldenTick && (
-                    <span className="badge green" style={{ fontSize: '9px', display: 'block', marginTop: '2px' }}>
+                    <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginTop: '2px' }}>
                       40% PREMIUM DISCOUNT APPLIED
                     </span>
                   )}
@@ -2526,7 +2526,7 @@ export default function CreateReverseAuctionPage() {
             </div>
 
             {/* Posting vs Participation Fee Notice */}
-            <div style={{ padding: '12px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--line)', fontSize: '12px', color: 'var(--ink-secondary)', lineHeight: 1.55 }}>
+            <div style={{ padding: '12px 14px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '8px', border: '1px solid var(--line)', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', lineHeight: 1.55 }}>
               <b style={{ color: 'var(--ink)', display: 'block', marginBottom: '4px' }}>
                 💡 Transparent Fee Structure Policy:
               </b>

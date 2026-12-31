@@ -710,7 +710,7 @@ export function ProfilePreviewModal({
                   type="button"
                   className="btn secondary cursor-pointer"
                   onClick={handleDisconnect}
-                  style={{ fontSize: '11px', color: '#dc2626' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#dc2626' }}
                   title="Remove from contacts"
                 >
                   <UserMinus size={13} /> Disconnect
@@ -770,7 +770,7 @@ export function ProfilePreviewModal({
                 flexWrap: 'wrap',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11.5px', color: isConnected ? '#15803d' : '#475569' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--fr8x-font-size, 13px)', color: isConnected ? '#15803d' : '#475569' }}>
                 {isConnected ? (
                   <>
                     <UserCheck size={16} color="#16a34a" />
@@ -808,7 +808,7 @@ export function ProfilePreviewModal({
                     type="button"
                     className="btn primary sm"
                     onClick={() => setShowConnectModal(true)}
-                    style={{ fontSize: '11px', padding: '4px 12px' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 12px' }}
                   >
                     <UserPlus size={12} /> Connect
                   </button>
@@ -818,7 +818,7 @@ export function ProfilePreviewModal({
                     type="button"
                     className="btn secondary sm"
                     onClick={handleWithdrawRequest}
-                    style={{ fontSize: '10.5px', color: '#dc2626', padding: '3px 8px' }}
+                    style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: '#dc2626', padding: '3px 8px' }}
                     title="Withdraw invitation"
                   >
                     <X size={11} /> Withdraw
@@ -830,7 +830,7 @@ export function ProfilePreviewModal({
                       type="button"
                       className="btn primary sm"
                       onClick={handleAcceptReceived}
-                      style={{ fontSize: '11px', padding: '4px 10px' }}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 10px' }}
                     >
                       <Check size={12} /> Accept
                     </button>
@@ -838,7 +838,7 @@ export function ProfilePreviewModal({
                       type="button"
                       className="btn secondary sm"
                       onClick={handleDeclineReceived}
-                      style={{ fontSize: '11px', padding: '4px 8px' }}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '4px 8px' }}
                     >
                       <X size={12} /> Decline
                     </button>
@@ -870,25 +870,25 @@ export function ProfilePreviewModal({
 
           <div style={{ flex: 1, minWidth: '220px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <h2 style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: 'var(--ink)' }}>
+              <h2 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, margin: 0, color: 'var(--ink)' }}>
                 {resolvedName}
               </h2>
               {hasGoldenTick && <GoldenTick />}
               {isVerified ? (
-                <span className="badge green" style={{ fontSize: '10px' }}>
+                <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <ShieldCheck size={11} /> Verified Member
                 </span>
               ) : (
-                <span className="badge gray" style={{ fontSize: '10px' }}>
+                <span className="badge gray" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   Community Member
                 </span>
               )}
-              <span className="badge blue" style={{ fontSize: '10px' }}>
+              <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <Star size={10} color="#f59e0b" /> Trust Score: {trustScore}/100
               </span>
             </div>
 
-            <div style={{ color: 'var(--ink-secondary)', fontSize: '12.5px', marginTop: '4px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+            <div style={{ color: 'var(--ink-secondary)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '4px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
               <span>{resolvedRole}</span>
               <span style={{ color: 'var(--mut)' }}>at</span>
               <span style={{ color: 'var(--brand)', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
@@ -906,7 +906,7 @@ export function ProfilePreviewModal({
               </span>
             </div>
 
-            <p style={{ color: 'var(--mut)', fontSize: '11.5px', margin: '3px 0 0' }}>
+            <p style={{ color: 'var(--mut)', fontSize: 'var(--fr8x-font-size, 13px)', margin: '3px 0 0' }}>
               <MapPin size={11} style={{ verticalAlign: '-2px', marginRight: '3px' }} />
               {resolvedLocation}
             </p>
@@ -916,7 +916,7 @@ export function ProfilePreviewModal({
               <span
                 style={{
                   fontFamily: 'monospace',
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   fontWeight: 700,
                   color: 'var(--accent-primary, #006B68)',
                   background: 'var(--surface-primary, #FFFFFF)',
@@ -933,7 +933,7 @@ export function ProfilePreviewModal({
                 className="btn secondary sm cursor-pointer"
                 style={{
                   height: '22px',
-                  fontSize: '10.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   padding: '0 7px',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -969,17 +969,17 @@ export function ProfilePreviewModal({
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={16} color="var(--brand)" />
-            <span style={{ fontSize: '11.5px', color: 'var(--ink)' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
               <b>KYC Status:</b> {kycDisplayLabel}
             </span>
           </div>
 
           {resolvedVolume ? (
-            <span style={{ fontSize: '11px', color: 'var(--mut)' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
               Annual Operational Volume: <b>{resolvedVolume}</b>
             </span>
           ) : (
-            <span style={{ fontSize: '11px', color: 'var(--mut)' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
               Enterprise Standing: <b>{isVerified ? 'Active Verified Profile' : 'Registered Member'}</b>
             </span>
           )}
@@ -988,12 +988,12 @@ export function ProfilePreviewModal({
         {/* Company & Contact Card */}
         <div className="grid g2">
           <div className="card cardbody" style={{ background: 'var(--surface-secondary, #F9FAFB)' }}>
-            <small style={{ color: 'var(--mut)', fontWeight: 700, fontSize: '10px', textTransform: 'uppercase' }}>
+            <small style={{ color: 'var(--mut)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>
               Corporate Organization
             </small>
             <p
               style={{
-                fontSize: '12.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 fontWeight: 600,
                 margin: '4px 0 0',
                 display: 'flex',
@@ -1005,7 +1005,7 @@ export function ProfilePreviewModal({
             </p>
             <p
               style={{
-                fontSize: '11.5px',
+                fontSize: 'var(--fr8x-font-size, 13px)',
                 color: 'var(--mut)',
                 margin: '2px 0 0',
                 display: 'flex',
@@ -1016,20 +1016,20 @@ export function ProfilePreviewModal({
               <Briefcase size={13} /> {resolvedRole}
             </p>
             {effectiveUser?.companyId && (
-              <p style={{ fontSize: '10px', color: 'var(--mut)', margin: '2px 0 0', fontFamily: 'monospace' }}>
+              <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: '2px 0 0', fontFamily: 'monospace' }}>
                 ID: {effectiveUser.companyId}
               </p>
             )}
           </div>
 
           <div className="card cardbody" style={{ background: 'var(--surface-secondary, #F9FAFB)' }}>
-            <small style={{ color: 'var(--mut)', fontWeight: 700, fontSize: '10px', textTransform: 'uppercase' }}>
+            <small style={{ color: 'var(--mut)', fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', textTransform: 'uppercase' }}>
               Direct B2B Communication
             </small>
             {displayEmail ? (
               <div
                 style={{
-                  fontSize: '12px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: 'var(--ink-secondary)',
                   margin: '4px 0 0',
                   display: 'flex',
@@ -1048,7 +1048,7 @@ export function ProfilePreviewModal({
                       if (connStatus === 'none') setShowConnectModal(true);
                     }}
                     style={{
-                      fontSize: '10px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       color: 'var(--accent-primary, #006B68)',
                       background: '#e0f2fe',
                       border: '1px solid var(--border-default, #D9DEE5)',
@@ -1068,7 +1068,7 @@ export function ProfilePreviewModal({
             ) : (
               <p
                 style={{
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: 'var(--mut)',
                   margin: '4px 0 0',
                   display: 'flex',
@@ -1082,7 +1082,7 @@ export function ProfilePreviewModal({
             {displayPhone && (
               <div
                 style={{
-                  fontSize: '11.5px',
+                  fontSize: 'var(--fr8x-font-size, 13px)',
                   color: 'var(--ink-secondary)',
                   margin: '3px 0 0',
                   display: 'flex',
@@ -1101,7 +1101,7 @@ export function ProfilePreviewModal({
                       if (connStatus === 'none') setShowConnectModal(true);
                     }}
                     style={{
-                      fontSize: '10px',
+                      fontSize: 'var(--fr8x-font-size, 13px)',
                       color: 'var(--accent-primary, #006B68)',
                       background: '#e0f2fe',
                       border: '1px solid var(--border-default, #D9DEE5)',
@@ -1119,7 +1119,7 @@ export function ProfilePreviewModal({
                 )}
               </div>
             )}
-            <p style={{ fontSize: '11px', color: 'var(--mut)', margin: '2px 0 0' }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', margin: '2px 0 0' }}>
               Hours: {resolvedAvailability}
             </p>
           </div>
@@ -1131,7 +1131,7 @@ export function ProfilePreviewModal({
             style={{
               color: 'var(--mut)',
               fontWeight: 700,
-              fontSize: '10px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               textTransform: 'uppercase',
               display: 'block',
               marginBottom: '6px',
@@ -1140,11 +1140,11 @@ export function ProfilePreviewModal({
             Executive Logistics Summary
           </small>
           {resolvedBio ? (
-            <p style={{ fontSize: '12px', color: 'var(--ink-secondary)', lineHeight: 1.5, margin: 0 }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', lineHeight: 1.5, margin: 0 }}>
               {resolvedBio}
             </p>
           ) : (
-            <p style={{ fontSize: '11.5px', color: 'var(--mut)', fontStyle: 'italic', margin: 0 }}>
+            <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic', margin: 0 }}>
               No professional executive summary published yet by this member.
             </p>
           )}
@@ -1154,7 +1154,7 @@ export function ProfilePreviewModal({
         <div className="card cardbody" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
             <Briefcase size={14} color="var(--brand)" />
-            <b style={{ fontSize: '12px', color: 'var(--ink)' }}>1. Work Experience</b>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>1. Work Experience</b>
           </div>
           {resolvedExperiences.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -1170,23 +1170,23 @@ export function ProfilePreviewModal({
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '4px' }}>
                     <div>
-                      <b style={{ fontSize: '12.5px', color: 'var(--ink)' }}>{exp.designation}</b>
-                      <span style={{ fontSize: '11.5px', color: 'var(--brand)', marginLeft: '6px', fontWeight: 600 }}>
+                      <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{exp.designation}</b>
+                      <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', marginLeft: '6px', fontWeight: 600 }}>
                         @ {exp.company}
                       </span>
                     </div>
-                    <span style={{ fontSize: '10.5px', color: 'var(--mut)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)', padding: '1px 6px', borderRadius: '4px' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)', padding: '1px 6px', borderRadius: '4px' }}>
                       {exp.startMonth || ''} {exp.startYear} – {exp.isCurrent ? 'Present' : `${exp.endMonth || ''} ${exp.endYear}`}
                     </span>
                   </div>
                   {(exp.city || exp.country) && (
-                    <div style={{ fontSize: '10.5px', color: 'var(--mut)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <MapPin size={10} /> {[exp.city, exp.country].filter(Boolean).join(', ')}
                       {exp.volumeTEU && <span>· Volume: <b>{exp.volumeTEU}</b></span>}
                     </div>
                   )}
                   {exp.description && (
-                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: 'var(--ink-secondary)', lineHeight: 1.45 }}>
+                    <p style={{ margin: '4px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', lineHeight: 1.45 }}>
                       {exp.description}
                     </p>
                   )}
@@ -1194,7 +1194,7 @@ export function ProfilePreviewModal({
               ))}
             </div>
           ) : (
-            <div style={{ padding: '8px 12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: '11px', color: 'var(--mut)', fontStyle: 'italic' }}>
+            <div style={{ padding: '8px 12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic' }}>
               Standard freight forwarding operations & procurement background.
             </div>
           )}
@@ -1204,7 +1204,7 @@ export function ProfilePreviewModal({
         <div className="card cardbody" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
             <GraduationCap size={14} color="var(--brand)" />
-            <b style={{ fontSize: '12px', color: 'var(--ink)' }}>2. Education</b>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>2. Education</b>
           </div>
           {resolvedEducations.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -1220,15 +1220,15 @@ export function ProfilePreviewModal({
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '4px' }}>
                     <div>
-                      <b style={{ fontSize: '12.5px', color: 'var(--ink)' }}>{edu.qualification} in {edu.fieldOfStudy}</b>
-                      <div style={{ fontSize: '11.5px', color: 'var(--mut)', fontWeight: 600 }}>{edu.institution}</div>
+                      <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{edu.qualification} in {edu.fieldOfStudy}</b>
+                      <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 600 }}>{edu.institution}</div>
                     </div>
-                    <span style={{ fontSize: '10.5px', color: 'var(--mut)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)', padding: '1px 6px', borderRadius: '4px' }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)', padding: '1px 6px', borderRadius: '4px' }}>
                       {edu.startYear} – {edu.endYear} {edu.grade ? `· ${edu.grade}` : ''}
                     </span>
                   </div>
                   {edu.description && (
-                    <p style={{ margin: '4px 0 0', fontSize: '11px', color: 'var(--ink-secondary)', lineHeight: 1.45 }}>
+                    <p style={{ margin: '4px 0 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', lineHeight: 1.45 }}>
                       {edu.description}
                     </p>
                   )}
@@ -1236,7 +1236,7 @@ export function ProfilePreviewModal({
               ))}
             </div>
           ) : (
-            <div style={{ padding: '8px 12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: '11px', color: 'var(--mut)', fontStyle: 'italic' }}>
+            <div style={{ padding: '8px 12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic' }}>
               Higher Secondary / Degree in Commerce or Maritime Logistics.
             </div>
           )}
@@ -1246,7 +1246,7 @@ export function ProfilePreviewModal({
         <div className="card cardbody" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
             <Award size={14} color="var(--brand)" />
-            <b style={{ fontSize: '12px', color: 'var(--ink)' }}>3. Certifications & Licences</b>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>3. Certifications & Licences</b>
           </div>
           {resolvedCertificationsDetail.length > 0 ? (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '8px' }}>
@@ -1264,18 +1264,18 @@ export function ProfilePreviewModal({
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <b style={{ fontSize: '12px', color: 'var(--ink)' }}>{c.title}</b>
-                    <span className="badge green" style={{ fontSize: '9.5px', padding: '1px 5px' }}>
+                    <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{c.title}</b>
+                    <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 5px' }}>
                       <CheckCircle2 size={10} /> {c.verificationStatus === 'verified' ? 'Verified' : 'Active'}
                     </span>
                   </div>
                   {c.issuingAuthority && (
-                    <span style={{ fontSize: '11px', color: 'var(--brand)', fontWeight: 600 }}>
+                    <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', fontWeight: 600 }}>
                       {c.issuingAuthority}
                     </span>
                   )}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: 'var(--mut)', marginTop: '2px' }}>
-                    {c.credentialId && <span>ID: <code style={{ fontSize: '10px' }}>{c.credentialId}</code></span>}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '2px' }}>
+                    {c.credentialId && <span>ID: <code style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{c.credentialId}</code></span>}
                     {c.issueDate && <span>Issued: {c.issueDate}</span>}
                   </div>
                 </div>
@@ -1286,7 +1286,7 @@ export function ProfilePreviewModal({
               {realCredentials.map((cert, idx) => (
                 <div
                   key={idx}
-                  style={{ fontSize: '11px', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '5px' }}
+                  style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', display: 'flex', alignItems: 'center', gap: '5px' }}
                 >
                   {cert.verified ? (
                     <CheckCircle2 size={12} color="var(--green)" />
@@ -1298,7 +1298,7 @@ export function ProfilePreviewModal({
               ))}
             </div>
           ) : (
-            <span style={{ fontSize: '11px', color: 'var(--mut)', fontStyle: 'italic' }}>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic' }}>
               Accredited freight forwarding certifications verified via statutory dockets.
             </span>
           )}
@@ -1308,30 +1308,30 @@ export function ProfilePreviewModal({
         <div className="card cardbody" style={{ background: 'var(--surface-primary, #FFFFFF)', border: '1px solid var(--line-light)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
             <ShieldCheck size={14} color="var(--brand)" />
-            <b style={{ fontSize: '12px', color: 'var(--ink)' }}>4. Corporate KYC & Filings</b>
+            <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>4. Corporate KYC & Filings</b>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '6px' }}>
             <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
-              <small style={{ fontSize: '9.5px', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>GSTIN Status</small>
-              <b style={{ fontSize: '11.5px', color: 'var(--ink)' }}>
+              <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>GSTIN Status</small>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
                 {effectiveUser?.gstn ? (isStatutoryVisible ? effectiveUser.gstn : maskStatutory(effectiveUser.gstn)) : 'Active Verified'}
               </b>
             </div>
             <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
-              <small style={{ fontSize: '9.5px', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>PAN Docket</small>
-              <b style={{ fontSize: '11.5px', color: 'var(--ink)' }}>
+              <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>PAN Docket</small>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
                 {effectiveUser?.pan ? (isStatutoryVisible ? effectiveUser.pan : maskStatutory(effectiveUser.pan)) : 'Verified Corporate'}
               </b>
             </div>
             <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
-              <small style={{ fontSize: '9.5px', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>DGFT IEC</small>
-              <b style={{ fontSize: '11.5px', color: 'var(--ink)' }}>
+              <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>DGFT IEC</small>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
                 {effectiveUser?.iec ? (isStatutoryVisible ? effectiveUser.iec : maskStatutory(effectiveUser.iec)) : 'Import/Export Validated'}
               </b>
             </div>
             <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
-              <small style={{ fontSize: '9.5px', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>MTO Transport</small>
-              <b style={{ fontSize: '11.5px', color: 'var(--ink)' }}>
+              <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>MTO Transport</small>
+              <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
                 {effectiveUser?.mto ? (isStatutoryVisible ? effectiveUser.mto : maskStatutory(effectiveUser.mto)) : 'Multimodal Licensed'}
               </b>
             </div>
@@ -1344,7 +1344,7 @@ export function ProfilePreviewModal({
             style={{
               color: 'var(--mut)',
               fontWeight: 700,
-              fontSize: '10px',
+              fontSize: 'var(--fr8x-font-size, 13px)',
               textTransform: 'uppercase',
               display: 'block',
               marginBottom: '6px',
@@ -1355,17 +1355,17 @@ export function ProfilePreviewModal({
           {realSpecializations.length > 0 ? (
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
               {realSpecializations.map((s, i) => (
-                <span key={i} className="badge amber" style={{ fontSize: '10.5px' }}>
+                <span key={i} className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   {s}
                 </span>
               ))}
             </div>
           ) : (
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              <span className="badge amber" style={{ fontSize: '10.5px' }}>Ocean FCL / LCL</span>
-              <span className="badge amber" style={{ fontSize: '10.5px' }}>Air Freight Forwarding</span>
-              <span className="badge amber" style={{ fontSize: '10.5px' }}>Customs Clearance &amp; DGR</span>
-              <span className="badge amber" style={{ fontSize: '10.5px' }}>Port Drayage &amp; Haulage</span>
+              <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Ocean FCL / LCL</span>
+              <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Air Freight Forwarding</span>
+              <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Customs Clearance &amp; DGR</span>
+              <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Port Drayage &amp; Haulage</span>
             </div>
           )}
         </div>
@@ -1410,17 +1410,17 @@ export function ProfilePreviewModal({
               size={40}
             />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: '13px', color: 'var(--ink)' }}>{resolvedName}</div>
-              <div style={{ fontSize: '11px', color: 'var(--mut)' }}>{resolvedRole} · {resolvedCompany}</div>
+              <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{resolvedName}</div>
+              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>{resolvedRole} · {resolvedCompany}</div>
             </div>
           </div>
 
-          <p style={{ fontSize: '12px', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.4 }}>
+          <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.4 }}>
             Connecting with <b>{resolvedName}</b> unlocks direct phone and WhatsApp contact, verified email communications, and mutual freight rate benchmarking.
           </p>
 
           <div className="field">
-            <label style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ink)' }}>
+            <label style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)' }}>
               Add a personal note (Optional)
             </label>
             <textarea
@@ -1429,7 +1429,7 @@ export function ProfilePreviewModal({
               value={connectNote}
               onChange={(e) => setConnectNote(e.target.value)}
               placeholder={`Hi ${resolvedName}, I would like to connect with you to explore freight collaboration and trade opportunities…`}
-              style={{ fontSize: '12px' }}
+              style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
             />
           </div>
         </div>

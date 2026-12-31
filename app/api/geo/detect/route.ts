@@ -16,13 +16,14 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const lat = searchParams.get('lat');
     const lng = searchParams.get('lng');
+    const gpsOnly = searchParams.get('gpsOnly') === '1';
 
     // SCENARIO 1: GPS Coordinates provided by browser device geolocation
     if (lat && lng) {
       const parsedLat = parseFloat(lat);
       const parsedLng = parseFloat(lng);
 
-      if (!isNaN(parsedLat) && !isNaN(parsedLng)) {
+      if (Number.isFinite(parsedLat) && Number.isFinite(parsedLng) && Math.abs(parsedLat) <= 90 && Math.abs(parsedLng) <= 180) {
         try {
           const nominatimUrl = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${parsedLat}&lon=${parsedLng}&zoom=18&addressdetails=1`;
           const res = await fetch(nominatimUrl, {
@@ -104,9 +105,14 @@ export async function GET(req: NextRequest) {
             });
           }
         } catch (nominatimErr) {
-          console.warn('[API /api/geo/detect] Nominatim reverse geocode error or timeout, trying IP fallback:', nominatimErr);
+          console.warn('[API /api/geo/detect] Nominatim reverse geocode error or timeout:', nominatimErr);
         }
       }
+    }
+
+    // A GPS request must never silently turn into an unrelated IP-derived location.
+    if (gpsOnly) {
+      return NextResponse.json({ success: false, error: 'Device location could not be resolved.' }, { status: 502 });
     }
 
     // SCENARIO 2: Fallback to Free IP Geolocation
