@@ -15,6 +15,7 @@ import { SkeletonScreen } from '@/components/ui/SkeletonScreen';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { LocalTimeBadge } from '@/components/ui/LocalTimeBadge';
 import { GoldenTick } from '@/components/ui/GoldenTick';
+import { getKycStatusMeta, isKycApproved } from '@/lib/trust-kyc';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { parseRichText } from '@/lib/utils';
 import { RichPostEditor } from '@/components/posts/RichPostEditor';
@@ -1298,7 +1299,7 @@ export default function FeedsPage() {
                 <UserAvatar name={fullAdPreviewModal.businessName} companyName={fullAdPreviewModal.businessName} size={44} />
                 <div>
                   <b style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--brand)', display: 'block' }}>{fullAdPreviewModal.businessName}</b>
-                  <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '1px 5px' }}>VERIFIED B2B SPONSOR</span>
+                  <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 14px)', padding: '1px 5px' }}>Sponsored</span>
                 </div>
               </div>
               <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 14px)', letterSpacing: '0.04em' }}>SPONSORED SHOWCASE</span>
@@ -1433,7 +1434,7 @@ export default function FeedsPage() {
             </div>
             <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', color: 'var(--text-primary, #202020)' }}>
               {user.displayName}
-              {user.hasGoldenTick && <GoldenTick size={14} />}
+              {user.hasGoldenTick && isKycApproved(user.kycStatus) && <GoldenTick size={14} />}
             </b>
             <small style={{ color: 'var(--text-secondary, #666666)', fontSize: 'var(--fr8x-font-size, 13px)', display: 'block', marginTop: '1px' }}>
               {user.designation}
@@ -1466,7 +1467,14 @@ export default function FeedsPage() {
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #202020)' }}>
               <span style={{ color: 'var(--text-secondary, #666666)' }}>Verification</span>
-              <span className="badge">VERIFIED</span>
+              {(() => {
+                const kycMeta = getKycStatusMeta(user.kycStatus);
+                return (
+                  <span className={kycMeta.badgeClass} style={{ color: kycMeta.color, background: kycMeta.background, border: `1px solid ${kycMeta.borderColor}` }}>
+                    {kycMeta.badgeLabel}
+                  </span>
+                );
+              })()}
             </div>
           </div>
 
@@ -2638,9 +2646,11 @@ export default function FeedsPage() {
                       <b className="job-title" style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--ink)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'block' }}>{job.title}</b>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '1px' }}>
                         <span className="job-company" style={{ fontSize: 'var(--fr8x-font-size, 14px)', color: 'var(--brand)', fontWeight: 600 }}>{job.company}</span>
-                        <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 4px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
-                          <ShieldCheck size={8} /> Verified
-                        </span>
+                        {Boolean((job as any).verified || isKycApproved((job as any).kycStatus)) && (
+                          <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '0 4px', display: 'inline-flex', alignItems: 'center', gap: '2px' }}>
+                            <ShieldCheck size={8} /> Verified
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>

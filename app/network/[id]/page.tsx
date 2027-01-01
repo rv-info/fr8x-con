@@ -41,6 +41,7 @@ import {
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { ConnectionButton, ConnectionStatus } from '@/components/people/ConnectionButton';
 import { GoldenTick } from '@/components/ui/GoldenTick';
+import { getKycStatusMeta, isKycApproved } from '@/lib/trust-kyc';
 
 interface PublicProfile {
   id: string;
@@ -77,6 +78,7 @@ interface PublicProfile {
   educations?: Array<{ institution?: string; degree?: string; field?: string; year?: string }> | null;
   certifications?: Array<{ name?: string; issuer?: string; year?: string }> | null;
   is_verified: boolean | null;
+  kyc_status?: string | null;
   has_golden_tick: boolean | null;
   plan?: string | null;
   connection_status: ConnectionStatus;
@@ -441,24 +443,27 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
             <h1 style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, margin: 0, color: 'var(--text-primary, #1F2937)', letterSpacing: '-0.02em', lineHeight: 1.25 }}>
               {name}
             </h1>
-            {profile.has_golden_tick && <GoldenTick size={20} />}
-            {profile.is_verified && (
-              <span
-                style={{
-                  padding: '2px 8px',
-                  borderRadius: '4px',
-                  background: 'var(--surface-secondary, #F8FAFC)',
-                  color: 'var(--accent-primary, #006B68)',
-                  border: '1px solid var(--border-default, #D9DEE5)',
-                  fontWeight: 700,
-                  fontSize: 'var(--fr8x-font-size, 13px)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                }}
-              >
-                Verified Entity
-              </span>
-            )}
+            {profile.has_golden_tick && isKycApproved(profile.kyc_status) && <GoldenTick size={20} />}
+            {(() => {
+              const kycMeta = getKycStatusMeta(profile.kyc_status);
+              return (
+                <span
+                  style={{
+                    padding: '2px 8px',
+                    borderRadius: '4px',
+                    background: kycMeta.background,
+                    color: kycMeta.color,
+                    border: `1px solid ${kycMeta.borderColor}`,
+                    fontWeight: 700,
+                    fontSize: 'var(--fr8x-font-size, 13px)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em',
+                  }}
+                >
+                  {kycMeta.isApproved ? 'Verified Entity' : kycMeta.badgeLabel}
+                </span>
+              );
+            })()}
             {profile.plan && (
               <span
                 style={{
@@ -848,7 +853,7 @@ export default function NetworkPersonProfilePage({ params }: { params: { id: str
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '6px' }}>
                   <span style={{ fontWeight: 700, color: 'var(--text-secondary, #64748B)' }}>KYC Verification:</span>
-                  <span style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)' }}>{profile.is_verified ? 'VERIFIED' : 'PENDING'}</span>
+                  <span style={{ fontWeight: 700, color: getKycStatusMeta(profile.kyc_status).color }}>{getKycStatusMeta(profile.kyc_status).label}</span>
                 </div>
                 {profile.iata_code && (
                   <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-subtle, #E5E7EB)', paddingBottom: '6px' }}>

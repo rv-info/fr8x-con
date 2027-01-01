@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Modal } from './Modal';
 import { GoldenTick } from './GoldenTick';
+import { getKycStatusMeta, isKycApproved } from '@/lib/trust-kyc';
 import { LocalTimeBadge } from './LocalTimeBadge';
 import { UserAvatar } from './UserAvatar';
 import { useAuth } from '@/lib/context/AuthContext';
@@ -244,9 +245,18 @@ export function PostDetailModal({
                   <Clock size={12} /> {post.time}
                 </span>
                 {post.authorTimezone && <LocalTimeBadge timezone={post.authorTimezone} />}
-                <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
-                  <ShieldCheck size={10} /> Verified Member
-                </span>
+                {(() => {
+                  const kycMeta = getKycStatusMeta((post as any).authorKycStatus ?? (post as any).kycStatus);
+                  return kycMeta.isApproved ? (
+                    <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
+                      <ShieldCheck size={10} /> Verified Member
+                    </span>
+                  ) : (
+                    <span className={kycMeta.badgeClass} style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: kycMeta.color, background: kycMeta.background, border: `1px solid ${kycMeta.borderColor}` }}>
+                      {kycMeta.badgeLabel}
+                    </span>
+                  );
+                })()}
               </div>
             </div>
           </div>

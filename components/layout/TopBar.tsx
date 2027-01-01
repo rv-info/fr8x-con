@@ -5,6 +5,7 @@ import { useAuth } from '@/lib/context/AuthContext';
 import { useCurrency } from '@/lib/context/CurrencyContext';
 import { useData } from '@/lib/context/DataContext';
 import { GoldenTick } from '@/components/ui/GoldenTick';
+import { getKycStatusMeta, isKycApproved } from '@/lib/trust-kyc';
 import {
   convertAmount,
   CURRENCY_RATES,
@@ -391,8 +392,9 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
         city: p.city || (p.location ? p.location.split(',')[0]?.trim() : ''),
         country: p.country || (p.location ? p.location.split(',')[1]?.trim() : 'India'),
         avatarUrl: p.avatar_url,
-        isVerified: p.is_verified,
-        hasGoldenTick: p.has_golden_tick,
+        kycStatus: p.kyc_status || p.kycStatus || 'not_submitted',
+        isVerified: isKycApproved(p.kyc_status || p.kycStatus),
+        hasGoldenTick: Boolean(p.has_golden_tick && isKycApproved(p.kyc_status || p.kycStatus)),
       });
     }
   });
@@ -466,7 +468,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
         id: `comp-${key.replace(/\s+/g, '-')}`,
         name: compName,
         location: [u.city, u.country || 'India'].filter(Boolean).join(', ') || 'India',
-        verified: Boolean(u.isVerified || (u as any).verified),
+        verified: isKycApproved(u.kycStatus || (u as any).kyc_status),
         type: 'Logistics Enterprise Member',
       });
     }
@@ -960,7 +962,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                             <div style={{ flex: 1, minWidth: 0 }}>
                               <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>{pName}</span>
-                                {p.hasGoldenTick && <GoldenTick size={13} />}
+                                {p.hasGoldenTick && isKycApproved(p.kycStatus || p.kyc_status) && <GoldenTick size={13} />}
                                 <span style={{ color: 'var(--text-secondary, #68778A)', fontWeight: 500 }}>· {p.company}</span>
                               </div>
                               <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
@@ -1007,7 +1009,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                             <div style={{ flex: 1, minWidth: 0 }}>
                               <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>{pName}</span>
-                                {p.hasGoldenTick && <GoldenTick size={13} />}
+                                {p.hasGoldenTick && isKycApproved(p.kycStatus || p.kyc_status) && <GoldenTick size={13} />}
                                 <span style={{ color: 'var(--text-secondary, #68778A)', fontWeight: 500 }}>· {p.company}</span>
                               </div>
                               <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
@@ -1061,7 +1063,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                             <div style={{ flex: 1, minWidth: 0 }}>
                               <div style={{ fontWeight: 700, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>{pName}</span>
-                                {p.hasGoldenTick && <GoldenTick size={13} />}
+                                {p.hasGoldenTick && isKycApproved(p.kycStatus || p.kyc_status) && <GoldenTick size={13} />}
                                 <span style={{ color: 'var(--text-secondary, #68778A)', fontWeight: 500 }}>· {p.company}</span>
                               </div>
                               <small style={{ color: 'var(--text-secondary, #68778A)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
@@ -2336,7 +2338,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
               <span className="user-name-text desktop-only" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #243447)' }}>
                 {user?.displayName || `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || user?.email || 'User'}
               </span>
-              {user?.hasGoldenTick && <GoldenTick className="desktop-only" size={12} />}
+              {user?.hasGoldenTick && isKycApproved(user?.kycStatus) && <GoldenTick className="desktop-only" size={12} />}
               <ChevronDown size={11} style={{ color: 'var(--text-secondary, #68778A)' }} className="user-chevron desktop-only" />
             </button>
 
@@ -2383,7 +2385,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                             {user?.displayName || `${user?.firstName || ''} ${user?.lastName || ''}`.trim() || user?.email || 'User'}
                           </span>
-                          {user?.hasGoldenTick && <GoldenTick size={12} />}
+                          {user?.hasGoldenTick && isKycApproved(user?.kycStatus) && <GoldenTick size={12} />}
                         </b>
                         <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-secondary, #68778A)', display: 'block', fontWeight: 600, marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {user.designation}
@@ -2419,22 +2421,28 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                           >
                             {(user?.plan || 'ENTERPRISE').toUpperCase()} PLAN
                           </span>
-                          <span
-                            style={{
-                              fontSize: 'var(--fr8x-font-size, 13px)',
-                              fontWeight: 700,
-                              background: 'rgba(21, 128, 61, 0.1)',
-                              color: '#15803D',
-                              border: '1px solid rgba(21, 128, 61, 0.35)',
-                              padding: '2px 6px',
-                              borderRadius: '4px',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '3px',
-                            }}
-                          >
-                            <ShieldCheck size={10} /> VERIFIED
-                          </span>
+                          {(() => {
+                            const kycMeta = getKycStatusMeta(user?.kycStatus);
+                            return (
+                              <span
+                                style={{
+                                  fontSize: 'var(--fr8x-font-size, 13px)',
+                                  fontWeight: 700,
+                                  background: kycMeta.background,
+                                  color: kycMeta.color,
+                                  border: `1px solid ${kycMeta.borderColor}`,
+                                  padding: '2px 6px',
+                                  borderRadius: '4px',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '3px',
+                                }}
+                              >
+                                {kycMeta.isApproved && <ShieldCheck size={10} />}
+                                {kycMeta.badgeLabel}
+                              </span>
+                            );
+                          })()}
                         </div>
                       </div>
                     </div>

@@ -4,6 +4,7 @@ import React, { useMemo } from 'react';
 import { Modal } from './Modal';
 import { LocalTimeBadge } from './LocalTimeBadge';
 import { GoldenTick } from './GoldenTick';
+import { computeTrustScore, getKycStatusMeta, isKycApproved } from '@/lib/trust-kyc';
 import { UserAvatar } from './UserAvatar';
 import { useChat } from '@/lib/context/ChatContext';
 import { useAuth } from '@/lib/context/AuthContext';
@@ -66,7 +67,11 @@ export interface ProfilePreviewData {
   specializations?: string[];
   contactAvailability?: string;
   trustScore?: number;
+  kycStatus?: string;
   kycTier?: string;
+  completedActivityCount?: number;
+  reviewCount?: number;
+  averageRating?: number;
   certifications?: string[];
   keyTradeLanes?: string[];
   teuVolumeYear?: string;
@@ -264,10 +269,14 @@ export function ProfilePreviewModal({
     (profile as any)?.avatarUrl ||
     (isCurrentUser ? user?.avatarUrl : null);
 
-  const hasGoldenTick = Boolean(effectiveUser?.hasGoldenTick ?? profile?.hasGoldenTick);
-  const isVerified = Boolean(
-    effectiveUser?.isVerified || effectiveUser?.email_verified || profile?.isVerified
-  );
+  // Corporate KYC status is the ONLY basis for VERIFIED badge & Golden Tick
+  const rawKycStatus =
+    effectiveUser?.kycStatus ??
+    (profile as any)?.kycStatus ??
+    (profile as any)?.kyc_status;
+  const kycMeta = getKycStatusMeta(rawKycStatus);
+  const isVerified = kycMeta.isApproved;
+  const hasGoldenTick = Boolean((effectiveUser?.hasGoldenTick ?? profile?.hasGoldenTick) && isVerified);
 
   const resolvedBio =
     effectiveUser?.summary?.trim() ||
@@ -454,7 +463,7 @@ export function ProfilePreviewModal({
         label: isStatutoryVisible
           ? `GSTIN: ${effectiveUser.gstn}`
           : `GSTIN: ${maskStatutory(effectiveUser.gstn)} (Connect to view)`,
-        verified: true,
+        verified: isVerified,
       });
     }
     if (effectiveUser?.pan) {
@@ -462,7 +471,7 @@ export function ProfilePreviewModal({
         label: isStatutoryVisible
           ? `Income Tax PAN: ${effectiveUser.pan}`
           : `Income Tax PAN: ${maskStatutory(effectiveUser.pan)} (Connect to view)`,
-        verified: true,
+        verified: isVerified,
       });
     }
     if (effectiveUser?.iec) {
@@ -470,7 +479,7 @@ export function ProfilePreviewModal({
         label: isStatutoryVisible
           ? `DGFT Import Export Code (IEC): ${effectiveUser.iec}`
           : `DGFT Import Export Code (IEC): ${maskStatutory(effectiveUser.iec)} (Connect to view)`,
-        verified: true,
+        verified: isVerified,
       });
     }
     if (effectiveUser?.mto) {
@@ -478,7 +487,7 @@ export function ProfilePreviewModal({
         label: isStatutoryVisible
           ? `DG Shipping MTO: ${effectiveUser.mto}`
           : `DG Shipping MTO: ${maskStatutory(effectiveUser.mto)} (Connect to view)`,
-        verified: true,
+        verified: isVerified,
       });
     }
     if (effectiveUser?.taxId && !effectiveUser?.gstn) {
@@ -486,7 +495,7 @@ export function ProfilePreviewModal({
         label: isStatutoryVisible
           ? `${effectiveUser.taxIdLabel || 'Tax ID'}: ${effectiveUser.taxId}`
           : `${effectiveUser.taxIdLabel || 'Tax ID'}: ${maskStatutory(effectiveUser.taxId)} (Connect to view)`,
-        verified: true,
+        verified: isVerified,
       });
     }
     if (effectiveUser?.corporateRegNumber && !effectiveUser?.pan) {
@@ -494,7 +503,7 @@ export function ProfilePreviewModal({
         label: isStatutoryVisible
           ? `${effectiveUser.corporateRegLabel || 'Company Registration'}: ${effectiveUser.corporateRegNumber}`
           : `${effectiveUser.corporateRegLabel || 'Company Registration'}: ${maskStatutory(effectiveUser.corporateRegNumber)} (Connect to view)`,
-        verified: true,
+        verified: isVerified,
       });
     }
     if (effectiveUser?.tradeCustomsCode && !effectiveUser?.iec) {
@@ -502,7 +511,7 @@ export function ProfilePreviewModal({
         label: isStatutoryVisible
           ? `${effectiveUser.tradeCustomsLabel || 'Customs Code'}: ${effectiveUser.tradeCustomsCode}`
           : `${effectiveUser.tradeCustomsLabel || 'Customs Code'}: ${maskStatutory(effectiveUser.tradeCustomsCode)} (Connect to view)`,
-        verified: true,
+        verified: isVerified,
       });
     }
     if (effectiveUser?.logisticsLicenseNumber && !effectiveUser?.mto) {
@@ -510,25 +519,25 @@ export function ProfilePreviewModal({
         label: isStatutoryVisible
           ? `${effectiveUser.logisticsLicenseLabel || 'Transport License'}: ${effectiveUser.logisticsLicenseNumber}`
           : `${effectiveUser.logisticsLicenseLabel || 'Transport License'}: ${maskStatutory(effectiveUser.logisticsLicenseNumber)} (Connect to view)`,
-        verified: true,
+        verified: isVerified,
       });
     }
     if (effectiveUser?.iataCode) {
-      list.push({ label: `IATA Cargo Agent: ${effectiveUser.iataCode}`, verified: true });
+      list.push({ label: `IATA Cargo Agent: ${effectiveUser.iataCode}`, verified: isVerified });
     }
     if (effectiveUser?.fiataReg) {
-      list.push({ label: `FIATA Member: ${effectiveUser.fiataReg}`, verified: true });
+      list.push({ label: `FIATA Member: ${effectiveUser.fiataReg}`, verified: isVerified });
     }
     if (effectiveUser?.fmcNumber) {
-      list.push({ label: `FMC OTI License: ${effectiveUser.fmcNumber}`, verified: true });
+      list.push({ label: `FMC OTI License: ${effectiveUser.fmcNumber}`, verified: isVerified });
     }
     if (effectiveUser?.aeoTier) {
-      list.push({ label: `AEO Security Tier: ${effectiveUser.aeoTier}`, verified: true });
+      list.push({ label: `AEO Security Tier: ${effectiveUser.aeoTier}`, verified: isVerified });
     }
     if (effectiveUser?.associationName) {
       list.push({
         label: `${effectiveUser.associationName}${effectiveUser.associationId ? ` (${effectiveUser.associationId})` : ''}`,
-        verified: true,
+        verified: isVerified,
       });
     }
 
@@ -537,10 +546,10 @@ export function ProfilePreviewModal({
     }
 
     return list;
-  }, [effectiveUser, profile?.certifications, isStatutoryVisible]);
+  }, [effectiveUser, profile?.certifications, isStatutoryVisible, isVerified]);
 
   // Real KYC status
-  const kycStatus = effectiveUser?.kycStatus || (effectiveUser?.isVerified ? 'verified' : 'unsubmitted');
+  const kycStatus = kycMeta.normalized;
   const filingsSummary: string[] = [];
   if (effectiveUser?.gstn) filingsSummary.push('GSTIN');
   if (effectiveUser?.pan) filingsSummary.push('PAN');
@@ -549,41 +558,54 @@ export function ProfilePreviewModal({
   if (effectiveUser?.taxId) filingsSummary.push(effectiveUser.taxIdLabel || 'Tax ID');
   if (effectiveUser?.corporateRegNumber) filingsSummary.push(effectiveUser.corporateRegLabel || 'Company Reg');
 
-  let kycDisplayLabel = 'Basic Account (Statutory KYC Not Submitted)';
+  let kycDisplayLabel = 'Not Submitted (Statutory KYC Pending)';
 
-  if (kycStatus === 'verified') {
+  if (kycMeta.isApproved) {
     kycDisplayLabel =
       filingsSummary.length > 0
-        ? `Enterprise KYC Verified (${filingsSummary.join(' + ')} Validated)`
-        : 'Enterprise Verified Member';
-  } else if (kycStatus === 'pending') {
+        ? `KYC Verified (${filingsSummary.join(' + ')} Validated)`
+        : 'KYC Verified';
+  } else if (kycMeta.normalized === 'pending' || kycMeta.normalized === 'under_review') {
     kycDisplayLabel =
       filingsSummary.length > 0
-        ? `KYC Filings Submitted (${filingsSummary.join(' + ')}) — Verification Pending`
-        : 'KYC Documentation Submitted — Verification in Progress';
-  } else if (kycStatus === 'rejected') {
-    kycDisplayLabel = 'KYC Documents Incomplete — Re-submission Required';
+        ? `${kycMeta.label} (${filingsSummary.join(' + ')} Submitted)`
+        : `${kycMeta.label} — Verification in Progress`;
+  } else if (kycMeta.normalized === 'request_changes') {
+    kycDisplayLabel = 'Action Required — Please Update KYC Documents';
+  } else if (kycMeta.normalized === 'rejected') {
+    kycDisplayLabel = 'KYC Rejected — Re-submission Required';
   }
 
-  // Profile Completeness & Trust Score (Transparent, 100% computed from real profile entries)
-  const trustScore = useMemo(() => {
-    if (profile?.trustScore && profile.trustScore > 0 && !effectiveUser) return profile.trustScore;
-    if (!effectiveUser) return 50;
+  // Trust Score: computed strictly from real approved KYC, verified credentials, completed activity, and peer reviews.
+  const verifiedCredentialCount = useMemo(() => {
+    const certVerifiedCount = resolvedCertificationsDetail.filter(
+      (c: any) => String(c?.verificationStatus || '').toLowerCase() === 'verified'
+    ).length;
+    const statutoryVerifiedCount = isVerified ? filingsSummary.length : 0;
+    return certVerifiedCount + statutoryVerifiedCount;
+  }, [resolvedCertificationsDetail, isVerified, filingsSummary.length]);
 
-    let score = 25; // baseline registered account
-    if (effectiveUser.displayName && effectiveUser.displayName.length >= 3) score += 10;
-    if (effectiveUser.email && effectiveUser.email.includes('@')) score += 10;
-    if (effectiveUser.email_verified) score += 15;
-    if (effectiveUser.mobile && effectiveUser.mobile.length >= 7) score += 10;
-    if (effectiveUser.company && effectiveUser.company.trim() && !effectiveUser.company.toLowerCase().includes('not specified')) score += 10;
-    if (effectiveUser.designation && effectiveUser.designation.trim()) score += 5;
-    if (effectiveUser.city || effectiveUser.country) score += 5;
-    if (effectiveUser.kycStatus === 'verified') score += 10;
-    else if (filingsSummary.length > 0) score += 5;
-    if (effectiveUser.hasGoldenTick) score += 10;
-
-    return Math.min(100, score);
-  }, [effectiveUser, profile?.trustScore, filingsSummary.length]);
+  const trustScoreResult = useMemo(
+    () =>
+      computeTrustScore({
+        kycStatus: rawKycStatus,
+        verifiedCredentialCount,
+        completedActivityCount:
+          (profile as any)?.completedActivityCount ??
+          (effectiveUser as any)?.completedActivityCount ??
+          0,
+        reviewCount:
+          (profile as any)?.reviewCount ??
+          (effectiveUser as any)?.reviewCount ??
+          0,
+        averageRating:
+          (profile as any)?.averageRating ??
+          (effectiveUser as any)?.averageRating ??
+          0,
+      }),
+    [rawKycStatus, verifiedCredentialCount, profile, effectiveUser]
+  );
+  const trustScore = trustScoreResult.score;
 
   // Company Reference Code & Share Link
   const compCode = ((resolvedCompany || 'FR8X').replace(/[^a-zA-Z0-9]/g, '').slice(0, 4) || 'FR8X').toUpperCase();
@@ -879,13 +901,23 @@ export function ProfilePreviewModal({
                   <ShieldCheck size={11} /> Verified Member
                 </span>
               ) : (
-                <span className="badge gray" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
-                  Community Member
+                <span
+                  className={kycMeta.badgeClass}
+                  style={{
+                    fontSize: 'var(--fr8x-font-size, 13px)',
+                    color: kycMeta.color,
+                    background: kycMeta.background,
+                    border: `1px solid ${kycMeta.borderColor}`,
+                  }}
+                >
+                  {kycMeta.badgeLabel}
                 </span>
               )}
-              <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
-                <Star size={10} color="#f59e0b" /> Trust Score: {trustScore}/100
-              </span>
+              {trustScoreResult.isComputable && (
+                <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
+                  <Star size={10} color="#f59e0b" /> Trust Score: {trustScore}/100
+                </span>
+              )}
             </div>
 
             <div style={{ color: 'var(--ink-secondary)', fontSize: 'var(--fr8x-font-size, 13px)', marginTop: '4px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
@@ -957,30 +989,55 @@ export function ProfilePreviewModal({
         <div
           style={{
             display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
+            flexDirection: 'column',
             padding: '10px 14px',
-            background: '#eef6ff',
-            border: '1px solid #c8e0fe',
+            background: kycMeta.isApproved ? 'rgba(21, 128, 61, 0.06)' : '#f8fafc',
+            border: `1px solid ${kycMeta.borderColor}`,
             borderRadius: '8px',
-            flexWrap: 'wrap',
             gap: '8px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ShieldCheck size={16} color="var(--brand)" />
-            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
-              <b>KYC Status:</b> {kycDisplayLabel}
-            </span>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              {kycMeta.isApproved && <ShieldCheck size={16} color={kycMeta.color} />}
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
+                <b>KYC Status:</b> {kycDisplayLabel}
+              </span>
+            </div>
+
+            {resolvedVolume ? (
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
+                Annual Operational Volume: <b>{resolvedVolume}</b>
+              </span>
+            ) : (
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
+                Standing: <b>{isVerified ? 'Verified Enterprise' : kycMeta.label}</b>
+              </span>
+            )}
           </div>
 
-          {resolvedVolume ? (
-            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
-              Annual Operational Volume: <b>{resolvedVolume}</b>
-            </span>
-          ) : (
-            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)' }}>
-              Enterprise Standing: <b>{isVerified ? 'Active Verified Profile' : 'Registered Member'}</b>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gap: '6px',
+              paddingTop: '6px',
+              borderTop: '1px solid var(--border-subtle, #E5E7EB)',
+              fontSize: 'var(--fr8x-font-size, 13px)',
+            }}
+          >
+            {trustScoreResult.breakdown.map((item) => (
+              <div key={item.key} style={{ display: 'flex', justifyContent: 'space-between', gap: '6px', color: 'var(--mut)' }}>
+                <span>{item.label}</span>
+                <b style={{ color: item.points > 0 ? 'var(--ink)' : 'var(--mut)' }}>
+                  {item.points}/{item.maxPoints}
+                </b>
+              </div>
+            ))}
+          </div>
+          {!trustScoreResult.isComputable && (
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic' }}>
+              Trust Score is hidden until corporate KYC is approved or verified credentials, activity, or reviews are recorded.
             </span>
           )}
         </div>
@@ -1145,7 +1202,7 @@ export function ProfilePreviewModal({
             </p>
           ) : (
             <p style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic', margin: 0 }}>
-              No professional executive summary published yet by this member.
+              Not provided.
             </p>
           )}
         </div>
@@ -1195,7 +1252,7 @@ export function ProfilePreviewModal({
             </div>
           ) : (
             <div style={{ padding: '8px 12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic' }}>
-              Standard freight forwarding operations & procurement background.
+              No records added yet.
             </div>
           )}
         </div>
@@ -1237,7 +1294,7 @@ export function ProfilePreviewModal({
             </div>
           ) : (
             <div style={{ padding: '8px 12px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '6px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic' }}>
-              Higher Secondary / Degree in Commerce or Maritime Logistics.
+              No records added yet.
             </div>
           )}
         </div>
@@ -1265,9 +1322,15 @@ export function ProfilePreviewModal({
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{c.title}</b>
-                    <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 5px' }}>
-                      <CheckCircle2 size={10} /> {c.verificationStatus === 'verified' ? 'Verified' : 'Active'}
-                    </span>
+                    {c.verificationStatus === 'verified' ? (
+                      <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 5px' }}>
+                        <CheckCircle2 size={10} /> Verified
+                      </span>
+                    ) : (
+                      <span className="badge gray" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 5px' }}>
+                        Self-Reported
+                      </span>
+                    )}
                   </div>
                   {c.issuingAuthority && (
                     <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', fontWeight: 600 }}>
@@ -1299,7 +1362,7 @@ export function ProfilePreviewModal({
             </div>
           ) : (
             <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic' }}>
-              Accredited freight forwarding certifications verified via statutory dockets.
+              No records added yet.
             </span>
           )}
         </div>
@@ -1314,25 +1377,25 @@ export function ProfilePreviewModal({
             <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
               <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>GSTIN Status</small>
               <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
-                {effectiveUser?.gstn ? (isStatutoryVisible ? effectiveUser.gstn : maskStatutory(effectiveUser.gstn)) : 'Active Verified'}
+                {effectiveUser?.gstn ? (isStatutoryVisible ? effectiveUser.gstn : maskStatutory(effectiveUser.gstn)) : 'Not provided'}
               </b>
             </div>
             <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
               <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>PAN Docket</small>
               <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
-                {effectiveUser?.pan ? (isStatutoryVisible ? effectiveUser.pan : maskStatutory(effectiveUser.pan)) : 'Verified Corporate'}
+                {effectiveUser?.pan ? (isStatutoryVisible ? effectiveUser.pan : maskStatutory(effectiveUser.pan)) : 'Not provided'}
               </b>
             </div>
             <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
               <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>DGFT IEC</small>
               <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
-                {effectiveUser?.iec ? (isStatutoryVisible ? effectiveUser.iec : maskStatutory(effectiveUser.iec)) : 'Import/Export Validated'}
+                {effectiveUser?.iec ? (isStatutoryVisible ? effectiveUser.iec : maskStatutory(effectiveUser.iec)) : 'Not provided'}
               </b>
             </div>
             <div style={{ padding: '6px 10px', background: 'var(--surface-secondary, #F9FAFB)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
               <small style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', textTransform: 'uppercase', display: 'block' }}>MTO Transport</small>
               <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>
-                {effectiveUser?.mto ? (isStatutoryVisible ? effectiveUser.mto : maskStatutory(effectiveUser.mto)) : 'Multimodal Licensed'}
+                {effectiveUser?.mto ? (isStatutoryVisible ? effectiveUser.mto : maskStatutory(effectiveUser.mto)) : 'Not provided'}
               </b>
             </div>
           </div>
@@ -1361,12 +1424,9 @@ export function ProfilePreviewModal({
               ))}
             </div>
           ) : (
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-              <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Ocean FCL / LCL</span>
-              <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Air Freight Forwarding</span>
-              <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Customs Clearance &amp; DGR</span>
-              <span className="badge amber" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Port Drayage &amp; Haulage</span>
-            </div>
+            <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontStyle: 'italic' }}>
+              No records added yet.
+            </span>
           )}
         </div>
       </div>

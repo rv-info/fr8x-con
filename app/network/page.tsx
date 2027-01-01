@@ -53,6 +53,7 @@ import {
 import { useAuth } from '@/lib/context/AuthContext';
 import { useData } from '@/lib/context/DataContext';
 import { useToast } from '@/lib/context/ToastContext';
+import { getKycStatusMeta, isKycApproved } from '@/lib/trust-kyc';
 import { useChat } from '@/lib/context/ChatContext';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { GoldenTick } from '@/components/ui/GoldenTick';
@@ -1013,7 +1014,7 @@ function NetworkPageContent() {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
-                {discoverTotal !== null ? `${discoverTotal} verified members` : 'Searching…'}
+                {discoverTotal !== null ? `${discoverTotal} members` : 'Searching…'}
               </span>
               <div style={{ display: 'flex', border: '1px solid var(--border-subtle, #E5E7EB)', borderRadius: '6px', overflow: 'hidden' }}>
                 <button
@@ -1107,10 +1108,12 @@ function NetworkPageContent() {
                                 >
                                   {name}
                                 </Link>
-                                {person.has_golden_tick && <GoldenTick />}
+                                {person.has_golden_tick && isKycApproved((person as any).kyc_status || (person as any).kycStatus) && <GoldenTick />}
                               </div>
-                              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
-                                {person.is_verified ? 'Verified Entity' : 'Member'}
+                              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: getKycStatusMeta((person as any).kyc_status || (person as any).kycStatus).color }}>
+                                {getKycStatusMeta((person as any).kyc_status || (person as any).kycStatus).isApproved
+                                  ? 'Verified Entity'
+                                  : getKycStatusMeta((person as any).kyc_status || (person as any).kycStatus).badgeLabel}
                               </div>
                             </div>
                           </div>
@@ -1283,7 +1286,7 @@ function NetworkPageContent() {
                           <Link href={`/network/${person.id}`} style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', textDecoration: 'none' }}>
                             {resolveMemberName(person)}
                           </Link>
-                          {person.has_golden_tick && <GoldenTick />}
+                          {person.has_golden_tick && isKycApproved((person as any).kyc_status || (person as any).kycStatus) && <GoldenTick />}
                         </div>
                         <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                           {person.company_name || person.company || 'Company not provided'}
@@ -1500,7 +1503,7 @@ function NetworkPageContent() {
                                 <Link href={`/network/${prof.id}`} style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', textDecoration: 'none' }}>
                                   {name}
                                 </Link>
-                                {prof.has_golden_tick && <GoldenTick />}
+                                {prof.has_golden_tick && isKycApproved((prof as any).kyc_status || (prof as any).kycStatus) && <GoldenTick />}
                               </div>
                               <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent-primary, #006B68)' }} />
@@ -1760,7 +1763,7 @@ function NetworkPageContent() {
                               <Link href={`/network/${prof.id}`} style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', textDecoration: 'none' }}>
                                 {name}
                               </Link>
-                              {prof.has_golden_tick && <GoldenTick />}
+                              {prof.has_golden_tick && isKycApproved((prof as any).kyc_status || (prof as any).kycStatus) && <GoldenTick />}
                             </div>
                             <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                               {prof.company_name || prof.company} · {prof.designation || 'Logistics Member'}
@@ -1870,7 +1873,7 @@ function NetworkPageContent() {
                               <Link href={`/network/${prof.id}`} style={{ fontWeight: 700, color: 'var(--text-primary, #1F2937)', textDecoration: 'none' }}>
                                 {name}
                               </Link>
-                              {prof.has_golden_tick && <GoldenTick />}
+                              {prof.has_golden_tick && isKycApproved((prof as any).kyc_status || (prof as any).kycStatus) && <GoldenTick />}
                             </div>
                             <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)' }}>
                               {prof.company_name || prof.company} · {prof.designation || 'Logistics Member'}

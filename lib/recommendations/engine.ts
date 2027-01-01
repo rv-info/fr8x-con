@@ -10,6 +10,7 @@
 import { createAdminClient } from '@/lib/supabase/server';
 import { peopleDirectoryStore, DirectoryMember } from '@/lib/people-directory';
 import { safeCache } from '@/lib/cache/safe-cache';
+import { isKycApproved } from '@/lib/trust-kyc';
 
 export interface RecommendedPerson {
   id: string;
@@ -20,6 +21,7 @@ export interface RecommendedPerson {
   location: string;
   avatar_url: string | null;
   is_verified: boolean;
+  kyc_status?: string | null;
   has_golden_tick: boolean;
   mutual_count: number;
   matching_lanes: number;
@@ -59,8 +61,9 @@ export class PeopleRecommendationEngine {
             company: String(r.company || ''),
             location: String(r.location || ''),
             avatar_url: r.avatar_url ? String(r.avatar_url) : null,
-            is_verified: Boolean(r.is_verified),
-            has_golden_tick: Boolean(r.has_golden_tick),
+            kyc_status: r.kyc_status ? String(r.kyc_status) : 'not_submitted',
+            is_verified: isKycApproved(r.kyc_status ? String(r.kyc_status) : null),
+            has_golden_tick: Boolean(r.has_golden_tick && isKycApproved(r.kyc_status ? String(r.kyc_status) : null)),
             mutual_count: Number(r.mutual_count) || 0,
             matching_lanes: Number(r.matching_lanes) || 0,
             matching_skills: Number(r.matching_skills) || 0,
@@ -127,7 +130,10 @@ export class PeopleRecommendationEngine {
       const laneScore = Math.min(matchingLanes * 12, 25);
       const skillScore = Math.min(matchingSkills * 8, 20);
       const countryScore = sameCountry ? 10 : 0;
-      const verifiedScore = member.has_golden_tick ? 8 : (member.is_verified ? 4 : 0);
+      const memberKycStatus = (member as any).kyc_status ?? (member as any).kycStatus ?? null;
+      const memberVerified = isKycApproved(memberKycStatus);
+      const memberGoldenTick = Boolean(member.has_golden_tick && memberVerified);
+      const verifiedScore = memberGoldenTick ? 8 : (memberVerified ? 4 : 0);
 
       const totalScore = Math.round(mutualScore + laneScore + skillScore + countryScore + verifiedScore);
 
@@ -141,7 +147,7 @@ export class PeopleRecommendationEngine {
         primaryReason = 'Complementary logistics specialization';
       } else if (sameCountry) {
         primaryReason = `Operating in ${member.country}`;
-      } else if (member.has_golden_tick || member.is_verified) {
+      } else if (memberGoldenTick || memberVerified) {
         primaryReason = 'Verified freight forwarding specialist';
       }
 
@@ -158,8 +164,9 @@ export class PeopleRecommendationEngine {
         company,
         location,
         avatar_url: member.avatar_url || null,
-        is_verified: Boolean(member.is_verified),
-        has_golden_tick: Boolean(member.has_golden_tick),
+        kyc_status: memberKycStatus || 'not_submitted',
+        is_verified: memberVerified,
+        has_golden_tick: memberGoldenTick,
         mutual_count: mutualCount,
         matching_lanes: matchingLanes,
         matching_skills: matchingSkills,

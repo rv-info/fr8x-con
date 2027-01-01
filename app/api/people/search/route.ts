@@ -42,6 +42,7 @@ import { peopleDirectoryStore, DirectoryMember } from '@/lib/people-directory';
 import { serverSecurityStore } from '@/lib/server-auth-store';
 import { isSelfProfile, isTestOrDummyAccount } from '@/lib/connections-algorithm';
 import { resolveDisplayName } from '@/lib/utils';
+import { isKycApproved } from '@/lib/trust-kyc';
 import {
   resolveCallerIdentity,
   queryWithTimeout,
@@ -72,7 +73,7 @@ const SAFE_FIELDS = [
   'headline', 'designation', 'position',
   'company', 'company_name',
   'location', 'city', 'country',
-  'avatar_url', 'is_verified', 'has_golden_tick',
+  'avatar_url', 'is_verified', 'kyc_status', 'has_golden_tick',
   'skills', 'specializations', 'key_trade_lanes', 'bio', 'summary', 'experiences', 'privacy_settings',
   'rank', 'connection_status', 'mutual_count', 'request_id',
 ] as const;
@@ -170,8 +171,8 @@ function syncRegisteredUsersToDirectory() {
         country: u.country || 'India',
         location: [u.city, u.country || 'India'].filter(Boolean).join(', ') || '',
         avatar_url: u.avatarUrl || undefined,
-        is_verified: Boolean(u.isVerified ?? u.email_verified),
-        has_golden_tick: Boolean(u.plan === 'premium'),
+        is_verified: isKycApproved((u as any).kycStatus || (u as any).kyc_status),
+        has_golden_tick: Boolean((u as any).hasGoldenTick && isKycApproved((u as any).kycStatus || (u as any).kyc_status)),
         skills: ['Freight Forwarding', 'Logistics Management', 'Customs Clearance'],
         specializations: ['B2B Freight', 'NVOCC Operations'],
         key_trade_lanes: ['Global Multi-Modal'],
@@ -304,7 +305,7 @@ export async function GET(req: NextRequest) {
       const dbClient = getDbClient();
       let dbQuery = dbClient
         .from('profiles')
-        .select('id, display_name, first_name, last_name, company_name, designation, avatar_url, city, country, is_verified, created_at')
+        .select('id, display_name, first_name, last_name, company_name, designation, avatar_url, city, country, is_verified, kyc_status, has_golden_tick, created_at')
         .neq('id', userId)
         .limit(params.limit);
 
@@ -344,7 +345,9 @@ export async function GET(req: NextRequest) {
           city: p.city,
           country: p.country,
           avatar_url: p.avatar_url,
-          is_verified: p.is_verified,
+          kyc_status: p.kyc_status || 'not_submitted',
+          is_verified: isKycApproved(p.kyc_status),
+          has_golden_tick: Boolean(p.has_golden_tick && isKycApproved(p.kyc_status)),
         }));
         dbSuccess = true;
       }

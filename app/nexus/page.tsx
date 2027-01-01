@@ -9,6 +9,7 @@ import { ProfileLink } from '@/components/ui/ProfileLink';
 import { ProfilePreviewModal } from '@/components/ui/ProfilePreviewModal';
 import { LocalTimeBadge } from '@/components/ui/LocalTimeBadge';
 import { GoldenTick } from '@/components/ui/GoldenTick';
+import { isKycApproved } from '@/lib/trust-kyc';
 import { NexusTopic, CompanyReview, BlacklistCase, PostReport } from '@/lib/types';
 import { NexusRichTextEditor, SafeHtmlContent } from '@/components/nexus/NexusRichTextEditor';
 import {
@@ -249,7 +250,7 @@ export default function NexusPage() {
       authorUid: user.uid,
       text: topicReplyText,
       time: 'Just now',
-      hasGoldenTick: user.hasGoldenTick,
+      hasGoldenTick: Boolean(user.hasGoldenTick && isKycApproved(user.kycStatus)),
       likes: 0,
       dis: 0,
     };
@@ -1919,7 +1920,7 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                                 <b>{r.author}</b>
-                                {r.verified && (
+                                {r.verified && isKycApproved((r as any).kycStatus ?? (r as any).kyc_status) && (
                                   <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 4px' }}>
                                     VERIFIED
                                   </span>

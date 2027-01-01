@@ -12,6 +12,7 @@ import Link from 'next/link';
 import { MapPin, Building2, Award, Users } from 'lucide-react';
 import { ConnectionButton, ConnectionStatus } from './ConnectionButton';
 import { UserAvatar } from '@/components/ui/UserAvatar';
+import { isKycApproved } from '@/lib/trust-kyc';
 
 export interface PersonCardData {
   id:               string;
@@ -29,6 +30,7 @@ export interface PersonCardData {
   country:          string | null;
   avatar_url:       string | null;
   is_verified:      boolean | null;
+  kyc_status?:      string | null;
   has_golden_tick:  boolean | null;
   skills:           string[] | null;
   specializations?: string[] | null;
@@ -88,10 +90,10 @@ export function PersonCard({ person, view = 'card', className = '' }: PersonCard
           <div className="person-card-header">
             <Link href={`/network/${person.id}`} className="person-name-link" tabIndex={0}>
               {name}
-              {person.has_golden_tick && (
+              {person.has_golden_tick && isKycApproved(person.kyc_status) && (
                 <span className="golden-tick-badge" title="Golden Tick — Verified Premium Member" aria-label="Verified premium member">★</span>
               )}
-              {person.is_verified && !person.has_golden_tick && (
+              {isKycApproved(person.kyc_status) && !person.has_golden_tick && (
                 <span className="verified-badge" title="Verified Business Member" aria-label="Verified business member">✓</span>
               )}
             </Link>
@@ -151,7 +153,7 @@ export function PersonCard({ person, view = 'card', className = '' }: PersonCard
           companyName={person.company_name || (person as any).company || undefined}
           size={64}
         />
-        {person.is_verified && (
+        {isKycApproved(person.kyc_status) && (
           <span
             className={`person-verified-dot ${person.has_golden_tick ? 'golden' : ''}`}
             title={person.has_golden_tick ? 'Golden Tick — Verified Premium Member' : 'Verified Business Member'}

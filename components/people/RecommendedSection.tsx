@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { Sparkles, MapPin, Building2, Users } from 'lucide-react';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { ConnectionButton, ConnectionStatus } from './ConnectionButton';
+import { isKycApproved } from '@/lib/trust-kyc';
 
 export interface RecommendedMember {
   id: string;
@@ -23,6 +24,7 @@ export interface RecommendedMember {
   location: string;
   avatar_url: string | null;
   is_verified: boolean;
+  kyc_status?: string | null;
   has_golden_tick: boolean;
   mutual_count: number;
   score: number;
@@ -96,10 +98,10 @@ export function RecommendedSection() {
                     style={{ fontWeight: 600, fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #1F2937)', textDecoration: 'none', lineHeight: 1.35, letterSpacing: '-0.005em' }}
                   >
                     {person.full_name}
-                    {person.has_golden_tick && (
+                    {person.has_golden_tick && isKycApproved(person.kyc_status) && (
                       <span className="golden-tick-badge" title="Golden Tick" style={{ marginLeft: 4, color: 'var(--text-primary, #1F2937)' }}>★</span>
                     )}
-                    {person.is_verified && !person.has_golden_tick && (
+                    {isKycApproved(person.kyc_status) && !person.has_golden_tick && (
                       <span className="verified-badge" title="Verified" style={{ marginLeft: 4, color: 'var(--accent-primary, #006B68)' }}>✓</span>
                     )}
                   </Link>

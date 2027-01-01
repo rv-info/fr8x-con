@@ -37,7 +37,7 @@ const PUBLIC_PROFILE_FIELDS = [
   'skills', 'specializations', 'key_trade_lanes', 'languages',
   'experiences', 'educations', 'certifications',
   'iata_code', 'fiata_reg', 'fmc_number', 'mto',
-  'is_verified', 'has_golden_tick', 'plan', 'privacy_settings',
+  'is_verified', 'kyc_status', 'has_golden_tick', 'plan', 'privacy_settings',
   'email', 'mobile', 'phone',
 ].join(', ');
 

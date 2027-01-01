@@ -5,6 +5,7 @@ import { createClient as createSupabaseServerClient, createAdminClient, getDbCli
 import { peopleDirectoryStore } from '@/lib/people-directory';
 import { isSelfProfile, isTestOrDummyAccount } from '@/lib/connections-algorithm';
 import { resolveDisplayName } from '@/lib/utils';
+import { isKycApproved } from '@/lib/trust-kyc';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,7 +37,7 @@ export async function GET(req: NextRequest) {
       const supabase = admin || userClient || getDbClient(userToken);
       const { data: dbRows, error: dbError } = await supabase
         .from('profiles')
-        .select('id, display_name, first_name, last_name, designation, position, company_name, company_id, department, city, state, country, postal_code, formatted_address, location, timezone, avatar_url, company_logo_url, role, plan, experiences, educations, certifications, contacts, is_verified, email_verified, has_golden_tick, gstn, pan, mobile, email, status')
+        .select('id, display_name, first_name, last_name, designation, position, company_name, company_id, department, city, state, country, postal_code, formatted_address, location, timezone, avatar_url, company_logo_url, role, plan, experiences, educations, certifications, contacts, is_verified, email_verified, kyc_status, has_golden_tick, gstn, pan, mobile, email, status')
         .limit(200);
 
       if (!dbError && Array.isArray(dbRows)) {
@@ -108,8 +109,9 @@ export async function GET(req: NextRequest) {
             location,
             formattedAddress: row.formatted_address || '',
             timezone: row.timezone || 'Asia/Kolkata',
-            isVerified: Boolean(row.is_verified || row.email_verified),
-            hasGoldenTick: Boolean(row.has_golden_tick || row.plan === 'premium'),
+            kycStatus: row.kyc_status || 'not_submitted',
+            isVerified: isKycApproved(row.kyc_status),
+            hasGoldenTick: Boolean(row.has_golden_tick && isKycApproved(row.kyc_status)),
             plan: row.plan || 'trial',
             gstn: row.gstn,
             pan: row.pan,
@@ -181,8 +183,9 @@ export async function GET(req: NextRequest) {
           location: serverLocation,
           formattedAddress: u.formattedAddress || '',
           timezone: u.timezone || 'Asia/Kolkata',
-          isVerified: Boolean(u.isVerified || u.email_verified),
-          hasGoldenTick: Boolean((u as any).hasGoldenTick || u.plan === 'premium'),
+          kycStatus: (u as any).kycStatus || (u as any).kyc_status || 'not_submitted',
+          isVerified: isKycApproved((u as any).kycStatus || (u as any).kyc_status),
+          hasGoldenTick: Boolean((u as any).hasGoldenTick && isKycApproved((u as any).kycStatus || (u as any).kyc_status)),
           plan: u.plan || 'trial',
           gstn: u.gstn,
           pan: u.pan,
@@ -227,6 +230,7 @@ export async function GET(req: NextRequest) {
           location: u.location,
           formattedAddress: u.formattedAddress,
           timezone: u.timezone,
+          kycStatus: u.kycStatus,
           isVerified: u.isVerified,
           hasGoldenTick: u.hasGoldenTick,
           plan: u.plan,

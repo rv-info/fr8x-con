@@ -187,7 +187,7 @@ export interface UserProfile {
   aeoTier?: string;
   associationName?: string;
   associationId?: string;
-  kycStatus?: 'verified' | 'pending' | 'rejected' | 'unsubmitted';
+  kycStatus?: KYCStatus | 'unsubmitted' | 'approved' | 'pending_verification' | 'archived';
   website?: string;
   termsAcceptance?: TermsAcceptance;
   termsAccepted?: boolean;

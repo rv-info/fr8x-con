@@ -7,6 +7,7 @@ import { useToast } from '@/lib/context/ToastContext';
 import { Modal } from '@/components/ui/Modal';
 import { LocalTimeBadge } from '@/components/ui/LocalTimeBadge';
 import { GoldenTick } from '@/components/ui/GoldenTick';
+import { getKycStatusMeta, isKycApproved } from '@/lib/trust-kyc';
 import { ProfilePreviewModal } from '@/components/ui/ProfilePreviewModal';
 import {
   ProfileExperience,
@@ -1148,9 +1149,9 @@ export default function ProfilePage() {
       iec,
       mto,
     });
-    if (complianceEval.isCompliant || Boolean(user.isVerified)) score += 10;
+    if (complianceEval.isCompliant && isKycApproved(user.kycStatus)) score += 10;
     if (experiences.length > 0 || (user.experiences && user.experiences.length > 0)) score += 10;
-    if (certifications.length > 0 || (user.certifications && user.certifications.length > 0) || Boolean(user.isVerified)) score += 10;
+    if (certifications.length > 0 || (user.certifications && user.certifications.length > 0)) score += 10;
     return Math.min(100, score);
   };
 
@@ -1975,23 +1976,14 @@ export default function ProfilePage() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <h1 style={{ margin: 0 }}>Freight Passport</h1>
-            {user.kycStatus === 'verified' ? (
-              <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
-                <ShieldCheck size={12} /> KYC Verified
-              </span>
-            ) : user.kycStatus === 'pending' ? (
-              <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
-                <ShieldCheck size={12} /> KYC Review Pending
-              </span>
-            ) : user.kycStatus === 'rejected' ? (
-              <span className="badge red" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
-                <ShieldCheck size={12} /> KYC Action Required
-              </span>
-            ) : (
-              <span className="badge gray" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
-                <ShieldCheck size={12} /> Standard Member
-              </span>
-            )}
+            {(() => {
+              const kycMeta = getKycStatusMeta(user.kycStatus);
+              return (
+                <span className={kycMeta.badgeClass} style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: kycMeta.color, background: kycMeta.background, border: `1px solid ${kycMeta.borderColor}` }}>
+                  {kycMeta.isApproved && <ShieldCheck size={12} />} {kycMeta.isApproved ? 'KYC Verified' : kycMeta.badgeLabel}
+                </span>
+              );
+            })()}
             <span className="badge blue" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '4px' }}>
               <Building2 size={12} /> Ref: {companyRefNo}
             </span>
@@ -2166,7 +2158,7 @@ export default function ProfilePage() {
                   )}
 
                   {/* Golden Tick Badge */}
-                  {user.hasGoldenTick && (
+                  {user.hasGoldenTick && isKycApproved(user.kycStatus) && (
                     <div
                       style={{
                         position: 'absolute',
@@ -2384,10 +2376,18 @@ export default function ProfilePage() {
                 <h2 style={{ margin: 0, fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, color: 'var(--fr8x-text)' }}>
                   {resolveDisplayName({ firstName, lastName, displayName: user.displayName, email: user.email }, 'Enterprise Member')}
                 </h2>
-                {user.hasGoldenTick && <GoldenTick size={16} />}
-                <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700 }}>
-                  <ShieldCheck size={11} /> VERIFIED B2B
-                </span>
+                {user.hasGoldenTick && isKycApproved(user.kycStatus) && <GoldenTick size={16} />}
+                {(() => {
+                  const kycMeta = getKycStatusMeta(user.kycStatus);
+                  return (
+                    <span
+                      className={kycMeta.badgeClass}
+                      style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: kycMeta.color, background: kycMeta.background, border: `1px solid ${kycMeta.borderColor}` }}
+                    >
+                      {kycMeta.isApproved && <ShieldCheck size={11} />} {kycMeta.isApproved ? 'VERIFIED B2B' : kycMeta.badgeLabel}
+                    </span>
+                  );
+                })()}
                 <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>
                   <Sparkles size={10} /> {(user.plan || 'free').toUpperCase()} PLAN
                 </span>
@@ -2637,10 +2637,15 @@ export default function ProfilePage() {
               <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Corporate KYC Status
               </div>
-              <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--ink)', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <ShieldCheck size={18} color="#16a34a" />
-                <span style={{ textTransform: 'capitalize' }}>{user.kycStatus || 'Verified'}</span>
-              </div>
+              {(() => {
+                const kycMeta = getKycStatusMeta(user.kycStatus);
+                return (
+                  <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: kycMeta.isApproved ? 'var(--ink)' : kycMeta.color, marginTop: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    {kycMeta.isApproved && <ShieldCheck size={18} color="#16a34a" />}
+                    <span>{kycMeta.label}</span>
+                  </div>
+                );
+              })()}
               <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--mut)', marginTop: '4px' }}>
                 Jurisdiction: <b>{kycCountry || country || 'India'}</b>
               </div>
@@ -2755,9 +2760,15 @@ export default function ProfilePage() {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
                       <b style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)' }}>{cert.title}</b>
-                      <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, background: 'rgba(16, 185, 129, 0.1)', color: '#16a34a', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: 'var(--r-xs, 4px)' }}>
-                        <CheckCircle2 size={10} /> VERIFIED
-                      </span>
+                      {cert.verificationStatus === 'verified' ? (
+                        <span className="badge" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 800, background: 'rgba(16, 185, 129, 0.1)', color: '#16a34a', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: 'var(--r-xs, 4px)' }}>
+                          <CheckCircle2 size={10} /> VERIFIED
+                        </span>
+                      ) : (
+                        <span className="badge gray" style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, borderRadius: 'var(--r-xs, 4px)' }}>
+                          Self-Reported
+                        </span>
+                      )}
                     </div>
                     <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--ink)', fontWeight: 600, marginTop: '2px' }}>
                       {cert.issuingAuthority}
@@ -2847,7 +2858,7 @@ export default function ProfilePage() {
                 <span>{activeProfile.primaryTaxId.label}</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {(taxId || (activeProfile.countryCode === 'IN' ? gstn : '')) ? (
-                    <>{taxId || gstn} <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>ACTIVE</span></>
+                    <>{taxId || gstn} <span className={isKycApproved(user.kycStatus) ? 'badge green' : 'badge gray'} style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{isKycApproved(user.kycStatus) ? 'VERIFIED' : 'Pending Review'}</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not registered</span>
                   )}
@@ -2859,7 +2870,7 @@ export default function ProfilePage() {
                 <span>{activeProfile.corporateReg.label}</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {(corporateReg || (activeProfile.countryCode === 'IN' ? pan : '')) ? (
-                    <>{corporateReg || pan} <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>VERIFIED</span></>
+                    <>{corporateReg || pan} <span className={isKycApproved(user.kycStatus) ? 'badge green' : 'badge gray'} style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{isKycApproved(user.kycStatus) ? 'VERIFIED' : 'Pending Review'}</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not provided</span>
                   )}
@@ -2871,7 +2882,7 @@ export default function ProfilePage() {
                 <span>{activeProfile.tradeCustomsCode.label}</span>
                 <b style={{ fontFamily: 'var(--font-mono)' }}>
                   {(tradeCustoms || (activeProfile.countryCode === 'IN' ? iec : '')) ? (
-                    <>{tradeCustoms || iec} <span className="badge green" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>CUSTOMS VALID</span></>
+                    <>{tradeCustoms || iec} <span className={isKycApproved(user.kycStatus) ? 'badge green' : 'badge gray'} style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>{isKycApproved(user.kycStatus) ? 'VERIFIED' : 'Pending Review'}</span></>
                   ) : (
                     <span style={{ color: 'var(--mut)', fontWeight: 400 }}>Not registered</span>
                   )}
@@ -3575,7 +3586,7 @@ export default function ProfilePage() {
                 });
 
                 const isCompliant = complianceEval.isCompliant;
-                const computedStatus: KYCStatus = isCompliant ? 'verified' : 'under_review';
+                const computedStatus: KYCStatus = 'under_review';
                 const missingList = complianceEval.missingFields.map((f, idx) => ({
                   key: `missing_${idx}`,
                   label: f,
