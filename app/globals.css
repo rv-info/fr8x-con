@@ -10221,3 +10221,178 @@ html[data-theme='dark'] .rates-table-expanded-overlay .rates-table-resize-wrappe
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ============================================================================
+ * FR8X Minimal Flat UI System — Unified Icons, Micro-Animations & A11y
+ * Pure white #FFFFFF · Hairline #E8E8E8/#EEEEEE · Ink #333333 / #666666
+ * No shadows · No gradients · 150-250ms ease-out · prefers-reduced-motion
+ * ============================================================================ */
+
+:root {
+  --fr8x-icon-default: #666666;
+  --fr8x-icon-hover: #333333;
+  --fr8x-icon-active: #333333;
+  --fr8x-hairline: #E8E8E8;
+  --fr8x-hairline-soft: #EEEEEE;
+  --fr8x-ink-primary: #333333;
+  --fr8x-ink-secondary: #666666;
+  --fr8x-motion-fast: 150ms;
+  --fr8x-motion-base: 200ms;
+  --fr8x-motion-slow: 250ms;
+  --fr8x-ease: cubic-bezier(0.2, 0.0, 0.0, 1.0);
+}
+
+/* Unified Lucide icon stroke discipline */
+svg.lucide {
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Icon-only interactive controls: minimum hit area + unified states */
+.icon-btn,
+.rates-icon-act,
+button[aria-label].topbar-icon-btn {
+  color: var(--fr8x-icon-default);
+  min-width: 32px;
+  min-height: 32px;
+  transition:
+    color var(--fr8x-motion-fast) var(--fr8x-ease),
+    background-color var(--fr8x-motion-fast) var(--fr8x-ease),
+    transform var(--fr8x-motion-fast) var(--fr8x-ease);
+}
+
+.icon-btn:hover,
+.rates-icon-act:hover,
+button[aria-label].topbar-icon-btn:hover {
+  color: var(--fr8x-icon-hover);
+}
+
+.icon-btn[aria-pressed='true'],
+.icon-btn.active,
+.rates-icon-act.active {
+  color: var(--fr8x-icon-active);
+}
+
+.icon-btn:disabled,
+.rates-icon-act:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Tactile press feedback (scale 0.95) */
+.btn:active:not(:disabled),
+.ui-btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.rates-icon-act:active:not(:disabled),
+.tab:active:not(:disabled),
+[role='tab']:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* High-contrast visible focus ring for keyboard navigation */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--fr8x-ink-primary);
+  outline-offset: 2px;
+}
+
+/* Purposeful micro-animation keyframes (150-250ms ease-out) */
+@keyframes fr8xIconPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fr8xRibbonFill {
+  0% { transform: translateY(-2px) scaleY(0.9); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+@keyframes fr8xBellSwing {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  55% { transform: rotate(10deg); }
+  80% { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes fr8xOnlinePulse {
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+}
+
+@keyframes fr8xSwapRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(180deg); }
+}
+
+@keyframes fr8xModalEnter {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fr8xErrorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes fr8xSkeletonShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.fr8x-anim-pop { animation: fr8xIconPop var(--fr8x-motion-base) var(--fr8x-ease); }
+.fr8x-anim-bookmark { animation: fr8xRibbonFill var(--fr8x-motion-base) var(--fr8x-ease); }
+.fr8x-anim-bell { transform-origin: top center; animation: fr8xBellSwing var(--fr8x-motion-slow) var(--fr8x-ease); }
+.fr8x-anim-swap { animation: fr8xSwapRotate var(--fr8x-motion-slow) var(--fr8x-ease); }
+.fr8x-online-pulse { animation: fr8xOnlinePulse 1.8s var(--fr8x-ease) infinite; }
+.fr8x-modal-enter { animation: fr8xModalEnter var(--fr8x-motion-base) var(--fr8x-ease); }
+.fr8x-toast-error { animation: fr8xErrorShake var(--fr8x-motion-slow) var(--fr8x-ease); }
+
+.fr8x-skeleton-shimmer {
+  background: linear-gradient(90deg, #F5F5F5 25%, #ECECEC 50%, #F5F5F5 75%);
+  background-size: 200% 100%;
+  animation: fr8xSkeletonShimmer 1.4s ease-in-out infinite;
+}
+
+/* Mobile touch target enforcement (>= 40x40px) & readable floor (>= 12px) */
+@media (max-width: 768px) {
+  .icon-btn,
+  .rates-icon-act,
+  .rates-mobile-tab-btn,
+  button[aria-label].topbar-icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+/* Strict reduced-motion override */
+@media (prefers-reduced-motion: reduce) {
+  .fr8x-anim-pop,
+  .fr8x-anim-bookmark,
+  .fr8x-anim-bell,
+  .fr8x-anim-swap,
+  .fr8x-online-pulse,
+  .fr8x-modal-enter,
+  .fr8x-toast-error,
+  .fr8x-skeleton-shimmer {
+    animation: none !important;
+  }
+  .icon-btn,
+  .rates-icon-act,
+  .btn,
+  .ui-btn,
+  .tab,
+  [role='tab'] {
+    transition: none !important;
+    transform: none !important;
+  }
+}

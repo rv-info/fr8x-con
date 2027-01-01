@@ -13,6 +13,11 @@ import { PortSearch, CarrierSearch } from '@/components/ui/PortSearch';
 import SearchableDropdown from '@/components/ui/SearchableDropdown';
 import { RatesEditorModal } from '@/components/rates/RatesEditorModal';
 import { RateItem } from '@/lib/types';
+import {
+  isRateExpired as checkRateExpired,
+  isRateExpiringSoon as checkRateExpiringSoon,
+  isRateLive as checkRateLive,
+} from '@/lib/rates/rate-integrity';
 
 import {
   BarChart3,
@@ -715,12 +720,10 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
   const [parsedRows, setParsedRows] = useState<Partial<RateItem>[]>([]);
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
 
-  // Check if rate is expiring within 30 days
-  const isExpiringSoon = (validStr: string) => {
-    const valid = new Date(validStr);
-    const daysLeft = Math.ceil((valid.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-    return daysLeft <= 30 && daysLeft >= 0;
-  };
+  // Expiring = active rates expiring within 7 days (Asia/Kolkata EOD); Expired = past validity EOD IST
+  const isExpiringSoon = (validStr: string) => checkRateExpiringSoon({ valid: validStr });
+  const isExpiredRate = (rate: RateItem) => expiredRateIdSet.has(rate.id) || checkRateExpired(rate);
+  const isExpiringOrExpiredRate = (rate: RateItem) => isExpiredRate(rate) || checkRateExpiringSoon(rate);
 
   // Deduplicated All Available Rates (prevents duplicate rendering from rates + myRates)
   const allAvailableRates = useMemo(() => {
@@ -736,6 +739,20 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
 
   const myRateIdSet = React.useMemo(() => new Set(myRates.map((mr) => mr.id)), [myRates]);
   const expiredRateIdSet = React.useMemo(() => new Set(expiredRateIds), [expiredRateIds]);
+
+  const liveAvailableRates = useMemo(
+    () => allAvailableRates.filter((r) => !expiredRateIdSet.has(r.id) && checkRateLive(r)),
+    [allAvailableRates, expiredRateIdSet]
+  );
+  const expiringCount = useMemo(
+    () => allAvailableRates.filter((r) => !expiredRateIdSet.has(r.id) && checkRateExpiringSoon(r)).length,
+    [allAvailableRates, expiredRateIdSet]
+  );
+  const expiredCount = useMemo(
+    () => allAvailableRates.filter((r) => expiredRateIdSet.has(r.id) || checkRateExpired(r)).length,
+    [allAvailableRates, expiredRateIdSet]
+  );
+  const expiringAndExpiredCount = expiringCount + expiredCount;
   const rateIndexMap = React.useMemo(() => {
     const m = new Map<string, number>();
     allAvailableRates.forEach((r, idx) => {
@@ -913,7 +930,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
         return myRateIdSet.has(r.id) || Boolean(user.uid && r.ownerUid === user.uid);
       }
       if (activeTab === 'expiring') {
-        return isExpiringSoon(r.valid) || expiredRateIdSet.has(r.id);
+        return isExpiringOrExpiredRate(r);
       }
       if (activeTab === 'saved') {
         return savedRateIdSet.has(r.id);
@@ -921,7 +938,8 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
       if (activeTab === 'favorites') {
         return favoriteRateIdSet.has(r.id);
       }
-      return true;
+      // Exclude expired rates from All Available Rates live directory.
+      return !isExpiredRate(r) && checkRateLive(r);
     });
 
     if (!sortConfig) return list;
@@ -2066,16 +2084,16 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
         <div className="card" style={{ width: '100%', overflow: 'hidden', border: '1px solid var(--fr8x-outline)', borderRadius: '4px' }}>
           <div className="rates-intelligence-strip" aria-label="Rate directory summary">
             <button type="button" className="rates-intelligence-metric" onClick={() => setActiveTab('all')}>
-              <span>Directory</span><strong>{allAvailableRates.length}</strong><small>available rates</small>
+              <span>Directory</span><strong>{liveAvailableRates.length}</strong><small>live rates</small>
             </button>
             <button type="button" className="rates-intelligence-metric" onClick={() => setActiveTab('i')}>
               <span>My i-Rates</span><strong>{myRates.length}</strong><small>owned records</small>
             </button>
             <button type="button" className="rates-intelligence-metric" onClick={() => setActiveTab('expiring')}>
-              <span>Validity watch</span><strong>{allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length}</strong><small>expiring / expired</small>
+              <span>Validity watch</span><strong>{expiringAndExpiredCount}</strong><small>{expiringCount} expiring ≤7d · {expiredCount} expired</small>
             </button>
             <button type="button" className="rates-intelligence-metric" onClick={() => setSearchMode('global')}>
-              <span>Carriers</span><strong>{new Set(allAvailableRates.map((r) => r.carrier).filter(Boolean)).size}</strong><small>in loaded directory</small>
+              <span>Carriers</span><strong>{new Set(liveAvailableRates.map((r) => r.carrier).filter(Boolean)).size}</strong><small>in live directory</small>
             </button>
           </div>
           <div className="cardhead" style={{ flexWrap: 'wrap', gap: '8px', background: 'var(--surface-secondary, #F9FAFB)', borderBottom: '1px solid var(--fr8x-outline)', borderRadius: '4px 4px 0 0' }}>
@@ -2086,7 +2104,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 style={{ padding: '6px 12px', borderRadius: '4px' }}
                 onClick={() => setActiveTab('all')}
               >
-                All Available Rates ({allAvailableRates.length})
+                All Available Rates ({liveAvailableRates.length})
               </button>
               <button
                 className={`tab rates-active-btn ${activeTab === 'i' ? 'active is-active' : ''}`}
@@ -2103,7 +2121,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 onClick={() => setActiveTab('expiring')}
               >
                 <Clock size={12} style={{ verticalAlign: '-1px', marginRight: '4px' }} /> Expiring / Expired Rates (
-                {allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length})
+                {expiringAndExpiredCount})
               </button>
               <button
                 className={`tab rates-active-btn ${activeTab === 'saved' ? 'active is-active' : ''}`}
@@ -2202,7 +2220,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                 onClick={() => setActiveTab('expiring')}
               >
                 <span>Expiring</span>
-                <span className="rates-mobile-tab-badge">{allAvailableRates.filter((r) => isExpiringSoon(r.valid)).length}</span>
+                <span className="rates-mobile-tab-badge">{expiringAndExpiredCount}</span>
               </button>
               <button
                 type="button"
@@ -2900,7 +2918,17 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                         <td style={{ padding: '2px 4px', color: 'var(--mut)', textAlign: 'center', whiteSpace: 'nowrap' }}>{rate.h40Type || 'HC'}</td>
                         <td style={{ padding: '2px 5px', textAlign: 'right', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{rate.ft || '—'}</td>
                         <td style={{ padding: '2px 5px', whiteSpace: 'nowrap' }}>
-                          <span style={{ color: isExpiring ? 'var(--amber)' : 'var(--ink-secondary)', fontWeight: isExpiring ? 700 : 400 }}>{rate.valid || '—'}</span>
+                          {isExpiredRate(rate) ? (
+                            <span style={{ color: '#333333', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                              <span style={{ fontSize: '12px', padding: '1px 5px', borderRadius: '3px', background: '#F5F5F5', border: '1px solid #333333', color: '#333333' }}>EXPIRED</span>
+                              {rate.valid || '—'}
+                            </span>
+                          ) : (
+                            <span style={{ color: isExpiring ? '#333333' : '#666666', fontWeight: isExpiring ? 600 : 400 }}>
+                              {isExpiring && <span style={{ fontSize: '12px', marginRight: '4px', padding: '0 4px', borderRadius: '3px', border: '1px solid #E8E8E8', background: '#FAFAFA' }}>Expiring</span>}
+                              {rate.valid || '—'}
+                            </span>
+                          )}
                         </td>
                         <td style={{ padding: '2px 5px', whiteSpace: 'nowrap' }}>
                           <span className={`badge ${isOwner ? 'blue' : 'grey'}`} style={{ fontSize: 'var(--fr8x-font-size, 13px)', padding: '1px 5px' }}>{rate.rateType || 'Spot'}</span>
@@ -3329,7 +3357,11 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                     </div>
 
                     <div className={`rates-mobile-meta-line ${isExpiring ? 'expiring' : ''}`}>
-                      <span>VALID TO: <strong>{formatMobileValidDate(rate.valid)}</strong></span>
+                      <span>VALID TO: <strong>{formatMobileValidDate(rate.valid)}</strong>{isExpiredRate(rate) ? (
+                        <span style={{ marginLeft: '6px', fontSize: '12px', fontWeight: 600, color: '#333333', padding: '1px 5px', borderRadius: '3px', background: '#F5F5F5', border: '1px solid #333333' }}>EXPIRED</span>
+                      ) : isExpiring ? (
+                        <span style={{ marginLeft: '6px', fontSize: '12px', fontWeight: 600, color: '#333333', padding: '1px 5px', borderRadius: '3px', background: '#FAFAFA', border: '1px solid #E8E8E8' }}>Expiring ≤7d</span>
+                      ) : null}</span>
                     </div>
                     <div className="rates-mobile-meta-pair">
                       <span>T/T: <strong>{rate.tt ? `${String(rate.tt).toUpperCase().includes('DAY') ? String(rate.tt).toUpperCase() : `${rate.tt} DAYS`}` : '—'}</strong></span>

@@ -8,6 +8,7 @@
 
 import { getDbClient } from '@/lib/supabase/server';
 import { RateRow, RateInsert } from '@/lib/supabase/types';
+import { getKolkataDateString } from '@/lib/rates/rate-integrity';
 
 export interface RateItemDto {
   id: string;
@@ -126,6 +127,7 @@ export async function getRateDirectoryPage(options: {
   sp?: string;
   viewerUid?: string;
   isOperator?: boolean;
+  includeExpired?: boolean;
 }): Promise<RateRow[]> {
   const supabase = getDbClient();
   let query = supabase
@@ -137,6 +139,13 @@ export async function getRateDirectoryPage(options: {
   const viewerUid = options.viewerUid && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(options.viewerUid)
       ? options.viewerUid
       : null;
+  // Query-level expired-rate filter (Asia/Kolkata) when caller requests live rates only.
+  if (options.includeExpired === false) {
+    const todayIst = getKolkataDateString();
+    query = query
+      .not('status', 'in', '(expired,suspended,inactive,deleted,archived)')
+      .or(`validity.is.null,validity.gte.${todayIst}`);
+  }
   // Keep owner drafts available in their own rates while shared directory rows
   // remain restricted to active/published/expired statuses.
   if (options.isOperator) {

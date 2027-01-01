@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useData } from '@/lib/context/DataContext';
+import { getDaysUntilValidityKolkata, isRateExpiringSoon } from '@/lib/rates/rate-integrity';
 import { useAuth } from '@/lib/context/AuthContext';
 import {
   Gavel,
@@ -69,22 +70,17 @@ export default function DashboardPage() {
         urgency: 'medium' as const,
       })),
     ...rates
-      .filter((r) => {
-        const valid = new Date(r.valid);
-        const daysLeft = Math.ceil((valid.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
-        return daysLeft <= 30 && daysLeft >= 0;
-      })
+      .filter((r) => isRateExpiringSoon(r))
       .map((r) => {
-        const valid = new Date(r.valid);
-        const daysLeft = Math.ceil((valid.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+        const daysLeft = getDaysUntilValidityKolkata(r.valid) ?? 0;
         return {
           id: r.id,
           type: 'rate_expiry' as const,
           title: `Rate Expiring: ${r.pol} → ${r.pod}`,
-          detail: `${r.carrier} — Valid until ${r.valid} (${daysLeft}d)`,
+          detail: `${r.carrier} — Valid until ${r.valid} EOD IST (${daysLeft === 0 ? 'today' : `${daysLeft}d`})`,
           href: '/rates',
-          icon: <BarChart3 size={13} />,
-          urgency: daysLeft <= 7 ? 'high' as const : 'medium' as const,
+          icon: <BarChart3 size={13} strokeWidth={1.75} />,
+          urgency: 'high' as const,
         };
       }),
   ].slice(0, 5);
@@ -149,10 +145,10 @@ export default function DashboardPage() {
         </div>
       ) : (
         <div style={{ marginBottom: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div role="region" aria-label="Operational Activity & Financial Performance">
+          <div role="region" aria-label="Operational Activity Overview">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--mut)', textTransform: 'uppercase', letterSpacing: '0.05em' }} title="Operational Activity & Financial Performance">
-                Operational Activity &amp; Financial Performance
+              <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#666666', textTransform: 'uppercase', letterSpacing: '0.05em' }} title="Operational Activity Overview">
+                Operational Activity
               </span>
               <span className="badge green font-mono" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }} title="Trust & Compliance">
                 Trust &amp; Compliance Active

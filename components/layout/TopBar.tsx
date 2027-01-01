@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/lib/context/AuthContext';
 import { useCurrency } from '@/lib/context/CurrencyContext';
 import { useData } from '@/lib/context/DataContext';
+import { isRateLive } from '@/lib/rates/rate-integrity';
 import { GoldenTick } from '@/components/ui/GoldenTick';
 import { getKycStatusMeta, isKycApproved } from '@/lib/trust-kyc';
 import {
@@ -362,7 +363,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
     { id: 'mod-create-auction', name: 'Post Reverse Auction', desc: 'Create a new container reverse auction tender', href: '/auctions/create', icon: <Plus size={14} color="var(--text-primary, #243447)" />, keywords: 'create auction post tender new bid publish' },
     { id: 'mod-network', name: 'Enterprise Logistics Directory & CRM', desc: 'Verified freight forwarders, carriers & partners', href: '/network', icon: <Users size={14} color="#2563EB" />, keywords: 'network directory crm contacts partners members people connections logistics directory' },
     { id: 'mod-jobs', name: 'Trade Careers & Jobs', desc: 'Maritime & logistics employment opportunities', href: '/jobs', icon: <Briefcase size={14} color="#0891B2" />, keywords: 'jobs careers hiring vacancies employment logistics recruitment' },
-    { id: 'mod-nexus', name: 'Compliance & Blacklist', desc: 'Enterprise credibility, disputes & fraud prevention', href: '/nexus', icon: <ShieldCheck size={14} color="#D97706" />, keywords: 'nexus compliance blacklist credit risk dispute reputation' },
+    { id: 'mod-nexus', name: 'Nexus & Discussions', desc: 'Industry discussions, compliance notes & disputes', href: '/nexus', icon: <ShieldCheck size={14} strokeWidth={1.75} color="#666666" />, keywords: 'nexus compliance blacklist credit risk dispute reputation discussions' },
     { id: 'mod-profile', name: 'Profile & Freight Passport', desc: 'Statutory registrations, licenses & company KYC', href: '/profile', icon: <UserIcon size={14} color="var(--text-primary, #243447)" />, keywords: 'profile passport company kyc gstn pan identity account credentials my profile' },
   ];
 
@@ -494,7 +495,7 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
     : [];
 
   // 4. FREIGHT RATES
-  const allRates = [...rates, ...(myRates || [])];
+  const allRates = [...rates, ...(myRates || [])].filter((r) => Boolean(r?.id) && isRateLive(r));
   const matchedRates = query.length >= 2
     ? allRates
         .filter((r) =>
@@ -2483,10 +2484,10 @@ export function TopBar({ activePageTitle, onMobileMenuClick }: TopBarProps) {
                     href="/dashboard"
                     onClick={() => setShowUserDropdown(false)}
                     className="user-switch-item"
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #243447)', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px', fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--text-primary, #333333)', textDecoration: 'none', borderRadius: '4px', border: '1px solid transparent' }}
                   >
-                    <Settings size={14} style={{ color: 'var(--text-secondary, #68778A)' }} />
-                    <span>Workspace Preferences</span>
+                    <Settings size={14} strokeWidth={1.75} style={{ color: '#666666' }} />
+                    <span>Dashboard Overview</span>
                   </Link>
 
                   <button

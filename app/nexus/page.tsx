@@ -1148,12 +1148,12 @@ Review this topic in FR8X Nexus Moderation Board. If it violates FR8X Terms of S
         </Modal>
       )}
 
-      {/* New Topic Modal — Full-Screen Support for Create CRUD */}
+      {/* New Topic Modal */}
       {showNewTopicModal && (
         <Modal
           isOpen={showNewTopicModal}
           onClose={() => setShowNewTopicModal(false)}
-          title="Create Nexus Community Topic (Create CRUD)"
+          title="Start a Nexus Discussion"
           maxWidth="980px"
           isFullScreen={isNewTopicFullScreen}
           headerActions={

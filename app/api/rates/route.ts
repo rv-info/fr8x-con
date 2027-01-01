@@ -17,6 +17,7 @@ export async function GET(req: NextRequest) {
     const pol = searchParams.get('pol') || undefined;
     const pod = searchParams.get('pod') || undefined;
     const sp = searchParams.get('sp') || undefined;
+    const includeExpired = searchParams.get('includeExpired') !== 'false';
     const requestedLimit = Number(searchParams.get('limit') || 50);
     const requestedOffset = Number(searchParams.get('offset') || 0);
     const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(Math.trunc(requestedLimit), 1), 100) : 50;
@@ -30,6 +31,7 @@ export async function GET(req: NextRequest) {
       limit,
       viewerUid: userAuth.user?.uid,
       isOperator: gfAuth.authenticated,
+      includeExpired,
     });
     const blockedUids = await getBlockedUserIds(userAuth.user?.uid || gfAuth.operator?.uid);
     const visibleRows = rows.filter((row) => !isBlockedAuthor(row.owner_uid || row.created_by, blockedUids));

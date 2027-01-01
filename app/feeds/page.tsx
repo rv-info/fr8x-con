@@ -1560,9 +1560,9 @@ export default function FeedsPage() {
               <Plus size={14} style={{ color: 'var(--accent-primary, #006B68)', flexShrink: 0 }} />
               <span>Post a Job</span>
             </button>
-            <Link href="/nexus" className="feed-shortcut-link">
-              <ShieldAlert size={14} style={{ color: 'var(--accent-primary, #006B68)', flexShrink: 0 }} />
-              <span>Compliance & Blacklist</span>
+            <Link href="/nexus?tab=blacklist" className="feed-shortcut-link">
+              <ShieldAlert size={14} strokeWidth={1.75} style={{ color: '#666666', flexShrink: 0 }} />
+              <span>Compliance &amp; Blacklist</span>
             </Link>
           </div>
         </div>
