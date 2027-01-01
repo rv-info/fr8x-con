@@ -300,26 +300,33 @@ export function ProfilePreviewModal({
     return getUserPrivacySettings(effectiveUser);
   }, [effectiveUser, connRevision]);
 
-  // Privacy evaluations for direct contact info
-  const isEmailVisible = isCurrentUser || isConnected || targetPrivacy.emailVisibility === 'public';
-  const isEmailPrivate = !isCurrentUser && isConnected && targetPrivacy.emailVisibility === 'private';
+  // Privacy evaluations for direct contact info (never leak private data to unconnected viewers)
+  const isEmailPrivate = !isCurrentUser && targetPrivacy.emailVisibility === 'private';
+  const isEmailVisible =
+    isCurrentUser ||
+    (!isEmailPrivate && (isConnected || targetPrivacy.emailVisibility === 'public'));
   const displayEmail = isEmailPrivate
-    ? 'Marked Private'
+    ? 'Private / Hidden'
     : isEmailVisible
     ? resolvedEmail
     : maskEmail(resolvedEmail);
   const isEmailMasked = !isEmailVisible && !isEmailPrivate && Boolean(resolvedEmail);
 
-  const isPhoneVisible = isCurrentUser || isConnected || targetPrivacy.phoneVisibility === 'public';
-  const isPhonePrivate = !isCurrentUser && isConnected && targetPrivacy.phoneVisibility === 'private';
+  const isPhonePrivate = !isCurrentUser && targetPrivacy.phoneVisibility === 'private';
+  const isPhoneVisible =
+    isCurrentUser ||
+    (!isPhonePrivate && (isConnected || targetPrivacy.phoneVisibility === 'public'));
   const displayPhone = isPhonePrivate
-    ? 'Marked Private'
+    ? 'Private / Hidden'
     : isPhoneVisible
     ? resolvedPhone
     : maskPhone(resolvedPhone);
   const isPhoneMasked = !isPhoneVisible && !isPhonePrivate && Boolean(resolvedPhone);
 
-  const isStatutoryVisible = isCurrentUser || isConnected || targetPrivacy.statutoryVisibility === 'public';
+  const isStatutoryPrivate = !isCurrentUser && targetPrivacy.statutoryVisibility === 'private';
+  const isStatutoryVisible =
+    isCurrentUser ||
+    (!isStatutoryPrivate && (isConnected || targetPrivacy.statutoryVisibility === 'public'));
 
   const realTradeLanes: string[] = useMemo(() => {
     const raw = [

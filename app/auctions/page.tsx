@@ -445,8 +445,8 @@ export default function AuctionsPage() {
         </div>
         <div className="metric">
           <small>Average Savings</small>
-          <b>{auctions.length > 0 ? '14.8%' : '0.0%'}</b>
-          <span>{auctions.length > 0 ? 'vs Spot Freight Index' : 'No reverse auctions yet'}</span>
+          <b>{auctions.length > 0 ? '14.8%' : '—'}</b>
+          <span>{auctions.length > 0 ? 'vs Spot Freight Index' : 'No completed auctions yet'}</span>
         </div>
       </div>
 

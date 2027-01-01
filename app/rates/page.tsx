@@ -2877,7 +2877,7 @@ Remarks & Terms  : ${r.remarks || r.remark || 'None'}
                           {getRateSeq(rate, allAvailableRates.indexOf(rate))}
                         </td>
                         <td style={{ padding: '2px 5px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={`${rate.sp}${rowTags.length ? ` · Tags: ${rowTags.join(', ')}` : ''}`}>
-                          <span style={{ fontWeight: isOwner ? 700 : 500 }}>{rate.sp}</span>
+                          <span style={{ fontWeight: isOwner ? 700 : 500, color: rate.sp ? undefined : '#666666', fontStyle: rate.sp ? 'normal' : 'italic' }}>{rate.sp || 'Not provided'}</span>
                           {isOwner && <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', color: 'var(--brand)', display: 'inline', fontWeight: 700, marginLeft: 4 }}>i-Rate</span>}
                           {rowTags.slice(0, 2).map((tag) => (
                             <span key={tag} className="rates-tag-chip">{tag}</span>

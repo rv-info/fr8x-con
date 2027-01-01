@@ -150,8 +150,12 @@ export default function DashboardPage() {
               <span style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: '#666666', textTransform: 'uppercase', letterSpacing: '0.05em' }} title="Operational Activity Overview">
                 Operational Activity
               </span>
-              <span className="badge green font-mono" style={{ fontSize: 'var(--fr8x-font-size, 13px)' }} title="Trust & Compliance">
-                Trust &amp; Compliance Active
+              <span
+                className={`badge ${user.hasGoldenTick ? 'green' : 'amber'} font-mono`}
+                style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}
+                title="KYC & Trust Status"
+              >
+                {user.hasGoldenTick ? 'KYC Verified' : 'KYC Pending'}
               </span>
             </div>
             <div className="dashboard-kpi-grid">

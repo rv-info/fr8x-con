@@ -1877,12 +1877,16 @@ export default function CreateReverseAuctionPage() {
                 <div className="cardbody">
                   <div className="switchrow">
                     <span>Auto Extension (Anti-Sniping)</span>
-                    <input
-                      type="checkbox"
-                      className="switch"
-                      checked={autoExtension}
-                      onChange={(e) => setAutoExtension(e.target.checked)}
-                    />
+                    <label className="switch-control">
+                      <span className={`switch-state-label ${autoExtension ? 'is-on' : ''}`}>{autoExtension ? 'ON' : 'OFF'}</span>
+                      <input
+                        type="checkbox"
+                        className="switch"
+                        aria-label="Auto Extension (Anti-Sniping)"
+                        checked={autoExtension}
+                        onChange={(e) => setAutoExtension(e.target.checked)}
+                      />
+                    </label>
                   </div>
                   {autoExtension && (
                     <div className="field" style={{ marginTop: '6px', marginBottom: '6px', paddingLeft: '8px' }}>
@@ -1893,30 +1897,42 @@ export default function CreateReverseAuctionPage() {
                   )}
                   <div className="switchrow">
                     <span>Ranking Visible to Bidders</span>
-                    <input
-                      type="checkbox"
-                      className="switch"
-                      checked={rankingVisible}
-                      onChange={(e) => setRankingVisible(e.target.checked)}
-                    />
+                    <label className="switch-control">
+                      <span className={`switch-state-label ${rankingVisible ? 'is-on' : ''}`}>{rankingVisible ? 'ON' : 'OFF'}</span>
+                      <input
+                        type="checkbox"
+                        className="switch"
+                        aria-label="Ranking Visible to Bidders"
+                        checked={rankingVisible}
+                        onChange={(e) => setRankingVisible(e.target.checked)}
+                      />
+                    </label>
                   </div>
                   <div className="switchrow">
                     <span>Hide Competitor Names</span>
-                    <input
-                      type="checkbox"
-                      className="switch"
-                      checked={hideCompetitorNames}
-                      onChange={(e) => setHideCompetitorNames(e.target.checked)}
-                    />
+                    <label className="switch-control">
+                      <span className={`switch-state-label ${hideCompetitorNames ? 'is-on' : ''}`}>{hideCompetitorNames ? 'ON' : 'OFF'}</span>
+                      <input
+                        type="checkbox"
+                        className="switch"
+                        aria-label="Hide Competitor Names"
+                        checked={hideCompetitorNames}
+                        onChange={(e) => setHideCompetitorNames(e.target.checked)}
+                      />
+                    </label>
                   </div>
                   <div className="switchrow">
                     <span>Complete Bidder Anonymity</span>
-                    <input
-                      type="checkbox"
-                      className="switch"
-                      checked={bidderAnonymity}
-                      onChange={(e) => setBidderAnonymity(e.target.checked)}
-                    />
+                    <label className="switch-control">
+                      <span className={`switch-state-label ${bidderAnonymity ? 'is-on' : ''}`}>{bidderAnonymity ? 'ON' : 'OFF'}</span>
+                      <input
+                        type="checkbox"
+                        className="switch"
+                        aria-label="Complete Bidder Anonymity"
+                        checked={bidderAnonymity}
+                        onChange={(e) => setBidderAnonymity(e.target.checked)}
+                      />
+                    </label>
                   </div>
                   <div className="switchrow">
                     <div>
@@ -1925,12 +1941,16 @@ export default function CreateReverseAuctionPage() {
                         Shows target budget ceiling to create transparent, fair competition among forwarders.
                       </small>
                     </div>
-                    <input
-                      type="checkbox"
-                      className="switch"
-                      checked={showCompetitionCeiling}
-                      onChange={(e) => setShowCompetitionCeiling(e.target.checked)}
-                    />
+                    <label className="switch-control">
+                      <span className={`switch-state-label ${showCompetitionCeiling ? 'is-on' : ''}`}>{showCompetitionCeiling ? 'ON' : 'OFF'}</span>
+                      <input
+                        type="checkbox"
+                        className="switch"
+                        aria-label="Competition Ceiling (Reverse Auction)"
+                        checked={showCompetitionCeiling}
+                        onChange={(e) => setShowCompetitionCeiling(e.target.checked)}
+                      />
+                    </label>
                   </div>
 
                   {showCompetitionCeiling && (
@@ -1954,31 +1974,43 @@ export default function CreateReverseAuctionPage() {
                         Only asks bidders for specific container numbers if explicitly requested in this post.
                       </small>
                     </div>
-                    <input
-                      type="checkbox"
-                      className="switch"
-                      checked={askContainerNo}
-                      onChange={(e) => setAskContainerNo(e.target.checked)}
-                    />
+                    <label className="switch-control">
+                      <span className={`switch-state-label ${askContainerNo ? 'is-on' : ''}`}>{askContainerNo ? 'ON' : 'OFF'}</span>
+                      <input
+                        type="checkbox"
+                        className="switch"
+                        aria-label="Require Container No. in Bidding Matrix"
+                        checked={askContainerNo}
+                        onChange={(e) => setAskContainerNo(e.target.checked)}
+                      />
+                    </label>
                   </div>
 
                   <div className="switchrow">
                     <span>Lowest Bid as Ceiling</span>
-                    <input
-                      type="checkbox"
-                      className="switch"
-                      checked={lowestBidCeiling}
-                      onChange={(e) => setLowestBidCeiling(e.target.checked)}
-                    />
+                    <label className="switch-control">
+                      <span className={`switch-state-label ${lowestBidCeiling ? 'is-on' : ''}`}>{lowestBidCeiling ? 'ON' : 'OFF'}</span>
+                      <input
+                        type="checkbox"
+                        className="switch"
+                        aria-label="Lowest Bid as Ceiling"
+                        checked={lowestBidCeiling}
+                        onChange={(e) => setLowestBidCeiling(e.target.checked)}
+                      />
+                    </label>
                   </div>
                   <div className="switchrow">
                     <span>Auction Reopening</span>
-                    <input
-                      type="checkbox"
-                      className="switch"
-                      checked={auctionReopening}
-                      onChange={(e) => setAuctionReopening(e.target.checked)}
-                    />
+                    <label className="switch-control">
+                      <span className={`switch-state-label ${auctionReopening ? 'is-on' : ''}`}>{auctionReopening ? 'ON' : 'OFF'}</span>
+                      <input
+                        type="checkbox"
+                        className="switch"
+                        aria-label="Auction Reopening"
+                        checked={auctionReopening}
+                        onChange={(e) => setAuctionReopening(e.target.checked)}
+                      />
+                    </label>
                   </div>
                   <div className="field" style={{ marginTop: '8px' }}>
                     <label style={{ fontSize: 'var(--fr8x-font-size, 13px)' }}>Auction Withdrawal</label>

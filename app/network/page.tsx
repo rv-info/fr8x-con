@@ -582,7 +582,7 @@ function NetworkPageContent() {
                 whiteSpace: 'nowrap',
               }}
             >
-              Verified Network
+              My Network
             </span>
           </div>
           <h1
@@ -779,7 +779,7 @@ function NetworkPageContent() {
               }}
             >
               <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 600, color: 'var(--text-primary, #1F2937)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                Total Verified Connections
+                Total Connections
               </div>
               <div style={{ fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, color: 'var(--text-primary, #1F2937)', margin: '4px 0', lineHeight: 1.15, letterSpacing: '-0.02em', fontVariantNumeric: 'tabular-nums' }}>
                 {connections.length}

@@ -3344,13 +3344,15 @@ export default function ProfilePage() {
                 {/* Email Item */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 8px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
                   <span style={{ color: 'var(--fr8x-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Mail size={12} /> Work Email:
+                    <Mail size={12} strokeWidth={1.75} /> Work Email:
                   </span>
                   <div>
                     {privacyPreviewMode === 'contact' ? (
-                      <span style={{ fontWeight: 600, color: 'var(--fr8x-text)' }}>{user.email || 'user@company.com'}</span>
-                    ) : privacySettings.emailVisibility === 'public' ? (
-                      <span style={{ fontWeight: 600, color: 'var(--fr8x-text)' }}>{user.email || 'user@company.com'}</span>
+                      privacySettings.emailVisibility === 'private' ? (
+                        <span style={{ color: 'var(--fr8x-muted)', fontStyle: 'italic' }}>Private / Hidden</span>
+                      ) : (
+                        <span style={{ fontWeight: 600, color: 'var(--fr8x-text)' }}>{user.email || 'user@company.com'}</span>
+                      )
                     ) : privacySettings.emailVisibility === 'contacts_only' ? (
                       <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                         {maskEmail(user.email || 'user@company.com')}{' '}
@@ -3359,7 +3361,11 @@ export default function ProfilePage() {
                         </span>
                       </span>
                     ) : (
-                      <span style={{ color: 'var(--fr8x-muted)', fontStyle: 'italic' }}>Private / Hidden</span>
+                      <span style={{ color: 'var(--fr8x-muted)', fontStyle: 'italic' }}>
+                        {privacySettings.emailVisibility === 'public'
+                          ? `${maskEmail(user.email || 'user@company.com')} (Masked in public view)`
+                          : 'Private / Hidden'}
+                      </span>
                     )}
                   </div>
                 </div>
@@ -3367,28 +3373,23 @@ export default function ProfilePage() {
                 {/* Phone Item */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 8px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
                   <span style={{ color: 'var(--fr8x-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Phone size={12} /> Mobile / WhatsApp:
+                    <Phone size={12} strokeWidth={1.75} /> Mobile / WhatsApp:
                   </span>
                   <div>
                     {(mobile || user.mobile) ? (
                       privacyPreviewMode === 'contact' ? (
-                        <span style={{ fontWeight: 600, color: 'var(--fr8x-text)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                          <span>{mobile || user.mobile}</span>
-                          {(user as any).whatsappSameAsMobile !== false && (
-                            <span style={{ color: '#16a34a', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, background: '#dcfce7', padding: '1px 5px', borderRadius: '4px' }}>
-                              ✓ WhatsApp
-                            </span>
-                          )}
-                        </span>
-                      ) : privacySettings.phoneVisibility === 'public' ? (
-                        <span style={{ fontWeight: 600, color: 'var(--fr8x-text)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                          <span>{mobile || user.mobile}</span>
-                          {(user as any).whatsappSameAsMobile !== false && (
-                            <span style={{ color: '#16a34a', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, background: '#dcfce7', padding: '1px 5px', borderRadius: '4px' }}>
-                              ✓ WhatsApp
-                            </span>
-                          )}
-                        </span>
+                        privacySettings.phoneVisibility === 'private' ? (
+                          <span style={{ color: 'var(--fr8x-muted)', fontStyle: 'italic' }}>Private / Hidden</span>
+                        ) : (
+                          <span style={{ fontWeight: 600, color: 'var(--fr8x-text)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                            <span>{mobile || user.mobile}</span>
+                            {(user as any).whatsappSameAsMobile !== false && (
+                              <span style={{ color: '#16a34a', fontSize: 'var(--fr8x-font-size, 13px)', fontWeight: 700, background: '#dcfce7', padding: '1px 5px', borderRadius: '4px' }}>
+                                WhatsApp
+                              </span>
+                            )}
+                          </span>
+                        )
                       ) : privacySettings.phoneVisibility === 'contacts_only' ? (
                         <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                           {maskPhone(mobile || user.mobile)}{' '}
@@ -3397,7 +3398,11 @@ export default function ProfilePage() {
                           </span>
                         </span>
                       ) : (
-                        <span style={{ color: 'var(--fr8x-muted)', fontStyle: 'italic' }}>Private / Hidden</span>
+                        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontStyle: privacySettings.phoneVisibility === 'private' ? 'italic' : 'normal' }}>
+                          {privacySettings.phoneVisibility === 'public'
+                            ? `${maskPhone(mobile || user.mobile)} (Masked in public view)`
+                            : 'Private / Hidden'}
+                        </span>
                       )
                     ) : (
                       <span style={{ color: 'var(--fr8x-muted)', fontStyle: 'italic' }}>Not provided</span>
@@ -3408,19 +3413,19 @@ export default function ProfilePage() {
                 {/* Statutory Filing Item */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 'var(--fr8x-font-size, 13px)', padding: '6px 8px', background: 'var(--surface-primary, #FFFFFF)', borderRadius: '4px', border: '1px solid var(--line-light)' }}>
                   <span style={{ color: 'var(--fr8x-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <ShieldCheck size={12} /> Statutory Tax / Reg:
+                    <ShieldCheck size={12} strokeWidth={1.75} /> Statutory Tax / Reg:
                   </span>
                   <div>
                     {!(taxId || gstn) ? (
                       <span style={{ color: 'var(--fr8x-muted)', fontStyle: 'italic' }}>Not provided</span>
                     ) : privacyPreviewMode === 'contact' ? (
-                      <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: 'var(--fr8x-text)' }}>
-                        {taxId || gstn}
-                      </span>
-                    ) : privacySettings.statutoryVisibility === 'public' ? (
-                      <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: 'var(--fr8x-text)' }}>
-                        {taxId || gstn}
-                      </span>
+                      privacySettings.statutoryVisibility === 'private' ? (
+                        <span style={{ color: 'var(--fr8x-muted)', fontStyle: 'italic' }}>Private / Hidden</span>
+                      ) : (
+                        <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600, color: 'var(--fr8x-text)' }}>
+                          {taxId || gstn}
+                        </span>
+                      )
                     ) : privacySettings.statutoryVisibility === 'contacts_only' ? (
                       <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontSize: 'var(--fr8x-font-size, 13px)' }}>
                         {maskStatutory(taxId || gstn)}{' '}
@@ -3429,7 +3434,11 @@ export default function ProfilePage() {
                         </span>
                       </span>
                     ) : (
-                      <span style={{ color: 'var(--fr8x-muted)', fontStyle: 'italic' }}>Private / Hidden</span>
+                      <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fr8x-muted)', fontStyle: privacySettings.statutoryVisibility === 'private' ? 'italic' : 'normal' }}>
+                        {privacySettings.statutoryVisibility === 'public'
+                          ? `${maskStatutory(taxId || gstn)} (Masked in public view)`
+                          : 'Private / Hidden'}
+                      </span>
                     )}
                   </div>
                 </div>

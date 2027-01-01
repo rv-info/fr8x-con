@@ -48,8 +48,37 @@ export function RecommendedSection() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading || recommendations.length === 0) {
-    return null;
+  if (loading) {
+    return (
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '12px' }} aria-busy="true">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="fr8x-skeleton-shimmer" style={{ height: '92px', borderRadius: '8px', border: '1px solid #E8E8E8' }} />
+        ))}
+      </div>
+    );
+  }
+
+  if (recommendations.length === 0) {
+    return (
+      <div
+        style={{
+          padding: '24px 16px',
+          textAlign: 'center',
+          border: '1px solid var(--fr8x-hairline, #E8E8E8)',
+          borderRadius: '8px',
+          background: 'var(--bg-surface, #FFFFFF)',
+          color: 'var(--text-secondary, #666666)',
+          fontSize: 'var(--fr8x-font-size, 13px)',
+        }}
+      >
+        <p style={{ margin: '0 0 8px', fontWeight: 600, color: 'var(--text-primary, #333333)' }}>
+          No corridor recommendations yet
+        </p>
+        <p style={{ margin: 0 }}>
+          Add your active trade lanes in your profile or browse members in Discover to build your network.
+        </p>
+      </div>
+    );
   }
 
   return (
